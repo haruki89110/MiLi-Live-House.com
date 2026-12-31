@@ -1,0 +1,3838 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MiLiのLive House — Discord 專屬群組</title>
+  <!-- 載入 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 載入 Noto Sans TC 與 Inter 字體，對齊原生 Discord 繁中視覺 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. Discord 原生深色主題色票與 Live House 柔和舞台點綴
+       ========================================================================== */
+    :root {
+      --dc-rail: #1E1F22;
+      --dc-sidebar: #2B2D31;
+      --dc-user-panel: #232428;
+      --dc-chat: #313338;
+      --dc-chat-hover: #2E3035;
+      --dc-input: #383A40;
+      --dc-embed: #2B2D31;
+      --dc-hover: #35373C;
+      --dc-active: #404249;
+      --dc-popout: #111214;
+      --dc-popout-inner: #232428;
+      --dc-divider: rgba(255, 255, 255, 0.06);
+      --dc-header-shadow: rgba(2, 2, 2, 0.25);
+      --dc-text-header: #F2F3F5;
+      --dc-text-normal: #DBDEE1;
+      --dc-text-muted: #949BA4;
+      --dc-text-faint: #80848E;
+      --dc-blurple: #5865F2;
+      --dc-blurple-hover: #4752C4;
+      --dc-green: #23A55A;
+      --dc-idle: #F0B232;
+      --dc-dnd: #F23F43;
+      --dc-stream: #593695;
+      --dc-mention-bg: rgba(88, 101, 242, 0.28);
+      --dc-mention-text: #C9CDFB;
+      --stage-pink: #FF7EB6;
+      --stage-violet: #A78BFA;
+      --stage-gold: #FBBF24;
+      --stage-cyan: #38BDF8;
+      --stage-mint: #6EE7B7;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      background-color: var(--dc-rail);
+      color: var(--dc-text-normal);
+      font-family: 'Noto Sans TC', 'Inter', -apple-system, BlinkMacSystemFont, 'Microsoft JhengHei', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+    }
+
+    .selectable {
+      user-select: text;
+    }
+
+    /* ==========================================================================
+       2. Discord 原生細捲軸
+       ========================================================================== */
+    .dc-scroll {
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: #1A1B1E transparent;
+    }
+    .dc-scroll::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    .dc-scroll::-webkit-scrollbar-track {
+      background: transparent;
+      margin: 4px 0;
+    }
+    .dc-scroll::-webkit-scrollbar-thumb {
+      background-color: #1A1B1E;
+      border-radius: 9999px;
+      border: 2px solid transparent;
+      background-clip: content-box;
+    }
+    .dc-scroll-thin::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    /* ==========================================================================
+       3. 左側伺服器列動畫與黑色 Tooltip
+       ========================================================================== */
+    .rail-item {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 72px;
+      margin-bottom: 8px;
+    }
+    .rail-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 24px;
+      transition: border-radius 0.18s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.16s ease, color 0.16s ease, transform 0.08s ease;
+    }
+    .rail-item:hover .rail-btn,
+    .rail-item.active .rail-btn {
+      border-radius: 16px;
+    }
+    .rail-btn:active {
+      transform: translateY(1px);
+    }
+    .rail-pill {
+      position: absolute;
+      left: 0;
+      width: 4px;
+      height: 0;
+      border-radius: 0 4px 4px 0;
+      background-color: #F2F3F5;
+      opacity: 0;
+      transition: height 0.18s ease, opacity 0.18s ease;
+    }
+    .rail-item:hover .rail-pill {
+      height: 20px;
+      opacity: 1;
+    }
+    .rail-item.active .rail-pill {
+      height: 40px;
+      opacity: 1;
+    }
+    .rail-tooltip {
+      position: absolute;
+      left: 68px;
+      top: 50%;
+      transform: translateY(-50%) scale(0.95);
+      background-color: #111214;
+      color: #F2F3F5;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 6px;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      z-index: 60;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45);
+      transition: opacity 0.12s ease, transform 0.12s ease;
+    }
+    .rail-tooltip::before {
+      content: '';
+      position: absolute;
+      left: -5px;
+      top: 50%;
+      transform: translateY(-50%) rotate(45deg);
+      width: 10px;
+      height: 10px;
+      background-color: #111214;
+    }
+    .rail-item:hover .rail-tooltip {
+      opacity: 1;
+      transform: translateY(-50%) scale(1);
+    }
+
+    /* ==========================================================================
+       4. 訊息列、合併時間戳、回覆彎曲連接線、Hover 動作條
+       ========================================================================== */
+    .dc-msg-row {
+      position: relative;
+      padding-left: 72px;
+      padding-right: 48px;
+      transition: background-color 0.06s ease;
+    }
+    .dc-msg-row:hover {
+      background-color: var(--dc-chat-hover);
+    }
+    .dc-msg-row.grouped {
+      padding-top: 2px;
+      padding-bottom: 2px;
+      margin-top: 0;
+    }
+    .dc-msg-row.first {
+      padding-top: 4px;
+      padding-bottom: 3px;
+      margin-top: 14px;
+    }
+    .dc-msg-row.has-reply {
+      padding-top: 24px;
+    }
+
+    /* 連續發言 hover 左側精準時間戳 */
+    .dc-compact-time {
+      position: absolute;
+      left: 0;
+      width: 60px;
+      text-align: right;
+      font-size: 11px;
+      line-height: 22px;
+      color: var(--dc-text-muted);
+      opacity: 0;
+      pointer-events: none;
+      font-variant-numeric: tabular-nums;
+    }
+    .dc-msg-row:hover .dc-compact-time {
+      opacity: 1;
+    }
+
+    /* 真實 Discord 回覆彎曲連接線 */
+    .dc-reply-bar {
+      position: absolute;
+      top: 4px;
+      left: 72px;
+      right: 48px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      line-height: 18px;
+      color: var(--dc-text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+    }
+    .dc-reply-spine {
+      position: absolute;
+      top: 12px;
+      left: 36px;
+      width: 30px;
+      height: 14px;
+      border-left: 2px solid #4E5058;
+      border-top: 2px solid #4E5058;
+      border-top-left-radius: 6px;
+      pointer-events: none;
+    }
+
+    /* 訊息懸浮操作列 */
+    .dc-hover-actions {
+      position: absolute;
+      top: -16px;
+      right: 16px;
+      display: flex;
+      align-items: center;
+      background-color: var(--dc-chat);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 6px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 15;
+      transition: opacity 0.08s ease;
+    }
+    .dc-msg-row:hover .dc-hover-actions {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* Mention 頻道/人物標籤 */
+    .dc-mention {
+      background-color: var(--dc-mention-bg);
+      color: var(--dc-mention-text);
+      border-radius: 3px;
+      padding: 0 3px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.1s ease, color 0.1s ease;
+    }
+    .dc-mention:hover {
+      background-color: var(--dc-blurple);
+      color: #FFFFFF;
+    }
+
+    /* 動態打字指示器點點 */
+    @keyframes typingBounce {
+      0%, 60%, 100% { transform: translateY(0); opacity: 0.45; }
+      30% { transform: translateY(-3px); opacity: 1; }
+    }
+    .typing-dot {
+      display: inline-block;
+      width: 5px;
+      height: 5px;
+      border-radius: 9999px;
+      background-color: #DBDEE1;
+      animation: typingBounce 1.3s ease-in-out infinite;
+    }
+    .typing-dot:nth-child(2) { animation-delay: 0.16s; }
+    .typing-dot:nth-child(3) { animation-delay: 0.32s; }
+
+    /* 語音發話綠色光圈 */
+    @keyframes voiceSpeak {
+      0%, 100% { box-shadow: 0 0 0 2px #23A55A; }
+      50% { box-shadow: 0 0 0 2.5px #2DC770, 0 0 7px rgba(45, 199, 112, 0.6); }
+    }
+    .voice-speaking {
+      animation: voiceSpeak 1.6s ease-in-out infinite;
+    }
+
+    /* 彈窗進場微動效 */
+    @keyframes popFade {
+      from { opacity: 0; transform: scale(0.96) translateY(4px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-pop {
+      animation: popFade 0.13s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* ==========================================================================
+       5. Discord 網頁版登入畫面與轉場載入動畫
+       ========================================================================== */
+    .dc-login-bg {
+      background:
+        radial-gradient(circle at 18% 22%, rgba(88, 101, 242, 0.52) 0%, transparent 46%),
+        radial-gradient(circle at 82% 18%, rgba(255, 126, 182, 0.24) 0%, transparent 42%),
+        radial-gradient(circle at 75% 84%, rgba(167, 139, 250, 0.28) 0%, transparent 48%),
+        linear-gradient(135deg, #1E1B4B 0%, #2B2464 42%, #191B2E 100%);
+    }
+
+    @keyframes dcFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+    .dc-float {
+      animation: dcFloat 2.4s ease-in-out infinite;
+    }
+
+    @keyframes dcSpinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .dc-spin-slow {
+      animation: dcSpinSlow 1.15s linear infinite;
+    }
+
+    .dc-overlay-fade-out {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.32s ease;
+    }
+
+    /* 行動端較窄螢幕訊息內距微調 */
+    @media (max-width: 640px) {
+      .dc-msg-row {
+        padding-left: 62px;
+        padding-right: 14px;
+      }
+      .dc-reply-bar {
+        left: 62px;
+        right: 14px;
+      }
+      .dc-reply-spine {
+        left: 31px;
+        width: 26px;
+      }
+      .dc-compact-time {
+        width: 52px;
+      }
+    }
+  </style>
+</head>
+<body class="h-screen w-screen overflow-hidden flex text-[15px]">
+
+  <!-- ========================================================================
+       0-A. Discord 網頁版進場登入畫面（登入後平滑跳轉至群組頻道）
+       ======================================================================== -->
+  <div id="dcLoginOverlay" class="fixed inset-0 z-[90] dc-login-bg flex flex-col items-center justify-center p-4 overflow-y-auto">
+    <!-- 背景幾何星點裝飾 -->
+    <svg class="fixed inset-0 w-full h-full pointer-events-none opacity-40" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="12%" cy="18%" r="2" fill="#FFFFFF" opacity="0.65"/>
+      <circle cx="24%" cy="76%" r="1.5" fill="#FF7EB6" opacity="0.7"/>
+      <circle cx="84%" cy="28%" r="2.2" fill="#FBBF24" opacity="0.65"/>
+      <circle cx="72%" cy="82%" r="1.8" fill="#38BDF8" opacity="0.65"/>
+      <circle cx="48%" cy="12%" r="1.6" fill="#A78BFA" opacity="0.7"/>
+      <circle cx="91%" cy="62%" r="2" fill="#FFFFFF" opacity="0.5"/>
+    </svg>
+
+    <!-- 左上角 Discord 品牌標誌 -->
+    <div class="fixed top-5 left-6 z-10 hidden sm:flex items-center gap-2.5 text-white select-none">
+      <svg class="w-8 h-8" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M19.73 4.87A18.2 18.2 0 0 0 15.24 3.5a12.4 12.4 0 0 0-.56 1.15 16.8 16.8 0 0 0-5.36 0A12.4 12.4 0 0 0 8.76 3.5a18.2 18.2 0 0 0-4.49 1.37C1.43 9.11.66 13.24 1.05 17.31a18.4 18.4 0 0 0 5.5 2.78 13.4 13.4 0 0 0 1.18-1.92 11.8 11.8 0 0 1-1.85-.89c.16-.12.31-.24.46-.36a13 13 0 0 0 11.32 0c.15.12.3.24.46.36-.59.35-1.21.65-1.85.89.34.67.73 1.32 1.18 1.92a18.4 18.4 0 0 0 5.5-2.78c.46-4.72-.78-8.81-3.22-12.44ZM8.68 14.81c-1.08 0-1.96-.99-1.96-2.2s.87-2.2 1.96-2.2c1.1 0 1.97.99 1.96 2.2 0 1.21-.87 2.2-1.96 2.2Zm6.64 0c-1.08 0-1.96-.99-1.96-2.2s.87-2.2 1.96-2.2c1.1 0 1.97.99 1.96 2.2 0 1.21-.86 2.2-1.96 2.2Z"/>
+      </svg>
+      <span class="text-[20px] font-extrabold tracking-tight">Discord</span>
+    </div>
+
+    <!-- 中央 Discord 經典深色登入卡片 -->
+    <div class="relative z-10 w-full max-w-[784px] rounded-[8px] shadow-2xl border border-white/[0.08] p-6 sm:p-8 animate-pop"
+      style="background-color: var(--dc-chat);">
+
+      <!-- 頂部伺服器邀請預覽膠囊 -->
+      <div class="mb-6 p-3 rounded-[6px] border border-[#FF7EB6]/25 flex items-center justify-between gap-3"
+        style="background-color: var(--dc-sidebar);">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-11 h-11 rounded-[12px] overflow-hidden shrink-0 ring-1 ring-[#FF7EB6]/40"
+            style="background: linear-gradient(135deg, #3A1C4A 0%, #201736 52%, #1B2C49 100%);">
+            <svg viewBox="0 0 48 48" class="w-full h-full">
+              <path d="M12 26 A12 12 0 0 1 36 26" fill="none" stroke="#FF7EB6" stroke-width="3" stroke-linecap="round"/>
+              <rect x="9.5" y="23" width="4.5" height="10" rx="2.2" fill="#FF7EB6"/>
+              <rect x="34" y="23" width="4.5" height="10" rx="2.2" fill="#38BDF8"/>
+              <path d="M22.5 31.5V19.5L30.5 17.5V28.5" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="20.2" cy="31.8" r="2.7" fill="#FF7EB6"/>
+              <circle cx="28.2" cy="29.2" r="2.7" fill="#A78BFA"/>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div class="text-[11.5px] font-semibold text-[#B5BAC1]">你已受邀加入官方群組</div>
+            <div class="text-[15.5px] font-bold text-[#F2F3F5] truncate">MiLiのLive House</div>
+          </div>
+        </div>
+        <div class="hidden sm:flex items-center gap-3 text-[12px] text-[#B5BAC1] shrink-0">
+          <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#23A55A]"></span>19 人在線</span>
+          <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#80848E]"></span>23 位成員</span>
+        </div>
+      </div>
+
+      <!-- 雙欄結構：左側帳號登入表單 + 右側 QR 碼掃描 -->
+      <div class="flex flex-col md:flex-row gap-8 items-center">
+        <!-- 左欄：登入表單 -->
+        <form id="dcLoginForm" onsubmit="handleDiscordLogin(event)" class="w-full md:flex-1 space-y-4">
+          <div class="text-center md:text-left">
+            <h1 class="text-[23px] font-bold text-[#F2F3F5] leading-snug">歡迎回來！</h1>
+            <p class="text-[14.5px] text-[#B5BAC1] mt-1">很高興再次見到你！登入後將自動跳轉進群組頻道。</p>
+          </div>
+
+          <div class="space-y-3.5 pt-1">
+            <!-- 電子郵件 -->
+            <div>
+              <label for="loginEmail" class="block text-[11.5px] font-bold uppercase tracking-wider text-[#B5BAC1] mb-1.5">
+                電子郵件或電話號碼 <span class="text-[#F23F43]">*</span>
+              </label>
+              <input id="loginEmail" type="text" required value="star_listener@livehouse.tw"
+                placeholder="輸入電子郵件或手機號碼"
+                class="w-full h-[40px] px-3 rounded-[4px] text-[14.5px] text-[#F2F3F5] placeholder-[#80848E] outline-none border border-transparent focus:border-[#5865F2] transition-colors"
+                style="background-color: var(--dc-rail);" />
+            </div>
+
+            <!-- 密碼 -->
+            <div>
+              <label for="loginPassword" class="block text-[11.5px] font-bold uppercase tracking-wider text-[#B5BAC1] mb-1.5">
+                密碼 <span class="text-[#F23F43]">*</span>
+              </label>
+              <input id="loginPassword" type="password" required value="mililive2026"
+                placeholder="輸入密碼"
+                class="w-full h-[40px] px-3 rounded-[4px] text-[14.5px] text-[#F2F3F5] placeholder-[#80848E] outline-none border border-transparent focus:border-[#5865F2] transition-colors"
+                style="background-color: var(--dc-rail);" />
+              <div class="mt-1">
+                <button type="button" onclick="showToast('模擬登入環境：直接點擊「登入」即可進入 MiLiのLive House！')"
+                  class="text-[12.5px] text-[#00A8FC] hover:underline font-medium">忘記密碼？</button>
+              </div>
+            </div>
+
+            <!-- 自訂群組顯示暱稱 -->
+            <div>
+              <label for="loginNickname" class="block text-[11.5px] font-bold uppercase tracking-wider text-[#B5BAC1] mb-1.5">
+                群組顯示暱稱 <span class="text-[#949BA4] font-normal normal-case">(選填，登入後可於頻道直接互動)</span>
+              </label>
+              <input id="loginNickname" type="text" maxlength="16" value="星夜聽眾"
+                placeholder="例如：星夜聽眾"
+                class="w-full h-[40px] px-3 rounded-[4px] text-[14.5px] text-[#F2F3F5] placeholder-[#80848E] outline-none border border-transparent focus:border-[#FF7EB6] transition-colors"
+                style="background-color: var(--dc-rail);" />
+            </div>
+          </div>
+
+          <!-- 登入按鈕 -->
+          <div class="pt-1 space-y-2.5">
+            <button type="submit"
+              class="w-full h-[44px] rounded-[4px] font-semibold text-[15px] text-white transition-colors shadow-md"
+              style="background-color: var(--dc-blurple);"
+              onmouseenter="this.style.backgroundColor='var(--dc-blurple-hover)'"
+              onmouseleave="this.style.backgroundColor='var(--dc-blurple)'">
+              登入並進入 MiLiのLive House
+            </button>
+
+            <div class="flex items-center justify-between text-[12.5px] text-[#949BA4]">
+              <span>需要帳號嗎？
+                <button type="button" onclick="handleGuestQuickLogin()" class="text-[#00A8FC] hover:underline font-medium">
+                  免填寫直接訪客體驗
+                </button>
+              </span>
+              <span class="text-[#FF7EB6]/90 text-[11.5px]">✨ 互動模擬模式</span>
+            </div>
+            <div class="pt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] text-[#949BA4]">
+              <a href="index.html" class="text-[#FBBF24] hover:underline font-medium">← 返回 MiLi の Live House 主網站</a>
+              <span class="opacity-40">|</span>
+              <a href="youtube.html" class="hover:text-white hover:underline">YouTube</a>
+              <a href="x.html" class="hover:text-white hover:underline">X</a>
+              <a href="twitch.html" class="hover:text-white hover:underline">Twitch</a>
+              <a href="instagram.html" class="hover:text-white hover:underline">IG</a>
+              <a href="tiktok.html" class="hover:text-white hover:underline">抖音</a>
+            </div>
+          </div>
+        </form>
+
+        <!-- 垂直分隔線 -->
+        <div class="hidden md:block w-[1px] self-stretch bg-white/[0.08]"></div>
+
+        <!-- 右欄：Discord 經典 QR 碼快速登入 -->
+        <div class="w-full md:w-[232px] shrink-0 flex flex-col items-center text-center">
+          <button type="button" onclick="handleQrQuickLogin()" title="點擊模擬手機掃描 QR 碼登入"
+            class="group relative w-[176px] h-[176px] rounded-[8px] bg-white p-3 shadow-lg hover:scale-[1.03] transition-transform cursor-pointer">
+            <!-- 內建精美向量 QR 碼圖樣 -->
+            <svg viewBox="0 0 120 120" class="w-full h-full">
+              <!-- 三個定位角標 -->
+              <rect x="4" y="4" width="30" height="30" rx="4" fill="none" stroke="#111214" stroke-width="6"/>
+              <rect x="13" y="13" width="12" height="12" rx="2" fill="#111214"/>
+              <rect x="86" y="4" width="30" height="30" rx="4" fill="none" stroke="#111214" stroke-width="6"/>
+              <rect x="95" y="13" width="12" height="12" rx="2" fill="#111214"/>
+              <rect x="4" y="86" width="30" height="30" rx="4" fill="none" stroke="#111214" stroke-width="6"/>
+              <rect x="13" y="95" width="12" height="12" rx="2" fill="#111214"/>
+              <!-- 資料像素點矩陣 -->
+              <g fill="#111214">
+                <rect x="44" y="6" width="6" height="6" rx="1"/><rect x="56" y="6" width="6" height="6" rx="1"/><rect x="68" y="6" width="6" height="6" rx="1"/>
+                <rect x="44" y="18" width="12" height="6" rx="1"/><rect x="68" y="18" width="6" height="12" rx="1"/>
+                <rect x="44" y="30" width="6" height="6" rx="1"/><rect x="56" y="30" width="6" height="6" rx="1"/>
+                <rect x="6" y="44" width="6" height="12" rx="1"/><rect x="18" y="44" width="12" height="6" rx="1"/><rect x="36" y="44" width="6" height="6" rx="1"/>
+                <rect x="80" y="44" width="6" height="12" rx="1"/><rect x="92" y="44" width="12" height="6" rx="1"/><rect x="108" y="44" width="6" height="12" rx="1"/>
+                <rect x="6" y="64" width="12" height="6" rx="1"/><rect x="24" y="62" width="10" height="10" rx="1"/>
+                <rect x="86" y="62" width="12" height="6" rx="1"/><rect x="104" y="68" width="10" height="6" rx="1"/>
+                <rect x="44" y="84" width="6" height="12" rx="1"/><rect x="56" y="84" width="12" height="6" rx="1"/><rect x="74" y="84" width="6" height="18" rx="1"/>
+                <rect x="86" y="84" width="12" height="12" rx="1"/><rect x="104" y="84" width="10" height="6" rx="1"/>
+                <rect x="44" y="104" width="18" height="10" rx="1"/><rect x="68" y="108" width="6" height="6" rx="1"/>
+                <rect x="86" y="104" width="12" height="10" rx="1"/><rect x="104" y="98" width="10" height="16" rx="1"/>
+              </g>
+              <!-- 中央圓形 Discord 標誌 -->
+              <circle cx="60" cy="60" r="18" fill="#FFFFFF"/>
+              <circle cx="60" cy="60" r="14" fill="#5865F2"/>
+              <path d="M65.8 54.4a12 12 0 0 0-3-1c-.1.2-.3.5-.4.8a11 11 0 0 0-4.8 0c-.1-.3-.3-.6-.4-.8a12 12 0 0 0-3 1c-1.9 2.9-2.4 5.7-2.2 8.4a12.3 12.3 0 0 0 3.7 1.9c.3-.4.6-.9.8-1.3-.4-.2-.8-.4-1.2-.6l.3-.2a8.7 8.7 0 0 0 7.6 0l.3.2c-.4.2-.8.4-1.2.6.2.4.5.9.8 1.3a12.3 12.3 0 0 0 3.7-1.9c.3-3.1-.5-5.9-2-8.4Zm-7.6 6.7c-.7 0-1.3-.7-1.3-1.5s.6-1.5 1.3-1.5 1.3.7 1.3 1.5-.6 1.5-1.3 1.5Zm4.4 0c-.7 0-1.3-.7-1.3-1.5s.6-1.5 1.3-1.5 1.3.7 1.3 1.5-.6 1.5-1.3 1.5Z" fill="#FFFFFF"/>
+            </svg>
+            <!-- Hover 提示遮罩 -->
+            <div class="absolute inset-0 rounded-[8px] bg-[#5865F2]/90 text-white opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center p-3">
+              <span class="text-[22px] mb-1">📱</span>
+              <span class="text-[13px] font-bold">點擊模擬手機掃碼</span>
+              <span class="text-[11px] text-white/85 mt-0.5">立即登入進入群組</span>
+            </div>
+          </button>
+
+          <h2 class="text-[20px] font-bold text-[#F2F3F5] mt-5">使用 QR 碼登入</h2>
+          <p class="text-[13.5px] text-[#B5BAC1] mt-2 leading-relaxed">
+            使用 <strong class="text-[#DBDEE1]">Discord 行動應用程式</strong> 掃描此碼即可立即登入。
+          </p>
+          <button type="button" onclick="handleQrQuickLogin()"
+            class="mt-3 text-[12.5px] font-medium text-[#00A8FC] hover:underline">
+            點此一鍵模擬掃碼登入 →
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       0-B. Discord 經典啟動連線載入畫面（登入後短暫顯示並跳轉至頻道）
+       ======================================================================== -->
+  <div id="dcLoadingOverlay" class="hidden fixed inset-0 z-[85] flex flex-col items-center justify-center p-6 text-center select-none"
+    style="background-color: var(--dc-chat);">
+    <div class="relative mb-6 dc-float">
+      <div class="w-20 h-20 rounded-2xl flex items-center justify-center shadow-2xl"
+        style="background: linear-gradient(135deg, #5865F2 0%, #A78BFA 60%, #FF7EB6 100%);">
+        <svg class="w-11 h-11 text-white" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M19.73 4.87A18.2 18.2 0 0 0 15.24 3.5a12.4 12.4 0 0 0-.56 1.15 16.8 16.8 0 0 0-5.36 0A12.4 12.4 0 0 0 8.76 3.5a18.2 18.2 0 0 0-4.49 1.37C1.43 9.11.66 13.24 1.05 17.31a18.4 18.4 0 0 0 5.5 2.78 13.4 13.4 0 0 0 1.18-1.92 11.8 11.8 0 0 1-1.85-.89c.16-.12.31-.24.46-.36a13 13 0 0 0 11.32 0c.15.12.3.24.46.36-.59.35-1.21.65-1.85.89.34.67.73 1.32 1.18 1.92a18.4 18.4 0 0 0 5.5-2.78c.46-4.72-.78-8.81-3.22-12.44ZM8.68 14.81c-1.08 0-1.96-.99-1.96-2.2s.87-2.2 1.96-2.2c1.1 0 1.97.99 1.96 2.2 0 1.21-.87 2.2-1.96 2.2Zm6.64 0c-1.08 0-1.96-.99-1.96-2.2s.87-2.2 1.96-2.2c1.1 0 1.97.99 1.96 2.2 0 1.21-.86 2.2-1.96 2.2Z"/>
+        </svg>
+      </div>
+      <!-- 旋轉外環 -->
+      <div class="absolute -inset-2 rounded-3xl border-2 border-transparent border-t-[#FF7EB6] border-r-[#5865F2] dc-spin-slow"></div>
+    </div>
+
+    <div class="text-[12px] font-bold uppercase tracking-[0.2em] text-[#949BA4] mb-2">你知道嗎</div>
+    <p id="dcLoadingTip" class="max-w-[400px] text-[14.5px] text-[#DBDEE1] leading-relaxed mb-5">
+      在 #點歌許願池 輸入「歌名 - 歌手」，就會自動幫你生成專屬點歌許願卡喔！
+    </p>
+
+    <!-- 連線進度條與狀態 -->
+    <div class="w-[240px] h-1.5 rounded-full overflow-hidden mb-2.5" style="background-color: var(--dc-rail);">
+      <div id="dcLoadingBar" class="h-full rounded-full transition-all duration-300"
+        style="width: 15%; background: linear-gradient(90deg, #5865F2, #FF7EB6);"></div>
+    </div>
+    <div id="dcLoadingStatus" class="text-[12.5px] font-medium text-[#949BA4]">
+      正在驗證帳號憑證...
+    </div>
+  </div>
+
+  <!-- 行動端側欄遮罩 -->
+  <div id="mobileBackdrop" class="fixed inset-0 z-30 bg-black/60 backdrop-blur-[1px] hidden lg:hidden" onclick="closeMobileDrawers()"></div>
+
+  <!-- ========================================================================
+       左側導覽區：1. 伺服器列 (72px) + 2. 頻道側欄 (240px)
+       ======================================================================== -->
+  <div id="leftNavDrawer" class="fixed inset-y-0 left-0 z-40 flex h-full -translate-x-full md:translate-x-0 md:static transition-transform duration-200 ease-out shrink-0">
+
+    <!-- 1. 最左側伺服器列 (72px, #1E1F22) -->
+    <nav aria-label="伺服器清單" class="w-[72px] h-full flex flex-col items-center py-3 shrink-0" style="background-color: var(--dc-rail);">
+      <!-- Discord 首頁 Home 鍵 -->
+      <div class="rail-item">
+        <span class="rail-pill"></span>
+        <button onclick="showToast('目前位於「MiLiのLive House」官方伺服器')"
+          class="rail-btn flex items-center justify-center text-[#DBDEE1] hover:text-white hover:bg-[#5865F2]"
+          style="background-color: var(--dc-chat);" aria-label="私人訊息">
+          <svg class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M19.73 4.87A18.2 18.2 0 0 0 15.24 3.5a12.4 12.4 0 0 0-.56 1.15 16.8 16.8 0 0 0-5.36 0A12.4 12.4 0 0 0 8.76 3.5a18.2 18.2 0 0 0-4.49 1.37C1.43 9.11.66 13.24 1.05 17.31a18.4 18.4 0 0 0 5.5 2.78 13.4 13.4 0 0 0 1.18-1.92 11.8 11.8 0 0 1-1.85-.89c.16-.12.31-.24.46-.36a13 13 0 0 0 11.32 0c.15.12.3.24.46.36-.59.35-1.21.65-1.85.89.34.67.73 1.32 1.18 1.92a18.4 18.4 0 0 0 5.5-2.78c.46-4.72-.78-8.81-3.22-12.44ZM8.68 14.81c-1.08 0-1.96-.99-1.96-2.2s.87-2.2 1.96-2.2c1.1 0 1.97.99 1.96 2.2 0 1.21-.87 2.2-1.96 2.2Zm6.64 0c-1.08 0-1.96-.99-1.96-2.2s.87-2.2 1.96-2.2c1.1 0 1.97.99 1.96 2.2 0 1.21-.86 2.2-1.96 2.2Z"/>
+          </svg>
+        </button>
+        <div class="rail-tooltip">私人訊息</div>
+      </div>
+
+      <!-- 分隔線 -->
+      <div class="w-8 h-[2px] rounded-full mb-2 bg-[#35363C]"></div>
+
+      <!-- 當前選中伺服器：MiLiのLive House -->
+      <div class="rail-item active">
+        <span class="rail-pill"></span>
+        <button onclick="selectChannel('lobby')" aria-label="MiLiのLive House"
+          class="rail-btn overflow-hidden shadow-md ring-1 ring-[#FF7EB6]/40"
+          style="background: linear-gradient(135deg, #3A1C4A 0%, #201736 52%, #1B2C49 100%);">
+          <svg viewBox="0 0 48 48" class="w-full h-full">
+            <defs>
+              <linearGradient id="miliServerGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#FF7EB6"/>
+                <stop offset="55%" stop-color="#A78BFA"/>
+                <stop offset="100%" stop-color="#38BDF8"/>
+              </linearGradient>
+            </defs>
+            <!-- 耳機與音符徽章 -->
+            <path d="M12 26 A12 12 0 0 1 36 26" fill="none" stroke="url(#miliServerGrad)" stroke-width="3" stroke-linecap="round"/>
+            <rect x="9.5" y="23" width="4.5" height="10" rx="2.2" fill="#FF7EB6"/>
+            <rect x="34" y="23" width="4.5" height="10" rx="2.2" fill="#38BDF8"/>
+            <!-- 中央音符 -->
+            <path d="M22.5 31.5V19.5L30.5 17.5V28.5" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="20.2" cy="31.8" r="2.7" fill="#FF7EB6"/>
+            <circle cx="28.2" cy="29.2" r="2.7" fill="#A78BFA"/>
+          </svg>
+        </button>
+        <div class="rail-tooltip">MiLiのLive House</div>
+      </div>
+
+      <!-- 裝飾社群 1：音樂創作者聯盟 -->
+      <div class="rail-item">
+        <span class="rail-pill"></span>
+        <button onclick="showToast('裝飾性陪襯伺服器：音樂創作者聯盟')"
+          class="rail-btn flex items-center justify-center text-[#949BA4] hover:text-white hover:bg-[#4752C4]"
+          style="background-color: var(--dc-chat);" aria-label="音樂創作者聯盟">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z"/>
+          </svg>
+        </button>
+        <div class="rail-tooltip">音樂創作者聯盟</div>
+      </div>
+
+      <!-- 裝飾社群 2：遊戲同好會 -->
+      <div class="rail-item">
+        <span class="rail-pill"></span>
+        <button onclick="showToast('裝飾性陪襯伺服器：音遊與實況遊戲同好會')"
+          class="rail-btn flex items-center justify-center text-[#949BA4] hover:text-white hover:bg-[#4752C4]"
+          style="background-color: var(--dc-chat);" aria-label="遊戲同好會">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 4a2 2 0 114 0v1a1 1 0 001 1h3a1 1 0 011 1v3a1 1 0 01-1 1h-1a2 2 0 100 4h1a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1v-1a2 2 0 10-4 0v1a1 1 0 01-1 1H7a1 1 0 01-1-1v-3a1 1 0 00-1-1H4a2 2 0 110-4h1a1 1 0 001-1V7a1 1 0 011-1h3a1 1 0 001-1V4z"/>
+          </svg>
+        </button>
+        <div class="rail-tooltip">遊戲同好會</div>
+      </div>
+
+      <!-- 新增伺服器 + -->
+      <div class="rail-item">
+        <span class="rail-pill"></span>
+        <button onclick="showToast('已開啟新增伺服器預覽（目前正檢視 MiLiのLive House）')"
+          class="rail-btn flex items-center justify-center text-[#23A55A] hover:text-white hover:bg-[#23A55A]"
+          style="background-color: var(--dc-chat);" aria-label="新增伺服器">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m-7-7h14"/>
+          </svg>
+        </button>
+        <div class="rail-tooltip">新增伺服器</div>
+      </div>
+
+      <!-- 探索公開伺服器指南針 -->
+      <div class="rail-item">
+        <span class="rail-pill"></span>
+        <button onclick="openEventModal()"
+          class="rail-btn flex items-center justify-center text-[#23A55A] hover:text-white hover:bg-[#23A55A]"
+          style="background-color: var(--dc-chat);" aria-label="探索活動">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm3.18 6.82-1.76 4.6a1 1 0 0 1-.57.57l-4.6 1.76a.35.35 0 0 1-.45-.45l1.76-4.6a1 1 0 0 1 .57-.57l4.6-1.76a.35.35 0 0 1 .45.45ZM12 10.9a1.1 1.1 0 1 0 1.1 1.1 1.1 1.1 0 0 0-1.1-1.1Z"/>
+          </svg>
+        </button>
+        <div class="rail-tooltip">探索伺服器與活動</div>
+      </div>
+    </nav>
+
+    <!-- 2. 左側頻道側欄 (240px, #2B2D31) -->
+    <aside aria-label="頻道側欄" class="w-[240px] h-full flex flex-col shrink-0 relative" style="background-color: var(--dc-sidebar);">
+
+      <!-- 伺服器橫幅 (135px, 柔和粉紫×暖金 Live House 舞台漸層) -->
+      <div class="relative h-[135px] w-full shrink-0 overflow-hidden">
+        <svg viewBox="0 0 240 135" class="absolute inset-0 w-full h-full" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="bannerStageBg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#1E1733"/>
+              <stop offset="52%" stop-color="#331E46"/>
+              <stop offset="100%" stop-color="#1A223A"/>
+            </linearGradient>
+            <radialGradient id="spotPink" cx="25%" cy="10%" r="75%">
+              <stop offset="0%" stop-color="#FF7EB6" stop-opacity="0.34"/>
+              <stop offset="100%" stop-color="#FF7EB6" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="spotGold" cx="84%" cy="15%" r="65%">
+              <stop offset="0%" stop-color="#FBBF24" stop-opacity="0.24"/>
+              <stop offset="100%" stop-color="#FBBF24" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect width="240" height="135" fill="url(#bannerStageBg)"/>
+          <rect width="240" height="135" fill="url(#spotPink)"/>
+          <rect width="240" height="135" fill="url(#spotGold)"/>
+          <!-- 柔和舞台聚光燈光束 -->
+          <polygon points="48,0 10,135 90,135" fill="#FF7EB6" opacity="0.08"/>
+          <polygon points="130,0 92,135 168,135" fill="#A78BFA" opacity="0.07"/>
+          <polygon points="196,0 162,135 234,135" fill="#38BDF8" opacity="0.07"/>
+          <!-- 右下微光麥克風與音波弧線 -->
+          <circle cx="206" cy="94" r="34" fill="#151226" opacity="0.52"/>
+          <circle cx="206" cy="94" r="24" fill="none" stroke="#FF7EB6" stroke-opacity="0.26" stroke-width="1"/>
+          <circle cx="206" cy="94" r="14" fill="none" stroke="#FBBF24" stroke-opacity="0.26" stroke-width="1"/>
+          <!-- 星光點綴 -->
+          <circle cx="34" cy="78" r="1.3" fill="#FBBF24" opacity="0.75"/>
+          <circle cx="152" cy="64" r="1.5" fill="#FF7EB6" opacity="0.75"/>
+          <circle cx="106" cy="86" r="1.1" fill="#FFFFFF" opacity="0.5"/>
+          <!-- 底部柔和漸層融合進側欄 -->
+          <rect y="75" width="240" height="60" fill="url(#bannerFadeMask)"/>
+          <defs>
+            <linearGradient id="bannerFadeMask" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#2B2D31" stop-opacity="0"/>
+              <stop offset="100%" stop-color="#2B2D31" stop-opacity="0.96"/>
+            </linearGradient>
+          </defs>
+        </svg>
+
+        <!-- 頂部伺服器標題列 (48px) -->
+        <button onclick="toggleServerMenu(event)"
+          class="relative z-10 w-full h-[48px] px-3.5 flex items-center justify-between hover:bg-black/20 transition-colors">
+          <div class="flex items-center gap-1.5 min-w-0">
+            <!-- Boost Level 3 徽章 -->
+            <span title="伺服器加成等級 Level 3" class="shrink-0 w-[18px] h-[18px] rounded-full inline-flex items-center justify-center bg-[#FF7EB6]/25 text-[#FF7EB6]">
+              <svg class="w-3 h-3" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2L14.8 8.3L21.5 9.2L16.5 13.8L17.9 20.5L12 17.2L6.1 20.5L7.5 13.8L2.5 9.2L9.2 8.3L12 2Z"/>
+              </svg>
+            </span>
+            <h1 class="font-bold text-[15px] text-white truncate drop-shadow">MiLiのLive House</h1>
+          </div>
+          <svg id="serverChevron" class="w-4 h-4 text-white/90 shrink-0 transition-transform duration-150" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/>
+          </svg>
+        </button>
+
+        <!-- 橫幅左下舞台小標 -->
+        <div class="absolute bottom-2.5 left-3.5 z-10 flex items-center gap-1.5 text-[10.5px] font-semibold text-white/80 pointer-events-none">
+          <span class="w-2 h-2 rounded-full bg-[#23A55A]"></span>
+          <span>19 人在線</span>
+          <span class="opacity-50">•</span>
+          <span>Live House 官方群</span>
+        </div>
+
+        <!-- 伺服器下拉選單 -->
+        <div id="serverMenu" class="hidden absolute top-[50px] left-2.5 right-2.5 z-50 rounded-md p-1.5 shadow-2xl border animate-pop text-[13px]"
+          style="background-color: var(--dc-popout); border-color: var(--dc-divider);">
+          <button onclick="openEventModal(); closeAllPopovers();" class="w-full flex items-center justify-between px-2.5 py-2 rounded text-[#F2F3F5] hover:bg-[#5865F2] transition-colors">
+            <span>📅 查看本週活動詳情</span>
+          </button>
+          <button onclick="selectChannel('vip'); closeAllPopovers();" class="w-full flex items-center justify-between px-2.5 py-2 rounded text-[#FBBF24] hover:bg-[#5865F2] hover:text-white transition-colors">
+            <span>👑 會員專屬 VIP 權益</span>
+          </button>
+          <button onclick="selectChannel('roles'); closeAllPopovers();" class="w-full flex items-center justify-between px-2.5 py-2 rounded text-[#DBDEE1] hover:bg-[#5865F2] hover:text-white transition-colors">
+            <span>🎫 領取專屬通知身分組</span>
+          </button>
+          <div class="my-1 h-[1px] bg-white/10"></div>
+          <a href="index.html"
+            class="w-full flex items-center justify-between px-2.5 py-2 rounded text-[#FBBF24] hover:bg-[#5865F2] hover:text-white transition-colors">
+            <span>🏠 返回 MiLi 官方主網站</span>
+          </a>
+          <div class="px-2 py-1.5 flex flex-wrap gap-1.5 text-[11.5px]">
+            <a href="youtube.html" class="px-2 py-0.5 rounded bg-white/5 text-[#DBDEE1] hover:bg-[#5865F2] hover:text-white transition-colors">YouTube</a>
+            <a href="x.html" class="px-2 py-0.5 rounded bg-white/5 text-[#DBDEE1] hover:bg-[#5865F2] hover:text-white transition-colors">X</a>
+            <a href="twitch.html" class="px-2 py-0.5 rounded bg-white/5 text-[#DBDEE1] hover:bg-[#5865F2] hover:text-white transition-colors">Twitch</a>
+            <a href="instagram.html" class="px-2 py-0.5 rounded bg-white/5 text-[#DBDEE1] hover:bg-[#5865F2] hover:text-white transition-colors">IG</a>
+            <a href="tiktok.html" class="px-2 py-0.5 rounded bg-white/5 text-[#DBDEE1] hover:bg-[#5865F2] hover:text-white transition-colors">抖音</a>
+          </div>
+          <div class="my-1 h-[1px] bg-white/10"></div>
+          <button onclick="copyToClipboard('https://discord.gg/mili-live-house', '已複製「MiLiのLive House」邀請連結！'); closeAllPopovers();"
+            class="w-full flex items-center justify-between px-2.5 py-2 rounded text-[#949CF7] hover:bg-[#5865F2] hover:text-white transition-colors">
+            <span>邀請朋友加入群組</span>
+          </button>
+          <button onclick="logoutToLoginScreen(); closeAllPopovers();"
+            class="w-full flex items-center justify-between px-2.5 py-2 rounded text-[#F23F43] hover:bg-[#F23F43] hover:text-white transition-colors">
+            <span>🚪 登出 / 切換登入帳號</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 近期活動列（點擊開啟週六歌回活動詳情） -->
+      <div class="px-2 pt-2 pb-1.5 shrink-0 border-b" style="border-color: var(--dc-divider);">
+        <button onclick="openEventModal()"
+          class="w-full flex items-center justify-between gap-2 px-2 py-1.5 rounded-[4px] hover:bg-[#35373C] text-left transition-colors group">
+          <div class="flex items-center gap-2 min-w-0">
+            <svg class="w-4 h-4 text-[#FF7EB6] shrink-0" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M7 2a1 1 0 0 1 1 1v1h8V3a1 1 0 1 1 2 0v1h1a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3h1V3a1 1 0 0 1 1-1Zm12 8H5v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-9Z"/>
+            </svg>
+            <div class="min-w-0">
+              <div class="text-[12.5px] font-semibold text-[#F2F3F5] truncate">週六 21:00 不插電歌回</div>
+              <div class="text-[11px] text-[#949BA4] truncate">1 場活動・142 人有興趣</div>
+            </div>
+          </div>
+          <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-[#FF7EB6]/20 text-[#FF7EB6] shrink-0">活動</span>
+        </button>
+      </div>
+
+      <!-- 可捲動頻道與分類清單容器 -->
+      <div id="channelList" class="flex-1 dc-scroll dc-scroll-thin px-2 py-2.5 space-y-4"></div>
+
+      <!-- 語音已連線狀態面板（加入語音包廂後顯示） -->
+      <div id="voiceConnectedPanel" class="hidden px-2.5 py-2 border-t shrink-0"
+        style="background-color: var(--dc-user-panel); border-color: var(--dc-divider);">
+        <div class="flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5 text-[12.5px] font-bold text-[#23A55A]">
+              <svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M4 18h3v-4H4v4Zm5 0h3v-8H9v8Zm5 0h3V6h-3v12Zm5 0h3V2h-3v16Z"/>
+              </svg>
+              <span>語音已連線</span>
+            </div>
+            <div id="voiceConnectedLabel" class="text-[11.5px] text-[#949BA4] truncate mt-0.5"></div>
+          </div>
+          <button onclick="disconnectVoice()" title="中斷語音連線"
+            class="w-7 h-7 rounded-[4px] flex items-center justify-center text-[#B5BAC1] hover:text-white hover:bg-[#F23F43] transition-colors shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 8l-8 8m0-8l8 8"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- 底部真實 Discord 個人狀態列 (52px, #232428) -->
+      <div class="h-[52px] px-2 flex items-center justify-between shrink-0" style="background-color: var(--dc-user-panel);">
+        <button onclick="openProfilePopout('me', event)"
+          class="flex items-center gap-2 py-1 pl-1 pr-1.5 rounded-[4px] hover:bg-[#35373C] min-w-0 flex-1 text-left transition-colors">
+          <div class="relative w-8 h-8 shrink-0">
+            <div id="selfAvatarSlot"></div>
+            <span class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-[#23A55A] border-[2.5px] border-[#232428]"></span>
+          </div>
+          <div class="min-w-0 flex-1">
+            <div id="selfDisplayName" class="text-[13px] font-semibold leading-tight text-[#F2F3F5] truncate">星夜聽眾 (你)</div>
+            <div class="text-[11px] leading-tight text-[#949BA4] truncate">等待週六歌回中 🎵</div>
+          </div>
+        </button>
+
+        <!-- 麥克風 / 耳機 / 設定按鈕 -->
+        <div class="flex items-center shrink-0">
+          <button id="micToggleBtn" onclick="toggleMic()" title="靜音麥克風"
+            class="relative w-8 h-8 rounded-[4px] flex items-center justify-center text-[#B5BAC1] hover:text-[#DBDEE1] hover:bg-[#35373C] transition-colors">
+            <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"/>
+            </svg>
+            <span id="micRedSlash" class="hidden absolute w-5 h-[2.2px] bg-[#F23F43] rotate-45 rounded-full"></span>
+          </button>
+          <button id="deafenToggleBtn" onclick="toggleDeafen()" title="拒聽"
+            class="relative w-8 h-8 rounded-[4px] flex items-center justify-center text-[#B5BAC1] hover:text-[#DBDEE1] hover:bg-[#35373C] transition-colors">
+            <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 18v-6a9 9 0 0118 0v6"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 19a2 2 0 01-2 2h-1a2 2 0 01-2-2v-3a2 2 0 012-2h3zM3 19a2 2 0 002 2h1a2 2 0 002-2v-3a2 2 0 00-2-2H3z"/>
+            </svg>
+            <span id="deafenRedSlash" class="hidden absolute w-5 h-[2.2px] bg-[#F23F43] rotate-45 rounded-full"></span>
+          </button>
+          <button onclick="openProfilePopout('me', event)" title="使用者設定與個人檔案"
+            class="w-8 h-8 rounded-[4px] flex items-center justify-center text-[#B5BAC1] hover:text-[#DBDEE1] hover:bg-[#35373C] transition-colors">
+            <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ========================================================================
+       3. 中央主聊天區域 (彈性寬度, #313338)
+       ======================================================================== -->
+  <main class="flex-1 flex flex-col min-w-0 h-full" style="background-color: var(--dc-chat);">
+
+    <!-- 頂部頻道標頭 (48px) -->
+    <header class="h-[48px] px-3 sm:px-4 flex items-center justify-between shrink-0 border-b z-20"
+      style="background-color: var(--dc-chat); border-color: var(--dc-header-shadow); box-shadow: 0 1px 0 rgba(4,4,5,0.2);">
+
+      <!-- 左側：行動端漢堡鈕 + # 圖示 + 頻道名 + 分隔線 + 頻道簡介 -->
+      <div class="flex items-center min-w-0 flex-1 gap-2">
+        <button onclick="openMobileLeftDrawer()" aria-label="展開頻道側欄"
+          class="md:hidden p-1.5 rounded text-[#B5BAC1] hover:text-white hover:bg-[#35373C] shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+
+        <span id="headerChannelIcon" class="text-[#80848E] shrink-0"></span>
+        <h2 id="headerChannelName" class="font-bold text-[15.5px] text-[#F2F3F5] shrink-0">大廳閒聊</h2>
+        <div class="hidden sm:block w-[1px] h-5 bg-[#3F4147] mx-1 shrink-0"></div>
+        <p id="headerChannelTopic" class="hidden sm:block text-[13px] text-[#B5BAC1] truncate"></p>
+      </div>
+
+      <!-- 右側功能列：討論串、通知鈴鐺、釘選訊息、成員清單切換、搜尋框、收件匣、說明 -->
+      <div class="flex items-center gap-1 sm:gap-2.5 shrink-0 ml-2 text-[#B5BAC1]">
+        <!-- 討論串 -->
+        <button onclick="showToast('本頻道目前沒有進行中的公開討論串')" title="討論串"
+          class="hidden xl:flex p-1 rounded hover:text-[#DBDEE1] transition-colors">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M5.4 3h13.2A2.4 2.4 0 0 1 21 5.4v9.2a2.4 2.4 0 0 1-2.4 2.4H9l-4.5 3.6a.6.6 0 0 1-1-.47V17h-.1A2.4 2.4 0 0 1 1 14.6V5.4A2.4 2.4 0 0 1 3.4 3h2Zm2.6 5a1 1 0 1 0 0 2h8a1 1 0 1 0 0-2H8Zm0 4a1 1 0 1 0 0 2h5a1 1 0 1 0 0-2H8Z"/>
+          </svg>
+        </button>
+
+        <!-- 通知鈴鐺 -->
+        <button id="bellBtn" onclick="toggleChannelMute()" title="通知設定"
+          class="hidden sm:flex p-1 rounded hover:text-[#DBDEE1] transition-colors relative">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 2a7 7 0 0 0-7 7v4.3l-1.7 2.5A1 1 0 0 0 4.1 17.5h15.8a1 1 0 0 0 .8-1.7L19 13.3V9a7 7 0 0 0-7-7Zm0 20a3 3 0 0 0 2.8-2H9.2A3 3 0 0 0 12 22Z"/>
+          </svg>
+        </button>
+
+        <!-- 釘選訊息 -->
+        <div class="relative">
+          <button onclick="togglePinnedPopover(event)" title="釘選訊息"
+            class="p-1 rounded hover:text-[#DBDEE1] transition-colors relative">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M16 3a1 1 0 0 1 .7.3l4 4a1 1 0 0 1-.16 1.56l-3.32 2.21-.96 3.84a1 1 0 0 1-1.68.47L11.4 12.2l-5.7 5.7a1 1 0 0 1-1.4-1.42l5.7-5.68-3.18-3.18a1 1 0 0 1 .47-1.68l3.84-.96 2.21-3.32A1 1 0 0 1 16 3Z"/>
+            </svg>
+            <span class="absolute top-0.5 right-0.5 w-2 h-2 rounded-full bg-[#F23F43]"></span>
+          </button>
+
+          <!-- 釘選訊息彈窗 -->
+          <div id="pinnedPopover" class="hidden absolute right-0 top-[38px] w-[320px] sm:w-[400px] rounded-lg shadow-2xl border z-50 animate-pop overflow-hidden"
+            style="background-color: var(--dc-sidebar); border-color: rgba(0,0,0,0.4);">
+            <div class="px-4 py-3 border-b flex items-center justify-between" style="background-color: var(--dc-user-panel); border-color: var(--dc-divider);">
+              <span class="font-bold text-[14.5px] text-[#F2F3F5]">釘選訊息</span>
+              <span id="pinnedCountBadge" class="text-[11.5px] text-[#949BA4]"></span>
+            </div>
+            <div id="pinnedListContent" class="p-3 space-y-2.5 max-h-[360px] dc-scroll"></div>
+          </div>
+        </div>
+
+        <!-- 切換右側成員清單 -->
+        <button id="memberToggleBtn" onclick="toggleMemberSidebar()" title="顯示／隱藏成員清單"
+          class="p-1 rounded text-[#F2F3F5] hover:text-white transition-colors">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M14 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0Zm-4 6c-3.87 0-7 2.02-7 4.5V20h14v-1.5c0-2.48-3.13-4.5-7-4.5Zm8-5a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm0 2c-1.15 0-2.21.29-3.09.78A5.77 5.77 0 0 1 18.5 17v3H22v-1.5c0-1.93-1.79-3.5-4-3.5Z"/>
+          </svg>
+        </button>
+
+        <!-- 真實可用搜尋框 -->
+        <div class="hidden md:flex items-center relative">
+          <input id="channelSearchInput" type="text" placeholder="搜尋" oninput="handleSearchInput(this.value)"
+            class="w-[144px] focus:w-[210px] h-[25px] pl-2 pr-6 rounded-[4px] text-[13px] text-[#DBDEE1] placeholder-[#949BA4] transition-all duration-150 outline-none"
+            style="background-color: var(--dc-rail);" />
+          <button id="searchClearBtn" onclick="clearSearch()" class="hidden absolute right-1.5 text-[#949BA4] hover:text-white text-xs">✕</button>
+          <svg id="searchGlassIcon" class="w-3.5 h-3.5 absolute right-1.5 pointer-events-none text-[#949BA4]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
+          </svg>
+        </div>
+
+        <!-- 收件匣 -->
+        <button onclick="showToast('收件匣：尚無未讀提及通知')" title="收件匣"
+          class="hidden xl:flex p-1 rounded hover:text-[#DBDEE1] transition-colors">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2Zm0 11h-3.6a1 1 0 0 0-.9.55 2.8 2.8 0 0 1-5 0 1 1 0 0 0-.9-.55H5V5h14v9Z"/>
+          </svg>
+        </button>
+
+        <!-- 說明 -->
+        <button onclick="openEventModal()" title="Live House 社群與活動說明"
+          class="hidden sm:flex p-1 rounded hover:text-[#DBDEE1] transition-colors">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm.2 15.5a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5Zm1.9-5.6c-.7.5-.9.9-.9 1.6v.3h-2v-.5c0-1.2.4-2 1.4-2.7.7-.5 1.1-.9 1.1-1.6 0-.8-.6-1.4-1.6-1.4s-1.6.6-1.7 1.6H8.4c.1-2 1.6-3.4 3.8-3.4 2.2 0 3.7 1.3 3.7 3.1 0 1.4-.7 2.2-1.8 3Z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- 聊天訊息區 + 右側成員清單 -->
+    <div class="flex-1 flex min-h-0 relative">
+
+      <!-- 訊息串與底部輸入區塊 -->
+      <div class="flex-1 flex flex-col min-w-0 min-h-0">
+
+        <!-- 會員休息室可折疊三階權益卡（僅於 #會員休息室 顯示） -->
+        <div id="vipBannerContainer" class="hidden px-4 pt-3 shrink-0"></div>
+
+        <!-- 搜尋篩選結果提示條 -->
+        <div id="searchStatusBanner" class="hidden px-4 py-1.5 text-[12.5px] flex items-center justify-between border-b shrink-0"
+          style="background-color: var(--dc-sidebar); border-color: var(--dc-divider); color: var(--dc-text-muted);">
+          <span id="searchStatusText"></span>
+          <button onclick="clearSearch()" class="text-[#949CF7] hover:underline font-medium">清除搜尋</button>
+        </div>
+
+        <!-- 訊息滾動串 -->
+        <div id="messageFeed" class="flex-1 dc-scroll pb-6"></div>
+
+        <!-- 底部輸入與打字指示區 -->
+        <div class="px-4 pb-1 pt-0 shrink-0 relative">
+
+          <!-- 正在回覆提示條 -->
+          <div id="replyComposerBar" class="hidden items-center justify-between px-3.5 py-2 rounded-t-[8px] text-[13px]"
+            style="background-color: var(--dc-sidebar); color: var(--dc-text-muted);">
+            <span class="truncate">正在回覆 <strong id="replyComposerTarget" class="font-semibold text-[#F2F3F5]"></strong></span>
+            <button onclick="cancelReply()" class="w-5 h-5 rounded-full hover:bg-white/10 flex items-center justify-center text-[#B5BAC1] hover:text-white ml-2">✕</button>
+          </div>
+
+          <!-- 快捷表情選擇器 Popover（可用於輸入框或新增訊息反應） -->
+          <div id="emojiPopover" class="hidden absolute bottom-[66px] right-4 w-[310px] rounded-lg shadow-2xl border z-40 animate-pop overflow-hidden"
+            style="background-color: var(--dc-sidebar); border-color: rgba(0,0,0,0.45);">
+            <div class="px-3 py-2 border-b flex items-center justify-between text-[12px] font-bold tracking-wide text-[#B5BAC1]"
+              style="background-color: var(--dc-user-panel); border-color: var(--dc-divider);">
+              <span id="emojiPopoverTitle">MiLiのLive House 常用表情</span>
+              <button onclick="closeAllPopovers()" class="hover:text-white">✕</button>
+            </div>
+            <div class="p-2.5 grid grid-cols-7 gap-1" id="emojiGrid"></div>
+          </div>
+
+          <!-- 輸入框盒 (#383A40) -->
+          <div id="composerInputWrap" class="flex items-center gap-3 px-4 py-[10px] rounded-[8px]"
+            style="background-color: var(--dc-input);">
+            <button onclick="handlePlusButton()" title="上傳檔案或快速範例"
+              class="w-6 h-6 rounded-full flex items-center justify-center shrink-0 bg-[#B5BAC1] hover:bg-[#F2F3F5] text-[#383A40] transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m-7-7h14"/>
+              </svg>
+            </button>
+
+            <input id="chatInput" type="text" autocomplete="off"
+              placeholder="傳送訊息到 #大廳閒聊"
+              onkeydown="if(event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); sendUserMessage(); }"
+              class="flex-1 bg-transparent outline-none text-[15px] text-[#DBDEE1] placeholder-[#80848E]" />
+
+            <!-- 右側禮物 / GIF / 貼圖 / 表情符號按鈕 -->
+            <div class="flex items-center gap-2.5 text-[#B5BAC1] shrink-0">
+              <button onclick="showToast('你可以前往 #會員休息室 查看三階會員方案與優惠碼 MILI-VIP-2026！')" title="贈送禮物"
+                class="hidden sm:inline-flex hover:text-[#DBDEE1] transition-colors">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M20 7h-2.18A3 3 0 0 0 12 4.1 3 3 0 0 0 6.18 7H4a2 2 0 0 0-2 2v2a1 1 0 0 0 1 1h1v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7h1a1 1 0 0 0 1-1V9a2 2 0 0 0-2-2Zm-8-1a1 1 0 1 1 2 0v1h-2V6ZM9 5a1 1 0 0 1 1 1v1H8V6a1 1 0 0 1 1-1Zm2 14H6v-7h5v7Zm7 0h-5v-7h5v7Z"/>
+                </svg>
+              </button>
+              <button onclick="insertTextToInput('🪄✨ 88888888 ')" title="插入 GIF / 應援彈幕"
+                class="hidden sm:inline-flex px-1 py-0.5 rounded-[3px] text-[10px] font-extrabold border border-[#B5BAC1] hover:border-[#DBDEE1] hover:text-[#DBDEE1] leading-none">
+                GIF
+              </button>
+              <button onclick="insertTextToInput('🎤🔥 ')" title="插入貼圖"
+                class="hidden sm:inline-flex hover:text-[#DBDEE1] transition-colors">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M5 3h14a2 2 0 0 1 2 2v8.5a2 2 0 0 1-.59 1.41l-5.5 5.5a2 2 0 0 1-1.41.59H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm10 12v4.17L19.17 15H15Z"/>
+                </svg>
+              </button>
+              <button onclick="openEmojiPopover('input', null, event)" title="表情符號"
+                class="hover:text-[#FBBF24] transition-colors">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm-3.5 7.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3Zm7 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3Zm.6 5.9a5.2 5.2 0 0 1-8.2 0 .85.85 0 0 1 1.3-1.1 3.5 3.5 0 0 0 5.6 0 .85.85 0 0 1 1.3 1.1Z"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- 唯讀公告頻道提示 -->
+          <div id="readonlyBar" class="hidden items-center justify-between px-4 py-2.5 rounded-[8px] text-[13.5px] text-[#949BA4]"
+            style="background-color: var(--dc-sidebar);">
+            <span>你沒有在此公告頻道發送訊息的權限，但可以點擊上方按鈕與表情反應互動。</span>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-[#FF7EB6]/15 text-[#FF7EB6] shrink-0">公告廳</span>
+          </div>
+
+          <!-- 底部動態打字指示器 (24px) -->
+          <div id="typingIndicatorBar" class="h-[24px] px-1 flex items-center gap-2 text-[12px] text-[#DBDEE1]">
+            <span class="inline-flex items-center gap-[3px]">
+              <span class="typing-dot"></span>
+              <span class="typing-dot"></span>
+              <span class="typing-dot"></span>
+            </span>
+            <span id="typingIndicatorText" class="truncate"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ====================================================================
+           4. 右側成員清單 (240px, #2B2D31，可收合)
+           ==================================================================== -->
+      <aside id="memberSidebar" aria-label="成員名單"
+        class="fixed inset-y-0 right-0 z-40 lg:static w-[240px] h-full shrink-0 dc-scroll dc-scroll-thin px-2 py-4 transition-transform duration-200 ease-out translate-x-full lg:translate-x-0"
+        style="background-color: var(--dc-sidebar);">
+      </aside>
+    </div>
+  </main>
+
+  <!-- ========================================================================
+       5. 真實 Discord 個人檔案名片 Popout
+       ======================================================================== -->
+  <div id="profilePopout" class="hidden fixed z-50 w-[308px] rounded-xl shadow-2xl overflow-hidden border border-black/60 animate-pop"
+    style="background-color: var(--dc-popout);">
+  </div>
+
+  <!-- ========================================================================
+       6. 活動詳情 Modal（週六 21:00 不插電歌回 Live）
+       ======================================================================== -->
+  <div id="eventModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-[2px]"
+    onclick="if(event.target===this) closeModal('eventModal')">
+    <div class="w-full max-w-[490px] rounded-xl shadow-2xl overflow-hidden border border-white/10 animate-pop"
+      style="background-color: var(--dc-chat);">
+      <!-- 活動橫幅 -->
+      <div class="h-[132px] relative overflow-hidden">
+        <svg viewBox="0 0 490 132" class="w-full h-full" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="evBg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#361844"/>
+              <stop offset="55%" stop-color="#201A3B"/>
+              <stop offset="100%" stop-color="#172A45"/>
+            </linearGradient>
+          </defs>
+          <rect width="490" height="132" fill="url(#evBg)"/>
+          <circle cx="95" cy="24" r="90" fill="#FF7EB6" opacity="0.2"/>
+          <circle cx="405" cy="108" r="85" fill="#FBBF24" opacity="0.16"/>
+          <text x="245" y="64" text-anchor="middle" fill="#FF7EB6" font-size="11.5" font-weight="700" letter-spacing="2.4">MILI NO LIVE HOUSE SPECIAL</text>
+          <text x="245" y="92" text-anchor="middle" fill="#FFFFFF" font-size="21" font-weight="700">🎤 週六 21:00 不插電歌回 Live</text>
+        </svg>
+        <button onclick="closeModal('eventModal')"
+          class="absolute top-3 right-3 w-8 h-8 rounded-full bg-black/45 hover:bg-black/70 text-white flex items-center justify-center">✕</button>
+      </div>
+      <div class="p-5 space-y-4">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <span class="text-[12.5px] font-semibold text-[#FF7EB6]">📅 2026年11月21日 (週六) 21:00 - 23:00</span>
+          <span id="eventInterestedCount" class="text-[12px] text-[#B5BAC1]">👥 142 人有興趣</span>
+        </div>
+        <p class="text-[14px] leading-relaxed text-[#DBDEE1]">
+          週末限定的溫馨不插電專場！除了精選 <strong>#點歌許願池</strong> 人氣曲目與兩首練習已久的高音動畫名曲外，安可時間還會在現場與大家聊近期創作幕後花絮，記得帶杯水準時入場喔 🎵✨
+        </p>
+        <div class="p-3 rounded-lg text-[13px] space-y-1.5" style="background-color: var(--dc-sidebar);">
+          <div class="text-[#F2F3F5] font-semibold">📍 演出地點</div>
+          <div class="text-[#B5BAC1]">🔊 語音頻道：🎤 Live House 主舞台（同步 YouTube 直播）</div>
+          <div class="text-[#B5BAC1]">👤 主辦：✨ 館主・MiLi</div>
+        </div>
+        <div class="flex items-center justify-end gap-2.5 pt-1">
+          <button onclick="closeModal('eventModal')" class="px-4 py-2 rounded-[4px] text-[13px] font-medium text-[#DBDEE1] hover:underline">關閉</button>
+          <button id="eventRsvpBtn" onclick="toggleEventRsvp()"
+            class="px-4 py-2 rounded-[4px] text-[13px] font-semibold text-white transition-colors"
+            style="background-color: var(--dc-green);">
+            ✓ 已標記有興趣
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 輕量 Toast 通知 -->
+  <div id="toastStack" class="fixed bottom-5 right-5 z-[70] flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ========================================================================
+       核心應用程式邏輯
+       ======================================================================== -->
+  <script>
+    /* ========================================================================
+       A. 完整成員資料庫（嚴格對齊 6 大身分分組與指定人數）
+          - ✨ 館主・MiLi — 1 (#FF7EB6)
+          - 🛡️ 舞台控台 Mod — 2 (#A78BFA)
+          - 👑 後台貴賓 VIP — 4 (#FBBF24)
+          - 🎸 搖滾區前排 — 5 (#38BDF8)
+          - 🎫 站票聽眾・觀眾 — 7 (#6EE7B7 & #DBDEE1)
+          - 離線 — 4
+       ======================================================================== */
+    const MEMBERS = {
+      // 1. 館主・MiLi — 1
+      mili: {
+        id: 'mili',
+        name: 'MiLi',
+        handle: 'mili_livehouse',
+        group: 'owner',
+        color: '#FF7EB6',
+        status: 'streaming',
+        activity: '正在串流 MiLiのLive House',
+        banner: 'linear-gradient(135deg, #521E48 0%, #2C1B4E 55%, #1B2C4A 100%)',
+        avatarBg: '#3D1939',
+        avatarAccent: '#FF7EB6',
+        avatarKind: 'mili',
+        isOwner: true,
+        roles: [
+          { name: '✨ 館主・MiLi', color: '#FF7EB6' },
+          { name: '歌回主唱', color: '#A78BFA' }
+        ],
+        bio: 'MiLiのLive House 館主 🎤✨ 喜歡唱歌、動畫配樂與偶爾不小心撞到麥克風架的實況日常。歡迎每一位進門的聽眾！'
+      },
+
+      // 2. 舞台控台 Mod — 2
+      mod_xiang: {
+        id: 'mod_xiang',
+        name: '控台阿翔',
+        handle: 'stage_xiang',
+        group: 'mod',
+        color: '#A78BFA',
+        status: 'online',
+        activity: '檢查週六歌回音控清單 🎛️',
+        banner: 'linear-gradient(135deg, #2F1F56 0%, #191B2E 100%)',
+        avatarBg: '#2C204C',
+        avatarAccent: '#A78BFA',
+        avatarKind: 'headphones',
+        roles: [
+          { name: '🛡️ 舞台控台 Mod', color: '#A78BFA' },
+          { name: '🔔 開台通知', color: '#38BDF8' }
+        ],
+        bio: 'Live House 秩序維護與音控管理，新觀眾有任何入群問題都可以直接標記我！'
+      },
+      mod_rin: {
+        id: 'mod_rin',
+        name: '燈光師凜',
+        handle: 'lighting_rin',
+        group: 'mod',
+        color: '#A78BFA',
+        status: 'idle',
+        activity: '正在聽 Spotify',
+        banner: 'linear-gradient(135deg, #362052 0%, #1E1A2D 100%)',
+        avatarBg: '#321E49',
+        avatarAccent: '#A78BFA',
+        avatarKind: 'star',
+        roles: [
+          { name: '🛡️ 舞台控台 Mod', color: '#A78BFA' },
+          { name: '🎨 創作夥伴', color: '#FF7EB6' }
+        ],
+        bio: '整理活動排程與二創畫廊巡場中 ✨ 週六不插電歌回不見不散！'
+      },
+
+      // 3. 後台貴賓 VIP — 4
+      vip_k: {
+        id: 'vip_k',
+        name: '黑膠控K',
+        handle: 'vinyl_collector_k',
+        group: 'vip',
+        color: '#FBBF24',
+        status: 'online',
+        activity: '循環播放原創曲中',
+        banner: 'linear-gradient(135deg, #4D3714 0%, #241D15 100%)',
+        avatarBg: '#3E2E14',
+        avatarAccent: '#FBBF24',
+        avatarKind: 'vinyl',
+        roles: [
+          { name: '👑 後台貴賓 VIP', color: '#FBBF24' },
+          { name: '🎵 歌回鐵粉', color: '#FF7EB6' },
+          { name: '🔔 開台通知', color: '#38BDF8' }
+        ],
+        bio: '每場歌回全勤報到！VIP 早安語音已經設成鬧鐘第三個月了。'
+      },
+      vip_sora: {
+        id: 'vip_sora',
+        name: '星見空',
+        handle: 'hoshimi_sora',
+        group: 'vip',
+        color: '#FBBF24',
+        status: 'dnd',
+        activity: '繪製週六待機應援圖 🎨',
+        banner: 'linear-gradient(135deg, #4F351A 0%, #2B1A33 100%)',
+        avatarBg: '#422D18',
+        avatarAccent: '#FBBF24',
+        avatarKind: 'brush',
+        roles: [
+          { name: '👑 後台貴賓 VIP', color: '#FBBF24' },
+          { name: '🎨 創作夥伴', color: '#FF7EB6' }
+        ],
+        bio: '業餘動畫風插畫師，最愛畫舞台逆光下的 MiLi！'
+      },
+      vip_zhe: {
+        id: 'vip_zhe',
+        name: '阿哲',
+        handle: 'azhe_live',
+        group: 'vip',
+        color: '#FBBF24',
+        status: 'online',
+        activity: '等待週六歌回中 🎵',
+        banner: 'linear-gradient(135deg, #473316 0%, #1F1F29 100%)',
+        avatarBg: '#3B2B15',
+        avatarAccent: '#FBBF24',
+        avatarKind: 'mic',
+        roles: [
+          { name: '👑 後台貴賓 VIP', color: '#FBBF24' },
+          { name: '🎵 歌回鐵粉', color: '#FF7EB6' }
+        ],
+        bio: '從初配信追到現在的老粉，安可曲喊最大聲的就是我。'
+      },
+      vip_yuki: {
+        id: 'vip_yuki',
+        name: '雪音Yuki',
+        handle: 'yukine_music',
+        group: 'vip',
+        color: '#FBBF24',
+        status: 'online',
+        activity: '正在聽 Spotify',
+        banner: 'linear-gradient(135deg, #443118 0%, #1A2334 100%)',
+        avatarBg: '#392B19',
+        avatarAccent: '#FBBF24',
+        avatarKind: 'note',
+        roles: [
+          { name: '👑 後台貴賓 VIP', color: '#FBBF24' },
+          { name: '🔔 開台通知', color: '#38BDF8' }
+        ],
+        bio: '喜歡清唱與不插電改編，週末必備行程就是 Live House。'
+      },
+
+      // 4. 搖滾區前排 — 5
+      rock_you: {
+        id: 'rock_you',
+        name: '搖滾區阿祐',
+        handle: 'rock_yuu88',
+        group: 'rock',
+        color: '#38BDF8',
+        status: 'online',
+        activity: '等待週六歌回中 🎵',
+        banner: 'linear-gradient(135deg, #12364C 0%, #191E2D 100%)',
+        avatarBg: '#153447',
+        avatarAccent: '#38BDF8',
+        avatarKind: 'guitar',
+        roles: [
+          { name: '🎸 搖滾區前排', color: '#38BDF8' },
+          { name: '🎵 歌回鐵粉', color: '#FF7EB6' }
+        ],
+        bio: '前排揮螢光棒擔當！昨晚安可清唱聽五遍還在暈。'
+      },
+      rock_qing: {
+        id: 'rock_qing',
+        name: '小晴',
+        handle: 'haru_sunny',
+        group: 'rock',
+        color: '#38BDF8',
+        status: 'online',
+        activity: '正在玩 世界計畫',
+        banner: 'linear-gradient(135deg, #163A50 0%, #241D35 100%)',
+        avatarBg: '#17364A',
+        avatarAccent: '#38BDF8',
+        avatarKind: 'sparkle',
+        roles: [
+          { name: '🎸 搖滾區前排', color: '#38BDF8' },
+          { name: '🎮 遊戲同樂', color: '#6EE7B7' }
+        ],
+        bio: '音遊玩家兼歌回常客，歡迎揪團開協奏房！'
+      },
+      rock_ren: {
+        id: 'rock_ren',
+        name: '剪輯手阿蓮',
+        handle: 'clip_ren',
+        group: 'rock',
+        color: '#38BDF8',
+        status: 'idle',
+        activity: '剪輯昨晚歌回高光精華 🎬',
+        banner: 'linear-gradient(135deg, #143248 0%, #1B1C2B 100%)',
+        avatarBg: '#162F44',
+        avatarAccent: '#38BDF8',
+        avatarKind: 'film',
+        roles: [
+          { name: '🎸 搖滾區前排', color: '#38BDF8' },
+          { name: '🎨 創作夥伴', color: '#FF7EB6' }
+        ],
+        bio: '專門剪 MiLi 歌回神轉音與雜談爆笑精華，推坑專用！'
+      },
+      rock_kui: {
+        id: 'rock_kui',
+        name: '小葵',
+        handle: 'aoi_glow',
+        group: 'rock',
+        color: '#38BDF8',
+        status: 'online',
+        activity: '循環播放原創曲中',
+        banner: 'linear-gradient(135deg, #183852 0%, #211A34 100%)',
+        avatarBg: '#19354C',
+        avatarAccent: '#38BDF8',
+        avatarKind: 'wave',
+        roles: [
+          { name: '🎸 搖滾區前排', color: '#38BDF8' },
+          { name: '🔔 開台通知', color: '#38BDF8' }
+        ],
+        bio: '熱愛日搖與動畫 OP，每週都準時點歌許願。'
+      },
+      rock_sen: {
+        id: 'rock_sen',
+        name: '吉他手阿森',
+        handle: 'sen_acoustic',
+        group: 'rock',
+        color: '#38BDF8',
+        status: 'online',
+        activity: '正在聽 Spotify',
+        banner: 'linear-gradient(135deg, #143547 0%, #1A232B 100%)',
+        avatarBg: '#153142',
+        avatarAccent: '#38BDF8',
+        avatarKind: 'guitar',
+        roles: [
+          { name: '🎸 搖滾區前排', color: '#38BDF8' },
+          { name: '🎵 歌回鐵粉', color: '#FF7EB6' }
+        ],
+        bio: '木吉他愛好者，超喜歡聽不插電 Live 編曲！'
+      },
+
+      // 5. 站票聽眾・觀眾 — 7（含目前登入使用者「星夜聽眾 (你)」與新觀眾「小羽」）
+      me: {
+        id: 'me',
+        name: '星夜聽眾 (你)',
+        handle: 'live_fan_you',
+        group: 'viewer',
+        color: '#6EE7B7',
+        status: 'online',
+        activity: '等待週六歌回中 🎵',
+        banner: 'linear-gradient(135deg, #134236 0%, #1B2538 100%)',
+        avatarBg: '#143C32',
+        avatarAccent: '#6EE7B7',
+        avatarKind: 'headphones',
+        roles: [
+          { name: '🎫 站票聽眾', color: '#6EE7B7' }
+        ],
+        bio: 'MiLiのLive House 常駐觀眾！準備好螢光棒迎接每一場現場演出 ✨'
+      },
+      fan_yu: {
+        id: 'fan_yu',
+        name: '新來的觀眾小羽',
+        handle: 'yu_newfan',
+        group: 'viewer',
+        color: '#DBDEE1',
+        status: 'online',
+        activity: '正在補看 MiLi 歌回存檔 📺',
+        banner: 'linear-gradient(135deg, #2D323E 0%, #1B1E26 100%)',
+        avatarBg: '#323744',
+        avatarAccent: '#DBDEE1',
+        avatarKind: 'star',
+        roles: [
+          { name: '現場觀眾', color: '#DBDEE1' }
+        ],
+        bio: '滑到 YouTube 動畫歌翻唱入坑的新朋友，請大家多多指教！'
+      },
+      fan_kai: {
+        id: 'fan_kai',
+        name: '阿凱',
+        handle: 'kai_rhythm',
+        group: 'viewer',
+        color: '#6EE7B7',
+        status: 'online',
+        activity: '正在玩 世界計畫',
+        banner: 'linear-gradient(135deg, #143F34 0%, #182328 100%)',
+        avatarBg: '#153930',
+        avatarAccent: '#6EE7B7',
+        avatarKind: 'gamepad',
+        roles: [
+          { name: '🎫 站票聽眾', color: '#6EE7B7' },
+          { name: '🎮 遊戲同樂', color: '#6EE7B7' }
+        ],
+        bio: '晚上常駐音遊跟合作派對遊戲，缺隊友直接揪我！'
+      },
+      fan_nana: {
+        id: 'fan_nana',
+        name: '七海',
+        handle: 'nanami_7',
+        group: 'viewer',
+        color: '#6EE7B7',
+        status: 'online',
+        activity: '循環播放原創曲中',
+        banner: 'linear-gradient(135deg, #153E36 0%, #1A2130 100%)',
+        avatarBg: '#163A33',
+        avatarAccent: '#6EE7B7',
+        avatarKind: 'note',
+        roles: [
+          { name: '🎫 站票聽眾', color: '#6EE7B7' },
+          { name: '🎵 歌回鐵粉', color: '#FF7EB6' }
+        ],
+        bio: '通勤耳機裡全都是 MiLi 的翻唱與原創單曲。'
+      },
+      fan_xuan: {
+        id: 'fan_xuan',
+        name: '阿軒',
+        handle: 'xuan_night',
+        group: 'viewer',
+        color: '#DBDEE1',
+        status: 'online',
+        activity: '剛下班準備聽歌 🎧',
+        banner: 'linear-gradient(135deg, #2D323A 0%, #1C1F24 100%)',
+        avatarBg: '#323740',
+        avatarAccent: '#DBDEE1',
+        avatarKind: 'wave',
+        roles: [
+          { name: '現場觀眾', color: '#DBDEE1' },
+          { name: '🔔 開台通知', color: '#38BDF8' }
+        ],
+        bio: '上班族壓線聽歌黨，最愛在直播同步區跟大家刷光棒！'
+      },
+      fan_an: {
+        id: 'fan_an',
+        name: '小安',
+        handle: 'an_musicbox',
+        group: 'viewer',
+        color: '#6EE7B7',
+        status: 'idle',
+        activity: '等待週六歌回中 🎵',
+        banner: 'linear-gradient(135deg, #173D35 0%, #1B2229 100%)',
+        avatarBg: '#173830',
+        avatarAccent: '#6EE7B7',
+        avatarKind: 'sparkle',
+        roles: [
+          { name: '🎫 站票聽眾', color: '#6EE7B7' }
+        ],
+        bio: '喜歡溫馨的音樂社群氣氛 ✨'
+      },
+      fan_jie: {
+        id: 'fan_jie',
+        name: '阿傑',
+        handle: 'jay_coop',
+        group: 'viewer',
+        color: '#DBDEE1',
+        status: 'online',
+        activity: '正在玩 世界計畫',
+        banner: 'linear-gradient(135deg, #2F343D 0%, #1C1E25 100%)',
+        avatarBg: '#333842',
+        avatarAccent: '#DBDEE1',
+        avatarKind: 'gamepad',
+        roles: [
+          { name: '現場觀眾', color: '#DBDEE1' },
+          { name: '🎮 遊戲同樂', color: '#6EE7B7' }
+        ],
+        bio: '派對遊戲與音遊聯機常駐玩家。'
+      },
+
+      // 系統通知機器人（僅用於開台通知與身分組訊息，不佔上述人數統計）
+      bot_live: {
+        id: 'bot_live',
+        name: 'Live House 通知機器人',
+        handle: 'livehouse_bot#0808',
+        group: 'bot',
+        color: '#A78BFA',
+        status: 'online',
+        isBot: true,
+        activity: '自動推播開台與活動情報',
+        banner: 'linear-gradient(135deg, #322A6B 0%, #18172E 100%)',
+        avatarBg: '#2D275C',
+        avatarAccent: '#5865F2',
+        avatarKind: 'bot',
+        roles: [
+          { name: 'APP / 系統機器人', color: '#5865F2' }
+        ],
+        bio: 'MiLiのLive House 官方自動化機器人，負責 YouTube 開台通知與自助身分組發放。'
+      },
+
+      // 6. 離線 — 4
+      off_1: {
+        id: 'off_1',
+        name: '夜行貓',
+        handle: 'night_cat',
+        group: 'offline',
+        color: '#949BA4',
+        status: 'offline',
+        activity: '',
+        banner: '#2B2D31',
+        avatarBg: '#363940',
+        avatarAccent: '#949BA4',
+        avatarKind: 'note',
+        roles: [{ name: '現場觀眾', color: '#DBDEE1' }],
+        bio: '週末補 VOD 黨。'
+      },
+      off_2: {
+        id: 'off_2',
+        name: '低音貝斯',
+        handle: 'bass_groove',
+        group: 'offline',
+        color: '#949BA4',
+        status: 'offline',
+        activity: '',
+        banner: '#2B2D31',
+        avatarBg: '#34373E',
+        avatarAccent: '#949BA4',
+        avatarKind: 'guitar',
+        roles: [{ name: '🎫 站票聽眾', color: '#6EE7B7' }],
+        bio: '平常潛水聽歌。'
+      },
+      off_3: {
+        id: 'off_3',
+        name: '畫圖趕稿中',
+        handle: 'sketch_rush',
+        group: 'offline',
+        color: '#949BA4',
+        status: 'offline',
+        activity: '',
+        banner: '#2B2D31',
+        avatarBg: '#353840',
+        avatarAccent: '#949BA4',
+        avatarKind: 'brush',
+        roles: [{ name: '🎨 創作夥伴', color: '#FF7EB6' }],
+        bio: '週末上線發二創圖！'
+      },
+      off_4: {
+        id: 'off_4',
+        name: '耳機發燒友',
+        handle: 'hifi_ear',
+        group: 'offline',
+        color: '#949BA4',
+        status: 'offline',
+        activity: '',
+        banner: '#2B2D31',
+        avatarBg: '#32353B',
+        avatarAccent: '#949BA4',
+        avatarKind: 'headphones',
+        roles: [{ name: '現場觀眾', color: '#DBDEE1' }],
+        bio: '無損音質研究員。'
+      }
+    };
+
+    /* ========================================================================
+       B. 五大分類頻道結構與語音包廂設定
+       ======================================================================== */
+    const CATEGORIES = [
+      {
+        id: 'cat_announce',
+        name: '📢 LIVE HOUSE 公告廳',
+        collapsed: false,
+        channels: [
+          {
+            id: 'rules',
+            name: '入場須知・版規',
+            type: 'announcement',
+            readonly: true,
+            topic: '歡迎來到 MiLiのLive House！閱讀版規後點擊下方按鈕領取觀眾證 ✨'
+          },
+          {
+            id: 'news',
+            name: '最新情報・開台通知',
+            type: 'announcement',
+            readonly: true,
+            unread: true,
+            topic: 'YouTube 開台即時推播、週六歌回預告與重大活動公告區。'
+          },
+          {
+            id: 'roles',
+            name: '領取專屬身分組',
+            type: 'text',
+            readonly: true,
+            topic: '點擊下方按鈕自由領取／取消開台通知、歌回鐵粉、遊戲同樂與創作夥伴身分組！'
+          }
+        ]
+      },
+      {
+        id: 'cat_chat',
+        name: '💬 觀眾交流區',
+        collapsed: false,
+        channels: [
+          {
+            id: 'lobby',
+            name: '大廳閒聊',
+            type: 'text',
+            readonly: false,
+            topic: '歡迎自由聊天！歌回感想、動畫音樂閒聊、認識新觀眾都歡迎來這坐坐 🎤'
+          },
+          {
+            id: 'live_sync',
+            name: '直播實況同步區',
+            type: 'text',
+            readonly: false,
+            unread: true,
+            badge: 3,
+            topic: '邊看直播邊即時刷頻打 Call！揮舞你的光棒一起聽現場 🪄✨'
+          },
+          {
+            id: 'requests',
+            name: '點歌許願池',
+            type: 'text',
+            readonly: false,
+            topic: '直接輸入「歌名 - 歌手」或曲目心得即可許願，按讚推上去讓 MiLi 看到 🎵'
+          },
+          {
+            id: 'gaming',
+            name: '遊戲揪團區',
+            type: 'text',
+            readonly: false,
+            topic: '音遊協奏、派對合作遊戲揪團開房區，新手老手都歡迎一起玩 🎮'
+          }
+        ]
+      },
+      {
+        id: 'cat_vip',
+        name: '👑 會員專屬 VIP 區',
+        collapsed: false,
+        channels: [
+          {
+            id: 'vip',
+            name: '會員休息室',
+            type: 'vip',
+            readonly: false,
+            topic: '站票聽眾／搖滾區前排／後台貴賓 VIP 專屬聊天空間與館主後台搶先看 👑'
+          }
+        ]
+      },
+      {
+        id: 'cat_works',
+        name: '🎨 作品與創作典藏',
+        collapsed: false,
+        channels: [
+          {
+            id: 'fanart',
+            name: '作品與二創分享',
+            type: 'text',
+            readonly: false,
+            topic: '分享 MiLi 應援插畫、直播高光精華剪輯與翻唱聽後心得 🎨🎬'
+          }
+        ]
+      },
+      {
+        id: 'cat_voice',
+        name: '🔊 語音與舞台包廂',
+        collapsed: false,
+        channels: [
+          {
+            id: 'vc_stage',
+            name: '🎤 Live House 主舞台',
+            type: 'voice',
+            members: ['rock_you', 'fan_nana'],
+            speaking: [],
+            muted: []
+          },
+          {
+            id: 'vc_encore',
+            name: '🎧 安可閒聊包廂',
+            type: 'voice',
+            members: ['vip_zhe', 'rock_qing', 'fan_an'],
+            speaking: ['vip_zhe'],
+            muted: ['fan_an']
+          },
+          {
+            id: 'vc_game',
+            name: '🎮 遊戲聯動語音房',
+            type: 'voice',
+            members: [],
+            speaking: [],
+            muted: []
+          }
+        ]
+      }
+    ];
+
+    /* ========================================================================
+       C. 各頻道釘選訊息資料
+       ======================================================================== */
+    const PINNED_MESSAGES = {
+      lobby: [
+        { authorId: 'mili', time: '2026/11/10', text: '歡迎每位來到 MiLiのLive House 的朋友！新來的觀眾記得到 #領取專屬身分組 拿開台通知，週六 21:00 不插電歌回見 🎤✨' },
+        { authorId: 'mod_xiang', time: '2026/11/15', text: '提醒大家：直播期間想即時刷頻歡迎移動到 #直播實況同步區，點歌許願請往 #點歌許願池 喔！' }
+      ],
+      live_sync: [
+        { authorId: 'mod_xiang', time: '2026/11/19', text: '🪄 直播實況同步區開放自由刷光棒與 888888，請保持友善氣氛，一起享受 Live 現場！' }
+      ],
+      requests: [
+        { authorId: 'mod_rin', time: '2026/11/18', text: '🎵 點歌格式不限，寫上歌名、歌手與想聽的理由更容易被 MiLi 注意到喔！記得幫喜歡的歌點 👍。' }
+      ],
+      vip: [
+        { authorId: 'mili', time: '2026/11/19', text: '👑 後台貴賓 VIP 與搖滾區專屬優惠碼 MILI-VIP-2026 僅限會員本人使用，請勿外流到公開平台喔！' }
+      ],
+      default: [
+        { authorId: 'mili', time: '2026/11/01', text: '歡迎來到 MiLiのLive House 官方社群！有任何問題都歡迎隨時呼叫舞台控台 Mod 協助 🎵' }
+      ]
+    };
+
+    /* ========================================================================
+       D. 完整且極度自然生動的粉絲與觀眾對話資料
+       ======================================================================== */
+    const CHANNEL_MESSAGES = {
+      /* 1. #入場須知・版規 */
+      rules: [
+        {
+          id: 'r_1',
+          authorId: 'mili',
+          time: '2026/10/12 20:00',
+          shortTime: '20:00',
+          content: '歡迎踏入 <strong>MiLiのLive House</strong> 🎤✨\n這裡是專屬於音樂、歌回、動畫作品與實況同樂的秘密舞台。進場找好座位之前，先幫我看看下面幾條簡單的入場公約喔！',
+          embed: {
+            color: '#FF7EB6',
+            author: 'MiLiのLive House ・ 入館指引',
+            title: '📢 入場須知・社群公約',
+            description: '為了讓每一位新舊觀眾都能自在聽歌、聊音樂與安心交流，請大家共同維護這個舞台：',
+            fields: [
+              { name: '01｜保持友善與尊重', value: '禁止人身攻擊、引戰、洗版騷擾或散布不實謠言，對新進觀眾多一點溫柔！' },
+              { name: '02｜尊重創作與會員福利', value: '轉載二創與剪輯精華請務必標註作者；會員專屬音檔、手稿與優惠碼禁止外流。' },
+              { name: '03｜依頻道主題輕鬆聊', value: '日常閒聊在 #大廳閒聊、看台刷頻到 #直播實況同步區、點歌請往 #點歌許願池。' },
+              { name: '04｜拒絕商業廣告與敏感內容', value: '嚴禁未經授權之廣告推廣、可疑釣魚連結及任何 NSFW 成人／血腥內容。' }
+            ],
+            footer: '詳閱完畢請點擊下方「🎫 領取觀眾證」按鈕，即可開啟完整互動身分！'
+          },
+          actionType: 'claim_ticket',
+          reactions: [
+            { emoji: '✅', count: 428, active: true },
+            { emoji: '🎸', count: 192, active: false },
+            { emoji: '✨', count: 156, active: false }
+          ]
+        }
+      ],
+
+      /* 2. #最新情報・開台通知 */
+      news: [
+        {
+          id: 'n_d1',
+          type: 'date',
+          label: '2026年11月20日'
+        },
+        {
+          id: 'n_1',
+          authorId: 'bot_live',
+          time: '今天 19:30',
+          shortTime: '19:30',
+          content: '<span class="dc-mention">@開台通知</span> <span class="dc-mention">@歌回鐵粉</span> 週六特別場待機室已上架！記得先按讚設定開播提醒 🔔',
+          embed: {
+            color: '#F23F43',
+            author: 'YouTube LIVE ・ MiLiのLive House 官方頻道',
+            title: '🔴 MiLi 正在直播！（待機室開放中）週六 21:00 特別不插電歌回 Live 🎤',
+            description: '木吉他 × 鋼琴不插電專場！本次將帶來人氣動畫神曲 Acoustic 改編、原創單曲限定現場版，以及許願池高票曲目抽唱。\n🔗 <code class="px-1 py-0.5 rounded bg-[#1E1F22] text-[#DBDEE1] text-[12.5px]">youtube.com/@MiLi_LiveHouse/live</code>',
+            fields: [
+              { name: '📅 演出時間', value: '11/21 (週六) 21:00 準時開場', inline: true },
+              { name: '🎵 本場亮點', value: '兩首全新高音動畫名曲首唱＋安可清唱', inline: true }
+            ],
+            thumbnailKind: 'live_stage',
+            footer: 'Live House 通知機器人 ・ 自動同步 YouTube 待機室'
+          },
+          reactions: [
+            { emoji: '🔥', count: 89, active: true },
+            { emoji: '😭', count: 45, active: false },
+            { emoji: '🎤', count: 112, active: true },
+            { emoji: '❤️', count: 134, active: false }
+          ]
+        },
+        {
+          id: 'n_2',
+          authorId: 'mili',
+          time: '今天 19:34',
+          shortTime: '19:34',
+          content: '這週準備了兩首練很久的高音曲！大家記得帶水來聽喔🎤✨ 待機室已經開好囉，週六晚上不見不散！',
+          reactions: [
+            { emoji: '🔥', count: 76, active: false },
+            { emoji: '🎤', count: 94, active: true },
+            { emoji: '❤️', count: 121, active: true }
+          ]
+        }
+      ],
+
+      /* 3. #領取專屬身分組 */
+      roles: [
+        {
+          id: 'ro_1',
+          authorId: 'bot_live',
+          time: '2026/10/12 20:05',
+          shortTime: '20:05',
+          content: '🎫 <strong>MiLiのLive House 自助身分組櫃台</strong>\n點擊下方按鈕即可即時領取或取消通知身分組，領取後會立刻同步顯示在你的個人檔案名片中！',
+          embed: {
+            color: '#5865F2',
+            title: '✨ 選擇你想領取的專屬身分組',
+            description: '• **🔔 開台通知**：YouTube 直播與特別活動開播前第一時間通知你\n• **🎵 歌回鐵粉**：歌回許願池開啟、新翻唱與原創曲發布專屬通知\n• **🎮 遊戲同樂**：觀眾實況聯機與音遊協奏房組隊通知\n• **🎨 創作夥伴**：應援插畫、剪輯精華與二創活動專屬徽章',
+            footer: '可自由複選，隨時點擊即可切換狀態'
+          },
+          actionType: 'role_buttons',
+          reactions: [
+            { emoji: '🎫', count: 264, active: true },
+            { emoji: '🔔', count: 189, active: false }
+          ]
+        }
+      ],
+
+      /* 4. #大廳閒聊（預設顯示，18 則連貫生動對話） */
+      lobby: [
+        {
+          id: 'l_d1',
+          type: 'date',
+          label: '2026年11月19日'
+        },
+        {
+          id: 'l_1',
+          authorId: 'rock_you',
+          time: '昨天 23:42',
+          shortTime: '23:42',
+          content: '昨晚安可那首清唱我到現在還在起雞皮疙瘩...重播已經聽第五遍了 😭🎤',
+          reactions: [
+            { emoji: '😭', count: 18, active: true },
+            { emoji: '🔥', count: 14, active: false }
+          ]
+        },
+        {
+          id: 'l_2',
+          authorId: 'rock_you',
+          time: '昨天 23:43',
+          shortTime: '23:43',
+          content: '而且耳機開大聲一點連換氣聲都超有臨場感，根本真的坐在 Live House 第一排',
+          reactions: []
+        },
+        {
+          id: 'l_3',
+          authorId: 'vip_k',
+          time: '昨天 23:45',
+          shortTime: '23:45',
+          replyTo: { authorId: 'rock_you', text: '昨晚安可那首清唱我到現在還在起雞皮疙瘩...重播已經聽第五遍了 😭🎤' },
+          content: '真的！！副歌轉假音那邊整個雞皮疙瘩掉滿地，現場聽直接破防😭',
+          reactions: [
+            { emoji: '❤️', count: 16, active: true },
+            { emoji: '🔥', count: 11, active: false }
+          ]
+        },
+        {
+          id: 'l_4',
+          authorId: 'rock_qing',
+          time: '昨天 23:46',
+          shortTime: '23:46',
+          content: '而且 MiLi 唱完還自己害羞笑場，反差萌太犯規了吧笑死 🤣🤣',
+          reactions: [
+            { emoji: '😂', count: 27, active: true },
+            { emoji: '❤️', count: 19, active: false }
+          ]
+        },
+        {
+          id: 'l_5',
+          authorId: 'fan_nana',
+          time: '昨天 23:49',
+          shortTime: '23:49',
+          content: '前一秒還是超帥的搖滾主唱，下一秒「欸等等我剛剛是不是破音了一咪咪」真的快笑死，可愛到不行',
+          reactions: [
+            { emoji: '😂', count: 21, active: false },
+            { emoji: '✨', count: 12, active: false }
+          ]
+        },
+        {
+          id: 'l_d2',
+          type: 'date',
+          label: '2026年11月20日'
+        },
+        {
+          id: 'l_6',
+          authorId: 'fan_yu',
+          time: '今天 19:58',
+          shortTime: '19:58',
+          content: '哈囉大家好～我是前幾天在 YouTube 滑到 MiLi 翻唱動畫歌入坑的新觀眾！請問這個群組平常都會一起聊天嗎？有點緊張💦',
+          reactions: [
+            { emoji: '👋', count: 24, active: true },
+            { emoji: '✨', count: 15, active: false }
+          ]
+        },
+        {
+          id: 'l_7',
+          authorId: 'vip_zhe',
+          time: '今天 19:59',
+          shortTime: '19:59',
+          replyTo: { authorId: 'fan_yu', text: '哈囉大家好～我是前幾天在 YouTube 滑到 MiLi 翻唱動畫歌入坑的新觀眾！請問這個群組平常都會一起聊天嗎？有點緊張💦' },
+          content: '歡迎加入 Live House！！這裡超友善的不用緊張～平常大家都隨便聊歌回跟動畫 🎵',
+          reactions: [
+            { emoji: '❤️', count: 12, active: false }
+          ]
+        },
+        {
+          id: 'l_8',
+          authorId: 'mod_xiang',
+          time: '今天 20:00',
+          shortTime: '20:00',
+          replyTo: { authorId: 'fan_yu', text: '哈囉大家好～我是前幾天在 YouTube 滑到 MiLi 翻唱動畫歌入坑的新觀眾！請問這個群組平常都會一起聊天嗎？有點緊張💦' },
+          content: '歡迎新朋友！記得去 <span class="dc-mention" onclick="selectChannel(\'roles\')">#領取專屬身分組</span> 拿開台通知，週六晚上 9 點有不插電歌回喔！',
+          reactions: [
+            { emoji: '🎫', count: 9, active: false }
+          ]
+        },
+        {
+          id: 'l_9',
+          authorId: 'fan_yu',
+          time: '今天 20:02',
+          shortTime: '20:02',
+          content: '謝謝大家這麼熱情！！剛剛去領完開台通知跟歌回鐵粉了，期待週六晚上第一次跟現場 live ✨',
+          reactions: [
+            { emoji: '🙌', count: 14, active: true }
+          ]
+        },
+        {
+          id: 'l_10',
+          authorId: 'rock_kui',
+          time: '今天 20:06',
+          shortTime: '20:06',
+          content: '順便推一下 MiLi 最近新上線的網站跟三階會員，搖滾區有完整歌回存檔跟桌布超划算，結帳用 <code class="px-1.5 py-0.5 rounded bg-[#1E1F22] text-[#FBBF24] text-[13px]">MILI-VIP-2026</code> 還有彩蛋優惠 👀',
+          reactions: [
+            { emoji: '👀', count: 13, active: false },
+            { emoji: '🔥', count: 10, active: false }
+          ]
+        },
+        {
+          id: 'l_11',
+          authorId: 'vip_yuki',
+          time: '今天 20:08',
+          shortTime: '20:08',
+          replyTo: { authorId: 'rock_kui', text: '順便推一下 MiLi 最近新上線的網站跟三階會員，搖滾區有完整歌回存檔跟桌布超划算...' },
+          content: '已升級後台貴賓 VIP，那個語音早安鈴聲我真的每天設鬧鐘🤣 早八靠 MiLi 叫醒',
+          reactions: [
+            { emoji: '🤣', count: 22, active: true },
+            { emoji: '👑', count: 11, active: false }
+          ]
+        },
+        {
+          id: 'l_12',
+          authorId: 'vip_k',
+          time: '今天 20:09',
+          shortTime: '20:09',
+          content: '+1 真的超好用，而且 <span class="dc-mention" onclick="selectChannel(\'vip\')">#會員休息室</span> 裡面還會偷偷放出試音手稿',
+          reactions: []
+        },
+        {
+          id: 'l_new_divider',
+          type: 'unread',
+          label: '新訊息'
+        },
+        {
+          id: 'l_13',
+          authorId: 'mili',
+          time: '今天 20:12',
+          shortTime: '20:12',
+          replyTo: { authorId: 'fan_yu', text: '哈囉大家好～我是前幾天在 YouTube 滑到 MiLi 翻唱動畫歌入坑的新觀眾！請問這個群組平常都會一起聊天嗎？有點緊張💦' },
+          content: '歡迎新朋友！！進來就都是自己人了～週六記得來聽歌喔✨',
+          reactions: [
+            { emoji: '💖', count: 38, active: true },
+            { emoji: '🎤', count: 25, active: false }
+          ]
+        },
+        {
+          id: 'l_14',
+          authorId: 'mili',
+          time: '今天 20:13',
+          shortTime: '20:13',
+          content: '偷偷說一下，今晚試音的時候差點把麥克風架弄倒...還好沒開麥XD',
+          reactions: [
+            { emoji: '😂', count: 44, active: true },
+            { emoji: '🎤', count: 19, active: false },
+            { emoji: '💦', count: 16, active: false }
+          ]
+        },
+        {
+          id: 'l_15',
+          authorId: 'rock_you',
+          time: '今天 20:13',
+          shortTime: '20:13',
+          replyTo: { authorId: 'mili', text: '偷偷說一下，今晚試音的時候差點把麥克風架弄倒...還好沒開麥XD' },
+          content: '抓到野生館主！！這就是傳說中的 Live House 後台事故嗎哈哈哈',
+          reactions: [
+            { emoji: '😂', count: 19, active: false }
+          ]
+        },
+        {
+          id: 'l_16',
+          authorId: 'vip_zhe',
+          time: '今天 20:14',
+          shortTime: '20:14',
+          content: '館主快去喝溫水休息護嗓啊！！週六還要唱兩首超高音的欸 🥺',
+          reactions: [
+            { emoji: '🍵', count: 17, active: true },
+            { emoji: '❤️', count: 14, active: false }
+          ]
+        },
+        {
+          id: 'l_17',
+          authorId: 'fan_yu',
+          time: '今天 20:14',
+          shortTime: '20:14',
+          replyTo: { authorId: 'mili', text: '歡迎新朋友！！進來就都是自己人了～週六記得來聽歌喔✨' },
+          content: '天啊被本人回覆了！！我心臟漏跳一拍 😭✨ 週六 21:00 一定準時報到！！',
+          reactions: [
+            { emoji: '🎉', count: 23, active: true },
+            { emoji: '💖', count: 15, active: false }
+          ]
+        },
+        {
+          id: 'l_18',
+          authorId: 'fan_xuan',
+          time: '今天 20:15',
+          shortTime: '20:15',
+          content: '期待週六 21:00 不見不散🎤🔥 我已經先把飲料跟耳機都準備好了',
+          reactions: [
+            { emoji: '🔥', count: 16, active: true },
+            { emoji: '🎤', count: 13, active: false }
+          ]
+        }
+      ],
+
+      /* 5. #直播實況同步區 */
+      live_sync: [
+        {
+          id: 'ls_d1',
+          type: 'date',
+          label: '上一場歌回實況紀錄'
+        },
+        {
+          id: 'ls_1',
+          authorId: 'fan_xuan',
+          time: '昨天 21:24',
+          shortTime: '21:24',
+          content: '剛加班完壓線衝進來！現在唱到第幾首了？💦',
+          reactions: [{ emoji: '💪', count: 7, active: false }]
+        },
+        {
+          id: 'ls_2',
+          authorId: 'rock_qing',
+          time: '昨天 21:25',
+          shortTime: '21:25',
+          replyTo: { authorId: 'fan_xuan', text: '剛加班完壓線衝進來！現在唱到第幾首了？💦' },
+          content: '剛進第三首喔，前面有一段超好笑的雜談回頭一定要補檔XD',
+          reactions: [{ emoji: '👌', count: 5, active: false }]
+        },
+        {
+          id: 'ls_3',
+          authorId: 'vip_zhe',
+          time: '昨天 21:27',
+          shortTime: '21:27',
+          content: '天啊這段轉音也太穩了吧 88888888 👏👏👏',
+          reactions: [
+            { emoji: '👏', count: 31, active: true },
+            { emoji: '🔥', count: 22, active: false }
+          ]
+        },
+        {
+          id: 'ls_4',
+          authorId: 'rock_you',
+          time: '昨天 21:27',
+          shortTime: '21:27',
+          content: '聊天室刷一排光棒 🪄✨🪄✨🪄✨',
+          reactions: [{ emoji: '🪄', count: 28, active: true }]
+        },
+        {
+          id: 'ls_5',
+          authorId: 'fan_nana',
+          time: '昨天 21:28',
+          shortTime: '21:28',
+          content: '太神了吧這高音直接穿透我靈魂！！雞皮疙瘩起來了',
+          reactions: [{ emoji: '😭', count: 16, active: false }]
+        },
+        {
+          id: 'ls_6',
+          authorId: 'vip_yuki',
+          time: '昨天 21:29',
+          shortTime: '21:29',
+          content: '有人剪這段精華嗎我想重播一百次 😭🔥',
+          reactions: [{ emoji: '🙏', count: 19, active: true }]
+        },
+        {
+          id: 'ls_7',
+          authorId: 'rock_ren',
+          time: '昨天 21:30',
+          shortTime: '21:30',
+          replyTo: { authorId: 'vip_yuki', text: '有人剪這段精華嗎我想重播一百次 😭🔥' },
+          content: '已經記好時間軸了！今晚散場馬上開剪，明天丟到 <span class="dc-mention" onclick="selectChannel(\'fanart\')">#作品與二創分享</span> 🎬',
+          reactions: [
+            { emoji: '🙏', count: 29, active: true },
+            { emoji: '❤️', count: 18, active: false }
+          ]
+        }
+      ],
+
+      /* 6. #點歌許願池 */
+      requests: [
+        {
+          id: 'rq_d1',
+          type: 'date',
+          label: '本週歌回許願串'
+        },
+        {
+          id: 'rq_1',
+          authorId: 'rock_kui',
+          time: '昨天 18:20',
+          shortTime: '18:20',
+          content: '先來許願一首熱血動畫 OP！覺得 MiLi 的爆發力唱這首一定超炸 🔥',
+          embed: {
+            color: '#FF7EB6',
+            author: '🎵 點歌許願卡',
+            title: 'アイドル (IDOL) — YOASOBI',
+            description: '曲風標籤：<code class="px-1 py-0.5 rounded bg-[#1E1F22] text-[#DBDEE1] text-[12.5px]">熱血動畫 OP</code> ・ 推薦段落：副歌加速切換與最後高音衝刺！',
+            footer: '喜歡這首請按下方 👍 頂上去！'
+          },
+          reactions: [
+            { emoji: '👍', count: 47, active: true },
+            { emoji: '🔥', count: 26, active: false }
+          ]
+        },
+        {
+          id: 'rq_2',
+          authorId: 'rock_you',
+          time: '昨天 18:24',
+          shortTime: '18:24',
+          replyTo: { authorId: 'rock_kui', text: '先來許願一首熱血動畫 OP！覺得 MiLi 的爆發力唱這首一定超炸 🔥' },
+          content: '這首超適合 MiLi 的聲線！！跪求唱這首 +1',
+          reactions: [{ emoji: '🔥', count: 12, active: false }]
+        },
+        {
+          id: 'rq_3',
+          authorId: 'vip_yuki',
+          time: '今天 12:15',
+          shortTime: '12:15',
+          content: '既然週六是不插電專場，想許願一首抒情日文神曲，配木吉他一定超催淚 🎸',
+          embed: {
+            color: '#38BDF8',
+            author: '🎵 點歌許願卡',
+            title: 'Lemon — 米津玄師 (Acoustic Ver.)',
+            description: '曲風標籤：<code class="px-1 py-0.5 rounded bg-[#1E1F22] text-[#DBDEE1] text-[12.5px]">抒情日文翻唱</code> ・ 溫柔清澈的中低音加上副歌張力，超適合深夜不插電！',
+            footer: '喜歡這首請按下方 👍 頂上去！'
+          },
+          reactions: [
+            { emoji: '👍', count: 39, active: true },
+            { emoji: '😭', count: 17, active: false }
+          ]
+        },
+        {
+          id: 'rq_4',
+          authorId: 'rock_sen',
+          time: '今天 12:22',
+          shortTime: '12:22',
+          replyTo: { authorId: 'vip_yuki', text: '既然週六是不插電專場，想許願一首抒情日文神曲，配木吉他一定超催淚 🎸' },
+          content: '已按讚頂上去🔥 這首不插電版本前奏一下我就先淚目了',
+          reactions: [{ emoji: '🎸', count: 9, active: false }]
+        },
+        {
+          id: 'rq_5',
+          authorId: 'vip_k',
+          time: '今天 17:40',
+          shortTime: '17:40',
+          content: '最後一定要敲碗 MiLi 再唱一次自己的原創曲！上次聽完一直單曲循環到現在 💿',
+          embed: {
+            color: '#FBBF24',
+            author: '🎵 點歌許願卡 ・ 原創必聽',
+            title: '星夜迴響 (Echoes of Starlight) — MiLi',
+            description: '曲風標籤：<code class="px-1 py-0.5 rounded bg-[#1E1F22] text-[#DBDEE1] text-[12.5px]">MiLi 原創曲</code> ・ 希望週六可以聽到鋼琴不插電特別版！',
+            footer: '原創應援許願 ✨'
+          },
+          reactions: [
+            { emoji: '👍', count: 62, active: true },
+            { emoji: '💖', count: 34, active: true }
+          ]
+        }
+      ],
+
+      /* 7. #遊戲揪團區 */
+      gaming: [
+        {
+          id: 'gm_d1',
+          type: 'date',
+          label: '今天'
+        },
+        {
+          id: 'gm_1',
+          authorId: 'fan_kai',
+          time: '今天 19:10',
+          shortTime: '19:10',
+          content: '晚上 10 點有沒有人要一起開房打音遊協奏（世界計畫）？難度不限輕鬆打，缺 2 位～房號等等貼這！🎮🎵',
+          reactions: [
+            { emoji: '🎮', count: 9, active: true },
+            { emoji: '🙋', count: 5, active: false }
+          ]
+        },
+        {
+          id: 'gm_2',
+          authorId: 'rock_qing',
+          time: '今天 19:12',
+          shortTime: '19:12',
+          replyTo: { authorId: 'fan_kai', text: '晚上 10 點有沒有人要一起開房打音遊協奏（世界計畫）？難度不限輕鬆打，缺 2 位～房號等等貼這！🎮🎵' },
+          content: '+1 我來湊熱鬧！剛好想刷活動點數 XD',
+          reactions: [{ emoji: '🔥', count: 4, active: false }]
+        },
+        {
+          id: 'gm_3',
+          authorId: 'fan_jie',
+          time: '今天 19:16',
+          shortTime: '19:16',
+          content: '我也想跟～等等吃完飯上 <span class="dc-mention" onclick="joinVoice(\'vc_game\')">🔊 🎮 遊戲聯動語音房</span>，如果打完還有時間也可以來兩把派對合作遊戲！',
+          reactions: [{ emoji: '👌', count: 6, active: false }]
+        },
+        {
+          id: 'gm_4',
+          authorId: 'fan_kai',
+          time: '今天 19:18',
+          shortTime: '19:18',
+          content: '太讚了瞬間湊團成功！房號開好我直接丟這裡，想旁觀聊天也歡迎進語音房喔～',
+          reactions: [{ emoji: '🎉', count: 5, active: false }]
+        }
+      ],
+
+      /* 8. #會員休息室 */
+      vip: [
+        {
+          id: 'vp_d1',
+          type: 'date',
+          label: '今天'
+        },
+        {
+          id: 'vp_1',
+          authorId: 'mili',
+          time: '今天 18:45',
+          shortTime: '18:45',
+          content: '後台休息室的大家晚上好呀 👑✨ 剛剛把週六歌回的試音草稿拍起來了，這兩首安可曲你們比較想聽 <strong>A</strong> 還是 <strong>B</strong>？偷偷在這裡做個小調查🤫',
+          attachmentKind: 'setlist_sketch',
+          reactions: [
+            { emoji: '🇦', count: 29, active: false },
+            { emoji: '🇧', count: 36, active: true },
+            { emoji: '💛', count: 42, active: true }
+          ]
+        },
+        {
+          id: 'vp_2',
+          authorId: 'vip_zhe',
+          time: '今天 18:48',
+          shortTime: '18:48',
+          replyTo: { authorId: 'mili', text: '剛剛把週六歌回的試音草稿拍起來了，這兩首安可曲你們比較想聽 A 還是 B？偷偷在這裡做個小調查🤫' },
+          content: '小孩才做選擇，我們全都要！！（開玩笑的館主嗓子要緊，但手寫備註也太可愛了吧🤣）',
+          reactions: [
+            { emoji: '😂', count: 19, active: true },
+            { emoji: '👍', count: 14, active: false }
+          ]
+        },
+        {
+          id: 'vp_3',
+          authorId: 'vip_yuki',
+          time: '今天 18:50',
+          shortTime: '18:50',
+          content: '選 B！上次聽 MiLi 哼了兩句就念念不忘，不插電鋼琴版絕對神曲 😭✨',
+          reactions: [{ emoji: '🇧', count: 15, active: true }]
+        },
+        {
+          id: 'vp_4',
+          authorId: 'rock_sen',
+          time: '今天 18:53',
+          shortTime: '18:53',
+          content: '感謝館主福利，VIP 跟搖滾區徽章拿得太值得了💛 看到手寫調音記號真的很有後台探班的感覺！',
+          reactions: [{ emoji: '💛', count: 21, active: false }]
+        },
+        {
+          id: 'vp_5',
+          authorId: 'vip_k',
+          time: '今天 18:56',
+          shortTime: '18:56',
+          content: '偷偷按了 B 一票，週六我一定撐到安可最後一秒不睡覺！',
+          reactions: [{ emoji: '🔥', count: 11, active: false }]
+        }
+      ],
+
+      /* 9. #作品與二創分享 */
+      fanart: [
+        {
+          id: 'fa_d1',
+          type: 'date',
+          label: '2026年11月19日'
+        },
+        {
+          id: 'fa_1',
+          authorId: 'vip_sora',
+          time: '昨天 22:10',
+          shortTime: '22:10',
+          content: '趁著歌回還沒退燒趕快把這張畫完！！畫了聚光燈下戴著霓虹耳機演唱的 MiLi ✨ 希望大家會喜歡！ #MiLiLiveArt',
+          attachmentKind: 'fanart_stage',
+          reactions: [
+            { emoji: '😍', count: 68, active: true },
+            { emoji: '🎨', count: 41, active: false },
+            { emoji: '💖', count: 55, active: true }
+          ]
+        },
+        {
+          id: 'fa_2',
+          authorId: 'mili',
+          time: '昨天 22:16',
+          shortTime: '22:16',
+          replyTo: { authorId: 'vip_sora', text: '趁著歌回還沒退燒趕快把這張畫完！！畫了聚光燈下戴著霓虹耳機演唱的 MiLi ✨' },
+          content: '這張舞台打光畫得太美了吧！！那個紫粉漸層光暈超級夢幻…可以借我當下週歌回的待機封面嗎🥺💖',
+          reactions: [
+            { emoji: '😭', count: 34, active: true },
+            { emoji: '✨', count: 28, active: false }
+          ]
+        },
+        {
+          id: 'fa_3',
+          authorId: 'vip_sora',
+          time: '昨天 22:18',
+          shortTime: '22:18',
+          replyTo: { authorId: 'mili', text: '這張舞台打光畫得太美了吧！！可以借我當下週歌回的待機封面嗎🥺💖' },
+          content: '當然可以！！超榮幸的！我等等馬上把 4K 無浮水印原檔私訊傳給 MiLi！！😭🎨',
+          reactions: [{ emoji: '🎉', count: 29, active: true }]
+        },
+        {
+          id: 'fa_4',
+          authorId: 'rock_kui',
+          time: '昨天 22:20',
+          shortTime: '22:20',
+          content: '大觸請收下我的膝蓋！！那個霓虹耳機的發光細節超讚！',
+          reactions: [{ emoji: '🔥', count: 16, active: false }]
+        },
+        {
+          id: 'fa_d2',
+          type: 'date',
+          label: '今天'
+        },
+        {
+          id: 'fa_5',
+          authorId: 'rock_ren',
+          time: '今天 14:35',
+          shortTime: '14:35',
+          content: '昨天答應大家的高光精華剪好了！把最神的三段副歌轉音跟害羞笑場都收進去了，歡迎拿去推坑朋友 🎬🔥',
+          embed: {
+            color: '#A78BFA',
+            author: '🎬 YouTube 粉絲精華剪輯 ・ 剪輯手阿蓮',
+            title: '【MiLi 精華】3 分鐘入坑！前一秒神仙高音、下一秒害羞笑場的反差歌姬 🎤',
+            description: '片長 <code class="px-1 py-0.5 rounded bg-[#1E1F22] text-[#DBDEE1] text-[12.5px]">03:18</code> ・ 收錄昨晚安可清唱無損剪輯＋動態雙語歌詞特效。\n🔗 <code class="px-1 py-0.5 rounded bg-[#1E1F22] text-[#DBDEE1] text-[12.5px]">youtu.be/MiLi-LiveHouse-Clip08</code>',
+            thumbnailKind: 'clip_card',
+            footer: '歡迎留言分享你最愛哪一段轉音！'
+          },
+          reactions: [
+            { emoji: '🎬', count: 43, active: true },
+            { emoji: '😂', count: 27, active: false },
+            { emoji: '👏', count: 35, active: true }
+          ]
+        },
+        {
+          id: 'fa_6',
+          authorId: 'fan_yu',
+          time: '今天 15:02',
+          shortTime: '15:02',
+          replyTo: { authorId: 'rock_ren', text: '昨天答應大家的高光精華剪好了！把最神的三段副歌轉音跟害羞笑場都收進去了' },
+          content: '剪輯超流暢！我剛剛直接轉貼給兩個喜歡聽動畫歌的朋友，他們馬上問週六幾點開播哈哈哈',
+          reactions: [{ emoji: '🙌', count: 18, active: true }]
+        }
+      ]
+    };
+
+    /* ========================================================================
+       E. 應用程式狀態與互動控制
+       ======================================================================== */
+    const state = {
+      isLoggedIn: false,
+      userEmail: 'star_listener@livehouse.tw',
+      activeChannelId: 'lobby',
+      memberSidebarOpen: true,
+      connectedVoiceId: null,
+      micMuted: false,
+      deafened: false,
+      channelMuted: false,
+      ticketClaimed: false,
+      vipCardExpanded: true,
+      eventRsvp: true,
+      eventCount: 142,
+      myRoles: new Set(['🔔 開台通知', '🎵 歌回鐵粉']),
+      replyTarget: null, // { authorId, name, color, text }
+      searchQuery: '',
+      emojiContext: { mode: 'input', msgId: null },
+      customTypingText: null
+    };
+
+    const COMMON_EMOJIS = [
+      '🎤', '🎵', '🎸', '🔥', '❤️', '😂', '😭',
+      '✨', '👏', '💖', '👍', '🤣', '🪄', '👑',
+      '🎫', '🎮', '🎨', '🎬', '👋', '🙏', '👀'
+    ];
+
+    // 各頻道預設底部「正在輸入...」自然氛圍文案
+    const DEFAULT_TYPING_BY_CHANNEL = {
+      lobby: '<strong>阿哲</strong> 與 <strong>小晴</strong> 正在輸入...',
+      live_sync: '<strong>搖滾區阿祐</strong> 與 <strong>阿軒</strong> 正在輸入...',
+      requests: '<strong>七海</strong> 正在輸入...',
+      gaming: '<strong>阿凱</strong> 正在輸入...',
+      vip: '<strong>黑膠控K</strong> 正在輸入...',
+      fanart: '<strong>星見空</strong> 正在輸入...'
+    };
+
+    /* ========================================================================
+       F. 風格統一、各具特色的內建 SVG 頭像渲染（零外部圖片）
+       ======================================================================== */
+    function renderAvatar(member, sizeClass = 'w-10 h-10') {
+      if (!member) return '';
+      if (member.avatarKind === 'mili') {
+        return `
+          <div class="${sizeClass} rounded-full overflow-hidden shrink-0 select-none" style="border: 1.5px solid rgba(255,126,182,0.75);">
+            <svg viewBox="0 0 64 64" class="w-full h-full">
+              <defs>
+                <linearGradient id="avMiliBg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#4A1D4D"/>
+                  <stop offset="55%" stop-color="#271B44"/>
+                  <stop offset="100%" stop-color="#192B4A"/>
+                </linearGradient>
+              </defs>
+              <rect width="64" height="64" fill="url(#avMiliBg)"/>
+              <circle cx="32" cy="32" r="24" fill="none" stroke="#FF7EB6" stroke-opacity="0.55" stroke-width="1.6"/>
+              <path d="M16 34 A16 16 0 0 1 48 34" fill="none" stroke="#FF7EB6" stroke-width="3" stroke-linecap="round"/>
+              <rect x="13" y="30" width="5" height="11" rx="2.5" fill="#FF7EB6"/>
+              <rect x="46" y="30" width="5" height="11" rx="2.5" fill="#38BDF8"/>
+              <path d="M22 42V25L32 34L42 25V42" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="32" cy="18" r="2.3" fill="#FBBF24"/>
+            </svg>
+          </div>
+        `;
+      }
+
+      const icons = {
+        headphones: '<path d="M18 35v-3a14 14 0 0 1 28 0v3" fill="none" stroke="COLOR" stroke-width="3.2" stroke-linecap="round"/><rect x="15" y="33" width="6" height="12" rx="3" fill="COLOR"/><rect x="43" y="33" width="6" height="12" rx="3" fill="COLOR"/>',
+        star: '<path d="M32 16l4.6 9.5 10.4 1.5-7.5 7.3 1.8 10.3L32 39.7l-9.3 4.9 1.8-10.3-7.5-7.3 10.4-1.5L32 16z" fill="COLOR"/>',
+        vinyl: '<circle cx="32" cy="32" r="16" fill="none" stroke="COLOR" stroke-width="2.6"/><circle cx="32" cy="32" r="10" fill="none" stroke="COLOR" stroke-opacity="0.45" stroke-width="1.4"/><circle cx="32" cy="32" r="4.5" fill="COLOR"/>',
+        brush: '<path d="M44 19l-14 14c-3 0-6 2-7 5-1 3-3 4-5 4 2 3 6 4 10 2 3-1 5-4 5-7l14-14-3-4z" fill="COLOR"/>',
+        mic: '<rect x="26" y="16" width="12" height="18" rx="6" fill="COLOR"/><path d="M21 31a11 11 0 0 0 22 0M32 42v6M26 48h12" fill="none" stroke="COLOR" stroke-width="2.8" stroke-linecap="round"/>',
+        note: '<path d="M26 41V22l15-3v17" fill="none" stroke="COLOR" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="22.5" cy="42" r="4" fill="COLOR"/><circle cx="37.5" cy="38" r="4" fill="COLOR"/>',
+        guitar: '<path d="M42 18l4 4-13 13a8 8 0 1 1-4-4l13-13z" fill="COLOR"/><circle cx="25" cy="39" r="3" fill="#1E1F22"/>',
+        sparkle: '<path d="M32 14c1.2 9.5 4.5 12.8 14 14-9.5 1.2-12.8 4.5-14 14-1.2-9.5-4.5-12.8-14-14 9.5-1.2 12.8-4.5 14-14z" fill="COLOR"/>',
+        film: '<rect x="17" y="20" width="30" height="24" rx="4" fill="none" stroke="COLOR" stroke-width="2.8"/><path d="M28 27l9 5-9 5V27z" fill="COLOR"/>',
+        wave: '<path d="M16 34h4v-4h-4zm6 4h4V26h-4zm6 4h4V22h-4zm6-2h4V24h-4zm6-4h4v-8h-4z" fill="COLOR"/>',
+        gamepad: '<rect x="15" y="24" width="34" height="17" rx="8" fill="none" stroke="COLOR" stroke-width="2.8"/><path d="M23 32.5h6M26 29.5v6" stroke="COLOR" stroke-width="2.4" stroke-linecap="round"/><circle cx="38" cy="31" r="1.8" fill="COLOR"/><circle cx="41.5" cy="34" r="1.8" fill="COLOR"/>',
+        bot: '<rect x="17" y="21" width="30" height="22" rx="6" fill="none" stroke="COLOR" stroke-width="2.8"/><circle cx="26" cy="32" r="2.8" fill="COLOR"/><circle cx="38" cy="32" r="2.8" fill="COLOR"/><path d="M32 15v6" stroke="COLOR" stroke-width="2.8" stroke-linecap="round"/>'
+      };
+      const pathSvg = (icons[member.avatarKind] || icons.note).replace(/COLOR/g, member.avatarAccent || '#DBDEE1');
+
+      return `
+        <div class="${sizeClass} rounded-full overflow-hidden shrink-0 select-none"
+             style="background: radial-gradient(circle at 30% 25%, ${member.avatarAccent}33, ${member.avatarBg}); border: 1px solid ${member.avatarAccent}44;">
+          <svg viewBox="0 0 64 64" class="w-full h-full">${pathSvg}</svg>
+        </div>
+      `;
+    }
+
+    // 狀態燈號（支援綠點、閒置月亮、勿擾紅線、直播紫點）
+    function renderStatusBadge(status, borderColor = '#2B2D31', size = 'sm') {
+      const dim = size === 'lg' ? 'w-5 h-5 border-[3.5px]' : 'w-3.5 h-3.5 border-[2.5px]';
+      if (status === 'offline') {
+        return `<span class="absolute -bottom-0.5 -right-0.5 ${dim} rounded-full bg-[#80848E]" style="border-color: ${borderColor};"></span>`;
+      }
+      if (status === 'streaming') {
+        return `<span title="正在串流" class="absolute -bottom-0.5 -right-0.5 ${dim} rounded-full bg-[#593695] flex items-center justify-center" style="border-color: ${borderColor};">
+          <svg class="w-2 h-2 text-white translate-x-[0.5px]" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>`;
+      }
+      if (status === 'dnd') {
+        return `<span title="請勿打擾" class="absolute -bottom-0.5 -right-0.5 ${dim} rounded-full bg-[#F23F43] flex items-center justify-center" style="border-color: ${borderColor};">
+          <span class="w-1.5 h-[2px] bg-[#2B2D31] rounded-full"></span>
+        </span>`;
+      }
+      if (status === 'idle') {
+        return `<span title="閒置" class="absolute -bottom-0.5 -right-0.5 ${dim} rounded-full bg-[#F0B232] overflow-hidden" style="border-color: ${borderColor};">
+          <span class="absolute -top-0.5 -left-0.5 w-2 h-2 rounded-full" style="background-color: ${borderColor};"></span>
+        </span>`;
+      }
+      return `<span title="線上" class="absolute -bottom-0.5 -right-0.5 ${dim} rounded-full bg-[#23A55A]" style="border-color: ${borderColor};"></span>`;
+    }
+
+    /* ========================================================================
+       G. 左側頻道側欄渲染
+       ======================================================================== */
+    function getChannelSvg(type) {
+      if (type === 'announcement') {
+        return `<svg class="w-[18px] h-[18px] shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M18.6 3.2A1 1 0 0 1 20 4.1v15.8a1 1 0 0 1-1.4.9L12 17.5H7a3 3 0 0 1-3-3v-5a3 3 0 0 1 3-3h5l6.6-3.3Z"/></svg>`;
+      }
+      if (type === 'vip') {
+        return `<svg class="w-[18px] h-[18px] shrink-0 text-[#FBBF24]" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L14.9 8.26L22 9.27L16.8 14.14L18.18 21.02L12 17.77L5.82 21.02L7.2 14.14L2 9.27L9.1 8.26L12 2Z"/></svg>`;
+      }
+      if (type === 'voice') {
+        return `<svg class="w-[18px] h-[18px] shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M11.38 3.08A1 1 0 0 1 12 4v16a1 1 0 0 1-1.62.78L5.65 17H3a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h2.65l4.73-3.78a1 1 0 0 1 1-.14ZM16.5 7.5a5 5 0 0 1 0 9l-1.2-1.6a3 3 0 0 0 0-5.8l1.2-1.6Zm2.5-3a9 9 0 0 1 0 15l-1.2-1.6a7 7 0 0 0 0-11.8L19 4.5Z"/></svg>`;
+      }
+      return `<svg class="w-[18px] h-[18px] shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M10.7 3.2 9.9 8h4.9l.8-4.8a1 1 0 1 1 2 .3L16.8 8H20a1 1 0 1 1 0 2h-3.5l-.7 4H19a1 1 0 1 1 0 2h-3.5l-.8 4.8a1 1 0 1 1-2-.3l.8-4.5H8.6l-.8 4.8a1 1 0 1 1-2-.3L6.6 16H4a1 1 0 1 1 0-2h2.9l.7-4H5a1 1 0 1 1 0-2h2.9l.8-4.8a1 1 0 1 1 2 .3ZM9.6 10l-.7 4h4.9l.7-4H9.6Z"/></svg>`;
+    }
+
+    function renderChannels() {
+      const container = document.getElementById('channelList');
+      if (!container) return;
+      container.innerHTML = CATEGORIES.map(cat => {
+        const listHtml = cat.collapsed ? '' : cat.channels.map(ch => {
+          const isVoice = ch.type === 'voice';
+          const isActive = state.activeChannelId === ch.id;
+          const isVoiceJoined = state.connectedVoiceId === ch.id;
+
+          let voiceUsersHtml = '';
+          if (isVoice) {
+            const membersInRoom = [...(ch.members || [])];
+            if (isVoiceJoined && !membersInRoom.includes('me')) {
+              membersInRoom.push('me');
+            }
+            if (membersInRoom.length > 0) {
+              voiceUsersHtml = `
+                <div class="pl-7 pr-1 pt-0.5 pb-1 space-y-0.5">
+                  ${membersInRoom.map(uid => {
+                    const m = MEMBERS[uid];
+                    const speaking = (ch.speaking || []).includes(uid) || (uid === 'me' && isVoiceJoined && !state.micMuted);
+                    const muted = (ch.muted || []).includes(uid) || (uid === 'me' && state.micMuted);
+                    return `
+                      <div onclick="openProfilePopout('${uid}', event)"
+                        class="flex items-center justify-between px-1.5 py-1 rounded-[4px] hover:bg-[#35373C] cursor-pointer">
+                        <div class="flex items-center gap-2 min-w-0">
+                          <div class="rounded-full ${speaking ? 'voice-speaking' : ''}">
+                            ${renderAvatar(m, 'w-6 h-6')}
+                          </div>
+                          <span class="text-[13px] truncate ${speaking ? 'text-[#F2F3F5] font-medium' : 'text-[#949BA4]'}">${m.name}</span>
+                        </div>
+                        ${muted ? `
+                          <svg class="w-3.5 h-3.5 text-[#80848E] shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" title="已靜音">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m-4-12a3 3 0 016 0v3M3 3l18 18"/>
+                          </svg>` : ''}
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              `;
+            }
+          }
+
+          const btnStateClass = isActive
+            ? 'bg-[#404249] text-[#F2F3F5]'
+            : (ch.unread ? 'text-[#F2F3F5] hover:bg-[#35373C] hover:text-[#DBDEE1]' : 'text-[#949BA4] hover:bg-[#35373C] hover:text-[#DBDEE1]');
+
+          return `
+            <div>
+              <button onclick="${isVoice ? `joinVoice('${ch.id}')` : `selectChannel('${ch.id}')`}"
+                class="w-full h-[32px] flex items-center gap-1.5 px-2 rounded-[4px] text-left transition-colors relative group ${btnStateClass}">
+                <!-- 未讀白點指示 -->
+                ${ch.unread && !isActive ? `<span class="absolute -left-2 w-1 h-2 rounded-r-full bg-[#F2F3F5]"></span>` : ''}
+                <span class="${isVoiceJoined ? 'text-[#23A55A]' : 'text-[#80848E] group-hover:text-[#B5BAC1]'}">
+                  ${getChannelSvg(ch.type)}
+                </span>
+                <span class="text-[14px] truncate flex-1 ${isActive || ch.unread ? 'font-semibold' : 'font-medium'}">${ch.name}</span>
+                ${ch.badge && !isActive ? `<span class="px-1.5 min-w-[18px] h-[16px] rounded-full bg-[#F23F43] text-white text-[11px] font-bold inline-flex items-center justify-center leading-none">${ch.badge}</span>` : ''}
+              </button>
+              ${voiceUsersHtml}
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div>
+            <button onclick="toggleCategory('${cat.id}')"
+              class="w-full flex items-center gap-0.5 px-0.5 py-1 text-[11.5px] font-bold tracking-wide text-[#949BA4] hover:text-[#DBDEE1] transition-colors">
+              <svg class="w-3 h-3 shrink-0 transition-transform duration-150 ${cat.collapsed ? '-rotate-90' : ''}" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+              </svg>
+              <span class="truncate">${cat.name}</span>
+            </button>
+            <div class="space-y-[2px] mt-0.5">${listHtml}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleCategory(catId) {
+      const cat = CATEGORIES.find(c => c.id === catId);
+      if (cat) {
+        cat.collapsed = !cat.collapsed;
+        renderChannels();
+      }
+    }
+
+    function findChannel(id) {
+      for (const cat of CATEGORIES) {
+        const ch = cat.channels.find(c => c.id === id);
+        if (ch) return ch;
+      }
+      return null;
+    }
+
+    /* ========================================================================
+       H. 頻道切換與主訊息流渲染（支援連續發言合併與真實回覆連接線）
+       ======================================================================== */
+    function selectChannel(channelId) {
+      const ch = findChannel(channelId);
+      if (!ch || ch.type === 'voice') return;
+
+      state.activeChannelId = channelId;
+      ch.unread = false;
+      ch.badge = 0;
+      cancelReply();
+
+      document.getElementById('headerChannelIcon').innerHTML = getChannelSvg(ch.type);
+      document.getElementById('headerChannelName').textContent = ch.name;
+      document.getElementById('headerChannelTopic').textContent = ch.topic || '';
+
+      const inputWrap = document.getElementById('composerInputWrap');
+      const readonlyBar = document.getElementById('readonlyBar');
+      const input = document.getElementById('chatInput');
+
+      if (ch.readonly) {
+        inputWrap.classList.add('hidden');
+        readonlyBar.classList.remove('hidden');
+        readonlyBar.classList.add('flex');
+      } else {
+        inputWrap.classList.remove('hidden');
+        readonlyBar.classList.add('hidden');
+        readonlyBar.classList.remove('flex');
+        input.placeholder = ch.id === 'requests'
+          ? '輸入「歌名 - 歌手」許願點歌，或與大家討論歌單...'
+          : `傳送訊息到 #${ch.name}`;
+      }
+
+      renderVipCollapsibleBanner();
+      renderChannels();
+      renderMessages();
+      updateTypingBar();
+      closeMobileDrawers();
+    }
+
+    // 會員休息室頂部精緻三階權益折疊卡
+    function renderVipCollapsibleBanner() {
+      const wrap = document.getElementById('vipBannerContainer');
+      if (state.activeChannelId !== 'vip') {
+        wrap.classList.add('hidden');
+        wrap.innerHTML = '';
+        return;
+      }
+      wrap.classList.remove('hidden');
+      wrap.innerHTML = `
+        <div class="rounded-lg border overflow-hidden" style="background-color: var(--dc-sidebar); border-color: rgba(251,191,36,0.28);">
+          <div class="px-3.5 py-2.5 flex items-center justify-between gap-2 cursor-pointer hover:bg-white/[0.03]" onclick="toggleVipCard()">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="text-[#FBBF24]">👑</span>
+              <span class="font-bold text-[13.5px] text-[#F2F3F5] truncate">MiLiのLive House 三階會員權益總覽與 VIP 彩蛋優惠碼</span>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button onclick="event.stopPropagation(); copyToClipboard('MILI-VIP-2026', '已複製會員專屬優惠碼：MILI-VIP-2026！')"
+                class="px-2.5 py-1 rounded-[4px] text-[11.5px] font-bold font-mono bg-[#FBBF24]/15 text-[#FBBF24] border border-[#FBBF24]/40 hover:bg-[#FBBF24]/25 transition-colors">
+                📋 MILI-VIP-2026
+              </button>
+              <svg class="w-4 h-4 text-[#B5BAC1] transition-transform ${state.vipCardExpanded ? 'rotate-180' : ''}" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </div>
+          </div>
+          ${state.vipCardExpanded ? `
+            <div class="px-3.5 pb-3 pt-1 grid grid-cols-1 md:grid-cols-3 gap-2.5 border-t text-[12.5px]" style="border-color: var(--dc-divider);">
+              <div class="p-2.5 rounded-md border" style="background-color: var(--dc-chat); border-color: rgba(110,231,183,0.28);">
+                <div class="flex items-center justify-between font-bold mb-1">
+                  <span class="text-[#6EE7B7]">🎫 站票聽眾</span>
+                  <span class="text-[#F2F3F5] font-mono">NT$75</span>
+                </div>
+                <p class="text-[#B5BAC1] leading-snug">專屬會員徽章、解鎖會員休息室、動態應援表情符號使用權。</p>
+              </div>
+              <div class="p-2.5 rounded-md border" style="background-color: var(--dc-chat); border-color: rgba(56,189,248,0.3);">
+                <div class="flex items-center justify-between font-bold mb-1">
+                  <span class="text-[#38BDF8]">🎸 搖滾區前排</span>
+                  <span class="text-[#F2F3F5] font-mono">NT$150</span>
+                </div>
+                <p class="text-[#B5BAC1] leading-snug">完整歌回高音質存檔、月度專屬動畫桌布、點歌許願優先加權。</p>
+              </div>
+              <div class="p-2.5 rounded-md border" style="background-color: var(--dc-chat); border-color: rgba(251,191,36,0.38);">
+                <div class="flex items-center justify-between font-bold mb-1">
+                  <span class="text-[#FBBF24]">👑 後台貴賓 VIP</span>
+                  <span class="text-[#F2F3F5] font-mono">NT$450</span>
+                </div>
+                <p class="text-[#B5BAC1] leading-snug">後台手稿花絮搶先看、早安語音鈴聲、結帳彩蛋優惠碼 <code class="text-[#FBBF24]">MILI-VIP-2026</code>。</p>
+              </div>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function toggleVipCard() {
+      state.vipCardExpanded = !state.vipCardExpanded;
+      renderVipCollapsibleBanner();
+    }
+
+    function renderMessages(scrollToBottom = true) {
+      const feed = document.getElementById('messageFeed');
+      const ch = findChannel(state.activeChannelId);
+      const rawList = CHANNEL_MESSAGES[state.activeChannelId] || [];
+      const query = state.searchQuery.trim().toLowerCase();
+
+      const searchBanner = document.getElementById('searchStatusBanner');
+      let list = rawList;
+      if (query) {
+        list = rawList.filter(item => {
+          if (item.type === 'date' || item.type === 'unread') return false;
+          const authorName = (MEMBERS[item.authorId]?.name || '').toLowerCase();
+          const content = (item.content || '').replace(/<[^>]+>/g, '').toLowerCase();
+          const embedTitle = (item.embed?.title || '').toLowerCase();
+          return authorName.includes(query) || content.includes(query) || embedTitle.includes(query);
+        });
+        searchBanner.classList.remove('hidden');
+        document.getElementById('searchStatusText').textContent = `在 #${ch.name} 中找到 ${list.length} 則包含「${state.searchQuery}」的訊息`;
+      } else {
+        searchBanner.classList.add('hidden');
+      }
+
+      const introHtml = query ? '' : `
+        <div class="px-4 pt-8 pb-4 mb-2 border-b" style="border-color: var(--dc-divider);">
+          <div class="w-[64px] h-[64px] rounded-full flex items-center justify-center mb-3 bg-[#41434A] text-[#F2F3F5]">
+            <div class="scale-150">${getChannelSvg(ch.type)}</div>
+          </div>
+          <h3 class="text-[26px] font-bold text-[#F2F3F5] leading-tight mb-1.5">歡迎來到 #${ch.name}！</h3>
+          <p class="text-[14.5px] text-[#B5BAC1]">這是 #${ch.name} 頻道的起點。${ch.topic || ''}</p>
+        </div>
+      `;
+
+      let prevAuthorId = null;
+      const bodyHtml = list.length === 0
+        ? `<div class="py-16 text-center text-[#949BA4] text-[14.5px]">找不到符合「${state.searchQuery}」的對話紀錄。</div>`
+        : list.map(msg => {
+            if (msg.type === 'date') {
+              prevAuthorId = null;
+              return `
+                <div class="flex items-center px-4 mt-5 mb-2 select-none">
+                  <div class="flex-1 h-[1px] bg-[#3F4147]"></div>
+                  <span class="px-2 text-[11.5px] font-semibold text-[#949BA4]">${msg.label}</span>
+                  <div class="flex-1 h-[1px] bg-[#3F4147]"></div>
+                </div>
+              `;
+            }
+            if (msg.type === 'unread') {
+              prevAuthorId = null;
+              return `
+                <div class="flex items-center px-4 my-2 select-none">
+                  <div class="flex-1 h-[1px] bg-[#F23F43]"></div>
+                  <span class="px-1.5 py-[1px] rounded-[3px] bg-[#F23F43] text-white text-[10px] font-bold tracking-wider uppercase">${msg.label}</span>
+                </div>
+              `;
+            }
+
+            // 同一人連續發言且沒有回覆上一則時，自動合併頭像與暱稱
+            const isGrouped = !msg.replyTo && prevAuthorId === msg.authorId;
+            prevAuthorId = msg.authorId;
+
+            return buildMessageHtml(msg, isGrouped);
+          }).join('');
+
+      feed.innerHTML = introHtml + bodyHtml;
+      if (scrollToBottom) {
+        feed.scrollTop = feed.scrollHeight;
+      }
+    }
+
+    function buildMessageHtml(msg, isGrouped) {
+      const author = MEMBERS[msg.authorId] || MEMBERS.me;
+      const hasReply = Boolean(msg.replyTo);
+
+      // 身分標籤（BOT / 館主👑 / Mod）
+      let badgeHtml = '';
+      if (author.isBot) {
+        badgeHtml = `<span class="inline-flex items-center gap-0.5 px-1.5 py-[1px] rounded-[3px] text-[10px] font-bold bg-[#5865F2] text-white ml-1 align-middle">✓ BOT</span>`;
+      } else if (author.isOwner) {
+        badgeHtml = `<span class="inline-flex items-center gap-0.5 px-1.5 py-[1px] rounded-[3px] text-[10px] font-bold bg-[#FF7EB6]/20 text-[#FF7EB6] ml-1 align-middle">👑 館主</span>`;
+      } else if (author.group === 'mod') {
+        badgeHtml = `<span class="inline-flex items-center px-1.5 py-[1px] rounded-[3px] text-[10px] font-semibold bg-[#A78BFA]/20 text-[#C4B5FD] ml-1 align-middle">🛡️ Mod</span>`;
+      }
+
+      // 真實 Discord 回覆橫條與彎曲連接線
+      let replyHtml = '';
+      if (hasReply) {
+        const target = MEMBERS[msg.replyTo.authorId] || { name: msg.replyTo.name || '觀眾', color: '#DBDEE1', avatarBg: '#383A40', avatarAccent: '#DBDEE1', avatarKind: 'note' };
+        replyHtml = `
+          <div class="dc-reply-spine"></div>
+          <div class="dc-reply-bar">
+            <span class="shrink-0">${renderAvatar(target, 'w-4 h-4')}</span>
+            <button onclick="openProfilePopout('${target.id || 'mili'}', event)" class="font-semibold hover:underline shrink-0" style="color: ${target.color};">@${target.name}</button>
+            <span class="truncate text-[#B5BAC1] hover:text-[#F2F3F5] cursor-default">${msg.replyTo.text}</span>
+          </div>
+        `;
+      }
+
+      // Embed 卡片
+      let embedHtml = '';
+      if (msg.embed) {
+        const e = msg.embed;
+        let thumbHtml = '';
+        if (e.thumbnailKind === 'live_stage') {
+          thumbHtml = `
+            <div class="w-20 h-20 rounded-md overflow-hidden shrink-0 ml-3 border border-white/10">
+              <svg viewBox="0 0 80 80" class="w-full h-full">
+                <rect width="80" height="80" fill="#2A193D"/>
+                <circle cx="40" cy="34" r="20" fill="#FF7EB6" opacity="0.24"/>
+                <text x="40" y="40" text-anchor="middle" font-size="22">🎤</text>
+                <rect x="14" y="58" width="52" height="14" rx="3" fill="#F23F43"/>
+                <text x="40" y="68" text-anchor="middle" fill="#FFFFFF" font-size="8.5" font-weight="700">● LIVE</text>
+              </svg>
+            </div>
+          `;
+        } else if (e.thumbnailKind === 'clip_card') {
+          thumbHtml = `
+            <div class="w-20 h-20 rounded-md overflow-hidden shrink-0 ml-3 border border-white/10">
+              <svg viewBox="0 0 80 80" class="w-full h-full">
+                <rect width="80" height="80" fill="#1F223D"/>
+                <circle cx="40" cy="40" r="18" fill="#A78BFA" opacity="0.3"/>
+                <path d="M35 32l14 8-14 8V32z" fill="#FFFFFF"/>
+              </svg>
+            </div>
+          `;
+        }
+
+        const fieldsHtml = (e.fields || []).length ? `
+          <div class="grid ${e.fields.some(f => f.inline) ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-1'} gap-2.5 mt-2.5">
+            ${e.fields.map(f => `
+              <div>
+                <div class="text-[12.5px] font-bold text-[#F2F3F5] mb-0.5">${f.name}</div>
+                <div class="text-[13px] text-[#DBDEE1] leading-snug">${f.value}</div>
+              </div>
+            `).join('')}
+          </div>
+        ` : '';
+
+        embedHtml = `
+          <div class="mt-1.5 max-w-[520px] rounded-[4px] border-l-4 p-3.5"
+            style="background-color: var(--dc-embed); border-left-color: ${e.color || '#5865F2'};">
+            <div class="flex items-start justify-between">
+              <div class="min-w-0 flex-1">
+                ${e.author ? `<div class="text-[11.5px] font-semibold text-[#B5BAC1] mb-1">${e.author}</div>` : ''}
+                ${e.title ? `<div class="text-[15px] font-bold text-[#F2F3F5] mb-1">${e.title}</div>` : ''}
+                ${e.description ? `<div class="text-[13.5px] text-[#DBDEE1] leading-relaxed whitespace-pre-line">${e.description}</div>` : ''}
+              </div>
+              ${thumbHtml}
+            </div>
+            ${fieldsHtml}
+            ${e.footer ? `<div class="mt-2.5 pt-2 border-t text-[11.5px] text-[#949BA4]" style="border-color: var(--dc-divider);">${e.footer}</div>` : ''}
+          </div>
+        `;
+      }
+
+      // 特殊內建視覺化附件（後台手寫歌單草稿 / 舞台應援插畫）
+      let attachmentHtml = '';
+      if (msg.attachmentKind === 'setlist_sketch') {
+        attachmentHtml = `
+          <div class="mt-2 max-w-[440px] rounded-lg overflow-hidden border border-white/10 shadow-md"
+            style="background: linear-gradient(155deg, #252236 0%, #1B1928 100%);">
+            <div class="px-4 py-2.5 border-b border-white/10 flex items-center justify-between text-[11.5px]">
+              <span class="font-bold text-[#FBBF24]">📝 backstage_setlist_draft.png</span>
+              <span class="text-[#949BA4]">VIP 會員限定搶先看</span>
+            </div>
+            <div class="p-4 space-y-2.5 text-[13.5px]">
+              <div class="flex items-center justify-between text-[#FF7EB6] font-bold text-[12px] tracking-wider">
+                <span>✦ 11/21 不插電歌回・後台試音手記</span>
+                <span>Key: 原調 / 降半音</span>
+              </div>
+              <div class="p-2.5 rounded bg-black/25 border border-white/5 space-y-1 text-[#DBDEE1]">
+                <div>1. 開場暖聲曲 — 輕快木吉他版 ✓</div>
+                <div>2. 練習很久的高音動畫曲 #1（記得先喝溫水！）</div>
+                <div>3. 許願池高票曲目抽唱 x2</div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+                <div class="p-2.5 rounded border border-[#FF7EB6]/40 bg-[#FF7EB6]/10">
+                  <div class="font-bold text-[#FF7EB6] text-[12px]">選項 A・熱血搖滾清唱</div>
+                  <div class="text-[#F2F3F5] text-[13px] mt-0.5">《群青》木吉他大合唱版</div>
+                </div>
+                <div class="p-2.5 rounded border border-[#38BDF8]/40 bg-[#38BDF8]/10">
+                  <div class="font-bold text-[#38BDF8] text-[12px]">選項 B・深夜鋼琴抒情</div>
+                  <div class="text-[#F2F3F5] text-[13px] mt-0.5">《星夜迴響》不插電獨奏版</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (msg.attachmentKind === 'fanart_stage') {
+        attachmentHtml = `
+          <div class="mt-2 max-w-[430px] rounded-lg overflow-hidden border border-white/10 shadow-lg">
+            <svg viewBox="0 0 430 230" class="w-full h-auto block">
+              <defs>
+                <linearGradient id="faSky" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#1E1436"/>
+                  <stop offset="50%" stop-color="#351949"/>
+                  <stop offset="100%" stop-color="#14233F"/>
+                </linearGradient>
+                <radialGradient id="faGlow" cx="50%" cy="46%" r="52%">
+                  <stop offset="0%" stop-color="#FF7EB6" stop-opacity="0.45"/>
+                  <stop offset="60%" stop-color="#A78BFA" stop-opacity="0.16"/>
+                  <stop offset="100%" stop-color="#14233F" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <rect width="430" height="230" fill="url(#faSky)"/>
+              <rect width="430" height="230" fill="url(#faGlow)"/>
+              <!-- 舞台聚光燈光束 -->
+              <polygon points="105,0 45,230 165,230" fill="#FF7EB6" opacity="0.11"/>
+              <polygon points="215,0 140,230 290,230" fill="#A78BFA" opacity="0.12"/>
+              <polygon points="325,0 265,230 385,230" fill="#38BDF8" opacity="0.1"/>
+              <!-- 舞台地板弧光 -->
+              <ellipse cx="215" cy="212" rx="185" ry="30" fill="#120F24" stroke="#FF7EB6" stroke-opacity="0.35"/>
+              <!-- 動畫風霓虹剪影與耳機麥克風意象 -->
+              <circle cx="215" cy="108" r="54" fill="none" stroke="#FF7EB6" stroke-width="1.5" stroke-dasharray="5 5" opacity="0.6"/>
+              <circle cx="215" cy="108" r="42" fill="#21153A" stroke="#38BDF8" stroke-width="2" opacity="0.9"/>
+              <!-- 發光耳機 -->
+              <path d="M187 109 A28 28 0 0 1 243 109" fill="none" stroke="#FF7EB6" stroke-width="5" stroke-linecap="round"/>
+              <rect x="181" y="103" width="9" height="19" rx="4.5" fill="#FF7EB6"/>
+              <rect x="240" y="103" width="9" height="19" rx="4.5" fill="#38BDF8"/>
+              <!-- 中心立麥與音符光芒 -->
+              <rect x="208" y="92" width="14" height="22" rx="7" fill="#F2F3F5"/>
+              <path d="M202 108a13 13 0 0 0 26 0M215 121v20M205 141h20" fill="none" stroke="#FBBF24" stroke-width="3" stroke-linecap="round"/>
+              <!-- 漂浮音符與星芒 -->
+              <text x="128" y="88" fill="#FF7EB6" font-size="18" opacity="0.85">♪</text>
+              <text x="294" y="76" fill="#38BDF8" font-size="20" opacity="0.85">♫</text>
+              <text x="308" y="142" fill="#FBBF24" font-size="15" opacity="0.85">✦</text>
+              <text x="115" y="148" fill="#A78BFA" font-size="15" opacity="0.85">✦</text>
+              <!-- 底部應援簽名 -->
+              <text x="215" y="198" text-anchor="middle" fill="#F2F3F5" font-size="12" font-weight="700" letter-spacing="2">MILI NO LIVE HOUSE — FAN ART BY SORA</text>
+            </svg>
+          </div>
+        `;
+      }
+
+      // 公告頻道互動按鈕（領取觀眾證 / 領取身分組）
+      let actionHtml = '';
+      if (msg.actionType === 'claim_ticket') {
+        actionHtml = `
+          <div class="mt-2.5 flex flex-wrap gap-2">
+            <button onclick="claimAudienceTicket()"
+              class="px-4 py-2 rounded-[4px] text-[13.5px] font-semibold text-white transition-colors"
+              style="background-color: ${state.ticketClaimed ? '#248046' : '#5865F2'};">
+              ${state.ticketClaimed ? '✅ 已領取「Live House 觀眾證」' : '🎫 領取觀眾證'}
+            </button>
+            <button onclick="selectChannel('roles')"
+              class="px-3.5 py-2 rounded-[4px] text-[13.5px] font-medium bg-[#4E5058] hover:bg-[#6D6F78] text-white transition-colors">
+              前往領取通知身分組 →
+            </button>
+          </div>
+        `;
+      } else if (msg.actionType === 'role_buttons') {
+        const opts = ['🔔 開台通知', '🎵 歌回鐵粉', '🎮 遊戲同樂', '🎨 創作夥伴'];
+        actionHtml = `
+          <div class="mt-2.5 flex flex-wrap gap-2">
+            ${opts.map(r => {
+              const has = state.myRoles.has(r);
+              return `
+                <button onclick="toggleMyRole('${r}')"
+                  class="px-3.5 py-2 rounded-[4px] text-[13px] font-semibold border transition-all flex items-center gap-1.5"
+                  style="background-color: ${has ? 'rgba(35,165,90,0.25)' : '#4E5058'}; border-color: ${has ? '#23A55A' : 'transparent'}; color: #F2F3F5;">
+                  <span>${r}</span>
+                  ${has ? `<span class="text-[11px] text-[#6EE7B7]">✓</span>` : ''}
+                </button>
+              `;
+            }).join('')}
+          </div>
+        `;
+      }
+
+      // 表情符號反應膠囊
+      const reactionsHtml = (msg.reactions && msg.reactions.length) ? `
+        <div class="flex flex-wrap items-center gap-1 mt-1.5">
+          ${msg.reactions.map((r, idx) => `
+            <button onclick="toggleReaction('${msg.id}', ${idx})"
+              class="inline-flex items-center gap-1.5 px-[7px] py-[2px] rounded-[6px] text-[13px] font-medium border transition-colors"
+              style="background-color: ${r.active ? 'rgba(88, 101, 242, 0.22)' : '#2B2D31'}; border-color: ${r.active ? '#5865F2' : 'transparent'}; color: ${r.active ? '#DEE0FC' : '#B5BAC1'};">
+              <span class="text-[14px] leading-none">${r.emoji}</span>
+              <span class="tabular-nums text-[12.5px]">${r.count}</span>
+            </button>
+          `).join('')}
+        </div>
+      ` : '';
+
+      // 頭像與標題區（合併訊息時隱藏，改於左側顯示 hover 時間）
+      const leftSlot = isGrouped
+        ? `<span class="dc-compact-time">${msg.shortTime || '20:15'}</span>`
+        : `<button onclick="openProfilePopout('${author.id}', event)" class="absolute left-4 sm:left-4 ${hasReply ? 'top-[26px]' : 'top-[5px]'} hover:brightness-110 transition-all">
+             ${renderAvatar(author, 'w-10 h-10')}
+           </button>`;
+
+      const headerSlot = isGrouped ? '' : `
+        <div class="flex items-baseline flex-wrap gap-x-1.5 leading-[1.375rem]">
+          <button onclick="openProfilePopout('${author.id}', event)" class="font-medium text-[15.5px] hover:underline" style="color: ${author.color};">
+            ${author.name}
+          </button>
+          ${badgeHtml}
+          <span class="text-[11.5px] text-[#949BA4] ml-0.5 font-normal">${msg.time}</span>
+        </div>
+      `;
+
+      return `
+        <div class="dc-msg-row ${isGrouped ? 'grouped' : 'first'} ${hasReply ? 'has-reply' : ''}" data-msg-id="${msg.id}">
+          ${replyHtml}
+          ${leftSlot}
+          <div class="min-w-0">
+            ${headerSlot}
+            <div class="selectable text-[15px] leading-[1.375rem] text-[#DBDEE1] whitespace-pre-line break-words">${msg.content}</div>
+            ${embedHtml}
+            ${attachmentHtml}
+            ${actionHtml}
+            ${reactionsHtml}
+          </div>
+
+          <!-- 滑鼠懸停右上角 Discord 動作條 -->
+          <div class="dc-hover-actions">
+            <button onclick="addOrToggleEmoji('${msg.id}', '❤️')" title="加上 ❤️" class="w-8 h-8 flex items-center justify-center hover:bg-[#3F4147] text-[15px]">❤️</button>
+            <button onclick="addOrToggleEmoji('${msg.id}', '🔥')" title="加上 🔥" class="w-8 h-8 flex items-center justify-center hover:bg-[#3F4147] text-[15px]">🔥</button>
+            <button onclick="addOrToggleEmoji('${msg.id}', '😂')" title="加上 😂" class="w-8 h-8 flex items-center justify-center hover:bg-[#3F4147] text-[15px]">😂</button>
+            <button onclick="openEmojiPopover('react', '${msg.id}', event)" title="新增反應" class="w-8 h-8 flex items-center justify-center hover:bg-[#3F4147] text-[#B5BAC1] hover:text-[#F2F3F5]">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm-3.5 7.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3Zm7 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3Zm.6 5.9a5.2 5.2 0 0 1-8.2 0 .85.85 0 0 1 1.3-1.1 3.5 3.5 0 0 0 5.6 0 .85.85 0 0 1 1.3 1.1Z"/></svg>
+            </button>
+            <button onclick="startReplyTo('${msg.id}')" title="回覆" class="w-8 h-8 flex items-center justify-center hover:bg-[#3F4147] text-[#B5BAC1] hover:text-[#F2F3F5]">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6"/></svg>
+            </button>
+            <button onclick="copyMessageText('${msg.id}')" title="複製訊息文字" class="w-8 h-8 flex items-center justify-center hover:bg-[#3F4147] text-[#B5BAC1] hover:text-[#F2F3F5]">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><circle cx="6" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="18" cy="12" r="2"/></svg>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ========================================================================
+       I. 右側成員名單（嚴格對齊 6 大分組與人數）與個人檔案名片 Popout
+       ======================================================================== */
+    function renderMemberSidebar() {
+      const container = document.getElementById('memberSidebar');
+      const groups = [
+        { key: 'owner',   title: '✨ 館主・MiLi' },
+        { key: 'mod',     title: '🛡️ 舞台控台 Mod' },
+        { key: 'vip',     title: '👑 後台貴賓 VIP' },
+        { key: 'rock',    title: '🎸 搖滾區前排' },
+        { key: 'viewer',  title: '🎫 站票聽眾・觀眾' },
+        { key: 'offline', title: '離線' }
+      ];
+
+      container.innerHTML = groups.map(g => {
+        const list = Object.values(MEMBERS).filter(m => m.group === g.key);
+        const isOffline = g.key === 'offline';
+        return `
+          <div class="mb-4">
+            <div class="px-2 mb-1 text-[11.5px] font-bold tracking-wide text-[#949BA4]">
+              ${g.title} — ${list.length}
+            </div>
+            <div class="space-y-[2px]">
+              ${list.map(m => `
+                <button onclick="openProfilePopout('${m.id}', event)"
+                  class="w-full flex items-center gap-2.5 px-2 py-1.5 rounded-[4px] hover:bg-[#35373C] text-left transition-colors ${isOffline ? 'opacity-40 hover:opacity-75' : ''}">
+                  <div class="relative shrink-0">
+                    ${renderAvatar(m, 'w-8 h-8')}
+                    ${renderStatusBadge(m.status, '#2B2D31', 'sm')}
+                  </div>
+                  <div class="min-w-0 flex-1">
+                    <div class="flex items-center gap-1">
+                      <span class="text-[14px] font-medium truncate" style="color: ${m.color};">${m.name}</span>
+                      ${m.isOwner ? `<span class="text-[11px]" title="伺服器擁有者">👑</span>` : ''}
+                    </div>
+                    ${m.activity ? `<div class="text-[11.5px] truncate leading-tight ${m.status === 'streaming' ? 'text-[#C4B5FD]' : 'text-[#949BA4]'}">${m.activity}</div>` : ''}
+                  </div>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openProfilePopout(memberId, event) {
+      if (event) event.stopPropagation();
+      closeAllPopovers();
+
+      const m = MEMBERS[memberId];
+      if (!m) return;
+
+      // 若點擊「星夜聽眾 (你)」，同步顯示即時領取的身分組與觀眾證
+      let roleList = [...(m.roles || [])];
+      if (m.id === 'me') {
+        if (state.ticketClaimed) {
+          roleList.push({ name: '✅ Live House 觀眾證', color: '#23A55A' });
+        }
+        state.myRoles.forEach(rName => {
+          const rColor = rName.includes('開台') ? '#38BDF8'
+            : rName.includes('歌回') ? '#FF7EB6'
+            : rName.includes('遊戲') ? '#6EE7B7' : '#A78BFA';
+          roleList.push({ name: rName, color: rColor });
+        });
+      }
+
+      const popout = document.getElementById('profilePopout');
+      popout.innerHTML = `
+        <div class="h-[64px] w-full relative" style="background: ${m.banner};">
+          <button onclick="closeAllPopovers()" class="absolute top-2 right-2 w-6 h-6 rounded-full bg-black/45 text-white/80 hover:text-white text-xs flex items-center justify-center">✕</button>
+        </div>
+        <div class="px-4 pb-4 relative">
+          <div class="flex items-end justify-between -mt-9 mb-3">
+            <div class="relative rounded-full p-1" style="background-color: var(--dc-popout);">
+              ${renderAvatar(m, 'w-[72px] h-[72px]')}
+              ${renderStatusBadge(m.status, '#111214', 'lg')}
+            </div>
+            <div class="px-2 py-1 rounded text-[11px] font-semibold" style="background-color: var(--dc-popout-inner); color: ${m.color};">
+              ${m.isOwner ? '✨ LIVE 館主' : m.isBot ? '✓ 官方系統' : m.group === 'vip' ? '👑 後台貴賓' : '🎵 現場成員'}
+            </div>
+          </div>
+
+          <div class="rounded-lg p-3 space-y-3" style="background-color: var(--dc-popout-inner);">
+            <div>
+              <div class="font-bold text-[17px] text-[#F2F3F5] flex items-center gap-1.5">
+                <span>${m.name}</span>
+                ${m.isBot ? `<span class="px-1.5 py-0.5 rounded text-[9.5px] font-bold bg-[#5865F2] text-white">BOT</span>` : ''}
+              </div>
+              <div class="text-[12.5px] text-[#B5BAC1]">@${m.handle}</div>
+              ${m.activity ? `<div class="text-[12px] mt-1.5 text-[#DBDEE1]">${m.activity}</div>` : ''}
+            </div>
+
+            <div class="h-[1px] bg-white/[0.08]"></div>
+
+            <div>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-[#B5BAC1] mb-1">自我介紹</div>
+              <p class="text-[12.5px] text-[#DBDEE1] leading-relaxed">${m.bio}</p>
+            </div>
+
+            <div>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-[#B5BAC1] mb-1.5">身分組</div>
+              <div class="flex flex-wrap gap-1.5">
+                ${roleList.map(r => `
+                  <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[4px] text-[11.5px] font-medium bg-[#2B2D31] text-[#DBDEE1] border border-white/[0.06]">
+                    <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: ${r.color};"></span>
+                    <span>${r.name}</span>
+                  </span>
+                `).join('')}
+              </div>
+            </div>
+
+            ${m.id !== 'me' ? `
+              <div>
+                <input type="text" placeholder="傳送私訊給 @${m.name}"
+                  onkeydown="handleDmInputKeydown(event, this, '${m.id}')"
+                  class="w-full px-2.5 py-1.5 rounded-[4px] text-[12.5px] text-[#F2F3F5] placeholder-[#80848E] outline-none border border-white/10"
+                  style="background-color: var(--dc-popout);" />
+              </div>
+            ` : `
+              <div class="space-y-2">
+                <div class="text-[11.5px] text-[#949BA4]">💡 提示：到 #領取專屬身分組 點擊按鈕即可即時更新上方標籤！</div>
+                <button onclick="logoutToLoginScreen(); closeAllPopovers();"
+                  class="w-full py-1.5 rounded-[4px] text-[12.5px] font-semibold text-[#F23F43] bg-[#F23F43]/10 hover:bg-[#F23F43] hover:text-white transition-colors">
+                  🚪 登出並返回 Discord 登入頁
+                </button>
+              </div>
+            `}
+          </div>
+        </div>
+      `;
+
+      popout.classList.remove('hidden');
+
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const pw = 308;
+      const ph = 400;
+
+      if (vw < 640 || !event) {
+        popout.style.left = `${Math.max(12, (vw - pw) / 2)}px`;
+        popout.style.top = `${Math.max(20, (vh - ph) / 2)}px`;
+      } else {
+        let left = event.clientX - pw - 16;
+        if (left < 16) left = Math.min(vw - pw - 16, event.clientX + 18);
+        let top = Math.min(vh - ph - 16, Math.max(16, event.clientY - 70));
+        popout.style.left = `${left}px`;
+        popout.style.top = `${top}px`;
+      }
+    }
+
+    function handleDmInputKeydown(event, inputEl, memberId) {
+      if (event.key === 'Enter' && inputEl.value.trim()) {
+        const target = MEMBERS[memberId];
+        showToast(`已傳送私訊給 ${target ? target.name : '成員'}！`);
+        inputEl.value = '';
+        closeAllPopovers();
+      }
+    }
+
+    /* ========================================================================
+       J. 發送訊息、回覆模式、自動粉絲／MiLi 互動回覆與表情反應
+       ======================================================================== */
+    function sendUserMessage() {
+      const input = document.getElementById('chatInput');
+      const raw = input.value.trim();
+      if (!raw) return;
+
+      const chId = state.activeChannelId;
+      if (!CHANNEL_MESSAGES[chId]) CHANNEL_MESSAGES[chId] = [];
+
+      const now = new Date();
+      const hm = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+      const escaped = raw.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+      const newMsg = {
+        id: 'u_' + Date.now(),
+        authorId: 'me',
+        time: `今天 ${hm}`,
+        shortTime: hm,
+        content: escaped,
+        replyTo: state.replyTarget ? { authorId: state.replyTarget.authorId, text: state.replyTarget.text } : null,
+        reactions: []
+      };
+
+      // 在 #點歌許願池 發言時若包含 "-"，自動附帶精美點歌許願卡
+      if (chId === 'requests' && /[-—–]/.test(raw)) {
+        const parts = raw.split(/[-—–]/);
+        newMsg.embed = {
+          color: '#6EE7B7',
+          author: '🎵 點歌許願卡 ・ 觀眾點播',
+          title: `${parts[0].trim()} — ${(parts[1] || '觀眾許願').trim()}`,
+          description: '已加入本週歌回點歌許願串！大家快來點 👍 頂上去～',
+          footer: '由 星夜聽眾 (你) 投稿'
+        };
+        newMsg.reactions.push({ emoji: '👍', count: 1, active: true });
+      }
+
+      CHANNEL_MESSAGES[chId].push(newMsg);
+      input.value = '';
+      cancelReply();
+      renderMessages(true);
+
+      // 觸發 1~2 位粉絲或 MiLi 過幾秒自然回覆互動
+      scheduleNaturalCommunityReply(chId, newMsg);
+    }
+
+    function scheduleNaturalCommunityReply(chId, userMsg) {
+      const text = userMsg.content;
+      const targetCh = chId;
+
+      // 根據頻道與發言內容挑選最自然的 1~2 則回覆
+      let candidates = [];
+      if (targetCh === 'requests') {
+        candidates = [
+          { authorId: 'rock_you', delay: 1800, reply: true, text: '這首我也超想聽！！已按讚頂上去 +1 🔥🎤' },
+          { authorId: 'mili', delay: 3900, reply: true, text: '筆記起來了！！這首旋律超好聽，我這兩天來練練看喔 ✨🎵' }
+        ];
+      } else if (targetCh === 'gaming') {
+        candidates = [
+          { authorId: 'fan_kai', delay: 1700, reply: true, text: '好喔馬上算你一份！等等十點語音房見 🎮✨' }
+        ];
+      } else if (targetCh === 'vip') {
+        candidates = [
+          { authorId: 'vip_k', delay: 1900, reply: true, text: '懂聽！！後台休息室的大家都超有默契 👑' },
+          { authorId: 'mili', delay: 4000, reply: true, text: '謝謝支持呀～週六不插電專場一定唱好唱滿報答大家 💛🎤' }
+        ];
+      } else if (targetCh === 'fanart') {
+        candidates = [
+          { authorId: 'vip_sora', delay: 2000, reply: true, text: '真的每次看大家的創作跟心得都覺得這個群組好溫暖 🎨✨' }
+        ];
+      } else if (targetCh === 'live_sync') {
+        candidates = [
+          { authorId: 'fan_xuan', delay: 1500, reply: false, text: '88888888 一起揮光棒 🪄✨🔥' }
+        ];
+      } else {
+        // #大廳閒聊 依關鍵字動態回應
+        if (/安|哈囉|早|晚|hi|hello|新/i.test(text)) {
+          candidates = [
+            { authorId: 'vip_zhe', delay: 1600, reply: true, text: '嗨嗨晚上好呀！！準備好迎接週六 21:00 的不插電歌回了嗎 🎤' },
+            { authorId: 'mili', delay: 3600, reply: true, text: '晚上好呀 ✨ 歡迎一起在 Live House 聊天聽歌～' }
+          ];
+        } else if (/歌|唱|好聽|週六|期待|live/i.test(text)) {
+          candidates = [
+            { authorId: 'rock_qing', delay: 1700, reply: true, text: '+1 我這幾天上班都在期待週六晚上！已經把零食飲料買好了 🤣🎵' },
+            { authorId: 'mili', delay: 3800, reply: true, text: '哇聽到大家這麼期待我更有動力了！！週六一定全力開唱 🔥🎤' }
+          ];
+        } else {
+          candidates = [
+            { authorId: 'rock_you', delay: 1800, reply: true, text: '笑死真的！！每次在大廳跟大家聊天時間都過超快 😆✨' },
+            { authorId: 'vip_yuki', delay: 3700, reply: false, text: '真的超喜歡 Live House 這種大家一起聊音樂的氣氛 🎵' }
+          ];
+        }
+      }
+
+      // 依序顯示「正在輸入...」並送出自然回覆
+      candidates.forEach((item, idx) => {
+        const responder = MEMBERS[item.authorId];
+        setTimeout(() => {
+          if (state.activeChannelId === targetCh) {
+            state.customTypingText = `<strong>${responder.name}</strong> 正在輸入...`;
+            updateTypingBar();
+          }
+        }, Math.max(400, item.delay - 1100));
+
+        setTimeout(() => {
+          const now = new Date();
+          const hm = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+          CHANNEL_MESSAGES[targetCh].push({
+            id: 'auto_' + Date.now() + '_' + idx,
+            authorId: item.authorId,
+            time: `今天 ${hm}`,
+            shortTime: hm,
+            content: item.text,
+            replyTo: item.reply ? { authorId: 'me', text: userMsg.content.replace(/<[^>]+>/g, '').slice(0, 60) } : null,
+            reactions: item.authorId === 'mili' ? [{ emoji: '💖', count: 3, active: false }] : []
+          });
+          if (idx === candidates.length - 1) {
+            state.customTypingText = null;
+          }
+          if (state.activeChannelId === targetCh) {
+            renderMessages(true);
+            updateTypingBar();
+          }
+        }, item.delay);
+      });
+    }
+
+    function updateTypingBar() {
+      const textEl = document.getElementById('typingIndicatorText');
+      const barEl = document.getElementById('typingIndicatorBar');
+      const ch = findChannel(state.activeChannelId);
+
+      if (ch && ch.readonly) {
+        barEl.style.visibility = 'hidden';
+        return;
+      }
+      barEl.style.visibility = 'visible';
+      textEl.innerHTML = state.customTypingText || DEFAULT_TYPING_BY_CHANNEL[state.activeChannelId] || '<strong>阿哲</strong> 正在輸入...';
+    }
+
+    function startReplyTo(msgId) {
+      const ch = findChannel(state.activeChannelId);
+      if (ch && ch.readonly) {
+        showToast('公告頻道無法直接回覆訊息');
+        return;
+      }
+      const list = CHANNEL_MESSAGES[state.activeChannelId] || [];
+      const msg = list.find(m => m.id === msgId);
+      if (!msg) return;
+      const author = MEMBERS[msg.authorId] || MEMBERS.me;
+      const plain = (msg.content || '').replace(/<[^>]+>/g, '').replace(/\n/g, ' ');
+      state.replyTarget = {
+        authorId: author.id,
+        name: author.name,
+        color: author.color,
+        text: plain.slice(0, 64) + (plain.length > 64 ? '...' : '')
+      };
+      const bar = document.getElementById('replyComposerBar');
+      document.getElementById('replyComposerTarget').textContent = `@${author.name}`;
+      document.getElementById('replyComposerTarget').style.color = author.color;
+      bar.classList.remove('hidden');
+      bar.classList.add('flex');
+      document.getElementById('composerInputWrap').classList.remove('rounded-[8px]');
+      document.getElementById('composerInputWrap').classList.add('rounded-b-[8px]');
+      document.getElementById('chatInput').focus();
+    }
+
+    function cancelReply() {
+      state.replyTarget = null;
+      const bar = document.getElementById('replyComposerBar');
+      bar.classList.add('hidden');
+      bar.classList.remove('flex');
+      document.getElementById('composerInputWrap').classList.remove('rounded-b-[8px]');
+      document.getElementById('composerInputWrap').classList.add('rounded-[8px]');
+    }
+
+    function toggleReaction(msgId, idx) {
+      const list = CHANNEL_MESSAGES[state.activeChannelId] || [];
+      const msg = list.find(m => m.id === msgId);
+      if (!msg || !msg.reactions[idx]) return;
+      const r = msg.reactions[idx];
+      r.active = !r.active;
+      r.count += r.active ? 1 : -1;
+      if (r.count <= 0) msg.reactions.splice(idx, 1);
+      renderMessages(false);
+    }
+
+    function addOrToggleEmoji(msgId, emoji) {
+      const list = CHANNEL_MESSAGES[state.activeChannelId] || [];
+      const msg = list.find(m => m.id === msgId);
+      if (!msg) return;
+      if (!msg.reactions) msg.reactions = [];
+      const idx = msg.reactions.findIndex(r => r.emoji === emoji);
+      if (idx >= 0) {
+        toggleReaction(msgId, idx);
+      } else {
+        msg.reactions.push({ emoji, count: 1, active: true });
+        renderMessages(false);
+      }
+    }
+
+    function openEmojiPopover(mode, msgId, event) {
+      if (event) event.stopPropagation();
+      const pop = document.getElementById('emojiPopover');
+      const isHidden = pop.classList.contains('hidden');
+      closeAllPopovers();
+      if (!isHidden && state.emojiContext.mode === mode && state.emojiContext.msgId === msgId) return;
+
+      state.emojiContext = { mode, msgId };
+      document.getElementById('emojiPopoverTitle').textContent =
+        mode === 'react' ? '選擇要加上的表情符號反應' : 'MiLiのLive House 常用表情';
+      document.getElementById('emojiGrid').innerHTML = COMMON_EMOJIS.map(em => `
+        <button onclick="selectEmojiFromPopover('${em}')"
+          class="w-9 h-9 rounded hover:bg-[#404249] text-[20px] flex items-center justify-center transition-transform hover:scale-110">
+          ${em}
+        </button>
+      `).join('');
+      pop.classList.remove('hidden');
+    }
+
+    function selectEmojiFromPopover(emoji) {
+      if (state.emojiContext.mode === 'react' && state.emojiContext.msgId) {
+        addOrToggleEmoji(state.emojiContext.msgId, emoji);
+      } else {
+        insertTextToInput(emoji);
+      }
+      closeAllPopovers();
+    }
+
+    function insertTextToInput(str) {
+      const input = document.getElementById('chatInput');
+      input.value += str;
+      input.focus();
+    }
+
+    function handlePlusButton() {
+      if (state.activeChannelId === 'requests') {
+        document.getElementById('chatInput').value = '星座になれたら - 結束バンド';
+        document.getElementById('chatInput').focus();
+        showToast('已幫你填入一首點歌範例，按 Enter 就能送出點歌卡片！');
+      } else {
+        showToast('附件上傳介面已就緒（互動展示模式）');
+      }
+    }
+
+    function copyMessageText(msgId) {
+      const list = CHANNEL_MESSAGES[state.activeChannelId] || [];
+      const msg = list.find(m => m.id === msgId);
+      if (!msg) return;
+      const plain = (msg.content || '').replace(/<[^>]+>/g, '');
+      copyToClipboard(plain, '已複製該則訊息內容！');
+    }
+
+    /* ========================================================================
+       K. 觀眾證、身分組領取、語音包廂連線、搜尋與釘選訊息
+       ======================================================================== */
+    function claimAudienceTicket() {
+      state.ticketClaimed = !state.ticketClaimed;
+      renderMessages(false);
+      showToast(state.ticketClaimed
+        ? '🎫 已領取「Live House 觀眾證」，已同步到你的個人檔案名片！'
+        : '已取消觀眾證標記');
+    }
+
+    function toggleMyRole(roleLabel) {
+      if (state.myRoles.has(roleLabel)) {
+        state.myRoles.delete(roleLabel);
+        showToast(`已移除「${roleLabel}」身分組（個人名片已同步更新）`);
+      } else {
+        state.myRoles.add(roleLabel);
+        showToast(`✨ 已領取「${roleLabel}」身分組（點左下角頭像可查看名片）`);
+      }
+      renderMessages(false);
+    }
+
+    function joinVoice(chId) {
+      const ch = findChannel(chId);
+      if (!ch) return;
+      if (state.connectedVoiceId === chId) {
+        showToast(`你目前已在「${ch.name}」連線中`);
+        return;
+      }
+      state.connectedVoiceId = chId;
+      document.getElementById('voiceConnectedLabel').textContent = `${ch.name} / MiLiのLive House`;
+      document.getElementById('voiceConnectedPanel').classList.remove('hidden');
+      renderChannels();
+      showToast(`🔊 已連線至語音包廂：${ch.name}`);
+    }
+
+    function disconnectVoice() {
+      state.connectedVoiceId = null;
+      document.getElementById('voiceConnectedPanel').classList.add('hidden');
+      renderChannels();
+      showToast('已中斷語音連線');
+    }
+
+    function toggleMic() {
+      state.micMuted = !state.micMuted;
+      document.getElementById('micRedSlash').classList.toggle('hidden', !state.micMuted);
+      document.getElementById('micToggleBtn').style.color = state.micMuted ? '#F23F43' : '#B5BAC1';
+      renderChannels();
+      showToast(state.micMuted ? '麥克風已靜音' : '麥克風已取消靜音');
+    }
+
+    function toggleDeafen() {
+      state.deafened = !state.deafened;
+      document.getElementById('deafenRedSlash').classList.toggle('hidden', !state.deafened);
+      document.getElementById('deafenToggleBtn').style.color = state.deafened ? '#F23F43' : '#B5BAC1';
+      if (state.deafened && !state.micMuted) toggleMic();
+      showToast(state.deafened ? '已開啟耳機拒聽' : '已關閉耳機拒聽');
+    }
+
+    function toggleChannelMute() {
+      state.channelMuted = !state.channelMuted;
+      document.getElementById('bellBtn').style.color = state.channelMuted ? '#F23F43' : '#B5BAC1';
+      showToast(state.channelMuted ? '已暫時靜音此頻道通知' : '已恢復此頻道通知');
+    }
+
+    function handleSearchInput(val) {
+      state.searchQuery = val;
+      const hasVal = val.trim().length > 0;
+      document.getElementById('searchClearBtn').classList.toggle('hidden', !hasVal);
+      document.getElementById('searchGlassIcon').classList.toggle('hidden', hasVal);
+      renderMessages(false);
+    }
+
+    function clearSearch() {
+      const el = document.getElementById('channelSearchInput');
+      el.value = '';
+      handleSearchInput('');
+    }
+
+    function togglePinnedPopover(event) {
+      event.stopPropagation();
+      const pop = document.getElementById('pinnedPopover');
+      const isHidden = pop.classList.contains('hidden');
+      closeAllPopovers();
+      if (!isHidden) return;
+
+      const pins = PINNED_MESSAGES[state.activeChannelId] || PINNED_MESSAGES.default;
+      document.getElementById('pinnedCountBadge').textContent = `${pins.length} 則釘選`;
+      document.getElementById('pinnedListContent').innerHTML = pins.map(p => {
+        const a = MEMBERS[p.authorId] || MEMBERS.mili;
+        return `
+          <div class="p-3 rounded-md border border-white/[0.06]" style="background-color: var(--dc-chat);">
+            <div class="flex items-center gap-2 mb-1.5">
+              ${renderAvatar(a, 'w-6 h-6')}
+              <span class="font-semibold text-[13.5px]" style="color: ${a.color};">${a.name}</span>
+              <span class="text-[11px] text-[#949BA4]">${p.time}</span>
+            </div>
+            <p class="text-[13.5px] text-[#DBDEE1] leading-relaxed">${p.text}</p>
+          </div>
+        `;
+      }).join('');
+      pop.classList.remove('hidden');
+    }
+
+    function toggleServerMenu(event) {
+      event.stopPropagation();
+      const menu = document.getElementById('serverMenu');
+      const isHidden = menu.classList.contains('hidden');
+      closeAllPopovers();
+      if (isHidden) {
+        menu.classList.remove('hidden');
+        document.getElementById('serverChevron').style.transform = 'rotate(180deg)';
+      }
+    }
+
+    function openEventModal() {
+      document.getElementById('eventModal').classList.remove('hidden');
+    }
+
+    function toggleEventRsvp() {
+      state.eventRsvp = !state.eventRsvp;
+      state.eventCount += state.eventRsvp ? 1 : -1;
+      document.getElementById('eventInterestedCount').textContent = `👥 ${state.eventCount} 人有興趣`;
+      const btn = document.getElementById('eventRsvpBtn');
+      btn.textContent = state.eventRsvp ? '✓ 已標記有興趣' : '🔔 我有興趣';
+      btn.style.backgroundColor = state.eventRsvp ? 'var(--dc-green)' : 'var(--dc-blurple)';
+      showToast(state.eventRsvp ? '已開啟「週六 21:00 不插電歌回 Live」開播提醒！' : '已取消該場活動提醒');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    function closeAllPopovers() {
+      document.getElementById('serverMenu').classList.add('hidden');
+      document.getElementById('pinnedPopover').classList.add('hidden');
+      document.getElementById('emojiPopover').classList.add('hidden');
+      document.getElementById('profilePopout').classList.add('hidden');
+      document.getElementById('serverChevron').style.transform = '';
+    }
+
+    /* ========================================================================
+       L. 側欄響應式收合、剪貼簿複製與輕量 Toast
+       ======================================================================== */
+    function toggleMemberSidebar() {
+      const sidebar = document.getElementById('memberSidebar');
+      const backdrop = document.getElementById('mobileBackdrop');
+      const isDesktop = window.innerWidth >= 1024;
+      if (isDesktop) {
+        state.memberSidebarOpen = !state.memberSidebarOpen;
+        sidebar.classList.toggle('hidden', !state.memberSidebarOpen);
+        document.getElementById('memberToggleBtn').style.color = state.memberSidebarOpen ? '#F2F3F5' : '#B5BAC1';
+      } else {
+        const isClosed = sidebar.classList.contains('translate-x-full');
+        closeMobileDrawers();
+        if (isClosed) {
+          sidebar.classList.remove('hidden', 'translate-x-full');
+          backdrop.classList.remove('hidden');
+        }
+      }
+    }
+
+    function openMobileLeftDrawer() {
+      closeMobileDrawers();
+      document.getElementById('leftNavDrawer').classList.remove('-translate-x-full');
+      document.getElementById('mobileBackdrop').classList.remove('hidden');
+    }
+
+    function closeMobileDrawers() {
+      document.getElementById('leftNavDrawer').classList.add('-translate-x-full');
+      if (window.innerWidth < 1024) {
+        document.getElementById('memberSidebar').classList.add('translate-x-full');
+      }
+      document.getElementById('mobileBackdrop').classList.add('hidden');
+    }
+
+    function copyToClipboard(text, message) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(message || '已複製到剪貼簿！');
+      } catch (e) {
+        console.error(e);
+        showToast('請手動複製該段文字');
+      }
+    }
+
+    function showToast(msg) {
+      try {
+        const stack = document.getElementById('toastStack');
+        const el = document.createElement('div');
+        el.className = 'pointer-events-auto px-3.5 py-2.5 rounded-lg shadow-2xl border border-white/10 text-[13px] text-[#F2F3F5] font-medium flex items-center gap-2 animate-pop';
+        el.style.backgroundColor = '#111214';
+        el.innerHTML = `<span class="text-[#FF7EB6]">✦</span><span>${msg}</span>`;
+        stack.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transform = 'translateY(5px)';
+          el.style.transition = 'all 0.2s ease';
+          setTimeout(() => el.remove(), 220);
+        }, 2800);
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('#profilePopout') &&
+          !e.target.closest('#serverMenu') &&
+          !e.target.closest('#pinnedPopover') &&
+          !e.target.closest('#emojiPopover')) {
+        closeAllPopovers();
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      const sidebar = document.getElementById('memberSidebar');
+      if (window.innerWidth >= 1024) {
+        sidebar.classList.remove('translate-x-full');
+        sidebar.classList.toggle('hidden', !state.memberSidebarOpen);
+        document.getElementById('mobileBackdrop').classList.add('hidden');
+      } else {
+        sidebar.classList.remove('hidden');
+        sidebar.classList.add('translate-x-full');
+      }
+    });
+
+    /* ========================================================================
+       L-2. Discord 網頁版模擬登入與轉場流程
+       ======================================================================== */
+    const LOADING_TIPS = [
+      '在 #點歌許願池 輸入「歌名 - 歌手」，就會自動幫你生成專屬點歌許願卡喔！',
+      '點擊任一則訊息右上角的回覆箭頭，就能跟粉絲或 MiLi 直接展開回覆對話！',
+      '點選左側語音包廂可以體驗真實 Discord 左下角「語音已連線」面板 🎤',
+      '到 #領取專屬身分組 點選按鈕，你的個人名片身分標籤會即時同步更新 ✨'
+    ];
+
+    function updateSelfIdentity(rawNick, rawEmail) {
+      const cleanNick = (rawNick || '').trim() || '星夜聽眾';
+      const displayName = cleanNick.includes('(你)') ? cleanNick : `${cleanNick} (你)`;
+      const handleBase = (rawEmail || 'live_fan_you').split('@')[0].replace(/[^a-zA-Z0-9_]/g, '').toLowerCase() || 'live_fan_you';
+
+      MEMBERS.me.name = displayName;
+      MEMBERS.me.handle = handleBase;
+      state.userEmail = rawEmail || 'star_listener@livehouse.tw';
+
+      const nameEl = document.getElementById('selfDisplayName');
+      if (nameEl) nameEl.textContent = displayName;
+      renderMemberSidebar();
+      renderChannels();
+      renderMessages(true);
+    }
+
+    function handleDiscordLogin(event) {
+      if (event) event.preventDefault();
+      const email = document.getElementById('loginEmail').value.trim();
+      const password = document.getElementById('loginPassword').value.trim();
+      const nickname = document.getElementById('loginNickname').value.trim();
+
+      if (!email || !password) {
+        showToast('請輸入電子郵件與密碼以繼續登入');
+        return;
+      }
+      enterServerWithTransition(nickname || '星夜聽眾', email, '帳號驗證成功，正在載入伺服器...');
+    }
+
+    function handleGuestQuickLogin() {
+      const nickname = document.getElementById('loginNickname').value.trim() || '星夜聽眾';
+      enterServerWithTransition(nickname, 'guest_fan@livehouse.tw', '正在建立訪客通行證...');
+    }
+
+    function handleQrQuickLogin() {
+      const nickname = document.getElementById('loginNickname').value.trim() || '星夜聽眾';
+      enterServerWithTransition(nickname, 'mobile_qr_user@livehouse.tw', '📱 手機 App 已確認授權，正在登入...');
+    }
+
+    function enterServerWithTransition(nickname, email, initialStepText) {
+      try {
+        updateSelfIdentity(nickname, email);
+
+        const loginOverlay = document.getElementById('dcLoginOverlay');
+        const loadingOverlay = document.getElementById('dcLoadingOverlay');
+        const tipEl = document.getElementById('dcLoadingTip');
+        const barEl = document.getElementById('dcLoadingBar');
+        const statusEl = document.getElementById('dcLoadingStatus');
+
+        tipEl.textContent = LOADING_TIPS[Math.floor(Math.random() * LOADING_TIPS.length)];
+        barEl.style.width = '18%';
+        statusEl.textContent = initialStepText || '正在驗證帳號憑證...';
+
+        // 淡出登入頁並顯示 Discord 啟動過場
+        loginOverlay.classList.add('dc-overlay-fade-out');
+        loadingOverlay.classList.remove('hidden', 'dc-overlay-fade-out');
+
+        setTimeout(() => {
+          loginOverlay.classList.add('hidden');
+          barEl.style.width = '58%';
+          statusEl.textContent = '正在連線至「MiLiのLive House」伺服器...';
+        }, 380);
+
+        setTimeout(() => {
+          barEl.style.width = '92%';
+          statusEl.textContent = '正在同步 #大廳閒聊 訊息與 19 位線上成員...';
+        }, 920);
+
+        setTimeout(() => {
+          barEl.style.width = '100%';
+          loadingOverlay.classList.add('dc-overlay-fade-out');
+          state.isLoggedIn = true;
+          selectChannel('lobby');
+          setTimeout(() => {
+            loadingOverlay.classList.add('hidden');
+            showToast(`✨ 歡迎進入 MiLiのLive House，${MEMBERS.me.name.replace(' (你)', '')}！`);
+          }, 320);
+        }, 1480);
+      } catch (err) {
+        console.error('登入跳轉發生錯誤:', err);
+      }
+    }
+
+    function logoutToLoginScreen() {
+      state.isLoggedIn = false;
+      if (state.connectedVoiceId) disconnectVoice();
+
+      const loginOverlay = document.getElementById('dcLoginOverlay');
+      loginOverlay.classList.remove('hidden', 'dc-overlay-fade-out');
+      document.getElementById('loginNickname').value = MEMBERS.me.name.replace(' (你)', '');
+      showToast('已登出帳號，可重新登入或更換群組顯示暱稱');
+    }
+
+    /* ========================================================================
+       M. 啟動初始化（背景預載 #大廳閒聊，前台呈現 Discord 登入畫面）
+       ======================================================================== */
+    window.addEventListener('DOMContentLoaded', () => {
+      try {
+        document.getElementById('selfAvatarSlot').innerHTML = renderAvatar(MEMBERS.me, 'w-8 h-8');
+        renderChannels();
+        renderMemberSidebar();
+        selectChannel('lobby');
+      } catch (err) {
+        console.error('初始化失敗:', err);
+      }
+    });
+  </script>
+</body>
+</html>
