@@ -3,12 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="MiLi の Live House — 新人藝術系音樂貓貓 VTuber 撲朔 MiLi 官方個人網站，收錄原創歌曲、貝斯翻唱、直播精華、插畫周邊與全平台社群連結。">
     <title>MiLi の Live House</title>
+    <link rel="icon" type="image/png" href="assets/favicon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <!-- 更新字體為 Noto Sans TC -->
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Varela+Round&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
+    <script src="assets/mili-audio.js"></script>
     <style>
         body {
             /* Cute diagonal stripes mimicking the frame from the reference image */
@@ -234,12 +237,13 @@
         <header class="pt-10 pb-6 px-8 border-b-2 border-[#FDB833]/30 text-center">
             <h1 class="text-4xl md:text-5xl font-bold text-[#D84339] tracking-wider mb-6 title-font drop-shadow-sm">MiLi の Live House</h1>
             <h2 class="text-xl font-bold text-[#FF8800] mb-6">新人VTuber MiLi 參上~★</h2>
-            <nav class="flex justify-center space-x-6 md:space-x-12 text-lg font-bold text-[#8D6E63]">
+            <nav class="flex flex-wrap justify-center gap-x-5 gap-y-2 md:gap-x-10 text-base md:text-lg font-bold text-[#8D6E63]">
                 <a href="#home" class="hover:text-[#D84339] transition-colors pb-1 border-b-2 border-transparent hover:border-[#D84339]">首頁</a>
                 <a href="#about" class="hover:text-[#D84339] transition-colors pb-1 border-b-2 border-transparent hover:border-[#D84339]">關於MiLi</a>
                 <a href="#works" class="hover:text-[#D84339] transition-colors pb-1 border-b-2 border-transparent hover:border-[#D84339]">精選作品</a>
                 <a href="#news" class="hover:text-[#D84339] transition-colors pb-1 border-b-2 border-transparent hover:border-[#D84339]">最新消息</a>
                 <a href="#contact" class="hover:text-[#D84339] transition-colors pb-1 border-b-2 border-transparent hover:border-[#D84339]">聯絡方式</a>
+                <a href="#social" class="hover:text-[#D84339] transition-colors pb-1 border-b-2 border-transparent hover:border-[#D84339]">社群連結</a>
             </nav>
         </header>
 
@@ -279,8 +283,8 @@
                 <div class="absolute inset-0 bg-[#FFF0C7] rounded-full blur-xl scale-90 -z-10"></div>
                 <!-- 新增：CD 旋轉風格頭像 -->
                 <div class="relative w-56 h-56 md:w-72 md:h-72 rounded-full border-4 border-white shadow-xl flex-shrink-0 mx-auto md:mx-0 overflow-hidden cd-spin cd-hole cursor-hover-target">
-                    <!-- 強制指定圖片檔名 -->
-                    <img src="https://cdn.phototourl.com/member/2026-11-03-205c4145-73d9-45de-a704-c3a9bd03860c.png" alt="MiLi Character" class="w-full h-full object-cover">
+                    <!-- 官方頭像 + 本機高畫質備援 -->
+                    <img src="assets/mili-avatar.jpg" onerror="this.src='https://cdn.phototourl.com/member/2026-11-03-205c4145-73d9-45de-a704-c3a9bd03860c.png'" alt="MiLi Character" class="w-full h-full object-cover">
                     <!-- CD 光澤塗層 -->
                     <div class="cd-gloss"></div>
                 </div>
@@ -304,7 +308,7 @@
             </div>
             <div class="flex-1 w-full">
                 <div class="bg-white p-5 rounded-2xl shadow-sm border-2 border-[#FFF0C7] hover:border-[#FDB833] transition-colors duration-300 cursor-hover-target">
-                    <img src="https://img.remit.ee/i/1Spxg9eKGqi2" alt="Life Style" onerror="this.src='https://placehold.co/400x300/FDB833/FFF?text=Life+Style'" class="rounded-xl w-full object-cover mb-4">
+                    <img src="assets/mili-lifestyle.jpg" alt="MiLi 藝術生活照" onerror="this.src='https://img.remit.ee/i/1Spxg9eKGqi2'" class="rounded-xl w-full object-cover mb-4">
                     <ul class="space-y-3 font-medium text-[#8D6E63]">
                         <li class="flex items-center gap-2"><span>🎨</span> 專長：油畫、電繪、貝斯</li>
                         <li class="flex items-center gap-2"><span>🎤</span> 興趣：駐唱、翻唱、歌曲創作</li>
@@ -316,9 +320,15 @@
 
         <!-- Featured Works Section -->
         <section id="works" class="reveal p-8 md:p-12 border-b-2 border-[#FDB833]/30 min-h-[500px]">
-            <div class="flex items-center gap-3 mb-6">
-                <div class="w-3 h-8 bg-[#FDB833] rounded-full"></div>
-                <h2 class="text-2xl font-bold title-font">精選作品</h2>
+            <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+                <div class="flex items-center gap-3">
+                    <div class="w-3 h-8 bg-[#FDB833] rounded-full"></div>
+                    <h2 class="text-2xl font-bold title-font">精選作品</h2>
+                    <span class="text-xs font-bold bg-[#FFF0C7] text-[#D84339] px-3 py-1 rounded-full border border-[#FDB833]/40">共收錄 13 件作品</span>
+                </div>
+                <button id="show-all-works-btn" type="button" onclick="openAllWorksView()" class="cursor-hover-target bg-white hover:bg-[#FFF0C7] text-[#5D4037] border-2 border-[#FDB833] px-4 py-1.5 rounded-full text-sm font-bold shadow-sm transition-all flex items-center gap-1.5">
+                    <span>✨</span> <span>展開全部作品總覽</span>
+                </button>
             </div>
 
             <!-- 新增：固定置頂的初配信影片區塊 -->
@@ -329,15 +339,16 @@
                 </div>
                 
                 <!-- 響應式影片容器 -->
-                <div class="relative w-full aspect-video rounded-xl overflow-hidden mt-6 bg-[#FEF8ED] shadow-inner">
-                    <iframe 
-                        class="absolute top-0 left-0 w-full h-full"
-                        src="https://www.image2url.com/r2/default/videos/1793672139281-43321258-c512-499a-b8c8-eeb91e938de2.mp4" 
-                        title="初配信" 
-                        frameborder="0" 
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
-                        allowfullscreen>
-                    </iframe>
+                <div class="relative w-full aspect-video rounded-xl overflow-hidden mt-6 bg-[#2A1C16] shadow-inner">
+                    <video 
+                        class="w-full h-full object-cover"
+                        controls
+                        playsinline
+                        preload="metadata"
+                        poster="assets/work_live_concert.jpg">
+                        <source src="https://www.image2url.com/r2/default/videos/1793672139281-43321258-c512-499a-b8c8-eeb91e938de2.mp4" type="video/mp4">
+                        您的瀏覽器不支援影片播放標籤。
+                    </video>
                 </div>
             </div>
 
@@ -346,8 +357,8 @@
                 <div class="text-[#D84339] font-bold text-lg md:text-xl breadcrumb">
                     📂 全部作品 〉 <span id="current-folder-name" class="text-[#8D6E63]"></span>
                 </div>
-                <button class="back-btn cursor-hover-target bg-[#FDB833] text-white px-4 py-2 rounded-lg font-bold hover:bg-[#FCA311] transition-all flex items-center gap-2 shadow-sm">
-                    ⬅️ 返回
+                <button type="button" class="back-btn cursor-hover-target bg-[#FDB833] text-white px-4 py-2 rounded-lg font-bold hover:bg-[#FCA311] transition-all flex items-center gap-2 shadow-sm">
+                    ⬅️ 返回資料夾
                 </button>
             </div>
 
@@ -357,48 +368,72 @@
                 <div class="folder cursor-hover-target group" data-target="live" data-name="Live直播">
                     <div class="w-1/2 h-4 md:h-6 bg-[#FDB833] rounded-t-xl ml-2 group-hover:bg-[#FCA311] transition-colors border-t-2 border-l-2 border-r-2 border-[#FCA311]"></div>
                     <div class="bg-[#FDB833] rounded-2xl rounded-tl-none p-4 md:p-6 shadow-md group-hover:-translate-y-1 group-hover:shadow-lg transition-all border-2 border-[#FCA311]">
-                        <div class="text-3xl md:text-4xl mb-2">🎙️</div>
+                        <div class="flex items-start justify-between mb-2">
+                            <div class="text-3xl md:text-4xl">🎙️</div>
+                            <span class="text-xs font-bold bg-white/25 text-white px-2.5 py-0.5 rounded-full">2 件</span>
+                        </div>
                         <h3 class="font-bold text-white text-lg md:text-xl">Live直播</h3>
+                        <p class="text-xs text-white/85 mt-1">雜談・演唱會精華</p>
                     </div>
                 </div>
                 <!-- Folder: 實況 -->
                 <div class="folder cursor-hover-target group" data-target="stream" data-name="遊戲實況">
                     <div class="w-1/2 h-4 md:h-6 bg-[#FF9A8B] rounded-t-xl ml-2 group-hover:bg-[#E68A7D] transition-colors border-t-2 border-l-2 border-r-2 border-[#E68A7D]"></div>
                     <div class="bg-[#FF9A8B] rounded-2xl rounded-tl-none p-4 md:p-6 shadow-md group-hover:-translate-y-1 group-hover:shadow-lg transition-all border-2 border-[#E68A7D]">
-                        <div class="text-3xl md:text-4xl mb-2">🎮</div>
+                        <div class="flex items-start justify-between mb-2">
+                            <div class="text-3xl md:text-4xl">🎮</div>
+                            <span class="text-xs font-bold bg-white/25 text-white px-2.5 py-0.5 rounded-full">2 件</span>
+                        </div>
                         <h3 class="font-bold text-white text-lg md:text-xl">遊戲實況</h3>
+                        <p class="text-xs text-white/85 mt-1">音遊挑戰・觀眾協奏</p>
                     </div>
                 </div>
                 <!-- Folder: 插畫/設計 -->
                 <div class="folder cursor-hover-target group" data-target="design" data-name="插畫作品">
                     <div class="w-1/2 h-4 md:h-6 bg-[#82D0CB] rounded-t-xl ml-2 group-hover:bg-[#75BDB8] transition-colors border-t-2 border-l-2 border-r-2 border-[#75BDB8]"></div>
                     <div class="bg-[#82D0CB] rounded-2xl rounded-tl-none p-4 md:p-6 shadow-md group-hover:-translate-y-1 group-hover:shadow-lg transition-all border-2 border-[#75BDB8]">
-                        <div class="text-3xl md:text-4xl mb-2">🎨</div>
+                        <div class="flex items-start justify-between mb-2">
+                            <div class="text-3xl md:text-4xl">🎨</div>
+                            <span class="text-xs font-bold bg-white/25 text-white px-2.5 py-0.5 rounded-full">3 件</span>
+                        </div>
                         <h3 class="font-bold text-white text-lg md:text-xl">插畫作品</h3>
+                        <p class="text-xs text-white/85 mt-1">主視覺・祭典・周邊</p>
                     </div>
                 </div>
                 <!-- Folder: 動畫作品 -->
                 <div class="folder cursor-hover-target group" data-target="animation" data-name="動畫作品">
                     <div class="w-1/2 h-4 md:h-6 bg-[#9CB4EA] rounded-t-xl ml-2 group-hover:bg-[#8CA2D3] transition-colors border-t-2 border-l-2 border-r-2 border-[#8CA2D3]"></div>
                     <div class="bg-[#9CB4EA] rounded-2xl rounded-tl-none p-4 md:p-6 shadow-md group-hover:-translate-y-1 group-hover:shadow-lg transition-all border-2 border-[#8CA2D3]">
-                        <div class="text-3xl md:text-4xl mb-2">🎬</div>
+                        <div class="flex items-start justify-between mb-2">
+                            <div class="text-3xl md:text-4xl">🎬</div>
+                            <span class="text-xs font-bold bg-white/25 text-white px-2.5 py-0.5 rounded-full">2 件</span>
+                        </div>
                         <h3 class="font-bold text-white text-lg md:text-xl">動畫作品</h3>
+                        <p class="text-xs text-white/85 mt-1">原創短片・動態 PV</p>
                     </div>
                 </div>
                 <!-- Folder: 原創歌曲 -->
                 <div class="folder cursor-hover-target group" data-target="original" data-name="原創歌曲">
                     <div class="w-1/2 h-4 md:h-6 bg-[#D7A9E3] rounded-t-xl ml-2 group-hover:bg-[#C198CC] transition-colors border-t-2 border-l-2 border-r-2 border-[#C198CC]"></div>
                     <div class="bg-[#D7A9E3] rounded-2xl rounded-tl-none p-4 md:p-6 shadow-md group-hover:-translate-y-1 group-hover:shadow-lg transition-all border-2 border-[#C198CC]">
-                        <div class="text-3xl md:text-4xl mb-2">🎵</div>
+                        <div class="flex items-start justify-between mb-2">
+                            <div class="text-3xl md:text-4xl">🎵</div>
+                            <span class="text-xs font-bold bg-white/25 text-white px-2.5 py-0.5 rounded-full">2 件</span>
+                        </div>
                         <h3 class="font-bold text-white text-lg md:text-xl">原創歌曲</h3>
+                        <p class="text-xs text-white/85 mt-1">線上試聽原創 Demo</p>
                     </div>
                 </div>
                 <!-- Folder: 翻唱COVER -->
                 <div class="folder cursor-hover-target group" data-target="cover" data-name="翻唱COVER">
                     <div class="w-1/2 h-4 md:h-6 bg-[#A8E6CF] rounded-t-xl ml-2 group-hover:bg-[#97CFAA] transition-colors border-t-2 border-l-2 border-r-2 border-[#97CFAA]"></div>
                     <div class="bg-[#A8E6CF] rounded-2xl rounded-tl-none p-4 md:p-6 shadow-md group-hover:-translate-y-1 group-hover:shadow-lg transition-all border-2 border-[#97CFAA]">
-                        <div class="text-3xl md:text-4xl mb-2">🎤</div>
+                        <div class="flex items-start justify-between mb-2">
+                            <div class="text-3xl md:text-4xl">🎤</div>
+                            <span class="text-xs font-bold bg-white/30 text-[#2E5E4E] px-2.5 py-0.5 rounded-full">2 件</span>
+                        </div>
                         <h3 class="font-bold text-white text-lg md:text-xl">翻唱COVER</h3>
+                        <p class="text-xs text-[#2E5E4E]/80 font-bold mt-1">貝斯翻彈・不插電翻唱</p>
                     </div>
                 </div>
             </div>
@@ -407,106 +442,202 @@
             <div id="items-view" class="hidden">
                 <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6" id="portfolio-grid">
                     
-                    <!-- 直播 1 (Video Modal) -->
-                    <a href="javascript:void(0)" onclick="openItemModal('video', 'https://www.youtube.com/embed/dQw4w9WgXcQ')" class="work-item cursor-hover-target bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-all border-2 border-[#FFF0C7] hover:border-[#FDB833] group block relative" data-category="live">
-                        <div class="h-40 overflow-hidden relative">
-                            <img src="https://placehold.co/400x300/FDB833/FFF?text=Live+Stream" alt="Live Work" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
-                            <div class="absolute inset-0 bg-[#FDB833]/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                                <span class="text-white font-bold text-lg drop-shadow-md">▶️ 觀看重播</span>
+                    <!-- 直播 1 -->
+                    <a href="javascript:void(0)" onclick="openShowcaseModal('live-marshmallow')" class="work-item cursor-hover-target bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-all border-2 border-[#FFF0C7] hover:border-[#FDB833] group block relative" data-category="live">
+                        <div class="h-44 overflow-hidden relative">
+                            <img src="assets/work_cozy_marshmallow.jpg" alt="週末棉花糖雜談" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            <span class="absolute top-2.5 left-2.5 bg-[#FDB833] text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full shadow">🎙️ LIVE 存檔</span>
+                            <div class="absolute inset-0 bg-[#5D4037]/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                                <span class="bg-[#FDB833] text-white px-4 py-1.5 rounded-full font-bold text-sm shadow-md">▶️ 播放直播精華</span>
                             </div>
                         </div>
                         <div class="p-4 text-center">
-                            <h3 class="font-bold text-lg mb-1 group-hover:text-[#D84339] transition-colors">週末棉花糖雜談</h3>
-                            <p class="text-sm text-[#8D6E63]">2026.12.26 直播存檔</p>
+                            <h3 class="font-bold text-lg mb-1 group-hover:text-[#D84339] transition-colors">週末棉花糖雜談 ＆ 繪圖台</h3>
+                            <p class="text-sm text-[#8D6E63]">2026.12.26 直播存檔・含輕音樂試聽</p>
                         </div>
                     </a>
 
-                    <!-- 實況 1 (Video Modal) -->
-                    <a href="javascript:void(0)" onclick="openItemModal('video', 'https://www.youtube.com/embed/dQw4w9WgXcQ')" class="work-item cursor-hover-target bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-all border-2 border-[#FFF0C7] hover:border-[#FDB833] group block relative" data-category="stream">
-                        <div class="h-40 overflow-hidden relative">
-                            <img src="https://placehold.co/400x300/FDB833/FFF?text=Game+Stream" alt="Stream Work" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
-                            <div class="absolute inset-0 bg-[#FDB833]/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                                <span class="text-white font-bold text-lg drop-shadow-md">▶️ 觀看精華</span>
+                    <!-- 直播 2 -->
+                    <a href="javascript:void(0)" onclick="openShowcaseModal('live-concert-2027')" class="work-item cursor-hover-target bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-all border-2 border-[#FFF0C7] hover:border-[#FDB833] group block relative" data-category="live">
+                        <div class="h-44 overflow-hidden relative">
+                            <img src="assets/work_live_concert.jpg" alt="甜點嶼初配信 Live 演唱會" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            <span class="absolute top-2.5 left-2.5 bg-[#D84339] text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full shadow">✨ 精選歌回</span>
+                            <div class="absolute inset-0 bg-[#5D4037]/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                                <span class="bg-[#FDB833] text-white px-4 py-1.5 rounded-full font-bold text-sm shadow-md">▶️ 觀看 Live 精華</span>
                             </div>
                         </div>
                         <div class="p-4 text-center">
-                            <h3 class="font-bold text-lg mb-1 group-hover:text-[#D84339] transition-colors">世界計畫新曲Master挑戰</h3>
-                            <p class="text-sm text-[#8D6E63]">遊戲實況精華剪輯</p>
+                            <h3 class="font-bold text-lg mb-1 group-hover:text-[#D84339] transition-colors">甜點嶼初配信 Live 演唱會</h3>
+                            <p class="text-sm text-[#8D6E63]">2026.12.25 特別演出剪輯</p>
                         </div>
                     </a>
 
-                    <!-- 插畫/設計 1 (Image Modal) -->
-                    <a href="javascript:void(0)" onclick="openItemModal('image', 'https://placehold.co/800x600/81B29A/FFF?text=Visual+Design+Details')" class="work-item cursor-hover-target bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-all border-2 border-[#FFF0C7] hover:border-[#FDB833] group block relative" data-category="design">
-                        <div class="h-40 overflow-hidden relative">
-                            <img src="https://placehold.co/400x300/81B29A/FFF?text=Visual+Design" alt="Work 1" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
-                            <div class="absolute inset-0 bg-[#FDB833]/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                                <span class="text-white font-bold text-lg drop-shadow-md">🔍 觀看大圖</span>
+                    <!-- 實況 1 -->
+                    <a href="javascript:void(0)" onclick="openShowcaseModal('stream-rhythm')" class="work-item cursor-hover-target bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-all border-2 border-[#FFF0C7] hover:border-[#FF9A8B] group block relative" data-category="stream">
+                        <div class="h-44 overflow-hidden relative">
+                            <img src="assets/work_game_rhythm.jpg" alt="世界計畫新曲Master挑戰" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            <span class="absolute top-2.5 left-2.5 bg-[#FF9A8B] text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full shadow">🎮 音遊實況</span>
+                            <div class="absolute inset-0 bg-[#5D4037]/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                                <span class="bg-[#FF9A8B] text-white px-4 py-1.5 rounded-full font-bold text-sm shadow-md">▶️ 觀看挑戰精華</span>
                             </div>
                         </div>
                         <div class="p-4 text-center">
-                            <h3 class="font-bold text-lg mb-1 group-hover:text-[#D84339] transition-colors">主視覺設計</h3>
-                            <p class="text-sm text-[#8D6E63]">2027 Live 演唱會</p>
+                            <h3 class="font-bold text-lg mb-1 group-hover:text-[#D84339] transition-colors">世界計畫新曲 Master 挑戰</h3>
+                            <p class="text-sm text-[#8D6E63]">高難度 FC 音遊實況剪輯</p>
                         </div>
                     </a>
 
-                    <!-- 翻唱COVER 1 (Video Modal) -->
-                    <a href="javascript:void(0)" onclick="openItemModal('video', 'https://www.youtube.com/embed/dQw4w9WgXcQ')" class="work-item cursor-hover-target bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-all border-2 border-[#FFF0C7] hover:border-[#3D5A80] group block relative" data-category="cover">
-                        <div class="h-40 overflow-hidden relative">
-                            <img src="https://placehold.co/400x300/3D5A80/FFF?text=Cover+Song" alt="Work 2" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
-                            <div class="absolute inset-0 bg-[#3D5A80]/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                                <span class="text-white font-bold text-lg drop-shadow-md">▶️ 觀看 MV</span>
+                    <!-- 實況 2 -->
+                    <a href="javascript:void(0)" onclick="openShowcaseModal('stream-coop')" class="work-item cursor-hover-target bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-all border-2 border-[#FFF0C7] hover:border-[#FF9A8B] group block relative" data-category="stream">
+                        <div class="h-44 overflow-hidden relative">
+                            <img src="assets/work_citrus_soda.jpg" alt="深夜觀眾協奏房" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            <span class="absolute top-2.5 left-2.5 bg-[#FF9A8B] text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full shadow">🤝 觀眾同樂</span>
+                            <div class="absolute inset-0 bg-[#5D4037]/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                                <span class="bg-[#FF9A8B] text-white px-4 py-1.5 rounded-full font-bold text-sm shadow-md">▶️ 觀看協奏精華</span>
                             </div>
                         </div>
                         <div class="p-4 text-center">
-                            <h3 class="font-bold text-lg mb-1 group-hover:text-[#3D5A80] transition-colors">戀愛裁判 (Cover)</h3>
-                            <p class="text-sm text-[#8D6E63]">翻唱與剪輯</p>
+                            <h3 class="font-bold text-lg mb-1 group-hover:text-[#D84339] transition-colors">深夜觀眾音遊協奏房</h3>
+                            <p class="text-sm text-[#8D6E63]">Twitch 聯動組隊點歌回</p>
                         </div>
                     </a>
 
-                    <!-- 插畫/設計 2 (Image Modal) -->
-                    <a href="javascript:void(0)" onclick="openItemModal('image', 'https://placehold.co/800x600/F2CC8F/5D4037?text=Merch+Details')" class="work-item cursor-hover-target bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-all border-2 border-[#FFF0C7] hover:border-[#FDB833] group block relative" data-category="design">
-                        <div class="h-40 overflow-hidden relative">
-                            <img src="https://placehold.co/400x300/F2CC8F/5D4037?text=Merch" alt="Work 3" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
-                            <div class="absolute inset-0 bg-[#81B29A]/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                                <span class="text-white font-bold text-lg drop-shadow-md">🔍 周邊細節</span>
+                    <!-- 插畫/設計 1 (Image Lightbox) -->
+                    <a href="javascript:void(0)" onclick="openImageLightbox('assets/work_live_concert.jpg', '2027 Live 演唱會主視覺設計', '電繪完稿｜甜點嶼 Live House 舞台與小幽靈粉絲應援主視覺，收錄於演唱會宣傳與官方桌布。')" class="work-item cursor-hover-target bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-all border-2 border-[#FFF0C7] hover:border-[#82D0CB] group block relative" data-category="design">
+                        <div class="h-44 overflow-hidden relative">
+                            <img src="assets/work_live_concert.jpg" alt="2027 Live 演唱會主視覺設計" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            <span class="absolute top-2.5 left-2.5 bg-[#82D0CB] text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full shadow">🎨 主視覺</span>
+                            <div class="absolute inset-0 bg-[#5D4037]/55 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                                <span class="bg-white text-[#5D4037] px-4 py-1.5 rounded-full font-bold text-sm shadow-md">🔍 欣賞高清大圖</span>
                             </div>
                         </div>
                         <div class="p-4 text-center">
-                            <h3 class="font-bold text-lg mb-1 group-hover:text-[#D84339] transition-colors">原創周邊商品</h3>
-                            <p class="text-sm text-[#8D6E63]">徽章、壓克力立牌</p>
-                        </div>
-                    </a>
-                    
-                    <!-- 動畫作品 1 (Video Modal) -->
-                    <a href="javascript:void(0)" onclick="openItemModal('video', 'https://www.youtube.com/embed/dQw4w9WgXcQ')" class="work-item cursor-hover-target bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-all border-2 border-[#FFF0C7] hover:border-[#9D4EDD] group block relative" data-category="animation">
-                        <div class="h-40 overflow-hidden relative">
-                            <img src="https://placehold.co/400x300/9D4EDD/FFF?text=Animation+Works" alt="Animation Work" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
-                            <div class="absolute inset-0 bg-[#9D4EDD]/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                                <span class="text-white font-bold text-lg drop-shadow-md">▶️ 播放動畫</span>
-                            </div>
-                        </div>
-                        <div class="p-4 text-center">
-                            <h3 class="font-bold text-lg mb-1 group-hover:text-[#9D4EDD] transition-colors">原創動畫短片</h3>
-                            <p class="text-sm text-[#8D6E63]">角色動態與特效展示</p>
+                            <h3 class="font-bold text-lg mb-1 group-hover:text-[#D84339] transition-colors">2027 Live 演唱會主視覺</h3>
+                            <p class="text-sm text-[#8D6E63]">原創電繪・舞台海報設計</p>
                         </div>
                     </a>
 
-                    <!-- 原創歌曲 1 (Inline Audio, No Modal) -->
-                    <div class="work-item bg-white rounded-2xl overflow-hidden shadow-sm transition-all border-2 border-[#FFF0C7] hover:border-[#E07A5F] group block relative" data-category="original">
-                        <div class="h-40 overflow-hidden relative cursor-hover-target">
-                            <img src="https://placehold.co/400x300/E07A5F/FFF?text=Original+Song" alt="Original Work" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
-                            <div class="absolute top-2 right-2 bg-white/90 p-2 rounded-full shadow-sm text-[#E07A5F]">🎵</div>
+                    <!-- 插畫/設計 2 (夏日祭典 Image Lightbox) -->
+                    <a href="javascript:void(0)" onclick="openImageLightbox('assets/work_summer_festival.jpg', '全新插畫系列「夏日祭典」', '2027 夏季企劃主圖｜身著柑橘花紋浴衣的 MiLi 與麻糬小幽靈一起逛煙火祭典，預計印製活動限定明信片。')" class="work-item cursor-hover-target bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-all border-2 border-[#FFF0C7] hover:border-[#82D0CB] group block relative" data-category="design">
+                        <div class="h-44 overflow-hidden relative">
+                            <img src="assets/work_summer_festival.jpg" alt="全新插畫系列「夏日祭典」" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            <span class="absolute top-2.5 left-2.5 bg-[#D84339] text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full shadow">🎆 新作公開</span>
+                            <div class="absolute inset-0 bg-[#5D4037]/55 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                                <span class="bg-white text-[#5D4037] px-4 py-1.5 rounded-full font-bold text-sm shadow-md">🔍 欣賞高清大圖</span>
+                            </div>
+                        </div>
+                        <div class="p-4 text-center">
+                            <h3 class="font-bold text-lg mb-1 group-hover:text-[#D84339] transition-colors">插畫系列「夏日祭典」</h3>
+                            <p class="text-sm text-[#8D6E63]">柑橘浴衣・煙火明信片企劃</p>
+                        </div>
+                    </a>
+
+                    <!-- 插畫/設計 3 (周邊商品 Image Lightbox) -->
+                    <a href="javascript:void(0)" onclick="openImageLightbox('assets/work_merch_showcase.jpg', '官方原創周邊商品第一彈', '包含 Q 版棒棒糖壓克力立牌、柑橘＆小幽靈造型胸章組、手繪風帆布提袋與限定貼紙組！')" class="work-item cursor-hover-target bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-all border-2 border-[#FFF0C7] hover:border-[#82D0CB] group block relative" data-category="design">
+                        <div class="h-44 overflow-hidden relative">
+                            <img src="assets/work_merch_showcase.jpg" alt="官方原創周邊商品" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            <span class="absolute top-2.5 left-2.5 bg-[#FDB833] text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full shadow">🛍️ 官方周邊</span>
+                            <div class="absolute inset-0 bg-[#5D4037]/55 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                                <span class="bg-white text-[#5D4037] px-4 py-1.5 rounded-full font-bold text-sm shadow-md">🔍 查看周邊細節</span>
+                            </div>
+                        </div>
+                        <div class="p-4 text-center">
+                            <h3 class="font-bold text-lg mb-1 group-hover:text-[#D84339] transition-colors">原創周邊商品設計</h3>
+                            <p class="text-sm text-[#8D6E63]">壓克力立牌・徽章・帆布袋</p>
+                        </div>
+                    </a>
+
+                    <!-- 動畫作品 1 -->
+                    <a href="javascript:void(0)" onclick="openShowcaseModal('anim-overture')" class="work-item cursor-hover-target bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-all border-2 border-[#FFF0C7] hover:border-[#9CB4EA] group block relative" data-category="animation">
+                        <div class="h-44 overflow-hidden relative">
+                            <img src="assets/work_animation_short.jpg" alt="原創動畫短片《甜點嶼星光序曲》" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            <span class="absolute top-2.5 left-2.5 bg-[#7C83DB] text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full shadow">🎬 原創動畫</span>
+                            <div class="absolute inset-0 bg-[#5D4037]/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                                <span class="bg-[#7C83DB] text-white px-4 py-1.5 rounded-full font-bold text-sm shadow-md">▶️ 播放動畫預覽</span>
+                            </div>
+                        </div>
+                        <div class="p-4 text-center">
+                            <h3 class="font-bold text-lg mb-1 group-hover:text-[#5B63B7] transition-colors">甜點嶼星光序曲 (動畫短片)</h3>
+                            <p class="text-sm text-[#8D6E63]">角色動態與星光特效展示</p>
+                        </div>
+                    </a>
+
+                    <!-- 動畫作品 2 -->
+                    <a href="javascript:void(0)" onclick="openShowcaseModal('anim-festival-pv')" class="work-item cursor-hover-target bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-all border-2 border-[#FFF0C7] hover:border-[#9CB4EA] group block relative" data-category="animation">
+                        <div class="h-44 overflow-hidden relative">
+                            <img src="assets/work_summer_festival.jpg" alt="夏日祭典動態插畫 PV" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            <span class="absolute top-2.5 left-2.5 bg-[#7C83DB] text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full shadow">✨ Live2D PV</span>
+                            <div class="absolute inset-0 bg-[#5D4037]/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                                <span class="bg-[#7C83DB] text-white px-4 py-1.5 rounded-full font-bold text-sm shadow-md">▶️ 播放動態 PV</span>
+                            </div>
+                        </div>
+                        <div class="p-4 text-center">
+                            <h3 class="font-bold text-lg mb-1 group-hover:text-[#5B63B7] transition-colors">夏日祭典・動態插畫 PV</h3>
+                            <p class="text-sm text-[#8D6E63]">煙火粒子＆眨眼動態演出</p>
+                        </div>
+                    </a>
+
+                    <!-- 原創歌曲 1 (內建原創音訊播放器) -->
+                    <div class="work-item bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-all border-2 border-[#FFF0C7] hover:border-[#D7A9E3] group block relative" data-category="original">
+                        <div class="h-44 overflow-hidden relative cursor-hover-target" onclick="openShowcaseModal('orig-sweet-breeze')">
+                            <img src="assets/work_sweet_breeze.jpg" alt="甜點嶼的微風 (Original Demo)" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            <span class="absolute top-2.5 left-2.5 bg-[#B370C7] text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full shadow">🎵 1st Original</span>
+                            <div class="absolute top-2 right-2 bg-white/90 px-2.5 py-1 rounded-full shadow-sm text-xs font-bold text-[#B370C7]">108 BPM</div>
                         </div>
                         <div class="p-4 text-center flex flex-col items-center">
-                            <h3 class="font-bold text-lg mb-2 group-hover:text-[#E07A5F] transition-colors">甜點嶼的微風 (Demo)</h3>
-                            <!-- 內建控制播放器 -->
-                            <audio controls class="w-full h-10 outline-none rounded-full cursor-hover-target" controlsList="nodownload">
-                                <!-- 放入您的音樂音檔 src -->
-                                <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+                            <h3 class="font-bold text-lg mb-0.5 group-hover:text-[#B370C7] transition-colors">甜點嶼的微風 (Demo)</h3>
+                            <p class="text-xs text-[#8D6E63] mb-3">詞曲・貝斯編曲：MiLi</p>
+                            <audio controls data-mili-track="sweet-breeze" class="w-full h-10 outline-none rounded-full cursor-hover-target" controlsList="nodownload">
                                 您的瀏覽器不支援 audio 標籤。
                             </audio>
                         </div>
                     </div>
+
+                    <!-- 原創歌曲 2 (內建原創音訊播放器) -->
+                    <div class="work-item bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-all border-2 border-[#FFF0C7] hover:border-[#D7A9E3] group block relative" data-category="original">
+                        <div class="h-44 overflow-hidden relative cursor-hover-target" onclick="openShowcaseModal('orig-citrus-soda')">
+                            <img src="assets/work_citrus_soda.jpg" alt="柑橘汽水夜曲 (City-Pop Demo)" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            <span class="absolute top-2.5 left-2.5 bg-[#E07A5F] text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full shadow">🍊 2nd Original</span>
+                            <div class="absolute top-2 right-2 bg-white/90 px-2.5 py-1 rounded-full shadow-sm text-xs font-bold text-[#E07A5F]">114 BPM</div>
+                        </div>
+                        <div class="p-4 text-center flex flex-col items-center">
+                            <h3 class="font-bold text-lg mb-0.5 group-hover:text-[#E07A5F] transition-colors">柑橘汽水夜曲 (Demo)</h3>
+                            <p class="text-xs text-[#8D6E63] mb-3">深夜 City-Pop・電鋼琴＆貝斯</p>
+                            <audio controls data-mili-track="citrus-soda" class="w-full h-10 outline-none rounded-full cursor-hover-target" controlsList="nodownload">
+                                您的瀏覽器不支援 audio 標籤。
+                            </audio>
+                        </div>
+                    </div>
+
+                    <!-- 翻唱COVER 1 (貝斯彈唱 MV) -->
+                    <a href="javascript:void(0)" onclick="openShowcaseModal('cover-love-trial')" class="work-item cursor-hover-target bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-all border-2 border-[#FFF0C7] hover:border-[#3D5A80] group block relative" data-category="cover">
+                        <div class="h-44 overflow-hidden relative">
+                            <img src="assets/work_bass_cover.jpg" alt="戀愛裁判 (Bass & Vocal Cover)" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            <span class="absolute top-2.5 left-2.5 bg-[#3D5A80] text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full shadow">🎸 Bass Cover</span>
+                            <div class="absolute inset-0 bg-[#3D5A80]/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                                <span class="bg-white text-[#3D5A80] px-4 py-1.5 rounded-full font-bold text-sm shadow-md">▶️ 試聽翻唱 MV</span>
+                            </div>
+                        </div>
+                        <div class="p-4 text-center">
+                            <h3 class="font-bold text-lg mb-1 group-hover:text-[#3D5A80] transition-colors">戀愛裁判 (Bass &amp; Vocal Cover)</h3>
+                            <p class="text-sm text-[#8D6E63]">貝斯實錄翻彈與人聲剪輯</p>
+                        </div>
+                    </a>
+
+                    <!-- 翻唱COVER 2 (深夜不插電翻唱) -->
+                    <a href="javascript:void(0)" onclick="openShowcaseModal('cover-acoustic')" class="work-item cursor-hover-target bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-all border-2 border-[#FFF0C7] hover:border-[#3D5A80] group block relative" data-category="cover">
+                        <div class="h-44 overflow-hidden relative">
+                            <img src="assets/work_live_concert.jpg" alt="星光甜點不插電組曲 Cover" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            <span class="absolute top-2.5 left-2.5 bg-[#52B788] text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full shadow">🎤 Acoustic</span>
+                            <div class="absolute inset-0 bg-[#3D5A80]/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                                <span class="bg-white text-[#3D5A80] px-4 py-1.5 rounded-full font-bold text-sm shadow-md">▶️ 試聽現場組曲</span>
+                            </div>
+                        </div>
+                        <div class="p-4 text-center">
+                            <h3 class="font-bold text-lg mb-1 group-hover:text-[#3D5A80] transition-colors">星光甜點不插電組曲 (Cover)</h3>
+                            <p class="text-sm text-[#8D6E63]">Live House 現場木吉他＆人聲</p>
+                        </div>
+                    </a>
 
                 </div>
             </div>
@@ -646,24 +777,25 @@
             </div>
 
             <div class="flex-1 relative z-10">
-                <form class="flex flex-col space-y-4 bg-[#FFFDF8] p-6 rounded-2xl shadow-sm border-2 border-[#FFF0C7]">
+                <form id="contactForm" onsubmit="handleContactSubmit(event)" class="flex flex-col space-y-4 bg-[#FFFDF8] p-6 rounded-2xl shadow-sm border-2 border-[#FFF0C7]">
                     <div>
-                        <label class="block text-sm font-bold text-[#8D6E63] mb-1 ml-1">姓名 Name</label>
+                        <label for="contactName" class="block text-sm font-bold text-[#8D6E63] mb-1 ml-1">姓名 Name</label>
                         <!-- 加入 focus-bounce 和 ring 效果 -->
-                        <input type="text" placeholder="請輸入您的姓名" class="w-full bg-white p-3 rounded-xl border-2 border-[#FFF0C7] focus:outline-none focus:border-[#FDB833] focus:ring-4 focus:ring-[#FDB833]/20 focus-bounce transition-all cursor-hover-target">
+                        <input id="contactName" type="text" required placeholder="請輸入您的姓名" class="w-full bg-white p-3 rounded-xl border-2 border-[#FFF0C7] focus:outline-none focus:border-[#FDB833] focus:ring-4 focus:ring-[#FDB833]/20 focus-bounce transition-all cursor-hover-target">
                     </div>
                     <div>
-                        <label class="block text-sm font-bold text-[#8D6E63] mb-1 ml-1">電子郵件 Email</label>
+                        <label for="contactEmail" class="block text-sm font-bold text-[#8D6E63] mb-1 ml-1">電子郵件 Email</label>
                         <!-- 加入 focus-bounce 和 ring 效果 -->
-                        <input type="email" placeholder="example@email.com" class="w-full bg-white p-3 rounded-xl border-2 border-[#FFF0C7] focus:outline-none focus:border-[#FDB833] focus:ring-4 focus:ring-[#FDB833]/20 focus-bounce transition-all cursor-hover-target">
+                        <input id="contactEmail" type="email" required placeholder="example@email.com" class="w-full bg-white p-3 rounded-xl border-2 border-[#FFF0C7] focus:outline-none focus:border-[#FDB833] focus:ring-4 focus:ring-[#FDB833]/20 focus-bounce transition-all cursor-hover-target">
                     </div>
                     <div>
-                        <label class="block text-sm font-bold text-[#8D6E63] mb-1 ml-1">留言內容 Message</label>
+                        <label for="contactMessage" class="block text-sm font-bold text-[#8D6E63] mb-1 ml-1">留言內容 Message</label>
                         <!-- 加入 focus-bounce 和 ring 效果 -->
-                        <textarea placeholder="請簡述您的需求或想說的話..." rows="4" class="w-full bg-white p-3 rounded-xl border-2 border-[#FFF0C7] focus:outline-none focus:border-[#FDB833] focus:ring-4 focus:ring-[#FDB833]/20 focus-bounce transition-all resize-none cursor-hover-target"></textarea>
+                        <textarea id="contactMessage" required placeholder="請簡述您的需求或想說的話..." rows="4" class="w-full bg-white p-3 rounded-xl border-2 border-[#FFF0C7] focus:outline-none focus:border-[#FDB833] focus:ring-4 focus:ring-[#FDB833]/20 focus-bounce transition-all resize-none cursor-hover-target"></textarea>
                     </div>
+                    <p id="contactFeedback" class="hidden text-sm font-bold text-[#2E7D32] bg-[#E8F5E9] border border-[#A5D6A7] rounded-xl px-4 py-2"></p>
                     <!-- 按鈕加入 active:scale-95 按壓狀態 -->
-                    <button type="button" class="cursor-hover-target bg-[#5D4037] text-white px-8 py-3 rounded-xl font-bold hover:bg-[#8D6E63] active:scale-95 transition-all self-end mt-2 shadow-md hover:shadow-lg flex items-center gap-2">
+                    <button type="submit" class="cursor-hover-target bg-[#5D4037] text-white px-8 py-3 rounded-xl font-bold hover:bg-[#8D6E63] active:scale-95 transition-all self-end mt-2 shadow-md hover:shadow-lg flex items-center gap-2">
                         <span>送出訊息</span> <span>✉️</span>
                     </button>
                 </form>
@@ -672,64 +804,102 @@
 
         <!-- Social Media Section (社群連結) -->
         <section id="social" class="reveal p-8 md:p-12 border-b-2 border-[#FDB833]/30 bg-[#FFFDF8] text-center">
-            <h2 class="text-2xl md:text-3xl font-bold title-font mb-8 text-[#D84339] drop-shadow-sm">✦ 追蹤 MiLi 的最新動態 ✦</h2>
+            <h2 class="text-2xl md:text-3xl font-bold title-font mb-2 text-[#D84339] drop-shadow-sm">✦ 追蹤 MiLi 的最新動態 ✦</h2>
+            <p class="text-sm text-[#8D6E63] mb-8">點擊下方圖示即可造訪 MiLi 各大專屬社群空間與作品專頁</p>
             
-            <div class="flex flex-row justify-center items-center gap-3 sm:gap-4 md:gap-6 flex-wrap sm:flex-nowrap w-full max-w-3xl mx-auto">
+            <div class="grid grid-cols-3 sm:grid-cols-6 gap-4 md:gap-6 w-full max-w-3xl mx-auto">
                 <!-- YouTube -->
-                <a href="youtube.html" target="_blank" rel="noopener noreferrer" title="YouTube" class="cursor-hover-target flex items-center justify-center w-14 h-14 md:w-20 md:h-20 bg-white rounded-full shadow-sm border-2 border-[#FFF0C7] hover:border-[#FF0000] text-[#8D6E63] hover:text-[#FF0000] hover:-translate-y-2 hover:shadow-lg transition-all group flex-shrink-0">
-                    <svg class="w-6 h-6 md:w-8 md:h-8 group-hover:scale-110 transition-transform" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.5 12 3.5 12 3.5s-7.505 0-9.377.55a3.016 3.016 0 0 0-2.122 2.136C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.55 9.376.55 9.376.55s7.505 0 9.377-.55a3.016 3.016 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
-                    </svg>
+                <a href="youtube.html" target="_blank" rel="noopener noreferrer" title="YouTube" class="cursor-hover-target flex flex-col items-center gap-2 group">
+                    <span class="flex items-center justify-center w-14 h-14 md:w-20 md:h-20 bg-white rounded-full shadow-sm border-2 border-[#FFF0C7] group-hover:border-[#FF0000] text-[#8D6E63] group-hover:text-[#FF0000] group-hover:-translate-y-2 group-hover:shadow-lg transition-all">
+                        <svg class="w-6 h-6 md:w-8 md:h-8 group-hover:scale-110 transition-transform" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.5 12 3.5 12 3.5s-7.505 0-9.377.55a3.016 3.016 0 0 0-2.122 2.136C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.55 9.376.55 9.376.55s7.505 0 9.377-.55a3.016 3.016 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                        </svg>
+                    </span>
+                    <span class="text-xs md:text-sm font-bold text-[#8D6E63] group-hover:text-[#FF0000] transition-colors">YouTube</span>
                 </a>
                 
                 <!-- Twitter / X -->
-                <a href="x.html" target="_blank" rel="noopener noreferrer" title="Twitter / X" class="cursor-hover-target flex items-center justify-center w-14 h-14 md:w-20 md:h-20 bg-white rounded-full shadow-sm border-2 border-[#FFF0C7] hover:border-[#1DA1F2] text-[#8D6E63] hover:text-[#1DA1F2] hover:-translate-y-2 hover:shadow-lg transition-all group flex-shrink-0">
-                    <svg class="w-6 h-6 md:w-8 md:h-8 group-hover:scale-110 transition-transform" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
-                    </svg>
+                <a href="x.html" target="_blank" rel="noopener noreferrer" title="Twitter / X" class="cursor-hover-target flex flex-col items-center gap-2 group">
+                    <span class="flex items-center justify-center w-14 h-14 md:w-20 md:h-20 bg-white rounded-full shadow-sm border-2 border-[#FFF0C7] group-hover:border-[#1DA1F2] text-[#8D6E63] group-hover:text-[#1DA1F2] group-hover:-translate-y-2 group-hover:shadow-lg transition-all">
+                        <svg class="w-6 h-6 md:w-8 md:h-8 group-hover:scale-110 transition-transform" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                        </svg>
+                    </span>
+                    <span class="text-xs md:text-sm font-bold text-[#8D6E63] group-hover:text-[#1DA1F2] transition-colors">X (Twitter)</span>
                 </a>
                 
                 <!-- Twitch -->
-                <a href="twitch.html" target="_blank" rel="noopener noreferrer" title="Twitch" class="cursor-hover-target flex items-center justify-center w-14 h-14 md:w-20 md:h-20 bg-white rounded-full shadow-sm border-2 border-[#FFF0C7] hover:border-[#9146FF] text-[#8D6E63] hover:text-[#9146FF] hover:-translate-y-2 hover:shadow-lg transition-all group flex-shrink-0">
-                    <svg class="w-6 h-6 md:w-8 md:h-8 group-hover:scale-110 transition-transform" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M2.149 0l-1.612 4.119v16.836h5.731v3.045h3.224l3.045-3.045h4.657l6.657-6.657V0H2.149zm19.164 13.612l-4.298 4.298h-4.657l-3.045 3.045v-3.045H5.194V2.149h16.119v11.463zm-3.582-7.343v4.836h-2.149V6.269h2.149zm-5.731 0v4.836h-2.149V6.269h2.149z"/>
-                    </svg>
+                <a href="twitch.html" target="_blank" rel="noopener noreferrer" title="Twitch" class="cursor-hover-target flex flex-col items-center gap-2 group">
+                    <span class="flex items-center justify-center w-14 h-14 md:w-20 md:h-20 bg-white rounded-full shadow-sm border-2 border-[#FFF0C7] group-hover:border-[#9146FF] text-[#8D6E63] group-hover:text-[#9146FF] group-hover:-translate-y-2 group-hover:shadow-lg transition-all">
+                        <svg class="w-6 h-6 md:w-8 md:h-8 group-hover:scale-110 transition-transform" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M2.149 0l-1.612 4.119v16.836h5.731v3.045h3.224l3.045-3.045h4.657l6.657-6.657V0H2.149zm19.164 13.612l-4.298 4.298h-4.657l-3.045 3.045v-3.045H5.194V2.149h16.119v11.463zm-3.582-7.343v4.836h-2.149V6.269h2.149zm-5.731 0v4.836h-2.149V6.269h2.149z"/>
+                        </svg>
+                    </span>
+                    <span class="text-xs md:text-sm font-bold text-[#8D6E63] group-hover:text-[#9146FF] transition-colors">Twitch</span>
                 </a>
                 
                 <!-- Instagram -->
-                <a href="instagram.html" target="_blank" rel="noopener noreferrer" title="Instagram" class="cursor-hover-target flex items-center justify-center w-14 h-14 md:w-20 md:h-20 bg-white rounded-full shadow-sm border-2 border-[#FFF0C7] hover:border-[#E1306C] text-[#8D6E63] hover:text-[#E1306C] hover:-translate-y-2 hover:shadow-lg transition-all group flex-shrink-0">
-                    <svg class="w-6 h-6 md:w-8 md:h-8 group-hover:scale-110 transition-transform" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
-                    </svg>
+                <a href="instagram.html" target="_blank" rel="noopener noreferrer" title="Instagram" class="cursor-hover-target flex flex-col items-center gap-2 group">
+                    <span class="flex items-center justify-center w-14 h-14 md:w-20 md:h-20 bg-white rounded-full shadow-sm border-2 border-[#FFF0C7] group-hover:border-[#E1306C] text-[#8D6E63] group-hover:text-[#E1306C] group-hover:-translate-y-2 group-hover:shadow-lg transition-all">
+                        <svg class="w-6 h-6 md:w-8 md:h-8 group-hover:scale-110 transition-transform" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+                        </svg>
+                    </span>
+                    <span class="text-xs md:text-sm font-bold text-[#8D6E63] group-hover:text-[#E1306C] transition-colors">Instagram</span>
                 </a>
                 
                 <!-- Discord -->
-                <a href="discord.html" target="_blank" rel="noopener noreferrer" title="Discord" class="cursor-hover-target flex items-center justify-center w-14 h-14 md:w-20 md:h-20 bg-white rounded-full shadow-sm border-2 border-[#FFF0C7] hover:border-[#5865F2] text-[#8D6E63] hover:text-[#5865F2] hover:-translate-y-2 hover:shadow-lg transition-all group flex-shrink-0">
-                    <svg class="w-6 h-6 md:w-8 md:h-8 group-hover:scale-110 transition-transform" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/>
-                    </svg>
+                <a href="discord.html" target="_blank" rel="noopener noreferrer" title="Discord" class="cursor-hover-target flex flex-col items-center gap-2 group">
+                    <span class="flex items-center justify-center w-14 h-14 md:w-20 md:h-20 bg-white rounded-full shadow-sm border-2 border-[#FFF0C7] group-hover:border-[#5865F2] text-[#8D6E63] group-hover:text-[#5865F2] group-hover:-translate-y-2 group-hover:shadow-lg transition-all">
+                        <svg class="w-6 h-6 md:w-8 md:h-8 group-hover:scale-110 transition-transform" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/>
+                        </svg>
+                    </span>
+                    <span class="text-xs md:text-sm font-bold text-[#8D6E63] group-hover:text-[#5865F2] transition-colors">Discord</span>
                 </a>
                 
                 <!-- TikTok -->
-                <a href="tiktok.html" target="_blank" rel="noopener noreferrer" title="TikTok" class="cursor-hover-target flex items-center justify-center w-14 h-14 md:w-20 md:h-20 bg-white rounded-full shadow-sm border-2 border-[#FFF0C7] hover:border-[#000000] text-[#8D6E63] hover:text-[#000000] hover:-translate-y-2 hover:shadow-lg transition-all group flex-shrink-0">
-                    <svg class="w-6 h-6 md:w-8 md:h-8 group-hover:scale-110 transition-transform" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.04.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93v7.2c0 1.96-.5 3.96-1.74 5.56-1.24 1.6-3.08 2.71-5.15 2.9-2.06.18-4.2-.24-5.96-1.35C1.98 21.26.8 19.46.3 17.4.2 16.9.13 16.4.08 15.89c-.06-.5-.07-1.02-.04-1.53.07-1.02.3-2.03.74-2.95.44-.92 1.05-1.76 1.83-2.43.78-.67 1.7-1.18 2.7-1.47 1-.29 2.05-.39 3.08-.28.51.05 1.02.15 1.5.31v4.22c-.22-.05-.44-.08-.67-.08-1.03-.01-2.06.31-2.91.9-1.19.83-1.87 2.27-1.77 3.73.1 1.46 1.03 2.75 2.37 3.33 1.34.58 2.94.39 4.12-.46 1.18-.85 1.88-2.26 1.87-3.73V.02h4.08z"/>
-                    </svg>
+                <a href="tiktok.html" target="_blank" rel="noopener noreferrer" title="TikTok" class="cursor-hover-target flex flex-col items-center gap-2 group">
+                    <span class="flex items-center justify-center w-14 h-14 md:w-20 md:h-20 bg-white rounded-full shadow-sm border-2 border-[#FFF0C7] group-hover:border-[#000000] text-[#8D6E63] group-hover:text-[#000000] group-hover:-translate-y-2 group-hover:shadow-lg transition-all">
+                        <svg class="w-6 h-6 md:w-8 md:h-8 group-hover:scale-110 transition-transform" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.04.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93v7.2c0 1.96-.5 3.96-1.74 5.56-1.24 1.6-3.08 2.71-5.15 2.9-2.06.18-4.2-.24-5.96-1.35C1.98 21.26.8 19.46.3 17.4.2 16.9.13 16.4.08 15.89c-.06-.5-.07-1.02-.04-1.53.07-1.02.3-2.03.74-2.95.44-.92 1.05-1.76 1.83-2.43.78-.67 1.7-1.18 2.7-1.47 1-.29 2.05-.39 3.08-.28.51.05 1.02.15 1.5.31v4.22c-.22-.05-.44-.08-.67-.08-1.03-.01-2.06.31-2.91.9-1.19.83-1.87 2.27-1.77 3.73.1 1.46 1.03 2.75 2.37 3.33 1.34.58 2.94.39 4.12-.46 1.18-.85 1.88-2.26 1.87-3.73V.02h4.08z"/>
+                        </svg>
+                    </span>
+                    <span class="text-xs md:text-sm font-bold text-[#8D6E63] group-hover:text-[#000000] transition-colors">抖音</span>
                 </a>
             </div>
         </section>
 
-        <!-- 新增：影片/圖片共用 Modal (彈出視窗) -->
-        <div id="videoModal" class="fixed inset-0 z-[99999] hidden bg-black/80 flex items-center justify-center p-4 md:p-12 backdrop-blur-sm opacity-0 transition-opacity duration-300">
-            <div class="bg-[#FFF9ED] p-2 md:p-4 rounded-3xl w-full max-w-4xl relative border-4 border-[#FDB833] transform scale-95 transition-transform duration-300 shadow-2xl flex flex-col justify-center" id="videoModalContent">
+        <!-- 升級：MiLi 作品鑑賞 / 試聽播放器共用 Modal -->
+        <div id="videoModal" class="fixed inset-0 z-[99999] hidden bg-black/80 flex items-center justify-center p-4 md:p-8 backdrop-blur-sm opacity-0 transition-opacity duration-300">
+            <div class="bg-[#FFF9ED] p-4 md:p-6 rounded-3xl w-full max-w-3xl relative border-4 border-[#FDB833] transform scale-95 transition-transform duration-300 shadow-2xl flex flex-col gap-4" id="videoModalContent">
                 <!-- 關閉按鈕 -->
-                <button onclick="closeVideoModal()" class="absolute -top-4 -right-4 md:-top-6 md:-right-6 bg-[#D84339] text-white w-10 h-10 md:w-12 md:h-12 rounded-full font-bold text-xl flex items-center justify-center shadow-lg hover:bg-[#C0392B] hover:scale-110 transition-all cursor-hover-target z-10 border-2 border-white">
+                <button onclick="closeVideoModal()" class="absolute -top-4 -right-4 md:-top-5 md:-right-5 bg-[#D84339] text-white w-10 h-10 md:w-12 md:h-12 rounded-full font-bold text-xl flex items-center justify-center shadow-lg hover:bg-[#C0392B] hover:scale-110 transition-all cursor-hover-target z-10 border-2 border-white">
                     ✕
                 </button>
-                <!-- 媒體容器 (動態切換 iframe 或 img) -->
-                <div class="relative w-full aspect-video rounded-xl overflow-hidden bg-black shadow-inner flex items-center justify-center">
+                <!-- 視覺預覽區 -->
+                <div class="relative w-full aspect-video rounded-2xl overflow-hidden bg-[#1D1411] shadow-inner flex items-center justify-center">
                     <iframe id="modalIframe" class="absolute top-0 left-0 w-full h-full hidden" src="" title="Video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                    <img id="modalImg" class="max-w-full max-h-full object-contain hidden" src="" alt="Enlarged Work">
+                    <img id="modalImg" class="w-full h-full object-contain hidden transition-transform duration-700" src="" alt="MiLi 作品鑑賞">
+                    <div id="modalStageBadge" class="hidden absolute top-3 left-3 bg-[#FDB833] text-[#5D4037] text-xs font-bold px-3 py-1 rounded-full shadow"></div>
+                    <div id="modalEqualizer" class="hidden absolute bottom-3 right-3 flex items-end gap-1 bg-black/60 backdrop-blur-sm px-3 py-2 rounded-xl border border-white/15">
+                        <span class="w-1.5 bg-[#FDB833] rounded-full animate-pulse" style="height:12px"></span>
+                        <span class="w-1.5 bg-[#FF8800] rounded-full animate-bounce" style="height:20px"></span>
+                        <span class="w-1.5 bg-[#D84339] rounded-full animate-pulse" style="height:16px"></span>
+                        <span class="w-1.5 bg-[#FDB833] rounded-full animate-bounce" style="height:22px"></span>
+                        <span class="text-[11px] font-bold text-white ml-1.5">LIVE AUDIO</span>
+                    </div>
+                </div>
+                <!-- 作品資訊與音訊控制列 -->
+                <div id="modalMetaPanel" class="hidden bg-white rounded-2xl p-4 border-2 border-[#FFF0C7] flex flex-col gap-3">
+                    <div class="flex flex-wrap items-start justify-between gap-2">
+                        <div>
+                            <h3 id="modalWorkTitle" class="text-xl font-bold text-[#D84339] title-font"></h3>
+                            <p id="modalWorkDesc" class="text-sm text-[#8D6E63] mt-1 leading-relaxed"></p>
+                        </div>
+                        <a id="modalPlatformLink" href="youtube.html" target="_blank" rel="noopener noreferrer" class="hidden shrink-0 bg-[#FDB833] hover:bg-[#FCA311] text-[#5D4037] px-4 py-2 rounded-xl text-xs font-bold shadow-sm transition-all"></a>
+                    </div>
+                    <audio id="modalAudioPlayer" controls class="hidden w-full h-10 outline-none rounded-full" controlsList="nodownload"></audio>
                 </div>
             </div>
         </div>
@@ -979,6 +1149,25 @@
             });
         });
 
+        // 展開全部作品總覽
+        function openAllWorksView() {
+            currentFolderName.textContent = '全部作品總覽 (13)';
+            folderView.classList.add('hidden');
+            portfolioHeader.classList.remove('hidden');
+            itemsView.classList.remove('hidden');
+            workItems.forEach((item, idx) => {
+                item.style.display = 'block';
+                item.style.opacity = '0';
+                item.style.transform = 'translateY(12px)';
+                setTimeout(() => {
+                    item.style.transition = 'all 0.35s ease';
+                    item.style.opacity = '1';
+                    item.style.transform = 'translateY(0)';
+                }, Math.min(idx * 35, 280));
+            });
+            if (window.MiLiAudio) window.MiLiAudio.attachAudioElements();
+        }
+
         // 點擊返回上一層
         if(backBtn) {
             backBtn.addEventListener('click', () => {
@@ -988,36 +1177,183 @@
             });
         }
 
-        // 5. 影片/圖片共用 Modal 控制邏輯
+        // 5. MiLi 作品鑑賞 / 試聽播放器 Modal 控制邏輯
         const videoModal = document.getElementById('videoModal');
         const videoModalContent = document.getElementById('videoModalContent');
         const modalIframe = document.getElementById('modalIframe');
         const modalImg = document.getElementById('modalImg');
+        const modalStageBadge = document.getElementById('modalStageBadge');
+        const modalEqualizer = document.getElementById('modalEqualizer');
+        const modalMetaPanel = document.getElementById('modalMetaPanel');
+        const modalWorkTitle = document.getElementById('modalWorkTitle');
+        const modalWorkDesc = document.getElementById('modalWorkDesc');
+        const modalPlatformLink = document.getElementById('modalPlatformLink');
+        const modalAudioPlayer = document.getElementById('modalAudioPlayer');
 
-        function openItemModal(type, url) {
-            // 先隱藏所有媒體元素
-            modalIframe.classList.add('hidden');
-            modalImg.classList.add('hidden');
-
-            if (type === 'video') {
-                modalIframe.src = url; 
-                modalIframe.classList.remove('hidden');
-            } else if (type === 'image') {
-                modalImg.src = url;
-                modalImg.classList.remove('hidden');
+        const SHOWCASE_WORKS = {
+            'live-marshmallow': {
+                title: '週末棉花糖雜談 ＆ 深夜繪圖台',
+                badge: '🎙️ LIVE 存檔精華',
+                img: 'assets/work_cozy_marshmallow.jpg',
+                track: 'starlight-acoustic',
+                desc: '邊喝榛果拿鐵邊畫新圖、回覆小星星們的棉花糖提問！搭配甜點嶼專屬輕音樂試聽，完整存檔可前往 YouTube 頻道回味。',
+                link: 'youtube.html',
+                linkText: '前往 YouTube 頻道 →'
+            },
+            'live-concert-2027': {
+                title: '甜點嶼初配信 Live 演唱會精華',
+                badge: '✨ 特別公演 Live',
+                img: 'assets/work_live_concert.jpg',
+                track: 'sweet-breeze',
+                desc: 'MiLi 登上金色蜂蜜舞台與麻糬小幽靈們合唱的感動瞬間！收錄原創開場曲《甜點嶼的微風》現場編曲試聽。',
+                link: 'youtube.html',
+                linkText: '前往 YouTube 頻道 →'
+            },
+            'stream-rhythm': {
+                title: '世界計畫新曲 Master 挑戰 FULL COMBO！',
+                badge: '🎮 音遊實況精華',
+                img: 'assets/work_game_rhythm.jpg',
+                track: 'love-trial-bass',
+                desc: '戴上柑橘貓耳耳機挑戰高速譜面，在觀眾與小幽靈應援下成功達成 FULL COMBO 的高能時刻！',
+                link: 'twitch.html',
+                linkText: '前往 Twitch 實況台 →'
+            },
+            'stream-coop': {
+                title: '深夜觀眾音遊協奏房 ＆ 點歌同樂會',
+                badge: '🤝 Twitch 觀眾聯動',
+                img: 'assets/work_citrus_soda.jpg',
+                track: 'citrus-soda',
+                desc: '每週與小星星們組隊刷分的歡樂實況，休息空檔還加碼即興貝斯與 City-Pop 清唱段落。',
+                link: 'twitch.html',
+                linkText: '前往 Twitch 實況台 →'
+            },
+            'anim-overture': {
+                title: '原創動畫短片《甜點嶼星光序曲》',
+                badge: '🎬 原創動畫短片',
+                img: 'assets/work_animation_short.jpg',
+                track: 'starlight-acoustic',
+                desc: '以棒棒糖化作指揮棒、在暮色雲海喚起金色樂譜與麻糬小幽靈共舞的個人形象動畫前導片。',
+                link: 'tiktok.html',
+                linkText: '前往抖音看短片 →'
+            },
+            'anim-festival-pv': {
+                title: '《夏日祭典》角色動態插畫 PV',
+                badge: '✨ Live2D 動態 PV',
+                img: 'assets/work_summer_festival.jpg',
+                track: 'sweet-breeze',
+                desc: '結合煙火光影粒子、微風衣擺物理與眨眼微笑動態製作的夏季特別企劃短片。',
+                link: 'instagram.html',
+                linkText: '前往 IG 看圖文 →'
+            },
+            'orig-sweet-breeze': {
+                title: '甜點嶼的微風 (1st Original Demo)',
+                badge: '🎵 原創單曲試聽',
+                img: 'assets/work_sweet_breeze.jpg',
+                track: 'sweet-breeze',
+                desc: '詞曲・貝斯編曲：MiLi｜以溫暖電鋼琴與清脆原音旋律描繪甜點嶼午後海風的代表作。',
+                link: 'youtube.html',
+                linkText: '前往 YouTube 試聽 →'
+            },
+            'orig-citrus-soda': {
+                title: '柑橘汽水夜曲 (2nd Original Demo)',
+                badge: '🍊 City-Pop 原創曲',
+                img: 'assets/work_citrus_soda.jpg',
+                track: 'citrus-soda',
+                desc: '融合都會律動貝斯與氣泡感電鋼琴和弦，獻給所有深夜還在努力的小星星們。',
+                link: 'youtube.html',
+                linkText: '前往 YouTube 試聽 →'
+            },
+            'cover-love-trial': {
+                title: '戀愛裁判 (Bass & Vocal Cover)',
+                badge: '🎸 貝斯翻彈 MV',
+                img: 'assets/work_bass_cover.jpg',
+                track: 'love-trial-bass',
+                desc: '親自錄製貝斯低音線並搭配活潑和聲編排的熱門翻唱作品，舞台燈光與剪輯全程自製！',
+                link: 'youtube.html',
+                linkText: '前往 YouTube 看完整版 →'
+            },
+            'cover-acoustic': {
+                title: '星光甜點不插電組曲 (Acoustic Live Cover)',
+                badge: '🎤 現場翻唱精選',
+                img: 'assets/work_live_concert.jpg',
+                track: 'starlight-acoustic',
+                desc: '精選 3 首粉絲票選治癒神曲的不插電組曲改編，溫暖木吉他伴奏陪你度過輕鬆夜晚。',
+                link: 'tiktok.html',
+                linkText: '前往抖音聽精華 →'
             }
-            
+        };
+
+        function showModalBox() {
             videoModal.classList.remove('hidden');
-            
-            // 觸發淡入動畫
             setTimeout(() => {
                 videoModal.classList.remove('opacity-0');
                 videoModal.classList.add('opacity-100');
                 videoModalContent.classList.remove('scale-95');
                 videoModalContent.classList.add('scale-100');
             }, 10);
-            
-            document.body.style.overflow = 'hidden'; 
+            document.body.style.overflow = 'hidden';
+        }
+
+        function openShowcaseModal(workId) {
+            const work = SHOWCASE_WORKS[workId];
+            if (!work) return;
+            modalIframe.classList.add('hidden');
+            modalIframe.src = '';
+            modalImg.src = work.img;
+            modalImg.classList.remove('hidden');
+            modalStageBadge.textContent = work.badge;
+            modalStageBadge.classList.remove('hidden');
+            modalEqualizer.classList.remove('hidden');
+            modalWorkTitle.textContent = work.title;
+            modalWorkDesc.textContent = work.desc;
+            modalPlatformLink.href = work.link;
+            modalPlatformLink.textContent = work.linkText;
+            modalPlatformLink.classList.remove('hidden');
+            modalMetaPanel.classList.remove('hidden');
+
+            if (window.MiLiAudio && work.track) {
+                modalAudioPlayer.src = window.MiLiAudio.getTrackUrl(work.track);
+                modalAudioPlayer.classList.remove('hidden');
+                modalAudioPlayer.currentTime = 0;
+            } else {
+                modalAudioPlayer.classList.add('hidden');
+            }
+            showModalBox();
+        }
+
+        function openImageLightbox(src, title, desc) {
+            modalIframe.classList.add('hidden');
+            modalIframe.src = '';
+            modalAudioPlayer.pause();
+            modalAudioPlayer.classList.add('hidden');
+            modalEqualizer.classList.add('hidden');
+            modalStageBadge.textContent = '🎨 MiLi 原創插畫・設計鑑賞';
+            modalStageBadge.classList.remove('hidden');
+            modalImg.src = src;
+            modalImg.classList.remove('hidden');
+            modalWorkTitle.textContent = title || '作品鑑賞';
+            modalWorkDesc.textContent = desc || '';
+            modalPlatformLink.href = 'instagram.html';
+            modalPlatformLink.textContent = '前往 Instagram 看更多圖集 →';
+            modalPlatformLink.classList.remove('hidden');
+            modalMetaPanel.classList.remove('hidden');
+            showModalBox();
+        }
+
+        function openItemModal(type, url) {
+            if (type === 'image') {
+                openImageLightbox(url, '作品細節鑑賞', '點擊右側按鈕前往 MiLi 的 Instagram 欣賞完整圖集。');
+                return;
+            }
+            modalImg.classList.add('hidden');
+            modalStageBadge.classList.add('hidden');
+            modalEqualizer.classList.add('hidden');
+            modalMetaPanel.classList.add('hidden');
+            modalAudioPlayer.pause();
+            modalAudioPlayer.classList.add('hidden');
+            modalIframe.src = url;
+            modalIframe.classList.remove('hidden');
+            showModalBox();
         }
 
         function closeVideoModal() {
@@ -1025,6 +1361,7 @@
             videoModal.classList.add('opacity-0');
             videoModalContent.classList.remove('scale-100');
             videoModalContent.classList.add('scale-95');
+            modalAudioPlayer.pause();
             
             // 動畫結束後清空src並隱藏
             setTimeout(() => {
@@ -1040,6 +1377,20 @@
                 closeVideoModal();
             }
         });
+
+        // 聯絡表單送出互動回饋
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('contactName').value.trim();
+            const email = document.getElementById('contactEmail').value.trim();
+            const msg = document.getElementById('contactMessage').value.trim();
+            const feedback = document.getElementById('contactFeedback');
+            if (!name || !email || !msg) return;
+            feedback.textContent = `🍰 感謝 ${name} 的來信！MiLi 已收到你的訊息，會盡快回覆至 ${email} ✨`;
+            feedback.classList.remove('hidden');
+            document.getElementById('contactForm').reset();
+            setTimeout(() => feedback.classList.add('hidden'), 6500);
+        }
 
         // 5.5. 最新消息 (News) Modal 與 More 展開邏輯
         const newsModal = document.getElementById('newsModal');

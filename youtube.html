@@ -3,11 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="MiLi の Live House 官方 YouTube 頻道 — 歌勢 VTuber 撲朔 MiLi 原創單曲 MV、貝斯翻唱、深夜歌回存檔與 Shorts 精選。">
     <title>MiLiのLive House - YouTube</title>
+    <link rel="icon" type="image/png" href="assets/favicon.png">
     <!-- 引入 Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- 引入 Tone.js 用於播放器現場氛圍合成音樂 (無須外部音檔) -->
+    <!-- 引入 Tone.js 與 MiLi 原創音訊合成器 -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <script src="assets/mili-audio.js"></script>
     <!-- 引入 Inter 與 Noto Sans TC 字體 -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -402,6 +405,9 @@
             <!-- 頻道橫幅 (柑橘蜜糖 x 霓虹舞台 VTuber 視覺) -->
             <div class="max-w-[1284px] mx-auto px-3 sm:px-6 pt-3">
                 <div class="relative rounded-2xl overflow-hidden border border-amber-500/20 h-36 sm:h-48 md:h-56 bg-gradient-to-r from-[#24130a] via-[#2b1021] to-[#111927] shadow-2xl">
+                    <!-- 實景舞台插畫底圖 -->
+                    <img src="assets/work_live_concert.jpg" alt="MiLi Live House Stage Banner" class="absolute inset-0 w-full h-full object-cover object-center opacity-45 scale-105">
+                    <div class="absolute inset-0 bg-gradient-to-r from-[#1a0d08]/92 via-[#220e1b]/65 to-[#0f172a]/75"></div>
                     <!-- 背景光暈 -->
                     <div class="absolute -top-20 left-10 w-64 h-64 rounded-full bg-amber-400/30 blur-3xl stage-glow"></div>
                     <div class="absolute -bottom-24 right-12 w-72 h-72 rounded-full bg-rose-500/25 blur-3xl stage-glow" style="animation-delay: 2s;"></div>
@@ -1052,7 +1058,7 @@
         /* =========================================================================
            1. 頻道資料庫 (MiLiのLive House - VTuber 歌勢頻道完整資料)
            ========================================================================= */
-        const MILI_AVATAR_URL = 'https://cdn.phototourl.com/member/2026-11-03-205c4145-73d9-45de-a704-c3a9bd03860c.png';
+        const MILI_AVATAR_URL = 'assets/mili-avatar.jpg';
 
         const CHANNEL_DATA = {
             tiers: [
@@ -1446,9 +1452,106 @@
             notifications: [
                 { id: 'n1', text: 'MiLiのLive House 正在直播：週五深夜柑橘汽水 Live House 10萬訂閱特別歌回！', time: '15 分鐘前', unread: true, videoId: 'live-1' },
                 { id: 'n2', text: '★ 會員專屬新影片：前排打 Call 隊限定深夜吉他不插電歌回已上架', time: '5 天前', unread: true, videoId: 'mem-1' },
-                { id: 'n3', text: 'MiLiのLive House 上傳了原創 MV：《柑橘蜜糖奇幻少女》', time: '2 週前', unread: true, videoId: 'mv-1' }
+                { id: 'n3', text: 'MiLiのLive House 上傳了原創 MV：《甜點嶼的微風》＆《戀愛裁判》貝斯翻唱！', time: '2 週前', unread: true, videoId: 'mv-1' }
             ]
         };
+
+        // 注入主網站同步的實體作品縮圖、原創曲試聽音軌與新增精選作品
+        CHANNEL_DATA.videos.splice(2, 0,
+            {
+                id: 'cover-bass',
+                type: 'video',
+                membersOnly: false,
+                minTier: 0,
+                title: '【Bass & Vocal Cover】戀愛裁判 / 撲朔 MiLi【貝斯實錄翻彈 MV】🎸',
+                views: '31.4萬 次觀看',
+                viewsNum: 314000,
+                date: '4 天前',
+                timestamp: 20261118,
+                duration: '03:48',
+                likes: 24500,
+                category: '貝斯翻唱 MV',
+                tags: ['翻唱', '戀愛裁判', '貝斯', 'MV'],
+                gradient: 'from-[#421f0d] via-[#5e241b] to-[#1a1830]',
+                accent: '#fb923c',
+                thumb: 'assets/work_bass_cover.jpg',
+                trackId: 'love-trial-bass',
+                desc: '大家敲碗超久的《戀愛裁判》貝斯實錄彈唱 MV 上線啦！\n除了主唱與和聲外，整首的 Slap 與律動貝斯線全部由 MiLi 親自錄製，麻糬小幽靈也在音箱上全程伴舞 👻🎸',
+                chapters: [
+                    { label: '00:00 貝斯前奏進場', pct: 0 },
+                    { label: '01:05 副歌彈跳低音線', pct: 32 },
+                    { label: '02:28 間奏 Bass Solo', pct: 68 }
+                ],
+                comments: [
+                    { author: '貝斯控小星星', tier: 2, time: '1 天前', text: '又會唱歌又會彈貝斯還自己畫圖，MiLi 根本全能天才貓貓！🎸🧡' },
+                    { author: '麻糬幽靈 01', tier: 1, time: '2 天前', text: '音箱上戴耳機的小幽靈超可愛，循環播放停不下來！' }
+                ]
+            },
+            {
+                id: 'anim-overture',
+                type: 'video',
+                membersOnly: false,
+                minTier: 0,
+                title: '【原創動畫短片】甜點嶼星光序曲 ＆ 《夏日祭典》插畫縮時紀錄 🎨✨',
+                views: '19.8萬 次觀看',
+                viewsNum: 198000,
+                date: '1 週前',
+                timestamp: 20261114,
+                duration: '02:56',
+                likes: 18400,
+                category: '動畫・繪圖',
+                tags: ['原創動畫', '電繪', '夏日祭典', '甜點嶼'],
+                gradient: 'from-[#2f234c] via-[#5a2f46] to-[#3a2a16]',
+                accent: '#c084fc',
+                thumb: 'assets/work_animation_short.jpg',
+                trackId: 'starlight-acoustic',
+                desc: '由 MiLi 親自繪製原畫與動態分鏡的《甜點嶼星光序曲》原創短片！片尾另收錄全新《夏日祭典》浴衣插畫的創作幕後。',
+                chapters: [
+                    { label: '00:00 星光棒棒糖開場', pct: 0 },
+                    { label: '01:12 雲海音符旋轉演出', pct: 45 },
+                    { label: '02:05 夏日祭典插畫彩蛋', pct: 76 }
+                ],
+                comments: [
+                    { author: '繪圖同好阿霖', tier: 1, time: '3 天前', text: '配色暖到融化，音符跟小幽靈飄過去的動態太療癒了 ✨' }
+                ]
+            }
+        );
+
+        const VIDEO_ART_MAP = {
+            'live-1': { thumb: 'assets/work_citrus_soda.jpg', trackId: 'citrus-soda' },
+            'mv-1': { thumb: 'assets/work_sweet_breeze.jpg', trackId: 'sweet-breeze', title: '【1st Original MV】甜點嶼的微風 / 撲朔 MiLi【原創單曲・詞曲貝斯自製】' },
+            'cover-bass': { thumb: 'assets/work_bass_cover.jpg', trackId: 'love-trial-bass' },
+            'anim-overture': { thumb: 'assets/work_animation_short.jpg', trackId: 'starlight-acoustic' },
+            'cover-1': { thumb: 'assets/work_live_concert.jpg', trackId: 'love-trial-bass' },
+            'mem-1': { thumb: 'assets/work_cozy_marshmallow.jpg', trackId: 'starlight-acoustic' },
+            'mem-2': { thumb: 'assets/work_summer_festival.jpg', trackId: 'starlight-acoustic' },
+            'live-2': { thumb: 'assets/work_live_concert.jpg', trackId: 'sweet-breeze' },
+            'vid-game': { thumb: 'assets/work_game_rhythm.jpg', trackId: 'love-trial-bass', title: '【世界計畫 Master 挑戰】高難度新曲 FULL COMBO 精華 ＆ 破音名場面！🎮' },
+            'live-3': { thumb: 'assets/work_merch_showcase.jpg', trackId: 'citrus-soda', title: '【官方周邊開箱＆棉花糖雜談】Q版立牌、徽章、帆布袋實拍公開 🛍️🍊' }
+        };
+        CHANNEL_DATA.videos.forEach(v => {
+            const m = VIDEO_ART_MAP[v.id];
+            if (m) {
+                v.thumb = m.thumb;
+                v.trackId = m.trackId;
+                if (m.title) v.title = m.title;
+            }
+        });
+        const SHORTS_THUMB_MAP = {
+            'sh-1': 'assets/work_animation_short.jpg',
+            'sh-2': 'assets/work_bass_cover.jpg',
+            'sh-3': 'assets/work_cozy_marshmallow.jpg',
+            'sh-4': 'assets/work_sweet_breeze.jpg',
+            'sh-5': 'assets/work_merch_showcase.jpg'
+        };
+        CHANNEL_DATA.shorts.forEach(s => { if (SHORTS_THUMB_MAP[s.id]) s.thumb = SHORTS_THUMB_MAP[s.id]; });
+        const PLAYLIST_THUMB_MAP = {
+            'pl-1': 'assets/work_sweet_breeze.jpg',
+            'pl-2': 'assets/work_live_concert.jpg',
+            'pl-3': 'assets/work_cozy_marshmallow.jpg',
+            'pl-4': 'assets/work_game_rhythm.jpg'
+        };
+        CHANNEL_DATA.playlists.forEach(p => { if (PLAYLIST_THUMB_MAP[p.id]) p.thumb = PLAYLIST_THUMB_MAP[p.id]; });
 
         /* =========================================================================
            2. 應用程式狀態管理（預設為未登入訪客模式）
@@ -1504,7 +1607,7 @@
            3. 共用工具函式（頭像渲染、HTML 轉義、剪貼簿複製、Toast 提示）
            ========================================================================= */
         function buildMiLiAvatarInnerHTML() {
-            return `<img src="${state.miliAvatarUrl}" alt="撲朔 MiLi 官方頭像" class="w-full h-full object-cover object-top" onerror="this.onerror=null;this.src='https://placehold.co/240x240/f59e0b/ffffff?text=MiLi';">`;
+            return `<img src="${state.miliAvatarUrl}" alt="撲朔 MiLi 官方頭像" class="w-full h-full object-cover object-top" onerror="this.onerror=null;this.src='assets/mili-avatar.jpg';">`;
         }
 
         function syncAllMiLiAvatars() {
@@ -2402,13 +2505,15 @@
             return `
                 <article onclick="handleVideoClick('${v.id}')" class="yt-thumb-hover group cursor-pointer flex flex-col">
                     <div class="relative aspect-video rounded-xl overflow-hidden bg-gradient-to-br ${v.gradient} border border-white/10 shadow-md">
+                        ${v.thumb ? `<img src="${v.thumb}" alt="${escapeHTML(v.title)}" loading="lazy" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">` : ''}
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-black/25"></div>
                         <div class="absolute inset-0 flex flex-col items-center justify-center p-3 text-center">
-                            <div class="w-11 h-11 rounded-full bg-black/45 backdrop-blur border border-white/20 flex items-center justify-center text-lg group-hover:scale-110 transition">
+                            <div class="w-11 h-11 rounded-full bg-black/55 backdrop-blur border border-white/30 flex items-center justify-center text-lg group-hover:scale-110 transition shadow-lg">
                                 ${locked ? '🔒' : (v.isLiveNow ? '🎤' : '▶')}
                             </div>
-                            <span class="mt-2 px-2.5 py-0.5 rounded-full bg-black/45 text-[10px] font-semibold text-amber-100">${v.category}</span>
                         </div>
-                        <div class="yt-play-overlay opacity-0 transition absolute inset-0 bg-black/30 flex items-center justify-center pointer-events-none"></div>
+                        <span class="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-black/70 backdrop-blur-sm text-[10px] font-semibold text-amber-200">${v.category}</span>
+                        <div class="yt-play-overlay opacity-0 transition absolute inset-0 bg-black/20 flex items-center justify-center pointer-events-none"></div>
                         ${v.membersOnly ? `
                             <div class="absolute top-2 left-2 px-2 py-0.5 rounded bg-yt-memberBg/95 border border-yt-member text-yt-member text-[10px] font-bold flex items-center gap-1">
                                 <span>${locked ? '🔒' : '★'}</span>
@@ -2447,11 +2552,11 @@
                         <!-- 精選推薦橫向主影片 (YouTube 頻道預告片區) -->
                         <section class="grid grid-cols-1 lg:grid-cols-12 gap-5 pb-7 border-b border-zinc-800 items-center">
                             <div onclick="handleVideoClick('${featured.id}')" class="lg:col-span-5 cursor-pointer group relative aspect-video rounded-2xl overflow-hidden bg-gradient-to-br ${featured.gradient} border border-amber-400/30 shadow-xl">
+                                ${featured.thumb ? `<img src="${featured.thumb}" alt="${escapeHTML(featured.title)}" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">` : ''}
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-black/20"></div>
                                 <div class="absolute inset-0 flex flex-col items-center justify-center p-4 text-center">
-                                    <div class="w-16 h-16 rounded-full p-[2.5px] bg-gradient-to-tr from-amber-300 to-rose-400 shadow-xl group-hover:scale-105 transition">
-                                        <div class="w-full h-full rounded-full bg-[#fff3d6] overflow-hidden">${buildMiLiAvatarInnerHTML()}</div>
-                                    </div>
-                                    <span class="mt-2.5 px-3 py-0.5 rounded-full bg-black/55 text-[11px] font-bold text-amber-200">▶ 點擊播放主打原創單曲 MV</span>
+                                    <div class="w-14 h-14 rounded-full bg-black/55 backdrop-blur border-2 border-amber-300/80 flex items-center justify-center text-2xl text-white shadow-xl group-hover:scale-110 transition">▶</div>
+                                    <span class="mt-2.5 px-3 py-0.5 rounded-full bg-black/65 backdrop-blur text-[11px] font-bold text-amber-200">點擊播放主打原創單曲 MV</span>
                                 </div>
                                 <span class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded bg-black/80 text-xs font-bold text-white">${featured.duration}</span>
                             </div>
@@ -2494,13 +2599,10 @@
                                 ${CHANNEL_DATA.shorts.map((s, idx) => `
                                     <div onclick="openShortModal(${idx})" class="cursor-pointer group">
                                         <div class="relative aspect-[9/16] rounded-xl overflow-hidden bg-gradient-to-br ${s.gradient} p-3 flex flex-col justify-between border border-white/10 shadow-md">
-                                            <span class="self-start px-2 py-0.5 rounded-full bg-black/45 text-[10px] font-bold text-white">Shorts</span>
-                                            <div class="text-center">
-                                                <div class="w-12 h-12 mx-auto rounded-full p-[2px] bg-white/40 group-hover:scale-110 transition">
-                                                    <div class="w-full h-full rounded-full overflow-hidden bg-[#fff3d6]">${buildMiLiAvatarInnerHTML()}</div>
-                                                </div>
-                                            </div>
-                                            <div class="text-[11px] font-semibold text-white/95 line-clamp-2 drop-shadow">${escapeHTML(s.quote)}</div>
+                                            ${s.thumb ? `<img src="${s.thumb}" alt="${escapeHTML(s.title)}" loading="lazy" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">` : ''}
+                                            <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-black/35"></div>
+                                            <span class="relative z-10 self-start px-2 py-0.5 rounded-full bg-black/55 backdrop-blur-sm text-[10px] font-bold text-white">Shorts</span>
+                                            <div class="relative z-10 text-[11px] font-semibold text-white/95 line-clamp-2 drop-shadow">${escapeHTML(s.quote)}</div>
                                         </div>
                                         <h4 class="mt-2 text-xs font-bold text-white group-hover:text-amber-200 line-clamp-2">${escapeHTML(s.title)}</h4>
                                         <div class="text-[11px] text-yt-muted mt-0.5">${s.views}</div>
@@ -2550,16 +2652,15 @@
                         ${CHANNEL_DATA.shorts.map((s, idx) => `
                             <div onclick="openShortModal(${idx})" class="cursor-pointer group">
                                 <div class="relative aspect-[9/16] rounded-2xl overflow-hidden bg-gradient-to-br ${s.gradient} p-4 flex flex-col justify-between border border-white/10 shadow-lg">
-                                    <span class="self-start px-2.5 py-0.5 rounded-full bg-black/45 text-[10px] font-bold text-white">Shorts</span>
-                                    <div class="text-center space-y-2">
-                                        <div class="w-16 h-16 mx-auto rounded-full p-[2px] bg-white/50 group-hover:scale-110 transition">
-                                            <div class="w-full h-full rounded-full overflow-hidden bg-[#fff3d6]">${buildMiLiAvatarInnerHTML()}</div>
-                                        </div>
+                                    ${s.thumb ? `<img src="${s.thumb}" alt="${escapeHTML(s.title)}" loading="lazy" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">` : ''}
+                                    <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-black/35"></div>
+                                    <span class="relative z-10 self-start px-2.5 py-0.5 rounded-full bg-black/55 text-[10px] font-bold text-white">Shorts</span>
+                                    <div class="relative z-10 space-y-2">
                                         <p class="text-xs font-bold text-white drop-shadow line-clamp-3">${escapeHTML(s.quote)}</p>
-                                    </div>
-                                    <div class="text-[11px] text-white/80 flex items-center justify-between">
-                                        <span>${s.views}</span>
-                                        <span>❤️ ${s.likes}</span>
+                                        <div class="text-[11px] text-white/85 flex items-center justify-between">
+                                            <span>${s.views}</span>
+                                            <span>❤️ ${s.likes}</span>
+                                        </div>
                                     </div>
                                 </div>
                                 <h4 class="mt-2 text-xs sm:text-sm font-bold text-white group-hover:text-amber-200 line-clamp-2">${escapeHTML(s.title)}</h4>
@@ -2592,12 +2693,14 @@
                         ${CHANNEL_DATA.playlists.map(p => `
                             <div onclick="handleVideoClick('${p.videoIds[0]}')" class="cursor-pointer group space-y-2.5">
                                 <div class="relative aspect-video rounded-xl overflow-hidden bg-gradient-to-br ${p.gradient} border border-white/10 shadow-lg flex items-center justify-center">
-                                    <div class="text-3xl group-hover:scale-110 transition">🎵</div>
-                                    <div class="absolute right-0 top-0 bottom-0 w-20 bg-black/60 backdrop-blur-sm flex flex-col items-center justify-center text-white">
+                                    ${p.thumb ? `<img src="${p.thumb}" alt="${escapeHTML(p.title)}" loading="lazy" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">` : ''}
+                                    <div class="absolute inset-0 bg-black/30"></div>
+                                    <div class="relative z-10 text-3xl group-hover:scale-110 transition drop-shadow">🎵</div>
+                                    <div class="absolute right-0 top-0 bottom-0 w-20 bg-black/70 backdrop-blur-sm flex flex-col items-center justify-center text-white z-10">
                                         <span class="text-base font-extrabold">${p.count}</span>
                                         <span class="text-[10px] text-zinc-300">部影片</span>
                                     </div>
-                                    ${p.membersOnly ? '<span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-yt-memberBg text-yt-member text-[10px] font-bold">★ 會員</span>' : ''}
+                                    ${p.membersOnly ? '<span class="relative z-10 absolute top-2 left-2 px-2 py-0.5 rounded bg-yt-memberBg text-yt-member text-[10px] font-bold">★ 會員</span>' : ''}
                                 </div>
                                 <div>
                                     <h3 class="text-sm font-bold text-white group-hover:text-amber-200 transition line-clamp-2">${escapeHTML(p.title)}</h3>
@@ -2853,6 +2956,40 @@
 
             const stage = document.getElementById('playerStageBg');
             stage.className = `relative w-full aspect-video bg-gradient-to-br ${video.gradient} flex flex-col justify-between overflow-hidden select-none`;
+            let stageArt = document.getElementById('playerStageArtImg');
+            if (!stageArt) {
+                stageArt = document.createElement('img');
+                stageArt.id = 'playerStageArtImg';
+                stageArt.className = 'absolute inset-0 w-full h-full object-cover opacity-55 pointer-events-none transition-all duration-500';
+                stage.insertBefore(stageArt, stage.firstChild);
+            }
+            if (video.thumb) {
+                stageArt.src = video.thumb;
+                stageArt.alt = video.title;
+                stageArt.classList.remove('hidden');
+            } else {
+                stageArt.classList.add('hidden');
+            }
+
+            // 內建 MiLi 原創／翻唱音軌試聽播放器
+            let demoWrap = document.getElementById('ytDemoAudioWrap');
+            if (!demoWrap) {
+                demoWrap = document.createElement('div');
+                demoWrap.id = 'ytDemoAudioWrap';
+                demoWrap.className = 'mt-3 p-3 rounded-xl bg-yt-surface border border-amber-400/25 flex flex-col sm:flex-row sm:items-center gap-2.5';
+                demoWrap.innerHTML = `
+                    <span class="text-xs font-bold text-amber-300 shrink-0">🎵 本片實錄音軌試聽</span>
+                    <audio id="ytDemoAudio" controls class="w-full h-9 rounded-full" controlsList="nodownload"></audio>
+                `;
+                const descEl = document.getElementById('playerVideoDesc');
+                if (descEl && descEl.parentElement) descEl.parentElement.insertBefore(demoWrap, descEl);
+            }
+            const demoAudio = document.getElementById('ytDemoAudio');
+            if (demoAudio && window.MiLiAudio) {
+                demoAudio.pause();
+                demoAudio.src = window.MiLiAudio.getTrackUrl(video.trackId || 'sweet-breeze');
+                demoAudio.currentTime = 0;
+            }
 
             document.getElementById('playerLivePill').classList.toggle('hidden', !video.isLiveNow);
             document.getElementById('playerLivePill').classList.toggle('flex', !!video.isLiveNow);
@@ -2881,9 +3018,11 @@
                 const locked = v.membersOnly && state.membershipTier < v.minTier;
                 return `
                     <div onclick="handleVideoClick('${v.id}')" class="cursor-pointer flex gap-2.5 p-1.5 rounded-xl hover:bg-yt-surface transition group">
-                        <div class="relative w-32 aspect-video rounded-lg bg-gradient-to-br ${v.gradient} shrink-0 flex items-center justify-center border border-white/10">
-                            <span class="text-sm">${locked ? '🔒' : '▶'}</span>
-                            <span class="absolute bottom-1 right-1 px-1 rounded bg-black/80 text-[10px] font-bold text-white">${v.duration}</span>
+                        <div class="relative w-32 aspect-video rounded-lg overflow-hidden bg-gradient-to-br ${v.gradient} shrink-0 flex items-center justify-center border border-white/10">
+                            ${v.thumb ? `<img src="${v.thumb}" alt="${escapeHTML(v.title)}" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition">` : ''}
+                            <div class="absolute inset-0 bg-black/35"></div>
+                            <span class="relative z-10 text-sm drop-shadow">${locked ? '🔒' : '▶'}</span>
+                            <span class="relative z-10 absolute bottom-1 right-1 px-1 rounded bg-black/80 text-[10px] font-bold text-white">${v.duration}</span>
                         </div>
                         <div class="min-w-0">
                             <div class="text-xs font-bold text-white group-hover:text-amber-200 line-clamp-2 leading-snug">${escapeHTML(v.title)}</div>
@@ -2904,6 +3043,8 @@
             stopPlaybackLoop();
             stopAmbientAudio();
             stopAudioVisualizer();
+            const demoAudio = document.getElementById('ytDemoAudio');
+            if (demoAudio) demoAudio.pause();
             state.activeVideoId = null;
             closeModal('playerModal');
         }
