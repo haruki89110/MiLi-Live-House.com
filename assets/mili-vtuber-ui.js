@@ -700,7 +700,7 @@
 
   /* ---------- VTuber Studio: Voice Soundboard, Playable 4-String Bass, Jukebox ---------- */
   function switchStudioTab(tabName) {
-    ['soundboard', 'bass', 'jukebox'].forEach((name) => {
+    ['lab', 'soundboard', 'bass', 'jukebox'].forEach((name) => {
       const panel = document.getElementById(`studioPanel-${name}`);
       const tabBtn = document.getElementById(`studioTab-${name}`);
       if (panel) panel.classList.toggle('hidden', name !== tabName);
@@ -716,6 +716,9 @@
     });
     if (tabName === 'jukebox') {
       ensureVisualizerLoop();
+    }
+    if (tabName === 'lab' && global.MiLiCreativeLab) {
+      global.MiLiCreativeLab.syncLabAndIslandUI();
     }
   }
 
@@ -1082,6 +1085,7 @@
       row.classList.toggle('bg-white', !active);
       row.classList.toggle('border-[#FFF0C7]', !active);
     });
+    document.dispatchEvent(new CustomEvent('mili:bgm-sync'));
   }
 
   function setBgmVolume(val) {
@@ -1833,6 +1837,10 @@
     { group: '快速操作', icon: '🍸', title: '切換 午後甜點 ⇄ 深夜酒吧模式', kw: 'theme dark night bar 深夜 酒吧 主題 模式', run: () => toggleLiveHouseTheme() },
     { group: '快速操作', icon: '✨', title: '開關 金色星塵游標軌跡特效', kw: 'star trail cursor 特效 星塵 游標', run: () => toggleStarTrail() },
     { group: '快速操作', icon: '🎵', title: '播放／暫停 甜點嶼 BGM 隨身聽', kw: 'bgm music play pause 音樂 播放 暫停', run: () => toggleBgmPlay() },
+    { group: '快速操作', icon: '🎛️', title: '打開 Live House 黑膠＆即時 DSP 調音台', kw: 'dsp vinyl dj lofi nightcore 調音 黑膠 濾鏡 混音', run: () => { jumpToSection('vtuber-studio'); switchStudioTab('lab'); } },
+    { group: '快速操作', icon: '🎠', title: '切換「精選作品 3D 展示台 (Coverflow)」', kw: '3d coverflow works carousel 作品 展示台 3D', run: () => { jumpToSection('works'); if (global.MiLiCreativeLab) global.MiLiCreativeLab.switchWorksViewMode('coverflow'); } },
+    { group: '快速操作', icon: '🎡', title: '前往「甜點嶼 2D 重力物理遊樂場」', kw: 'physics gravity toybox 物理 重力 遊樂場 拖曳', run: () => jumpToSection('playground') },
+    { group: '快速操作', icon: '🪐', title: '物理遊樂場：切換外太空無重力模式', kw: 'zero gravity space 無重力 外太空 物理', run: () => { jumpToSection('playground'); if (global.MiLiCreativeLab) global.MiLiCreativeLab.setPhysicsMode('zero'); } },
     { group: '快速操作', icon: '🎸', title: '前往並示範彈奏《戀愛裁判》電貝斯', kw: 'bass slap riff 貝斯 戀愛裁判 電貝斯', run: () => { jumpToSection('vtuber-studio'); switchStudioTab('bass'); setTimeout(() => playBassDemoRiff('love-trial'), 260); } },
     { group: '快速操作', icon: '🎲', title: '隨機抽一句 MiLi 語音音效', kw: 'voice soundboard 語音 音效 隨機', run: () => { jumpToSection('vtuber-studio'); switchStudioTab('soundboard'); setTimeout(() => playRandomVoicePad(), 220); } },
     { group: '快速操作', icon: '🐾', title: '摸摸 MiLi 頭像彩蛋', kw: 'pat headpat 摸頭 彩蛋', run: () => { jumpToSection('home'); setTimeout(() => patMiLiAvatar(), 220); } },
@@ -2070,6 +2078,8 @@
     openCommandPalette,
     closeCommandPalette,
     filterCommands,
-    runCommandByIdx
+    runCommandByIdx,
+    getBgmAudio: ensureBgmAudio,
+    getCurrentTrack: () => BGM_PLAYLIST[bgmIndex]
   };
 })(window);
