@@ -1,0 +1,1964 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>MiLiのLive House - 抖音個人主頁</title>
+
+  <!-- 載入 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- 載入 Tone.js 用於 Live House 互動氛圍音效 (無外部音訊連結) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+  <!-- 載入 Inter 與 思源黑體 Noto Sans TC 確保繁體中文介面協調美觀 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind 自訂色票與動畫設定 (參照抖音經典暗黑視覺) -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans TC"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            douyin: {
+              bg: '#161823',
+              sidebar: '#0E0F17',
+              card: '#1E202E',
+              surface: '#252736',
+              hover: '#2E3142',
+              pink: '#FE2C55',
+              pinkHover: '#E62248',
+              cyan: '#25F4EE',
+              gold: '#FACE15',
+              muted: 'rgba(255, 255, 255, 0.55)',
+              subtle: 'rgba(255, 255, 255, 0.78)',
+            }
+          },
+          keyframes: {
+            pulseRing: {
+              '0%': { transform: 'scale(1)', opacity: '0.85' },
+              '70%': { transform: 'scale(1.16)', opacity: '0' },
+              '100%': { transform: 'scale(1.16)', opacity: '0' },
+            },
+            spinSlow: {
+              '0%': { transform: 'rotate(0deg)' },
+              '100%': { transform: 'rotate(360deg)' },
+            },
+            eqBounce: {
+              '0%, 100%': { transform: 'scaleY(0.25)' },
+              '50%': { transform: 'scaleY(1)' },
+            },
+            floatUp: {
+              '0%': { transform: 'translateY(0) scale(0.8)', opacity: '1' },
+              '100%': { transform: 'translateY(-140px) scale(1.25)', opacity: '0' },
+            },
+            marquee: {
+              '0%': { transform: 'translateX(0%)' },
+              '100%': { transform: 'translateX(-50%)' },
+            }
+          },
+          animation: {
+            'pulse-ring': 'pulseRing 1.8s cubic-bezier(0.24, 0, 0.38, 1) infinite',
+            'spin-slow': 'spinSlow 7s linear infinite',
+            'eq-1': 'eqBounce 0.8s ease-in-out infinite',
+            'eq-2': 'eqBounce 0.55s ease-in-out infinite 0.15s',
+            'eq-3': 'eqBounce 0.7s ease-in-out infinite 0.3s',
+            'eq-4': 'eqBounce 0.6s ease-in-out infinite 0.1s',
+            'float-up': 'floatUp 1.6s ease-out forwards',
+            'marquee': 'marquee 12s linear infinite',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* 隱藏捲軸但保留流暢滾動體驗 */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* 自訂桌機版微細捲軸 */
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+  </style>
+</head>
+
+<body class="bg-douyin-bg text-white font-sans antialiased selection:bg-douyin-pink selection:text-white overflow-x-hidden">
+
+  <!-- ======================================================================= -->
+  <!-- 主應用程式外框：自動判斷螢幕寬度，並允許電腦端一鍵切換「電腦版 / 手機版預覽」 -->
+  <!-- ======================================================================= -->
+  <div id="app-root" class="min-h-screen w-full relative">
+
+    <!-- ==================== 1. 電腦版介面 (抖音網頁版風格) ==================== -->
+    <div id="desktop-view" class="hidden md:flex min-h-screen w-full bg-douyin-bg">
+
+      <!-- 左側固定導覽列 (參照抖音網頁版側邊欄) -->
+      <aside class="w-44 lg:w-48 shrink-0 bg-douyin-sidebar border-r border-white/5 flex flex-col justify-between sticky top-0 h-screen select-none z-30">
+        <div>
+          <!-- 抖音品牌標誌 + Live House 專屬副標 -->
+          <div class="px-5 pt-5 pb-4 flex items-center gap-2.5 cursor-pointer" onclick="showToast('歡迎回到 MiLi の Live House 抖音主頁')">
+            <div class="relative w-8 h-8 flex items-center justify-center rounded-xl bg-black border border-white/10 shadow-md overflow-hidden">
+              <!-- 抖音經典音符雙色錯位標誌 -->
+              <svg class="w-5 h-5 absolute -translate-x-[1.5px] -translate-y-[1px] text-douyin-cyan opacity-90" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+              </svg>
+              <svg class="w-5 h-5 absolute translate-x-[1.5px] translate-y-[1px] text-douyin-pink opacity-90" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+              </svg>
+              <svg class="w-5 h-5 relative text-white" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+              </svg>
+            </div>
+            <div>
+              <div class="font-extrabold tracking-wide text-base leading-tight">抖音</div>
+              <div class="text-[10px] text-douyin-cyan/90 font-medium tracking-wider">LIVE HOUSE</div>
+            </div>
+          </div>
+
+          <!-- 導覽選單項目 -->
+          <nav class="px-3 space-y-1 mt-1">
+            <button onclick="showToast('正在瀏覽精選音樂推薦')" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-white/65 hover:text-white hover:bg-white/5 transition">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+              <span>精選</span>
+            </button>
+            <button onclick="showToast('已切換至推薦動態')" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-white/65 hover:text-white hover:bg-white/5 transition">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              <span>推薦</span>
+            </button>
+            <button onclick="showToast('查看你關注的駐唱歌手與樂團')" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-white/65 hover:text-white hover:bg-white/5 transition">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+              <span>關注</span>
+            </button>
+            <button onclick="openLiveRoom()" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm text-white/75 hover:text-white hover:bg-white/5 transition group">
+              <div class="flex items-center gap-3">
+                <svg class="w-5 h-5 text-douyin-pink" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                <span>直播</span>
+              </div>
+              <span class="px-1.5 py-0.5 text-[10px] font-bold bg-douyin-pink text-white rounded-md animate-pulse">LIVE</span>
+            </button>
+
+            <div class="my-3 border-t border-white/5 mx-2"></div>
+
+            <!-- 當前頁面：我的主頁 -->
+            <button class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-white bg-white/10 shadow-sm">
+              <svg class="w-5 h-5 text-douyin-pink" fill="currentColor" viewBox="0 0 24 24"><path d="M12 12c2.7 0 5-2.3 5-5s-2.3-5-5-5-5 2.3-5 5 2.3 5 5 5zm0 2c-3.3 0-10 1.7-10 5v3h20v-3c0-3.3-6.7-5-10-5z"/></svg>
+              <span>我的主頁</span>
+            </button>
+
+            <button onclick="switchTab('playlist')" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-white/65 hover:text-white hover:bg-white/5 transition">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"/></svg>
+              <span>Live 歌單</span>
+            </button>
+
+            <button onclick="openEditModal()" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-white/65 hover:text-white hover:bg-white/5 transition">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+              <span>主頁設定</span>
+            </button>
+
+            <div class="my-3 border-t border-white/5 mx-2"></div>
+            <div class="px-3.5 pb-1 text-[11px] font-semibold text-white/40 tracking-wider">MiLi の Live House</div>
+            <a href="index.html" class="w-full flex items-center gap-3 px-3.5 py-2 rounded-xl text-xs font-semibold text-amber-300 hover:bg-white/5 transition">
+              <span>🏠</span>
+              <span>返回官方主網站</span>
+            </a>
+            <div class="grid grid-cols-2 gap-1 px-1.5 pt-1 text-[11px]">
+              <a href="youtube.html" class="px-1.5 py-1.5 rounded-lg text-white/70 hover:text-white hover:bg-white/5 transition whitespace-nowrap truncate">▶ YouTube</a>
+              <a href="x.html" class="px-1.5 py-1.5 rounded-lg text-white/70 hover:text-white hover:bg-white/5 transition whitespace-nowrap truncate">𝕏 Twitter</a>
+              <a href="twitch.html" class="px-1.5 py-1.5 rounded-lg text-white/70 hover:text-white hover:bg-white/5 transition whitespace-nowrap truncate">🟣 Twitch</a>
+              <a href="instagram.html" class="px-1.5 py-1.5 rounded-lg text-white/70 hover:text-white hover:bg-white/5 transition whitespace-nowrap truncate">📸 IG</a>
+              <a href="discord.html" class="col-span-2 px-1.5 py-1.5 rounded-lg text-white/70 hover:text-white hover:bg-white/5 transition whitespace-nowrap truncate">💬 Discord 聽歌群</a>
+            </div>
+          </nav>
+        </div>
+
+        <!-- 左下角：裝置檢視模式切換卡片 -->
+        <div class="p-3 border-t border-white/5">
+          <button onclick="setDevicePreview('mobile')" class="w-full flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-douyin-surface hover:bg-douyin-hover border border-white/10 text-xs font-medium text-white/90 transition">
+            <svg class="w-4 h-4 text-douyin-cyan" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+            <span>切換手機版介面</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- 右側主內容區 -->
+      <div class="flex-1 flex flex-col min-w-0">
+
+        <!-- 頂部懸浮搜尋與工具列 (參照抖音網頁版頂部欄) -->
+        <header class="sticky top-0 z-20 h-16 px-6 lg:px-10 bg-douyin-bg/90 backdrop-blur-md border-b border-white/5 flex items-center justify-between gap-4">
+          <!-- 中央膠囊型搜尋框 -->
+          <div class="flex-1 max-w-xl">
+            <div class="relative flex items-center bg-douyin-surface hover:bg-douyin-hover border border-white/10 focus-within:border-white/30 rounded-full px-4 h-10 transition">
+              <svg class="w-4 h-4 text-white/50 shrink-0 mr-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+              <input id="desktop-search-input" type="text" oninput="handleSearch(this.value)" placeholder="搜尋 MiLiのLive House 的駐唱影片、原創歌曲或標籤..." class="w-full bg-transparent text-sm text-white placeholder-white/40 focus:outline-none" />
+              <button onclick="clearSearch()" id="desktop-search-clear" class="hidden text-white/50 hover:text-white ml-2">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+              </button>
+              <div class="h-4 w-[1px] bg-white/15 mx-3"></div>
+              <button onclick="handleSearch(document.getElementById('desktop-search-input').value)" class="text-xs font-semibold text-white/85 hover:text-white shrink-0">搜尋</button>
+            </div>
+          </div>
+
+          <!-- 右側功能按鈕群 -->
+          <div class="flex items-center gap-2.5 lg:gap-4 shrink-0">
+            <!-- 快速預覽切換 -->
+            <div class="flex items-center bg-douyin-surface rounded-full p-1 border border-white/10">
+              <button onclick="setDevicePreview('desktop')" class="px-3 py-1 rounded-full text-xs font-semibold bg-white/15 text-white transition">電腦版</button>
+              <button onclick="setDevicePreview('mobile')" class="px-3 py-1 rounded-full text-xs font-medium text-white/60 hover:text-white transition">手機版</button>
+            </div>
+
+            <!-- 投稿作品按鈕 -->
+            <button onclick="openUploadModal()" class="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-douyin-surface hover:bg-douyin-hover border border-white/10 text-xs font-semibold text-white transition">
+              <svg class="w-4 h-4 text-douyin-pink" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+              <span>投稿作品</span>
+            </button>
+
+            <!-- 通知鈴鐺 -->
+            <button onclick="showToast('你有 3 則新粉絲點歌留言與 128 個新按讚！')" class="relative p-2 rounded-full hover:bg-white/10 text-white/75 hover:text-white transition" title="通知">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+              <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-douyin-pink"></span>
+            </button>
+
+            <!-- 創作者小頭像 -->
+            <button onclick="openEditModal()" class="w-9 h-9 rounded-full overflow-hidden border-2 border-douyin-pink/80 p-0.5 hover:scale-105 transition" title="編輯 MiLi 個人資料">
+              <div id="desktop-header-avatar" class="w-full h-full rounded-full flex items-center justify-center text-sm font-bold bg-gradient-to-br from-rose-500 via-fuchsia-600 to-indigo-700">🎸</div>
+            </button>
+          </div>
+        </header>
+
+        <!-- 主頁橫幅與個人資訊區塊 (Desktop Profile Hero) -->
+        <main class="flex-1 w-full max-w-6xl mx-auto px-6 lg:px-10 pb-16">
+
+          <!-- 深夜 Live House 氛圍背景橫幅 -->
+          <div class="relative mt-5 rounded-3xl overflow-hidden bg-gradient-to-r from-[#1f1333] via-[#2b1538] to-[#112438] border border-white/10 shadow-2xl">
+            <!-- 霓虹舞台聚光燈裝飾 -->
+            <div class="absolute inset-0 pointer-events-none overflow-hidden">
+              <div class="absolute -top-24 left-1/4 w-72 h-72 bg-douyin-pink/25 rounded-full blur-3xl"></div>
+              <div class="absolute -bottom-24 right-1/4 w-80 h-80 bg-douyin-cyan/20 rounded-full blur-3xl"></div>
+              <!-- 微妙舞台網格與聲波紋理 -->
+              <svg class="absolute right-6 bottom-0 h-44 opacity-20 text-white" viewBox="0 0 320 120" fill="none">
+                <path d="M0 90 Q 40 20, 80 80 T 160 65 T 240 85 T 320 40" stroke="url(#stageWave)" stroke-width="2.5" fill="none"/>
+                <path d="M0 105 Q 50 45, 100 95 T 200 75 T 320 55" stroke="url(#stageWave)" stroke-width="1.5" opacity="0.6" fill="none"/>
+                <defs>
+                  <linearGradient id="stageWave" x1="0" y1="0" x2="320" y2="0">
+                    <stop offset="0%" stop-color="#25F4EE"/>
+                    <stop offset="50%" stop-color="#FE2C55"/>
+                    <stop offset="100%" stop-color="#FACE15"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+
+            <!-- 個人資訊水平排版 -->
+            <div class="relative z-10 p-6 lg:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+              <div class="flex items-start gap-6">
+                <!-- 圓形頭像 + 抖音直播中脈衝光環 -->
+                <div class="relative shrink-0 cursor-pointer group" onclick="openLiveRoom()" title="點擊進入 MiLiのLive House 直播間">
+                  <div class="absolute -inset-1.5 rounded-full border-2 border-douyin-pink animate-pulse-ring"></div>
+                  <div class="w-28 h-28 rounded-full p-1 bg-gradient-to-tr from-douyin-pink via-fuchsia-500 to-douyin-cyan shadow-xl">
+                    <div id="desktop-profile-avatar" class="w-full h-full rounded-full bg-gradient-to-br from-[#2a1746] via-[#4a1848] to-[#162945] flex flex-col items-center justify-center relative overflow-hidden group-hover:scale-105 transition">
+                      <span class="text-4xl drop-shadow-lg">🎸</span>
+                      <span class="text-[10px] font-bold tracking-widest text-douyin-cyan mt-0.5">MiLi</span>
+                    </div>
+                  </div>
+                  <!-- 底部 LIVE 標籤 -->
+                  <div class="absolute -bottom-2 left-1/2 -translate-x-1/2 flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-gradient-to-r from-douyin-pink to-rose-600 text-[11px] font-bold tracking-wider shadow-lg border border-white/20 whitespace-nowrap">
+                    <span class="flex items-end gap-[2px] h-2.5">
+                      <span class="w-[2px] h-full bg-white rounded-full animate-eq-1"></span>
+                      <span class="w-[2px] h-full bg-white rounded-full animate-eq-2"></span>
+                      <span class="w-[2px] h-full bg-white rounded-full animate-eq-3"></span>
+                    </span>
+                    <span>直播中</span>
+                  </div>
+                </div>
+
+                <!-- 帳號名稱、認證、數據與簡介 -->
+                <div class="space-y-2.5 min-w-0">
+                  <div class="flex flex-wrap items-center gap-2.5">
+                    <h1 id="desktop-name" class="text-2xl lg:text-3xl font-extrabold tracking-tight text-white">MiLiのLive House</h1>
+                    <!-- 抖音音樂人黃V認證 -->
+                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-douyin-gold/15 border border-douyin-gold/40 text-douyin-gold text-xs font-semibold">
+                      <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                      <span>抖音原創音樂人</span>
+                    </span>
+                  </div>
+
+                  <!-- 關注 / 粉絲 / 獲讚 數據列 -->
+                  <div class="flex items-center gap-6 text-sm pt-0.5">
+                    <div class="flex items-baseline gap-1.5">
+                      <span class="text-white/55 text-xs">關注</span>
+                      <span id="desktop-following" class="font-bold text-lg text-white">128</span>
+                    </div>
+                    <div class="h-3.5 w-[1px] bg-white/15"></div>
+                    <div class="flex items-baseline gap-1.5">
+                      <span class="text-white/55 text-xs">粉絲</span>
+                      <span id="desktop-followers" class="font-bold text-lg text-white">34.2萬</span>
+                    </div>
+                    <div class="h-3.5 w-[1px] bg-white/15"></div>
+                    <div class="flex items-baseline gap-1.5">
+                      <span class="text-white/55 text-xs">獲讚</span>
+                      <span id="desktop-likes" class="font-bold text-lg text-white">186.4萬</span>
+                    </div>
+                  </div>
+
+                  <!-- 抖音號與 IP 屬地 -->
+                  <div class="flex flex-wrap items-center gap-2.5 text-xs text-white/60">
+                    <button onclick="copyDouyinId()" class="inline-flex items-center gap-1 hover:text-white transition" title="點擊複製抖音號">
+                      <span>抖音號：<span id="desktop-id" class="text-white/80 font-medium">MiLi_LiveHouse</span></span>
+                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                    </button>
+                    <span class="text-white/20">|</span>
+                    <span id="desktop-ip">IP屬地：台灣</span>
+                    <span class="px-2 py-0.5 rounded-md bg-white/10 text-white/80">深夜駐唱</span>
+                    <span class="px-2 py-0.5 rounded-md bg-white/10 text-white/80">不插電翻唱</span>
+                    <span class="px-2 py-0.5 rounded-md bg-white/10 text-white/80">台南 Live House</span>
+                  </div>
+
+                  <!-- 個人簡介 -->
+                  <p id="desktop-bio" class="text-sm text-white/85 leading-relaxed max-w-2xl whitespace-pre-line pt-1">✨ 歡迎來到 MiLi の 深夜音樂小酒館，用歌聲陪你度過每個微醺夜晚
+🎤 每晚 21:30 準時開播｜不插電吉他 / 城市民謠 / 懷舊金曲
+📩 點歌請在直播間留言，演出與商演合作請私訊主頁</p>
+                </div>
+              </div>
+
+              <!-- 右側主要操作按鈕 -->
+              <div class="flex flex-wrap lg:flex-col items-stretch sm:items-center lg:items-end gap-2.5 shrink-0">
+                <div class="flex items-center gap-2.5">
+                  <button onclick="toggleFollow()" id="desktop-follow-btn" class="px-7 py-2.5 rounded-xl bg-douyin-pink hover:bg-douyin-pinkHover text-white text-sm font-bold shadow-lg shadow-douyin-pink/25 transition active:scale-95">
+                    + 關注
+                  </button>
+                  <button onclick="openLiveRoom()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-fuchsia-600/90 to-indigo-600/90 hover:from-fuchsia-500 hover:to-indigo-500 text-white text-sm font-semibold border border-white/15 transition active:scale-95 flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-douyin-cyan animate-ping"></span>
+                    <span>進入直播間</span>
+                  </button>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button onclick="openEditModal()" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-medium text-white/90 transition">
+                    編輯資料
+                  </button>
+                  <button onclick="shareProfile()" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-medium text-white/90 transition flex items-center gap-1.5">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
+                    <span>分享主頁</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 專屬 Live House 快捷功能橫幅 (歌單 / 演出行程 / 粉絲群) -->
+          <div class="grid grid-cols-3 gap-4 mt-5">
+            <button onclick="switchTab('playlist')" class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-douyin-card hover:bg-douyin-surface border border-white/5 transition text-left group">
+              <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-douyin-pink/25 to-purple-500/25 border border-douyin-pink/30 flex items-center justify-center text-xl group-hover:scale-105 transition">🎵</div>
+              <div class="min-w-0">
+                <div class="text-sm font-bold text-white truncate">MiLi 精選駐唱歌單</div>
+                <div class="text-xs text-white/55 truncate">收錄 12 首原創與不插電翻唱</div>
+              </div>
+            </button>
+            <button onclick="openScheduleModal()" class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-douyin-card hover:bg-douyin-surface border border-white/5 transition text-left group">
+              <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-douyin-cyan/25 to-blue-500/25 border border-douyin-cyan/30 flex items-center justify-center text-xl group-hover:scale-105 transition">🎫</div>
+              <div class="min-w-0">
+                <div class="text-sm font-bold text-white truncate">本週 Live House 演出表</div>
+                <div class="text-xs text-white/55 truncate">週五 21:30 深夜不插電專場</div>
+              </div>
+            </button>
+            <a href="discord.html" class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-douyin-card hover:bg-douyin-surface border border-white/5 transition text-left group">
+              <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-amber-500/25 to-rose-500/25 border border-amber-400/30 flex items-center justify-center text-xl group-hover:scale-105 transition">✨</div>
+              <div class="min-w-0">
+                <div class="text-sm font-bold text-white truncate">MiLi 深夜聽歌粉絲群</div>
+                <div class="text-xs text-white/55 truncate">2,840 位樂迷・前往 Discord 群組</div>
+              </div>
+            </a>
+          </div>
+
+          <!-- 內容分頁切換列 (Sticky Tabs) -->
+          <div class="sticky top-16 z-10 bg-douyin-bg/95 backdrop-blur-md pt-5 pb-3 mt-3 border-b border-white/10 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-7" id="desktop-tabs">
+              <button onclick="switchTab('works')" data-tab="works" class="tab-btn relative pb-2.5 text-base font-bold text-white transition">
+                作品 <span id="desktop-works-count" class="text-sm font-semibold text-white/60 ml-0.5">9</span>
+                <span class="tab-indicator absolute bottom-0 left-0 right-0 h-[3px] rounded-full bg-douyin-pink"></span>
+              </button>
+              <button onclick="switchTab('playlist')" data-tab="playlist" class="tab-btn relative pb-2.5 text-base font-medium text-white/55 hover:text-white transition">
+                精選歌單 <span class="text-sm font-normal text-white/40 ml-0.5">4</span>
+                <span class="tab-indicator hidden absolute bottom-0 left-0 right-0 h-[3px] rounded-full bg-douyin-pink"></span>
+              </button>
+              <button onclick="switchTab('likes')" data-tab="likes" class="tab-btn relative pb-2.5 text-base font-medium text-white/55 hover:text-white transition">
+                喜歡 <span id="desktop-liked-count" class="text-sm font-normal text-white/40 ml-0.5">3</span>
+                <span class="tab-indicator hidden absolute bottom-0 left-0 right-0 h-[3px] rounded-full bg-douyin-pink"></span>
+              </button>
+              <button onclick="switchTab('saved')" data-tab="saved" class="tab-btn relative pb-2.5 text-base font-medium text-white/55 hover:text-white transition">
+                收藏 <span id="desktop-saved-count" class="text-sm font-normal text-white/40 ml-0.5">2</span>
+                <span class="tab-indicator hidden absolute bottom-0 left-0 right-0 h-[3px] rounded-full bg-douyin-pink"></span>
+              </button>
+            </div>
+
+            <!-- 排序切換 (最新 / 最熱) -->
+            <div class="flex items-center gap-2 text-xs">
+              <button onclick="setSortMode('default')" id="sort-default-btn" class="px-3 py-1.5 rounded-lg bg-white/15 text-white font-semibold transition">綜合排序</button>
+              <button onclick="setSortMode('popular')" id="sort-popular-btn" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-white/65 transition">最多按讚</button>
+            </div>
+          </div>
+
+          <!-- 作品與歌單內容展示區 (由 JS 動態渲染) -->
+          <div id="desktop-content-area" class="mt-5"></div>
+        </main>
+      </div>
+    </div>
+
+    <!-- ==================== 2. 手機版介面 (抖音 App 個人主頁風格) ==================== -->
+    <!-- 說明：在手機螢幕自動全螢幕滿版顯示；在電腦螢幕點擊「手機版」時，以精緻手機框居中展示 -->
+    <div id="mobile-view-wrapper" class="flex md:hidden min-h-screen w-full items-center justify-center bg-[#090A10] md:py-6 md:px-4">
+
+      <!-- 電腦端預覽手機版時的頂部返回電腦版按鈕 -->
+      <div id="mobile-preview-topbar" class="hidden fixed top-4 left-1/2 -translate-x-1/2 z-40 items-center gap-3 px-4 py-2 rounded-full bg-douyin-surface/95 backdrop-blur-md border border-white/15 shadow-2xl">
+        <span class="text-xs text-white/80 font-medium flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-douyin-cyan"></span>
+          正在預覽抖音手機 App 介面
+        </span>
+        <button onclick="setDevicePreview('desktop')" class="px-3 py-1 rounded-full bg-douyin-pink hover:bg-douyin-pinkHover text-white text-xs font-bold transition">
+          切回電腦版
+        </button>
+      </div>
+
+      <!-- 手機裝置容器 (在真實手機為 100% 滿版，在電腦預覽模式為 390px 精緻仿真手機框) -->
+      <div id="mobile-device-frame" class="w-full min-h-screen md:min-h-0 md:w-[392px] md:h-[820px] md:max-h-[86vh] bg-douyin-bg md:rounded-[42px] md:border-[8px] md:border-[#2a2d3d] md:shadow-[0_25px_80px_rgba(0,0,0,0.75)] flex flex-col relative overflow-hidden">
+
+        <!-- 仿真頂部狀態列 (僅在電腦預覽模式顯示) -->
+        <div id="mobile-notch-bar" class="hidden md:flex items-center justify-between px-7 pt-2.5 pb-1.5 bg-transparent absolute top-0 left-0 right-0 z-30 pointer-events-none text-[11px] font-semibold text-white/95">
+          <span>21:30</span>
+          <div class="w-24 h-5 bg-black rounded-full"></div>
+          <div class="flex items-center gap-1.5">
+            <span>5G</span>
+            <div class="w-5 h-2.5 border border-white/80 rounded-sm p-[1px] flex items-center">
+              <div class="w-full h-full bg-white rounded-[1px]"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 手機可滾動主頁區域 -->
+        <div id="mobile-scroll-container" class="flex-1 overflow-y-auto no-scrollbar pb-20 relative">
+
+          <!-- 頂部氛圍封面圖 + 懸浮功能圖示 -->
+          <div class="relative h-44 w-full bg-gradient-to-br from-[#2b1047] via-[#4a1444] to-[#102944] overflow-hidden">
+            <!-- 舞台光影裝飾 -->
+            <div class="absolute -top-10 -left-10 w-44 h-44 bg-douyin-pink/35 rounded-full blur-2xl"></div>
+            <div class="absolute top-4 right-0 w-44 h-44 bg-douyin-cyan/25 rounded-full blur-2xl"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-douyin-bg via-transparent to-black/35"></div>
+
+            <!-- 舞台霓虹字樣點綴 -->
+            <div class="absolute right-4 bottom-8 text-right opacity-35 select-none pointer-events-none">
+              <div class="text-xs tracking-[0.3em] font-bold text-douyin-cyan">MIDNIGHT ACOUSTIC</div>
+              <div class="text-xl font-black tracking-wider text-white">LIVE HOUSE</div>
+            </div>
+
+            <!-- 頂部懸浮圓形按鈕列 -->
+            <div class="relative z-20 flex items-center justify-between px-4 pt-3 md:pt-9">
+              <button onclick="showToast('已返回主頁頂部')" class="w-8 h-8 rounded-full bg-black/40 backdrop-blur-md flex items-center justify-center text-white active:scale-90 transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+              </button>
+              <div class="flex items-center gap-2">
+                <button onclick="toggleMobileSearch()" class="w-8 h-8 rounded-full bg-black/40 backdrop-blur-md flex items-center justify-center text-white active:scale-90 transition" title="搜尋作品">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                </button>
+                <button onclick="shareProfile()" class="w-8 h-8 rounded-full bg-black/40 backdrop-blur-md flex items-center justify-center text-white active:scale-90 transition" title="分享主頁">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
+                </button>
+                <button onclick="openEditModal()" class="w-8 h-8 rounded-full bg-black/40 backdrop-blur-md flex items-center justify-center text-white active:scale-90 transition" title="更多設定">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- 手機版展開式搜尋列 -->
+            <div id="mobile-search-bar" class="hidden relative z-20 px-4 mt-2">
+              <div class="flex items-center bg-black/60 backdrop-blur-md border border-white/15 rounded-full px-3 h-9">
+                <input id="mobile-search-input" type="text" oninput="handleSearch(this.value)" placeholder="搜尋 MiLi 的作品或歌名..." class="w-full bg-transparent text-xs text-white placeholder-white/50 focus:outline-none" />
+                <button onclick="clearSearch(); toggleMobileSearch()" class="text-white/60 text-xs ml-2">取消</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 抖音 App 經典圓角卡片覆蓋層 -->
+          <div class="relative -mt-5 rounded-t-3xl bg-douyin-bg px-4 pt-3 pb-3">
+            <!-- 頭像 + 名稱列 -->
+            <div class="flex items-end gap-3.5 -mt-11">
+              <!-- 重疊大頭像 + 直播中光環 -->
+              <div class="relative shrink-0 cursor-pointer" onclick="openLiveRoom()">
+                <div class="absolute -inset-1 rounded-full border-2 border-douyin-pink animate-pulse-ring"></div>
+                <div class="w-24 h-24 rounded-full p-[3px] bg-gradient-to-tr from-douyin-pink via-fuchsia-500 to-douyin-cyan shadow-xl">
+                  <div id="mobile-profile-avatar" class="w-full h-full rounded-full bg-gradient-to-br from-[#2a1746] via-[#4a1848] to-[#162945] border-2 border-douyin-bg flex flex-col items-center justify-center">
+                    <span class="text-3xl">🎸</span>
+                    <span class="text-[9px] font-bold text-douyin-cyan tracking-widest">MiLi</span>
+                  </div>
+                </div>
+                <div class="absolute -bottom-1.5 left-1/2 -translate-x-1/2 px-2 py-[2px] rounded-full bg-douyin-pink text-[9px] font-bold tracking-wide text-white border border-douyin-bg flex items-center gap-1 whitespace-nowrap shadow">
+                  <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>
+                  <span>直播中</span>
+                </div>
+              </div>
+
+              <!-- 帳號名稱與抖音號 -->
+              <div class="pb-1 min-w-0 flex-1">
+                <div class="flex items-center gap-1.5">
+                  <h2 id="mobile-name" class="text-xl font-extrabold text-white truncate">MiLiのLive House</h2>
+                  <svg class="w-4 h-4 text-douyin-gold shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                </div>
+                <button onclick="copyDouyinId()" class="mt-0.5 inline-flex items-center gap-1 text-[11px] text-white/55 active:text-white">
+                  <span>抖音號：<span id="mobile-id">MiLi_LiveHouse</span></span>
+                  <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- 抖音 App 數據統計列 -->
+            <div class="flex items-center gap-5 mt-4 text-sm">
+              <div class="flex items-baseline gap-1">
+                <span id="mobile-likes" class="font-extrabold text-base text-white">186.4萬</span>
+                <span class="text-xs text-white/50">獲讚</span>
+              </div>
+              <div class="flex items-baseline gap-1">
+                <span id="mobile-following" class="font-extrabold text-base text-white">128</span>
+                <span class="text-xs text-white/50">關注</span>
+              </div>
+              <div class="flex items-baseline gap-1">
+                <span id="mobile-followers" class="font-extrabold text-base text-white">34.2萬</span>
+                <span class="text-xs text-white/50">粉絲</span>
+              </div>
+            </div>
+
+            <!-- 簡介與標籤 -->
+            <p id="mobile-bio" class="mt-3 text-xs text-white/85 leading-relaxed whitespace-pre-line">✨ 歡迎來到 MiLi の 深夜音樂小酒館，用歌聲陪你度過每個微醺夜晚
+🎤 每晚 21:30 準時開播｜不插電吉他 / 城市民謠 / 懷舊金曲
+📩 點歌請在直播間留言，演出與商演合作請私訊主頁</p>
+
+            <div class="flex flex-wrap items-center gap-1.5 mt-2.5 text-[11px]">
+              <span class="px-2 py-0.5 rounded bg-white/10 text-douyin-gold font-medium">🎵 原創音樂人</span>
+              <span id="mobile-ip" class="px-2 py-0.5 rounded bg-white/10 text-white/70">IP：台灣</span>
+              <span class="px-2 py-0.5 rounded bg-white/10 text-white/70">台南・Live House</span>
+            </div>
+
+            <!-- 手機版橫向快捷入口 (主網站 / 歌單 / 演出 / 粉絲群 / 其他社群) -->
+            <div class="flex items-center gap-2 mt-3.5 overflow-x-auto no-scrollbar">
+              <a href="index.html" class="shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-douyin-surface border border-amber-400/30 text-xs text-amber-300 font-semibold">
+                <span>🏠</span>
+                <span>主網站</span>
+              </a>
+              <button onclick="switchTab('playlist')" class="shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-douyin-surface border border-white/5 text-xs text-white/90">
+                <span>🎵</span>
+                <span>駐唱歌單</span>
+              </button>
+              <button onclick="openScheduleModal()" class="shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-douyin-surface border border-white/5 text-xs text-white/90">
+                <span>🎫</span>
+                <span>本週演出</span>
+              </button>
+              <a href="discord.html" class="shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-douyin-surface border border-white/5 text-xs text-white/90">
+                <span>💬</span>
+                <span>粉絲群 2.8千</span>
+              </a>
+              <a href="youtube.html" class="shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-douyin-surface border border-white/5 text-xs text-white/90">
+                <span>▶️</span>
+                <span>YouTube</span>
+              </a>
+              <a href="x.html" class="shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-douyin-surface border border-white/5 text-xs text-white/90">
+                <span>𝕏</span>
+                <span>Twitter</span>
+              </a>
+              <a href="twitch.html" class="shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-douyin-surface border border-white/5 text-xs text-white/90">
+                <span>🟣</span>
+                <span>Twitch</span>
+              </a>
+              <a href="instagram.html" class="shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-douyin-surface border border-white/5 text-xs text-white/90">
+                <span>📸</span>
+                <span>IG</span>
+              </a>
+            </div>
+
+            <!-- 抖音 App 雙按鈕列 (關注 / 編輯資料 / 直播間) -->
+            <div class="flex items-center gap-2 mt-3.5">
+              <button onclick="toggleFollow()" id="mobile-follow-btn" class="flex-1 py-2.5 rounded-lg bg-douyin-pink active:bg-douyin-pinkHover text-white text-xs font-bold transition shadow-md shadow-douyin-pink/20">
+                + 關注
+              </button>
+              <button onclick="openLiveRoom()" class="flex-1 py-2.5 rounded-lg bg-douyin-surface active:bg-douyin-hover text-white text-xs font-semibold border border-white/10 transition flex items-center justify-center gap-1.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-douyin-pink animate-ping"></span>
+                <span>進入直播間</span>
+              </button>
+              <button onclick="openEditModal()" class="px-3.5 py-2.5 rounded-lg bg-douyin-surface active:bg-douyin-hover text-white/90 text-xs font-medium border border-white/10 transition">
+                編輯
+              </button>
+            </div>
+          </div>
+
+          <!-- 手機版 Sticky 分頁列 -->
+          <div class="sticky top-0 z-20 bg-douyin-bg/95 backdrop-blur-md border-b border-white/10 grid grid-cols-4 text-center" id="mobile-tabs">
+            <button onclick="switchTab('works')" data-tab="works" class="mobile-tab-btn relative py-2.5 text-xs font-bold text-white">
+              作品 <span id="mobile-works-count" class="text-[11px] opacity-70">9</span>
+              <span class="mobile-tab-indicator absolute bottom-0 left-1/4 right-1/4 h-[2.5px] rounded-full bg-douyin-gold"></span>
+            </button>
+            <button onclick="switchTab('playlist')" data-tab="playlist" class="mobile-tab-btn relative py-2.5 text-xs font-medium text-white/50">
+              歌單 <span class="text-[11px] opacity-60">4</span>
+              <span class="mobile-tab-indicator hidden absolute bottom-0 left-1/4 right-1/4 h-[2.5px] rounded-full bg-douyin-gold"></span>
+            </button>
+            <button onclick="switchTab('likes')" data-tab="likes" class="mobile-tab-btn relative py-2.5 text-xs font-medium text-white/50">
+              喜歡 <span id="mobile-liked-count" class="text-[11px] opacity-60">3</span>
+              <span class="mobile-tab-indicator hidden absolute bottom-0 left-1/4 right-1/4 h-[2.5px] rounded-full bg-douyin-gold"></span>
+            </button>
+            <button onclick="switchTab('saved')" data-tab="saved" class="mobile-tab-btn relative py-2.5 text-xs font-medium text-white/50">
+              收藏 <span id="mobile-saved-count" class="text-[11px] opacity-60">2</span>
+              <span class="mobile-tab-indicator hidden absolute bottom-0 left-1/4 right-1/4 h-[2.5px] rounded-full bg-douyin-gold"></span>
+            </button>
+          </div>
+
+          <!-- 手機版緊密三欄作品格線 / 歌單內容區 -->
+          <div id="mobile-content-area" class="min-h-[260px]"></div>
+        </div>
+
+        <!-- 抖音 App 經典底部導覽列 -->
+        <nav class="absolute bottom-0 left-0 right-0 h-14 bg-black/95 backdrop-blur-md border-t border-white/10 px-3 flex items-center justify-around z-30 select-none">
+          <button onclick="openVideoModal(0)" class="flex flex-col items-center justify-center text-white/55 hover:text-white w-14 py-1">
+            <span class="text-xs font-semibold">首頁</span>
+          </button>
+          <button onclick="openLiveRoom()" class="flex flex-col items-center justify-center text-white/55 hover:text-white w-14 py-1">
+            <span class="text-xs font-semibold">直播</span>
+          </button>
+          <!-- 經典紅藍錯位投稿 + 按鈕 -->
+          <button onclick="openUploadModal()" class="relative w-11 h-7 flex items-center justify-center active:scale-90 transition" title="發布新作品">
+            <span class="absolute left-0 inset-y-0 w-9 rounded-lg bg-douyin-cyan"></span>
+            <span class="absolute right-0 inset-y-0 w-9 rounded-lg bg-douyin-pink"></span>
+            <span class="relative w-9 h-full rounded-lg bg-white text-black flex items-center justify-center font-black text-xl leading-none">+</span>
+          </button>
+          <button onclick="showToast('你有 3 則點歌私訊尚未回覆')" class="relative flex flex-col items-center justify-center text-white/55 hover:text-white w-14 py-1">
+            <span class="text-xs font-semibold">訊息</span>
+            <span class="absolute top-0.5 right-2.5 w-2 h-2 rounded-full bg-douyin-pink"></span>
+          </button>
+          <button class="flex flex-col items-center justify-center text-white w-14 py-1">
+            <span class="text-xs font-extrabold">我</span>
+            <span class="w-4 h-[2px] bg-white rounded-full mt-0.5"></span>
+          </button>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- 彈窗 1：互動式抖音作品播放器 (支援電腦雙欄 & 手機全螢幕滑動風格 + 氛圍音效) -->
+  <!-- ======================================================================= -->
+  <div id="video-modal" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-0 md:p-6">
+    <div class="relative w-full h-full md:max-w-5xl md:h-[85vh] bg-[#0F1017] md:rounded-3xl overflow-hidden border border-white/10 flex flex-col md:flex-row shadow-2xl">
+
+      <!-- 關閉按鈕 -->
+      <button onclick="closeVideoModal()" class="absolute top-4 left-4 z-30 w-10 h-10 rounded-full bg-black/55 hover:bg-black/80 text-white flex items-center justify-center backdrop-blur-md border border-white/15 transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+
+      <!-- 左側：9:16 Live House 動態音樂舞台播放區 -->
+      <div id="player-stage" class="relative flex-1 bg-black flex items-center justify-center overflow-hidden select-none">
+        <!-- 動態舞台背景層 -->
+        <div id="player-bg" class="absolute inset-0 transition-all duration-700"></div>
+
+        <!-- 舞台視覺與旋轉黑膠 / 音頻頻譜 -->
+        <div onclick="toggleVideoPlay()" class="relative z-10 w-full h-full flex flex-col items-center justify-center px-6 cursor-pointer">
+          <!-- 頂部標籤 -->
+          <div class="absolute top-5 right-5 flex items-center gap-2">
+            <button onclick="event.stopPropagation(); toggleAudioMute()" id="player-sound-btn" class="px-3 py-1.5 rounded-full bg-black/50 backdrop-blur-md border border-white/15 text-xs font-medium text-white flex items-center gap-1.5 hover:bg-black/70 transition">
+              <span id="player-sound-icon">🔊</span>
+              <span id="player-sound-text">開啟現場氛圍音</span>
+            </button>
+          </div>
+
+          <!-- 中央 Live House 演出黑膠視覺 -->
+          <div class="relative flex flex-col items-center">
+            <div id="player-vinyl" class="w-44 h-44 sm:w-52 sm:h-52 rounded-full bg-gradient-to-tr from-[#0d0e15] via-[#26283b] to-[#12131d] border-4 border-white/15 shadow-[0_0_60px_rgba(254,44,85,0.35)] flex items-center justify-center animate-spin-slow">
+              <div class="w-20 h-20 rounded-full bg-gradient-to-br from-douyin-pink via-fuchsia-600 to-douyin-cyan flex items-center justify-center shadow-inner border-4 border-black/60">
+                <span id="player-emoji" class="text-3xl">🎸</span>
+              </div>
+            </div>
+
+            <!-- 暫停圖示浮層 -->
+            <div id="player-pause-overlay" class="hidden absolute inset-0 flex items-center justify-center">
+              <div class="w-16 h-16 rounded-full bg-black/60 backdrop-blur-sm flex items-center justify-center border border-white/25">
+                <svg class="w-8 h-8 text-white ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+            </div>
+
+            <!-- 即時音樂等化器 -->
+            <div id="player-eq" class="flex items-end gap-1.5 h-8 mt-6">
+              <span class="w-1.5 h-full bg-douyin-cyan rounded-full animate-eq-1"></span>
+              <span class="w-1.5 h-full bg-douyin-pink rounded-full animate-eq-2"></span>
+              <span class="w-1.5 h-full bg-white rounded-full animate-eq-3"></span>
+              <span class="w-1.5 h-full bg-douyin-pink rounded-full animate-eq-4"></span>
+              <span class="w-1.5 h-full bg-douyin-cyan rounded-full animate-eq-1"></span>
+              <span class="w-1.5 h-full bg-douyin-gold rounded-full animate-eq-2"></span>
+              <span class="w-1.5 h-full bg-white rounded-full animate-eq-3"></span>
+            </div>
+
+            <!-- 動態歌詞字幕 -->
+            <div id="player-lyric" class="mt-4 px-4 py-1.5 rounded-full bg-black/45 backdrop-blur-md text-sm font-medium text-white/95 text-center max-w-xs border border-white/10">
+              「在霓虹微亮的深夜裡，這首歌送給還沒睡的你...」
+            </div>
+          </div>
+
+          <!-- 左下角抖音經典文案與音樂跑馬燈 -->
+          <div class="absolute bottom-6 left-5 right-20 z-20 text-left pointer-events-none">
+            <div class="font-bold text-base text-white drop-shadow">@<span id="player-author">MiLiのLive House</span></div>
+            <p id="player-title" class="text-sm text-white/90 mt-1 line-clamp-2 drop-shadow"></p>
+            <div class="flex items-center gap-2 mt-2 text-xs text-white/80 overflow-hidden max-w-[240px]">
+              <span>🎵</span>
+              <div class="whitespace-nowrap overflow-hidden w-full">
+                <div id="player-music-track" class="inline-block animate-marquee">
+                  MiLiのLive House 原聲現場 - 深夜不插電特輯 &nbsp;&nbsp;&nbsp;&nbsp; MiLiのLive House 原聲現場 - 深夜不插電特輯 &nbsp;&nbsp;&nbsp;&nbsp;
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 右側垂直互動按鈕 (經典抖音右側愛心/留言/收藏/上下切換) -->
+          <div class="absolute right-3.5 bottom-6 z-20 flex flex-col items-center gap-4" onclick="event.stopPropagation()">
+            <!-- 切換上一部 / 下一部 -->
+            <div class="flex flex-col gap-1.5 mb-1">
+              <button onclick="navigateVideo(-1)" class="w-9 h-9 rounded-full bg-black/45 hover:bg-black/75 border border-white/15 flex items-center justify-center text-white transition" title="上一部作品">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg>
+              </button>
+              <button onclick="navigateVideo(1)" class="w-9 h-9 rounded-full bg-black/45 hover:bg-black/75 border border-white/15 flex items-center justify-center text-white transition" title="下一部作品">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+              </button>
+            </div>
+
+            <!-- 按讚愛心 -->
+            <button onclick="toggleVideoLike()" class="flex flex-col items-center gap-1 group">
+              <div id="player-like-icon" class="w-11 h-11 rounded-full bg-black/40 backdrop-blur-md flex items-center justify-center text-white group-active:scale-125 transition">
+                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+              </div>
+              <span id="player-like-count" class="text-xs font-semibold drop-shadow">12.8萬</span>
+            </button>
+
+            <!-- 收藏星星 -->
+            <button onclick="toggleVideoSave()" class="flex flex-col items-center gap-1 group">
+              <div id="player-save-icon" class="w-11 h-11 rounded-full bg-black/40 backdrop-blur-md flex items-center justify-center text-white group-active:scale-125 transition">
+                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+              </div>
+              <span id="player-save-count" class="text-xs font-semibold drop-shadow">2.1萬</span>
+            </button>
+
+            <!-- 分享 -->
+            <button onclick="shareCurrentVideo()" class="flex flex-col items-center gap-1 group">
+              <div class="w-11 h-11 rounded-full bg-black/40 backdrop-blur-md flex items-center justify-center text-white group-active:scale-110 transition">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
+              </div>
+              <span class="text-xs font-semibold drop-shadow">分享</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 右側：留言評論與作品資訊面板 (電腦版固定顯示，手機版位於下方) -->
+      <div class="w-full md:w-96 h-[42vh] md:h-full bg-douyin-card border-t md:border-t-0 md:border-l border-white/10 flex flex-col">
+        <div class="p-4 border-b border-white/10 flex items-center justify-between">
+          <div class="text-sm font-bold text-white">全部評論 (<span id="player-comment-count">3</span>)</div>
+          <span id="player-date" class="text-xs text-white/45">2 天前發布</span>
+        </div>
+
+        <!-- 評論清單 -->
+        <div id="player-comments-list" class="flex-1 overflow-y-auto custom-scroll p-4 space-y-4"></div>
+
+        <!-- 發表評論輸入框 -->
+        <form onsubmit="submitVideoComment(event)" class="p-3 border-t border-white/10 bg-douyin-sidebar flex items-center gap-2">
+          <input id="player-comment-input" type="text" placeholder="留下你的聽後感或點歌..." class="flex-1 bg-douyin-surface border border-white/10 rounded-full px-4 py-2 text-xs text-white placeholder-white/45 focus:outline-none focus:border-douyin-pink" />
+          <button type="submit" class="px-4 py-2 rounded-full bg-douyin-pink hover:bg-douyin-pinkHover text-white text-xs font-bold transition shrink-0">發送</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- 彈窗 2：MiLi の Live House 深夜互動直播間                                 -->
+  <!-- ======================================================================= -->
+  <div id="live-modal" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-0 sm:p-5">
+    <div class="relative w-full h-full sm:max-w-md sm:h-[82vh] bg-gradient-to-b from-[#1a0d2e] via-[#2b103b] to-[#0f1628] sm:rounded-3xl border border-white/15 overflow-hidden flex flex-col justify-between shadow-2xl">
+
+      <!-- 飄浮愛心容器 -->
+      <div id="live-hearts-container" class="absolute inset-0 pointer-events-none overflow-hidden z-20"></div>
+
+      <!-- 頂部主播資訊與觀看人數 -->
+      <div class="relative z-30 p-4 flex items-center justify-between">
+        <div class="flex items-center gap-2.5 bg-black/45 backdrop-blur-md rounded-full pr-3 p-1 border border-white/10">
+          <div class="w-9 h-9 rounded-full bg-gradient-to-tr from-douyin-pink to-douyin-cyan flex items-center justify-center text-base">🎸</div>
+          <div>
+            <div class="text-xs font-bold text-white leading-tight">MiLiのLive House</div>
+            <div class="text-[10px] text-white/65"><span id="live-likes-num">48.2萬</span> 本場點讚</div>
+          </div>
+          <button onclick="toggleFollow()" class="ml-1 px-2.5 py-1 rounded-full bg-douyin-pink text-[10px] font-bold text-white">關注</button>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <div class="px-2.5 py-1 rounded-full bg-black/45 backdrop-blur-md text-[11px] font-semibold text-white/90 border border-white/10">
+            👁 <span id="live-viewers">3,428</span>
+          </div>
+          <button onclick="closeLiveRoom()" class="w-8 h-8 rounded-full bg-black/45 hover:bg-black/75 text-white flex items-center justify-center border border-white/15">
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- 中央舞台現場演出區 -->
+      <div class="relative z-10 flex-1 flex flex-col items-center justify-center px-6 text-center">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-douyin-pink/20 border border-douyin-pink/40 text-douyin-pink text-[11px] font-bold mb-4">
+          <span class="w-2 h-2 rounded-full bg-douyin-pink animate-ping"></span>
+          <span>ON AIR｜台南深夜不插電現場</span>
+        </div>
+
+        <div class="relative w-36 h-36 rounded-full bg-gradient-to-br from-douyin-pink/30 via-purple-600/30 to-douyin-cyan/30 border border-white/20 flex items-center justify-center shadow-[0_0_50px_rgba(254,44,85,0.4)]">
+          <span class="text-6xl">🎤</span>
+        </div>
+
+        <h3 class="mt-5 text-lg font-extrabold text-white">正在演唱：《深夜霓虹與晚風》</h3>
+        <p class="text-xs text-white/65 mt-1">吉他：MiLi｜點歌請在下方留言或送出螢光棒 ✨</p>
+
+        <!-- 聲波動畫 -->
+        <div class="flex items-end gap-1.5 h-7 mt-5">
+          <span class="w-1 h-full bg-douyin-cyan rounded-full animate-eq-1"></span>
+          <span class="w-1 h-full bg-douyin-pink rounded-full animate-eq-2"></span>
+          <span class="w-1 h-full bg-douyin-gold rounded-full animate-eq-3"></span>
+          <span class="w-1 h-full bg-white rounded-full animate-eq-4"></span>
+          <span class="w-1 h-full bg-douyin-pink rounded-full animate-eq-1"></span>
+          <span class="w-1 h-full bg-douyin-cyan rounded-full animate-eq-2"></span>
+        </div>
+
+        <button onclick="toggleAudioMute()" class="mt-5 px-4 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-xs text-white transition">
+          🎵 切換 Live House 現場背景伴奏
+        </button>
+      </div>
+
+      <!-- 底部彈幕聊天與送禮點歌區 -->
+      <div class="relative z-30 p-4 bg-gradient-to-t from-black/90 via-black/60 to-transparent">
+        <!-- 滾動直播留言區 -->
+        <div id="live-chat-box" class="h-32 overflow-y-auto no-scrollbar space-y-1.5 mb-3 text-xs">
+          <div class="inline-block px-3 py-1 rounded-2xl bg-black/45 text-white/90">
+            <span class="text-douyin-cyan font-bold">系統通知：</span>歡迎來到 MiLiのLive House，請文明聽歌互動 🎵
+          </div>
+          <div class="inline-block px-3 py-1 rounded-2xl bg-black/45 text-white/90">
+            <span class="text-douyin-gold font-bold">晚風聽雨：</span>MiLi 今天的吉他音色好溫柔！想點一首《理想三旬》！
+          </div>
+          <div class="inline-block px-3 py-1 rounded-2xl bg-black/45 text-white/90">
+            <span class="text-pink-400 font-bold">台南夜未眠：</span>每天 21:30 準時報到，聲音太治癒了 ✨
+          </div>
+        </div>
+
+        <!-- 快捷互動列 -->
+        <form onsubmit="sendLiveMessage(event)" class="flex items-center gap-2">
+          <input id="live-chat-input" type="text" placeholder="說點什麼或點歌..." class="flex-1 bg-white/15 backdrop-blur-md rounded-full px-4 py-2 text-xs text-white placeholder-white/60 focus:outline-none border border-white/10" />
+          <button type="button" onclick="sendLiveGift('螢光棒 ✨')" class="w-9 h-9 rounded-full bg-amber-500/25 border border-amber-400/40 flex items-center justify-center text-base active:scale-90 transition" title="送出螢光棒">✨</button>
+          <button type="button" onclick="spawnLiveHeart()" class="w-9 h-9 rounded-full bg-douyin-pink flex items-center justify-center text-base active:scale-125 transition shadow-lg shadow-douyin-pink/40" title="按讚">❤️</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- 彈窗 3：編輯個人資料 (專屬帳號自訂)                                        -->
+  <!-- ======================================================================= -->
+  <div id="edit-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-douyin-card border border-white/10 rounded-3xl p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-5">
+        <h3 class="text-lg font-extrabold text-white">編輯我的抖音帳號資料</h3>
+        <button onclick="closeEditModal()" class="text-white/50 hover:text-white text-lg">✕</button>
+      </div>
+
+      <form onsubmit="saveProfileChanges(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-medium text-white/65 mb-1.5">帳號名稱</label>
+          <input id="edit-name" type="text" required class="w-full bg-douyin-surface border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-douyin-pink" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-white/65 mb-1.5">抖音號</label>
+            <input id="edit-id" type="text" required class="w-full bg-douyin-surface border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-douyin-pink" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-white/65 mb-1.5">頭像代表圖示</label>
+            <select id="edit-emoji" class="w-full bg-douyin-surface border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-douyin-pink">
+              <option value="🎸">🎸 電吉他舞台</option>
+              <option value="🎤">🎤 復古麥克風</option>
+              <option value="🎧">🎧 深夜耳機</option>
+              <option value="🎹">🎹 鋼琴創作</option>
+              <option value="🌙">🌙 深夜小酒館</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-white/65 mb-1.5">IP 屬地顯示</label>
+          <input id="edit-ip" type="text" class="w-full bg-douyin-surface border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-douyin-pink" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-white/65 mb-1.5">個人簡介 (支援換行)</label>
+          <textarea id="edit-bio" rows="3" class="w-full bg-douyin-surface border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-douyin-pink"></textarea>
+        </div>
+
+        <div class="flex items-center justify-end gap-2.5 pt-2">
+          <button type="button" onclick="closeEditModal()" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-semibold text-white transition">取消</button>
+          <button type="submit" class="px-6 py-2 rounded-xl bg-douyin-pink hover:bg-douyin-pinkHover text-xs font-bold text-white transition shadow-lg shadow-douyin-pink/25">儲存設定</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- 彈窗 4：投稿發布新作品                                                    -->
+  <!-- ======================================================================= -->
+  <div id="upload-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-douyin-card border border-white/10 rounded-3xl p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-5">
+        <h3 class="text-lg font-extrabold text-white">發布新的 Live House 作品</h3>
+        <button onclick="closeUploadModal()" class="text-white/50 hover:text-white text-lg">✕</button>
+      </div>
+
+      <form onsubmit="publishNewVideo(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-medium text-white/65 mb-1.5">作品標題與標籤</label>
+          <input id="upload-title" type="text" required placeholder="例如：深夜不插電翻唱《晴天》#MiLiLiveHouse #吉他彈唱" class="w-full bg-douyin-surface border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-douyin-pink" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-white/65 mb-1.5">封面舞台色調</label>
+            <select id="upload-theme" class="w-full bg-douyin-surface border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-douyin-pink">
+              <option value="neon-pink">霓虹玫紅舞台</option>
+              <option value="cyber-cyan">午夜藍青爵士</option>
+              <option value="amber-warm">微醺暖橘木吉他</option>
+              <option value="violet-dream">迷幻紫羅蘭夜場</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-white/65 mb-1.5">作品徽章</label>
+            <select id="upload-badge" class="w-full bg-douyin-surface border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-douyin-pink">
+              <option value="Live現場">Live現場</option>
+              <option value="原創單曲">原創單曲</option>
+              <option value="點歌翻唱">點歌翻唱</option>
+              <option value="置頂">置頂作品</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-white/65 mb-1.5">精選金句 / 副歌歌詞</label>
+          <input id="upload-lyric" type="text" placeholder="「把今晚的星光，都寫進這段旋律裡...」" class="w-full bg-douyin-surface border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-douyin-pink" />
+        </div>
+
+        <div class="flex items-center justify-end gap-2.5 pt-2">
+          <button type="button" onclick="closeUploadModal()" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-semibold text-white transition">取消</button>
+          <button type="submit" class="px-6 py-2 rounded-xl bg-douyin-pink hover:bg-douyin-pinkHover text-xs font-bold text-white transition">立即發布</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- 彈窗 5：本週 Live House 演出行程表                                        -->
+  <!-- ======================================================================= -->
+  <div id="schedule-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-douyin-card border border-white/10 rounded-3xl p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg font-extrabold text-white flex items-center gap-2"><span>🎫</span> MiLi 本週駐唱與直播行程</h3>
+        <button onclick="closeScheduleModal()" class="text-white/50 hover:text-white text-lg">✕</button>
+      </div>
+      <div class="space-y-3 text-sm">
+        <div class="p-3.5 rounded-2xl bg-douyin-surface border border-douyin-pink/30 flex items-center justify-between">
+          <div>
+            <div class="font-bold text-white">週五 21:30｜深夜不插電專場</div>
+            <div class="text-xs text-white/60 mt-0.5">抖音同步直播・開放粉絲現場點歌</div>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-douyin-pink/20 text-douyin-pink text-xs font-bold">今晚</span>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-douyin-surface border border-white/5 flex items-center justify-between">
+          <div>
+            <div class="font-bold text-white">週六 22:00｜90年代懷舊金曲之夜</div>
+            <div class="text-xs text-white/60 mt-0.5">特別嘉賓合奏・微醺爵士改編版</div>
+          </div>
+          <button onclick="showToast('已設定週六開播提醒 🔔')" class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-xs font-medium text-white">預約</button>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-douyin-surface border border-white/5 flex items-center justify-between">
+          <div>
+            <div class="font-bold text-white">週日 21:00｜原創 Demo 搶先試聽會</div>
+            <div class="text-xs text-white/60 mt-0.5">分享新歌創作故事與吉他指彈教學</div>
+          </div>
+          <button onclick="showToast('已設定週日開播提醒 🔔')" class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-xs font-medium text-white">預約</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 全域柔和提示訊息氣泡 (取代 alert) -->
+  <div id="toast-box" class="fixed bottom-8 left-1/2 -translate-x-1/2 z-[100] pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
+    <div id="toast-message" class="px-5 py-2.5 rounded-full bg-white/95 text-douyin-bg text-xs sm:text-sm font-bold shadow-2xl whitespace-nowrap"></div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- 核心邏輯與互動腳本                                                        -->
+  <!-- ======================================================================= -->
+  <script>
+    // -------------------------------------------------------------------------
+    // 1. 帳號資料與作品初始狀態 (MiLiのLive House)
+    // -------------------------------------------------------------------------
+    const state = {
+      profile: {
+        name: 'MiLiのLive House',
+        douyinId: 'MiLi_LiveHouse',
+        emoji: '🎸',
+        ip: '台灣',
+        bio: '✨ 歡迎來到 MiLi の 深夜音樂小酒館，用歌聲陪你度過每個微醺夜晚\n🎤 每晚 21:30 準時開播｜不插電吉他 / 城市民謠 / 懷舊金曲\n📩 點歌請在直播間留言，演出與商演合作請私訊主頁',
+        following: 128,
+        followersNum: 342000,
+        likesNum: 1864000,
+        isFollowing: false,
+      },
+      activeTab: 'works',       // works | playlist | likes | saved
+      sortMode: 'default',      // default | popular
+      searchQuery: '',
+      devicePreview: 'auto',    // auto | desktop | mobile
+      currentVideoIndex: 0,
+      isPlaying: true,
+      audioEnabled: false,
+      videos: [
+        {
+          id: 1,
+          title: '【置頂】深夜兩點的 Live House，為還沒睡的你彈一首《晚風告白》#MiLiLiveHouse #不插電',
+          badge: '置頂',
+          badgeColor: 'bg-douyin-gold text-black',
+          emoji: '🎸',
+          gradient: 'from-[#3a1247] via-[#7c1d4c] to-[#19213c]',
+          likes: 158200,
+          saves: 28400,
+          duration: '01:48',
+          date: '3 天前',
+          lyric: '「城市燈火漸漸暗去，唯有這把木吉他陪你到天明...」',
+          isLiked: true,
+          isSaved: true,
+          comments: [
+            { user: '微醺小熊', text: '這版本的前奏一出來直接起雞皮疙瘩！太好聽了 😭', time: '2小時前', likes: 342 },
+            { user: '台南夜貓子', text: '每天加班完一定要打開 MiLi 的主頁循環播放！', time: '5小時前', likes: 128 },
+            { user: '吉他練習生', text: '請問這首是用降半音調弦嗎？音色超級溫暖！', time: '1天前', likes: 67 }
+          ]
+        },
+        {
+          id: 2,
+          title: '現場觀眾臨時點歌！爵士改編版《月光小夜曲》全場大合唱超感動 ✨ #駐唱現場',
+          badge: '置頂',
+          badgeColor: 'bg-douyin-gold text-black',
+          emoji: '🎷',
+          gradient: 'from-[#0e2d4a] via-[#1c4b6e] to-[#2e153e]',
+          likes: 124600,
+          saves: 19300,
+          duration: '02:15',
+          date: '5 天前',
+          lyric: '「月光灑在玻璃窗前，我們一起把煩惱交給音樂...」',
+          isLiked: true,
+          isSaved: false,
+          comments: [
+            { user: '爵士愛好者', text: '這段轉調太絲滑了，現場氛圍感拉滿！', time: '1天前', likes: 215 },
+            { user: 'Momo', text: '那天我就在台下！真的聽得捨不得回家～', time: '2天前', likes: 94 }
+          ]
+        },
+        {
+          id: 3,
+          title: '原創單曲 Demo 搶先聽《霓虹與微風》｜把台南夜晚的溫柔寫進歌裡 🌙 #原創音樂人',
+          badge: '原創單曲',
+          badgeColor: 'bg-douyin-pink text-white',
+          emoji: '🌙',
+          gradient: 'from-[#20113d] via-[#4a1a6b] to-[#123859]',
+          likes: 98500,
+          saves: 21500,
+          duration: '01:32',
+          date: '1 週前',
+          lyric: '「穿過霓虹閃爍的街角，晚風輕輕哼著你的名字...」',
+          isLiked: false,
+          isSaved: true,
+          comments: [
+            { user: '星空旅人', text: '求正式版趕快上架各大音樂平台！太抓耳了！', time: '3天前', likes: 412 }
+          ]
+        },
+        {
+          id: 4,
+          title: '雨天限定歌單｜一人一吉他，在窗邊唱這首治癒系民謠 🌧️ #深夜聽歌',
+          badge: 'Live現場',
+          badgeColor: 'bg-white/20 text-white backdrop-blur-md',
+          emoji: '🌧️',
+          gradient: 'from-[#12263a] via-[#22455e] to-[#0f1826]',
+          likes: 76300,
+          saves: 14200,
+          duration: '01:55',
+          date: '1 週前',
+          lyric: '「窗外細雨滴答作響，室內的歌聲卻無比安穩...」',
+          isLiked: true,
+          isSaved: false,
+          comments: [
+            { user: '雨聲伴眠', text: '配著外面的雨聲聽這首，瞬間覺得世界好安靜。', time: '4天前', likes: 88 }
+          ]
+        },
+        {
+          id: 5,
+          title: '後台彩排花絮！開演前 10 分鐘的 MiLi の Live House 調音日常 🎤',
+          badge: 'Vlog',
+          badgeColor: 'bg-douyin-cyan/85 text-black',
+          emoji: '🎤',
+          gradient: 'from-[#42142b] via-[#6e2137] to-[#1e1b33]',
+          likes: 54900,
+          saves: 6200,
+          duration: '00:58',
+          date: '2 週前',
+          lyric: '「試音 Check 1, 2... 今晚的舞台已經準備好了！」',
+          isLiked: false,
+          isSaved: false,
+          comments: [
+            { user: '小麥克風', text: '連彩排都像 CD 一樣穩，太強啦！', time: '6天前', likes: 53 }
+          ]
+        },
+        {
+          id: 6,
+          title: '雙吉他不插電對彈！超燃尾奏讓全場尖叫的瞬間 🔥 #樂團現場 #LiveHouse',
+          badge: 'Live現場',
+          badgeColor: 'bg-white/20 text-white backdrop-blur-md',
+          emoji: '🔥',
+          gradient: 'from-[#4a1c12] via-[#803319] to-[#241326]',
+          likes: 89200,
+          saves: 11800,
+          duration: '02:04',
+          date: '2 週前',
+          lyric: '「節奏加速，讓全場的熱血在這一刻徹底釋放！」',
+          isLiked: false,
+          isSaved: false,
+          comments: [
+            { user: '搖滾魂', text: '最後 20 秒那個 Solo 簡直帥炸了！！', time: '1週前', likes: 176 }
+          ]
+        },
+        {
+          id: 7,
+          title: '粉絲點歌 Top 1｜溫柔鋼琴伴奏版《遇見你是最好的安排》🎹',
+          badge: '點歌翻唱',
+          badgeColor: 'bg-purple-500/80 text-white',
+          emoji: '🎹',
+          gradient: 'from-[#1e1b4b] via-[#3730a3] to-[#172554]',
+          likes: 63100,
+          saves: 9800,
+          duration: '01:40',
+          date: '3 週前',
+          lyric: '「在億萬人海之中，感謝音樂讓我們在此刻相遇...」',
+          isLiked: false,
+          isSaved: false,
+          comments: [
+            { user: '晴天娃娃', text: '這是我點的那首！沒想到真的被 MiLi 唱出來了！', time: '2週前', likes: 109 }
+          ]
+        },
+        {
+          id: 8,
+          title: '微醺週五夜｜在 Live House 角落用卡林巴琴彈一段睡前搖籃曲 ✨',
+          badge: '深夜治癒',
+          badgeColor: 'bg-white/20 text-white backdrop-blur-md',
+          emoji: '✨',
+          gradient: 'from-[#1a2e2c] via-[#1f4f4b] to-[#111c2b]',
+          likes: 47800,
+          saves: 8400,
+          duration: '01:12',
+          date: '1 個月前',
+          lyric: '「願這段清澈的旋律，帶給你一夜好夢...」',
+          isLiked: false,
+          isSaved: false,
+          comments: [
+            { user: '好眠日記', text: '已經設成睡前鬧鐘鈴聲了，太溫柔～', time: '3週前', likes: 64 }
+          ]
+        },
+        {
+          id: 9,
+          title: 'MiLi の Live House 開幕百日紀念！謝謝 34 萬位陪我一起唱歌的你們 ❤️',
+          badge: '紀念特輯',
+          badgeColor: 'bg-douyin-pink text-white',
+          emoji: '🎉',
+          gradient: 'from-[#4d1236] via-[#8a1d4f] to-[#2e1645]',
+          likes: 112400,
+          saves: 15900,
+          duration: '02:30',
+          date: '1 個月前',
+          lyric: '「未來的每個夜晚，MiLi の Live House 永遠為你亮燈！」',
+          isLiked: false,
+          isSaved: false,
+          comments: [
+            { user: '老粉報到', text: '從 500 粉絲一路陪到現在，MiLi 值得被更多人聽見！', time: '3週前', likes: 520 }
+          ]
+        }
+      ],
+      playlists: [
+        { title: '深夜微醺・不插電木吉他特輯', count: 18, plays: '64.2萬次播放', emoji: '🎸', gradient: 'from-rose-600/80 to-purple-800/80' },
+        { title: 'MiLi 原創單曲 Demo 收藏館', count: 6, plays: '41.8萬次播放', emoji: '🌙', gradient: 'from-indigo-600/80 to-cyan-700/80' },
+        { title: '90年代華語經典 Live 現場重現', count: 24, plays: '92.5萬次播放', emoji: '🎤', gradient: 'from-amber-600/80 to-rose-700/80' },
+        { title: '雨天與失眠必聽・治癒純人聲', count: 14, plays: '38.1萬次播放', emoji: '🌧️', gradient: 'from-teal-600/80 to-slate-800/80' }
+      ]
+    };
+
+    // -------------------------------------------------------------------------
+    // 2. Tone.js 輕柔 Live House 氛圍和弦合成器 (無外部檔案，使用者觸發才啟動)
+    // -------------------------------------------------------------------------
+    let synth = null;
+    let chordLoop = null;
+    const liveChords = [
+      ['F3', 'A3', 'C4', 'E4'],
+      ['E3', 'G3', 'B3', 'D4'],
+      ['D3', 'F3', 'A3', 'C4'],
+      ['C3', 'E3', 'G3', 'B3']
+    ];
+    let chordStep = 0;
+
+    async function toggleAudioMute() {
+      try {
+        if (!state.audioEnabled) {
+          await Tone.start();
+          if (!synth) {
+            const reverb = new Tone.Reverb({ decay: 3.5, wet: 0.45 }).toDestination();
+            synth = new Tone.PolySynth(Tone.Synth, {
+              oscillator: { type: 'triangle' },
+              envelope: { attack: 0.4, decay: 0.8, sustain: 0.5, release: 2.2 }
+            }).connect(reverb);
+            synth.volume.value = -14;
+          }
+          if (!chordLoop) {
+            chordLoop = new Tone.Loop((time) => {
+              const chord = liveChords[chordStep % liveChords.length];
+              synth.triggerAttackRelease(chord, '2n', time);
+              chordStep++;
+            }, '2m');
+          }
+          chordLoop.start(0);
+          Tone.Transport.bpm.value = 76;
+          Tone.Transport.start();
+          state.audioEnabled = true;
+          updateSoundButtonUI();
+          showToast('已開啟 MiLi Live House 深夜氛圍伴奏 🎵');
+        } else {
+          stopAmbientAudio();
+          showToast('已靜音背景伴奏');
+        }
+      } catch (err) {
+        console.error('音訊初始化失敗:', err);
+        showToast('瀏覽器尚未允許播放音訊，請再點擊一次');
+      }
+    }
+
+    function stopAmbientAudio() {
+      try {
+        if (chordLoop) chordLoop.stop();
+        if (typeof Tone !== 'undefined' && Tone.Transport) {
+          Tone.Transport.stop();
+        }
+        state.audioEnabled = false;
+        updateSoundButtonUI();
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    function updateSoundButtonUI() {
+      const icon = document.getElementById('player-sound-icon');
+      const text = document.getElementById('player-sound-text');
+      if (!icon || !text) return;
+      if (state.audioEnabled) {
+        icon.textContent = '🎶';
+        text.textContent = '氛圍伴奏播放中';
+      } else {
+        icon.textContent = '🔇';
+        text.textContent = '開啟現場氛圍音';
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // 3. 格式化數字工具 (參照抖音「萬」單位顯示)
+    // -------------------------------------------------------------------------
+    function formatCount(num) {
+      if (num >= 10000) {
+        return (num / 10000).toFixed(1).replace(/\.0$/, '') + '萬';
+      }
+      return num.toLocaleString();
+    }
+
+    // -------------------------------------------------------------------------
+    // 4. 電腦版 / 手機版預覽模式切換邏輯
+    // -------------------------------------------------------------------------
+    function setDevicePreview(mode) {
+      state.devicePreview = mode;
+      const desktopView = document.getElementById('desktop-view');
+      const mobileWrapper = document.getElementById('mobile-view-wrapper');
+      const mobileTopbar = document.getElementById('mobile-preview-topbar');
+
+      if (mode === 'mobile') {
+        desktopView.classList.remove('md:flex');
+        desktopView.classList.add('hidden');
+        mobileWrapper.classList.remove('md:hidden');
+        mobileWrapper.classList.add('flex');
+        mobileTopbar.classList.remove('hidden');
+        mobileTopbar.classList.add('hidden', 'md:flex');
+        showToast('已切換至抖音手機 App 介面預覽 📱');
+      } else {
+        desktopView.classList.remove('hidden');
+        desktopView.classList.add('hidden', 'md:flex');
+        mobileWrapper.classList.remove('flex');
+        mobileWrapper.classList.add('flex', 'md:hidden');
+        mobileTopbar.classList.add('hidden');
+        mobileTopbar.classList.remove('md:flex');
+        showToast('已切換至抖音電腦網頁版介面 💻');
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // 5. 渲染個人資訊 (同步更新電腦版與手機版)
+    // -------------------------------------------------------------------------
+    function renderProfile() {
+      const p = state.profile;
+      const avatarHTML = `<span class="text-4xl drop-shadow-lg">${p.emoji}</span><span class="text-[10px] font-bold tracking-widest text-douyin-cyan mt-0.5">MiLi</span>`;
+      const mobileAvatarHTML = `<span class="text-3xl">${p.emoji}</span><span class="text-[9px] font-bold text-douyin-cyan tracking-widest">MiLi</span>`;
+
+      // 電腦版欄位
+      document.getElementById('desktop-header-avatar').textContent = p.emoji;
+      document.getElementById('desktop-profile-avatar').innerHTML = avatarHTML;
+      document.getElementById('desktop-name').textContent = p.name;
+      document.getElementById('desktop-id').textContent = p.douyinId;
+      document.getElementById('desktop-ip').textContent = `IP屬地：${p.ip}`;
+      document.getElementById('desktop-bio').textContent = p.bio;
+      document.getElementById('desktop-following').textContent = p.following;
+      document.getElementById('desktop-followers').textContent = formatCount(p.followersNum);
+      document.getElementById('desktop-likes').textContent = formatCount(p.likesNum);
+
+      // 手機版欄位
+      document.getElementById('mobile-profile-avatar').innerHTML = mobileAvatarHTML;
+      document.getElementById('mobile-name').textContent = p.name;
+      document.getElementById('mobile-id').textContent = p.douyinId;
+      document.getElementById('mobile-ip').textContent = `IP：${p.ip}`;
+      document.getElementById('mobile-bio').textContent = p.bio;
+      document.getElementById('mobile-following').textContent = p.following;
+      document.getElementById('mobile-followers').textContent = formatCount(p.followersNum);
+      document.getElementById('mobile-likes').textContent = formatCount(p.likesNum);
+
+      // 更新關注按鈕狀態
+      const dBtn = document.getElementById('desktop-follow-btn');
+      const mBtn = document.getElementById('mobile-follow-btn');
+      if (p.isFollowing) {
+        dBtn.textContent = '已關注 ✓';
+        dBtn.className = 'px-7 py-2.5 rounded-xl bg-white/15 hover:bg-white/20 text-white text-sm font-bold transition active:scale-95';
+        mBtn.textContent = '已關注 ✓';
+        mBtn.className = 'flex-1 py-2.5 rounded-lg bg-white/15 text-white text-xs font-bold transition';
+      } else {
+        dBtn.textContent = '+ 關注';
+        dBtn.className = 'px-7 py-2.5 rounded-xl bg-douyin-pink hover:bg-douyin-pinkHover text-white text-sm font-bold shadow-lg shadow-douyin-pink/25 transition active:scale-95';
+        mBtn.textContent = '+ 關注';
+        mBtn.className = 'flex-1 py-2.5 rounded-lg bg-douyin-pink active:bg-douyin-pinkHover text-white text-xs font-bold transition shadow-md shadow-douyin-pink/20';
+      }
+
+      // 更新數量徽章
+      const likedCount = state.videos.filter(v => v.isLiked).length;
+      const savedCount = state.videos.filter(v => v.isSaved).length;
+      document.getElementById('desktop-works-count').textContent = state.videos.length;
+      document.getElementById('mobile-works-count').textContent = state.videos.length;
+      document.getElementById('desktop-liked-count').textContent = likedCount;
+      document.getElementById('mobile-liked-count').textContent = likedCount;
+      document.getElementById('desktop-saved-count').textContent = savedCount;
+      document.getElementById('mobile-saved-count').textContent = savedCount;
+    }
+
+    // -------------------------------------------------------------------------
+    // 6. 渲染作品網格與精選歌單 (電腦四欄圓角卡片 vs 手機緊密三欄)
+    // -------------------------------------------------------------------------
+    function getFilteredVideos() {
+      let list = [...state.videos];
+      if (state.activeTab === 'likes') {
+        list = list.filter(v => v.isLiked);
+      } else if (state.activeTab === 'saved') {
+        list = list.filter(v => v.isSaved);
+      }
+      if (state.searchQuery.trim()) {
+        const q = state.searchQuery.trim().toLowerCase();
+        list = list.filter(v => v.title.toLowerCase().includes(q) || v.badge.toLowerCase().includes(q));
+      }
+      if (state.sortMode === 'popular') {
+        list.sort((a, b) => b.likes - a.likes);
+      }
+      return list;
+    }
+
+    function renderContent() {
+      const desktopArea = document.getElementById('desktop-content-area');
+      const mobileArea = document.getElementById('mobile-content-area');
+
+      // 精選歌單分頁
+      if (state.activeTab === 'playlist') {
+        const desktopPlaylistHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            ${state.playlists.map((pl, idx) => `
+              <div onclick="openVideoModal(${idx % state.videos.length})" class="group cursor-pointer rounded-2xl bg-douyin-card border border-white/5 overflow-hidden hover:border-white/20 transition">
+                <div class="aspect-square bg-gradient-to-br ${pl.gradient} p-5 flex flex-col justify-between relative overflow-hidden">
+                  <div class="absolute -right-6 -bottom-6 text-8xl opacity-20 group-hover:scale-110 transition duration-500">${pl.emoji}</div>
+                  <span class="self-start px-2.5 py-1 rounded-full bg-black/40 backdrop-blur-md text-[11px] font-semibold text-white">合集・${pl.count}首</span>
+                  <div class="relative z-10">
+                    <div class="w-11 h-11 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center group-hover:bg-douyin-pink transition">
+                      <svg class="w-5 h-5 text-white ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                    </div>
+                  </div>
+                </div>
+                <div class="p-3.5">
+                  <div class="font-bold text-sm text-white line-clamp-1">${pl.title}</div>
+                  <div class="text-xs text-white/50 mt-1">${pl.plays}</div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+
+        const mobilePlaylistHTML = `
+          <div class="p-3 space-y-2.5">
+            ${state.playlists.map((pl, idx) => `
+              <div onclick="openVideoModal(${idx % state.videos.length})" class="flex items-center gap-3 p-2.5 rounded-2xl bg-douyin-card border border-white/5 active:bg-douyin-surface transition">
+                <div class="w-16 h-16 rounded-xl bg-gradient-to-br ${pl.gradient} flex items-center justify-center text-2xl shrink-0 shadow">${pl.emoji}</div>
+                <div class="flex-1 min-w-0">
+                  <div class="text-sm font-bold text-white truncate">${pl.title}</div>
+                  <div class="text-xs text-white/50 mt-1">收錄 ${pl.count} 首作品・${pl.plays}</div>
+                </div>
+                <div class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-white shrink-0">▶</div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+
+        desktopArea.innerHTML = desktopPlaylistHTML;
+        mobileArea.innerHTML = mobilePlaylistHTML;
+        return;
+      }
+
+      // 作品 / 喜歡 / 收藏 影片格線
+      const list = getFilteredVideos();
+      if (list.length === 0) {
+        const emptyHTML = `
+          <div class="py-16 text-center text-white/50">
+            <div class="text-4xl mb-3">🎵</div>
+            <div class="text-sm font-medium">暫時沒有符合條件的作品</div>
+            <button onclick="clearSearch(); switchTab('works')" class="mt-4 px-4 py-2 rounded-full bg-white/10 hover:bg-white/15 text-xs text-white transition">返回全部作品</button>
+          </div>
+        `;
+        desktopArea.innerHTML = emptyHTML;
+        mobileArea.innerHTML = emptyHTML;
+        return;
+      }
+
+      // 電腦版：參照抖音網頁版 4 欄帶標題卡片
+      desktopArea.innerHTML = `
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
+          ${list.map((v) => {
+            const origIdx = state.videos.findIndex(item => item.id === v.id);
+            return `
+              <article onclick="openVideoModal(${origIdx})" class="group cursor-pointer flex flex-col">
+                <div class="relative aspect-[3/4] w-full rounded-2xl overflow-hidden bg-gradient-to-br ${v.gradient} border border-white/10 shadow-md">
+                  <!-- 模擬舞台微光與視覺中心 -->
+                  <div class="absolute inset-0 flex flex-col items-center justify-center p-4 group-hover:scale-105 transition duration-500">
+                    <div class="w-16 h-16 rounded-full bg-black/25 backdrop-blur-sm border border-white/15 flex items-center justify-center text-3xl shadow-xl">
+                      ${v.emoji}
+                    </div>
+                    <div class="mt-3 text-[11px] font-medium text-white/75 tracking-widest uppercase">MiLi Live</div>
+                  </div>
+
+                  <!-- 頂部標籤 (置頂 / 原創 / Live現場) -->
+                  ${v.badge ? `<span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md text-[11px] font-bold ${v.badgeColor} shadow">${v.badge}</span>` : ''}
+
+                  <!-- 右上角時長 -->
+                  <span class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-md bg-black/45 backdrop-blur-sm text-[10px] font-medium text-white/90">${v.duration}</span>
+
+                  <!-- 底部漸層與愛心獲讚數 -->
+                  <div class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/80 via-black/30 to-transparent flex items-end justify-between p-3">
+                    <div class="flex items-center gap-1 text-xs font-bold text-white">
+                      <svg class="w-4 h-4 ${v.isLiked ? 'text-douyin-pink' : 'text-white'}" fill="${v.isLiked ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                      </svg>
+                      <span>${formatCount(v.likes)}</span>
+                    </div>
+                    <span class="opacity-0 group-hover:opacity-100 transition text-[11px] font-semibold text-white/90 bg-douyin-pink px-2 py-0.5 rounded-full">播放 ▶</span>
+                  </div>
+                </div>
+                <!-- 卡片下方兩行作品標題 -->
+                <h3 class="mt-2.5 text-[13px] font-medium text-white/90 group-hover:text-white line-clamp-2 leading-snug">
+                  ${v.title}
+                </h3>
+              </article>
+            `;
+          }).join('')}
+        </div>
+      `;
+
+      // 手機版：參照抖音 App 經典緊密三欄 3:4 滿版網格
+      mobileArea.innerHTML = `
+        <div class="grid grid-cols-3 gap-[2px] bg-douyin-bg pt-[2px]">
+          ${list.map((v) => {
+            const origIdx = state.videos.findIndex(item => item.id === v.id);
+            return `
+              <div onclick="openVideoModal(${origIdx})" class="relative aspect-[3/4] bg-gradient-to-br ${v.gradient} overflow-hidden cursor-pointer active:opacity-85 transition">
+                <div class="absolute inset-0 flex flex-col items-center justify-center p-2">
+                  <span class="text-2xl drop-shadow">${v.emoji}</span>
+                  <p class="mt-1.5 text-[10px] text-white/80 text-center line-clamp-2 leading-tight px-1 font-medium">${v.title.replace(/【置頂】/g, '')}</p>
+                </div>
+
+                ${v.badge === '置頂' ? `<span class="absolute top-1.5 left-1.5 px-1.5 py-[1px] rounded bg-douyin-gold text-black text-[9px] font-extrabold">置頂</span>` : ''}
+
+                <div class="absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-black/75 to-transparent flex items-end px-1.5 pb-1.5">
+                  <div class="flex items-center gap-0.5 text-[11px] font-semibold text-white">
+                    <svg class="w-3.5 h-3.5 ${v.isLiked ? 'text-douyin-pink' : 'text-white'}" fill="${v.isLiked ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                    </svg>
+                    <span>${formatCount(v.likes)}</span>
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    // -------------------------------------------------------------------------
+    // 7. 分頁、排序與搜尋互動
+    // -------------------------------------------------------------------------
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+
+      // 更新電腦版分頁樣式
+      document.querySelectorAll('#desktop-tabs .tab-btn').forEach(btn => {
+        const isActive = btn.dataset.tab === tabName;
+        const indicator = btn.querySelector('.tab-indicator');
+        if (isActive) {
+          btn.classList.add('font-bold', 'text-white');
+          btn.classList.remove('font-medium', 'text-white/55');
+          indicator.classList.remove('hidden');
+        } else {
+          btn.classList.remove('font-bold', 'text-white');
+          btn.classList.add('font-medium', 'text-white/55');
+          indicator.classList.add('hidden');
+        }
+      });
+
+      // 更新手機版分頁樣式
+      document.querySelectorAll('#mobile-tabs .mobile-tab-btn').forEach(btn => {
+        const isActive = btn.dataset.tab === tabName;
+        const indicator = btn.querySelector('.mobile-tab-indicator');
+        if (isActive) {
+          btn.classList.add('font-bold', 'text-white');
+          btn.classList.remove('font-medium', 'text-white/50');
+          indicator.classList.remove('hidden');
+        } else {
+          btn.classList.remove('font-bold', 'text-white');
+          btn.classList.add('font-medium', 'text-white/50');
+          indicator.classList.add('hidden');
+        }
+      });
+
+      renderContent();
+    }
+
+    function setSortMode(mode) {
+      state.sortMode = mode;
+      const dBtn = document.getElementById('sort-default-btn');
+      const pBtn = document.getElementById('sort-popular-btn');
+      if (mode === 'default') {
+        dBtn.className = 'px-3 py-1.5 rounded-lg bg-white/15 text-white font-semibold transition';
+        pBtn.className = 'px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-white/65 transition';
+      } else {
+        pBtn.className = 'px-3 py-1.5 rounded-lg bg-white/15 text-white font-semibold transition';
+        dBtn.className = 'px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-white/65 transition';
+      }
+      renderContent();
+    }
+
+    function handleSearch(val) {
+      state.searchQuery = val;
+      const dInput = document.getElementById('desktop-search-input');
+      const mInput = document.getElementById('mobile-search-input');
+      if (dInput && dInput.value !== val) dInput.value = val;
+      if (mInput && mInput.value !== val) mInput.value = val;
+
+      const clearBtn = document.getElementById('desktop-search-clear');
+      if (clearBtn) clearBtn.classList.toggle('hidden', !val);
+
+      if (state.activeTab === 'playlist' && val.trim()) {
+        switchTab('works');
+      } else {
+        renderContent();
+      }
+    }
+
+    function clearSearch() {
+      handleSearch('');
+    }
+
+    function toggleMobileSearch() {
+      const bar = document.getElementById('mobile-search-bar');
+      bar.classList.toggle('hidden');
+      if (!bar.classList.contains('hidden')) {
+        document.getElementById('mobile-search-input').focus();
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // 8. 關注、複製抖音號、分享
+    // -------------------------------------------------------------------------
+    function toggleFollow() {
+      state.profile.isFollowing = !state.profile.isFollowing;
+      state.profile.followersNum += state.profile.isFollowing ? 1 : -1;
+      renderProfile();
+      showToast(state.profile.isFollowing ? `已關注 ${state.profile.name} ❤️` : '已取消關注');
+    }
+
+    function copyToClipboard(text) {
+      try {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = text;
+        tempInput.style.position = 'fixed';
+        tempInput.style.opacity = '0';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function copyDouyinId() {
+      copyToClipboard(state.profile.douyinId);
+      showToast(`已複製抖音號：${state.profile.douyinId}`);
+    }
+
+    function shareProfile() {
+      copyToClipboard(`快來抖音聽歌！搜尋「${state.profile.name}」(抖音號：${state.profile.douyinId})`);
+      showToast('已複製專屬抖音主頁分享口令 📋');
+    }
+
+    // -------------------------------------------------------------------------
+    // 9. 互動影片播放器邏輯
+    // -------------------------------------------------------------------------
+    function openVideoModal(index) {
+      state.currentVideoIndex = index;
+      state.isPlaying = true;
+      document.getElementById('video-modal').classList.remove('hidden');
+      renderVideoModal();
+    }
+
+    function closeVideoModal() {
+      document.getElementById('video-modal').classList.add('hidden');
+      stopAmbientAudio();
+    }
+
+    function renderVideoModal() {
+      const v = state.videos[state.currentVideoIndex];
+      if (!v) return;
+
+      document.getElementById('player-bg').className = `absolute inset-0 bg-gradient-to-br ${v.gradient} transition-all duration-700`;
+      document.getElementById('player-emoji').textContent = v.emoji;
+      document.getElementById('player-lyric').textContent = v.lyric;
+      document.getElementById('player-author').textContent = state.profile.name;
+      document.getElementById('player-title').textContent = v.title;
+      document.getElementById('player-date').textContent = `${v.date}發布`;
+      document.getElementById('player-like-count').textContent = formatCount(v.likes);
+      document.getElementById('player-save-count').textContent = formatCount(v.saves);
+      document.getElementById('player-comment-count').textContent = v.comments.length;
+
+      // 更新按讚與收藏顏色
+      const likeIcon = document.getElementById('player-like-icon');
+      likeIcon.classList.toggle('text-douyin-pink', v.isLiked);
+      likeIcon.classList.toggle('text-white', !v.isLiked);
+
+      const saveIcon = document.getElementById('player-save-icon');
+      saveIcon.classList.toggle('text-douyin-gold', v.isSaved);
+      saveIcon.classList.toggle('text-white', !v.isSaved);
+
+      // 播放狀態視覺
+      updatePlayVisualState();
+
+      // 渲染評論清單
+      const commentsBox = document.getElementById('player-comments-list');
+      commentsBox.innerHTML = v.comments.map(c => `
+        <div class="flex items-start gap-2.5">
+          <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-white/15 to-white/5 border border-white/10 flex items-center justify-center text-xs font-bold shrink-0">
+            ${c.user.charAt(0)}
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="text-xs font-semibold text-white/65">${c.user}</div>
+            <p class="text-xs text-white/95 mt-0.5 leading-relaxed break-words">${c.text}</p>
+            <div class="flex items-center gap-3 mt-1 text-[10px] text-white/40">
+              <span>${c.time}</span>
+              <span>❤ ${c.likes}</span>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function updatePlayVisualState() {
+      const vinyl = document.getElementById('player-vinyl');
+      const eq = document.getElementById('player-eq');
+      const pauseOverlay = document.getElementById('player-pause-overlay');
+      if (state.isPlaying) {
+        vinyl.style.animationPlayState = 'running';
+        eq.classList.remove('opacity-25');
+        pauseOverlay.classList.add('hidden');
+      } else {
+        vinyl.style.animationPlayState = 'paused';
+        eq.classList.add('opacity-25');
+        pauseOverlay.classList.remove('hidden');
+      }
+    }
+
+    function toggleVideoPlay() {
+      state.isPlaying = !state.isPlaying;
+      updatePlayVisualState();
+    }
+
+    function navigateVideo(delta) {
+      const len = state.videos.length;
+      state.currentVideoIndex = (state.currentVideoIndex + delta + len) % len;
+      state.isPlaying = true;
+      renderVideoModal();
+    }
+
+    function toggleVideoLike() {
+      const v = state.videos[state.currentVideoIndex];
+      v.isLiked = !v.isLiked;
+      v.likes += v.isLiked ? 1 : -1;
+      state.profile.likesNum += v.isLiked ? 1 : -1;
+      renderVideoModal();
+      renderProfile();
+      renderContent();
+    }
+
+    function toggleVideoSave() {
+      const v = state.videos[state.currentVideoIndex];
+      v.isSaved = !v.isSaved;
+      v.saves += v.isSaved ? 1 : -1;
+      renderVideoModal();
+      renderProfile();
+      renderContent();
+      showToast(v.isSaved ? '已加入我的收藏 ⭐' : '已取消收藏');
+    }
+
+    function shareCurrentVideo() {
+      const v = state.videos[state.currentVideoIndex];
+      copyToClipboard(`正在聽 ${state.profile.name} 的現場演出：${v.title}`);
+      showToast('已複製作品分享連結 🔗');
+    }
+
+    function submitVideoComment(event) {
+      event.preventDefault();
+      const input = document.getElementById('player-comment-input');
+      const text = input.value.trim();
+      if (!text) return;
+      const v = state.videos[state.currentVideoIndex];
+      v.comments.unshift({
+        user: '我 (Live House 樂迷)',
+        text: text,
+        time: '剛剛',
+        likes: 1
+      });
+      input.value = '';
+      renderVideoModal();
+      showToast('評論已發送 💬');
+    }
+
+    // -------------------------------------------------------------------------
+    // 10. Live House 直播間邏輯
+    // -------------------------------------------------------------------------
+    function openLiveRoom() {
+      document.getElementById('live-modal').classList.remove('hidden');
+      spawnLiveHeart();
+      setTimeout(spawnLiveHeart, 350);
+    }
+
+    function closeLiveRoom() {
+      document.getElementById('live-modal').classList.add('hidden');
+      stopAmbientAudio();
+    }
+
+    function sendLiveMessage(event) {
+      event.preventDefault();
+      const input = document.getElementById('live-chat-input');
+      const msg = input.value.trim();
+      if (!msg) return;
+      appendLiveChat('我', msg, 'text-douyin-cyan');
+      input.value = '';
+    }
+
+    function sendLiveGift(giftName) {
+      appendLiveChat('我', `送出了 ${giftName}，現場氣氛升溫！`, 'text-douyin-gold');
+      spawnLiveHeart();
+      spawnLiveHeart();
+      showToast(`已送出 ${giftName} 給 MiLi！`);
+    }
+
+    function appendLiveChat(user, text, colorClass) {
+      const box = document.getElementById('live-chat-box');
+      const div = document.createElement('div');
+      div.className = 'block';
+      div.innerHTML = `<div class="inline-block px-3 py-1 rounded-2xl bg-black/50 text-white/95"><span class="${colorClass} font-bold">${user}：</span>${text}</div>`;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function spawnLiveHeart() {
+      const container = document.getElementById('live-hearts-container');
+      const heart = document.createElement('div');
+      const icons = ['❤️', '💖', '🎵', '✨', '🎸'];
+      heart.textContent = icons[Math.floor(Math.random() * icons.length)];
+      const rightOffset = 18 + Math.random() * 40;
+      heart.className = 'absolute bottom-20 text-2xl animate-float-up';
+      heart.style.right = `${rightOffset}px`;
+      container.appendChild(heart);
+      setTimeout(() => heart.remove(), 1650);
+    }
+
+    // -------------------------------------------------------------------------
+    // 11. 個人資料自訂與投稿新作品彈窗
+    // -------------------------------------------------------------------------
+    function openEditModal() {
+      document.getElementById('edit-name').value = state.profile.name;
+      document.getElementById('edit-id').value = state.profile.douyinId;
+      document.getElementById('edit-emoji').value = state.profile.emoji;
+      document.getElementById('edit-ip').value = state.profile.ip;
+      document.getElementById('edit-bio').value = state.profile.bio;
+      document.getElementById('edit-modal').classList.remove('hidden');
+    }
+
+    function closeEditModal() {
+      document.getElementById('edit-modal').classList.add('hidden');
+    }
+
+    function saveProfileChanges(event) {
+      event.preventDefault();
+      state.profile.name = document.getElementById('edit-name').value.trim() || state.profile.name;
+      state.profile.douyinId = document.getElementById('edit-id').value.trim() || state.profile.douyinId;
+      state.profile.emoji = document.getElementById('edit-emoji').value;
+      state.profile.ip = document.getElementById('edit-ip').value.trim() || '台灣';
+      state.profile.bio = document.getElementById('edit-bio').value.trim();
+      renderProfile();
+      closeEditModal();
+      showToast('專屬抖音帳號資料已更新 ✨');
+    }
+
+    function openUploadModal() {
+      document.getElementById('upload-modal').classList.remove('hidden');
+    }
+
+    function closeUploadModal() {
+      document.getElementById('upload-modal').classList.add('hidden');
+    }
+
+    function publishNewVideo(event) {
+      event.preventDefault();
+      const title = document.getElementById('upload-title').value.trim();
+      const theme = document.getElementById('upload-theme').value;
+      const badge = document.getElementById('upload-badge').value;
+      const lyric = document.getElementById('upload-lyric').value.trim() || '「歡迎來到 MiLi の Live House，今晚的歌送給你...」';
+
+      const themeMap = {
+        'neon-pink': { gradient: 'from-[#4a1038] via-[#8f1d4e] to-[#1a1638]', emoji: '🎸' },
+        'cyber-cyan': { gradient: 'from-[#0c2b47] via-[#13547a] to-[#1b1636]', emoji: '🎧' },
+        'amber-warm': { gradient: 'from-[#4d2410] via-[#8c3d16] to-[#241624]', emoji: '🎤' },
+        'violet-dream': { gradient: 'from-[#28124f] via-[#5b21b6] to-[#13294b]', emoji: '✨' }
+      };
+      const picked = themeMap[theme] || themeMap['neon-pink'];
+
+      const newVideo = {
+        id: Date.now(),
+        title,
+        badge,
+        badgeColor: badge === '置頂' ? 'bg-douyin-gold text-black' : 'bg-douyin-pink text-white',
+        emoji: picked.emoji,
+        gradient: picked.gradient,
+        likes: 1,
+        saves: 0,
+        duration: '01:36',
+        date: '剛剛',
+        lyric,
+        isLiked: true,
+        isSaved: false,
+        comments: [
+          { user: 'MiLi 小幫手', text: '新作品發布成功！歡迎大家在留言區點歌互動 🎵', time: '剛剛', likes: 1 }
+        ]
+      };
+
+      state.videos.unshift(newVideo);
+      document.getElementById('upload-title').value = '';
+      document.getElementById('upload-lyric').value = '';
+      closeUploadModal();
+      switchTab('works');
+      renderProfile();
+      showToast('新作品已發布至你的抖音主頁 🎉');
+    }
+
+    function openScheduleModal() {
+      document.getElementById('schedule-modal').classList.remove('hidden');
+    }
+
+    function closeScheduleModal() {
+      document.getElementById('schedule-modal').classList.add('hidden');
+    }
+
+    // -------------------------------------------------------------------------
+    // 12. 柔和 Toast 通知工具 & 鍵盤快捷操作
+    // -------------------------------------------------------------------------
+    let toastTimer = null;
+    function showToast(message) {
+      const box = document.getElementById('toast-box');
+      const msgEl = document.getElementById('toast-message');
+      msgEl.textContent = message;
+      box.classList.remove('opacity-0', 'translate-y-3');
+      box.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.add('opacity-0', 'translate-y-3');
+        box.classList.remove('opacity-100', 'translate-y-0');
+      }, 2400);
+    }
+
+    // 鍵盤支援：播放彈窗開啟時可用上下鍵切換作品、ESC 關閉
+    document.addEventListener('keydown', (e) => {
+      const videoModalOpen = !document.getElementById('video-modal').classList.contains('hidden');
+      if (e.key === 'Escape') {
+        closeVideoModal();
+        closeLiveRoom();
+        closeEditModal();
+        closeUploadModal();
+        closeScheduleModal();
+      } else if (videoModalOpen && e.key === 'ArrowDown') {
+        e.preventDefault();
+        navigateVideo(1);
+      } else if (videoModalOpen && e.key === 'ArrowUp') {
+        e.preventDefault();
+        navigateVideo(-1);
+      }
+    });
+
+    // 初始化渲染
+    window.addEventListener('DOMContentLoaded', () => {
+      renderProfile();
+      renderContent();
+    });
+  </script>
+</body>
+</html>

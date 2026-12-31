@@ -1,0 +1,1942 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MiLiのLive House - Twitch</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tone.js for optional Live House ambient electric piano soundscape -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+  <!-- Google Fonts: Inter & Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind Custom Configuration matching exact Twitch Color Tokens -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans TC', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            twitch: {
+              bg: '#0e0e10',        // Main page canvas background
+              surface: '#18181b',   // Navbar, chat, cards
+              sidebar: '#1f1f23',   // Left sidebar & elevated inputs
+              hover: '#26262c',     // Hover state
+              border: '#2f2f35',    // Subtle dividers
+              purple: '#9147ff',    // Signature Twitch purple
+              purpleHover: '#772ce8',
+              purpleLight: '#bf94ff',
+              text: '#efeff1',      // Primary text
+              muted: '#adadb8',     // Secondary text
+              live: '#eb0400',      // Live badge red
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Custom subtle scrollbars matching Twitch dark mode */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #3a3a42;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #53535f;
+    }
+
+    /* Smooth animations for live alerts & channel point pops */
+    @keyframes slideInDown {
+      0% { opacity: 0; transform: translate(-50%, -24px) scale(0.95); }
+      100% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+    }
+    @keyframes fadeOutUp {
+      0% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -16px) scale(0.96); }
+    }
+    @keyframes floatUp {
+      0% { opacity: 1; transform: translateY(0); }
+      100% { opacity: 0; transform: translateY(-20px); }
+    }
+    .animate-alert-in {
+      animation: slideInDown 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .animate-alert-out {
+      animation: fadeOutUp 0.3s ease-in forwards;
+    }
+    .animate-points-pop {
+      animation: floatUp 1.4s ease-out forwards;
+    }
+
+    /* Range input styling for Twitch-like volume bar */
+    input[type="range"].twitch-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      background: rgba(255, 255, 255, 0.28);
+      height: 4px;
+      border-radius: 9999px;
+      outline: none;
+    }
+    input[type="range"].twitch-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 12px;
+      height: 12px;
+      border-radius: 9999px;
+      background: #ffffff;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body class="bg-twitch-bg text-twitch-text font-sans antialiased overflow-x-hidden selection:bg-twitch-purple selection:text-white">
+
+  <!-- =====================================================================
+       TOP NAVIGATION BAR (Authentic Twitch 50px Header)
+       ===================================================================== -->
+  <header class="sticky top-0 z-40 h-12 bg-twitch-surface border-b border-black/60 shadow-sm px-2.5 sm:px-4 flex items-center justify-between gap-2">
+    <!-- Left: Brand & Primary Nav -->
+    <div class="flex items-center gap-3 sm:gap-5 min-w-0">
+      <!-- Twitch-style Geometric Logo -->
+      <a href="#top" onclick="showToast('已返回 MiLiのLive House 實況首頁')" class="flex items-center gap-2 group shrink-0" aria-label="Twitch 首頁">
+        <svg class="w-7 h-7 transition-transform duration-150 group-hover:scale-105" viewBox="0 0 40 40" fill="none">
+          <path d="M8.5 5L5 11.5V33H13.5V37L17.5 33H24.5L35 22.5V5H8.5Z" fill="#9147FF"/>
+          <path d="M10.5 7.5H32.5V21.5L26.5 27.5H19.5L15.5 31.5V27.5H10.5V7.5Z" fill="#FFFFFF"/>
+          <rect x="17" y="12.5" width="3" height="8.5" rx="0.8" fill="#9147FF"/>
+          <rect x="25" y="12.5" width="3" height="8.5" rx="0.8" fill="#9147FF"/>
+        </svg>
+      </a>
+
+      <!-- Nav Links -->
+      <nav class="hidden sm:flex items-center gap-5 text-sm font-semibold">
+        <button onclick="showToast('目前位於追隨中的實況台')" class="text-twitch-purpleLight border-b-2 border-twitch-purple h-12 flex items-center">追隨中</button>
+        <button onclick="showToast('瀏覽分類：音樂 / Live House')" class="text-twitch-text hover:text-twitch-purpleLight transition-colors h-12 flex items-center">瀏覽</button>
+        <button onclick="openCustomizeModal()" class="text-twitch-muted hover:text-twitch-text p-1.5 rounded hover:bg-twitch-hover transition-colors" title="自訂實況台設定">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M10 6a2 2 0 110-4 2 2 0 010 4zm0 6a2 2 0 110-4 2 2 0 010 4zm0 6a2 2 0 110-4 2 2 0 010 4z"/></svg>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Center: Search Input -->
+    <div class="hidden md:flex items-center flex-1 max-w-md mx-4">
+      <div class="flex w-full items-center">
+        <input
+          id="topSearchInput"
+          type="text"
+          placeholder="搜尋"
+          onkeydown="if(event.key==='Enter') handleTopSearch()"
+          class="w-full h-9 bg-twitch-surface border border-twitch-border hover:border-gray-500 focus:border-twitch-purple focus:bg-twitch-bg rounded-l-md px-3 text-sm text-twitch-text placeholder-twitch-muted outline-none transition-colors"
+        />
+        <button onclick="handleTopSearch()" class="h-9 px-3 bg-twitch-hover hover:bg-twitch-border border border-l-0 border-twitch-border rounded-r-md text-twitch-text transition-colors" aria-label="搜尋">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Right: Action Icons & Customizer -->
+    <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+      <!-- Live House Studio Customization Quick Button -->
+      <button
+        onclick="openCustomizeModal()"
+        class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-md bg-twitch-hover hover:bg-twitch-border text-xs font-semibold text-twitch-text transition-colors border border-twitch-border/70"
+        title="自訂 MiLiのLive House 外觀與實況資訊"
+      >
+        <svg class="w-3.5 h-3.5 text-twitch-purpleLight" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
+        <span class="hidden sm:inline">實況台設定</span>
+      </button>
+
+      <!-- Notifications -->
+      <button onclick="showToast('通知：你已開啟 MiLiのLive House 開台提醒 🔔')" class="relative p-1.5 rounded-md hover:bg-twitch-hover text-twitch-text transition-colors" title="通知">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+        <span class="absolute top-1 right-1 w-2 h-2 rounded-full bg-twitch-live"></span>
+      </button>
+
+      <!-- Get Bits -->
+      <button onclick="openCheerModal()" class="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-md bg-twitch-hover hover:bg-twitch-border text-xs font-semibold transition-colors">
+        <svg class="w-4 h-4 text-twitch-purpleLight" viewBox="0 0 20 20" fill="currentColor"><path d="M10 2L3 11l7 7 7-7-7-9zm0 3.2L14.2 11 10 15.2 5.8 11 10 5.2z"/></svg>
+        <span>購買小奇點</span>
+      </button>
+
+      <!-- User Profile Avatar -->
+      <button onclick="showToast('已登入為：MiLi 駐唱管理員（主播視角）')" class="relative w-8 h-8 rounded-full bg-gradient-to-tr from-twitch-purple via-fuchsia-500 to-amber-300 p-0.5 ml-1" title="個人檔案">
+        <div class="w-full h-full rounded-full bg-twitch-surface flex items-center justify-center text-xs font-bold text-white">ML</div>
+        <span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-twitch-surface"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       MAIN 3-COLUMN TWITCH WORKSPACE
+       ===================================================================== -->
+  <div id="appWorkspace" class="flex flex-col lg:flex-row lg:h-[calc(100vh-3rem)] w-full overflow-hidden">
+
+    <!-- ===================================================================
+         LEFT SIDEBAR: Followed & Recommended Live Channels
+         =================================================================== -->
+    <aside id="leftSidebar" class="hidden md:flex flex-col w-12 xl:w-60 bg-twitch-sidebar border-r border-black/40 shrink-0 transition-all duration-200 select-none overflow-y-auto">
+      <!-- Sidebar Header -->
+      <div class="flex items-center justify-between px-3 py-2.5">
+        <span id="sidebarTitle" class="hidden xl:block text-xs font-bold uppercase tracking-wider text-twitch-text">追隨的頻道</span>
+        <button
+          id="toggleSidebarBtn"
+          onclick="toggleLeftSidebar()"
+          class="p-1.5 rounded hover:bg-twitch-hover text-twitch-muted hover:text-twitch-text transition-colors mx-auto xl:mx-0"
+          title="展開 / 收合側邊欄"
+        >
+          <svg id="sidebarArrowIcon" class="w-4 h-4 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 19l-7-7 7-7m8 14l-7-7 7-7"/></svg>
+        </button>
+      </div>
+
+      <!-- Followed Channels List (Populated via JS) -->
+      <div id="followedList" class="flex flex-col gap-0.5 px-1"></div>
+
+      <!-- Recommended Section Divider -->
+      <div class="sidebar-label hidden xl:block px-3 pt-4 pb-2 text-xs font-bold uppercase tracking-wider text-twitch-muted">
+        推薦的音樂實況台
+      </div>
+      <div id="recommendedList" class="flex flex-col gap-0.5 px-1 pb-4"></div>
+    </aside>
+
+    <!-- ===================================================================
+         CENTER STAGE: Live Player + Channel Header + Twitch Panels
+         =================================================================== -->
+    <main id="centerStage" class="flex-1 bg-twitch-bg overflow-y-auto min-w-0">
+
+      <!-- VIDEO PLAYER WRAPPER -->
+      <section id="playerSection" class="relative w-full bg-black group select-none">
+        <!-- Responsive 16:9 Stream Container -->
+        <div id="streamViewport" class="relative w-full aspect-video max-h-[74vh] mx-auto bg-black overflow-hidden">
+
+          <!-- Live Animated MiLiのLive House Stage Canvas -->
+          <canvas id="liveStageCanvas" class="block w-full h-full"></canvas>
+
+          <!-- Subtle Top-Left Stream Broadcast HUD -->
+          <div class="absolute top-3 left-3 sm:top-4 sm:left-4 flex items-center gap-2 pointer-events-none z-10">
+            <span class="px-2 py-0.5 rounded bg-twitch-live text-white text-[11px] font-bold tracking-wider shadow-md flex items-center gap-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>
+              LIVE
+            </span>
+            <div class="hidden sm:flex items-center gap-2 px-2.5 py-1 rounded-md bg-black/55 backdrop-blur-md border border-white/10 text-xs text-white/95">
+              <span class="text-fuchsia-300 font-semibold">♪ NOW PLAYING</span>
+              <span id="hudCurrentSong" class="font-medium truncate max-w-[240px]">夜空中最亮的星 (Acoustic Live)</span>
+            </div>
+          </div>
+
+          <!-- Top-Right Mini Request Queue Counter HUD -->
+          <div class="hidden sm:flex absolute top-4 right-4 items-center gap-2 px-2.5 py-1 rounded-md bg-black/55 backdrop-blur-md border border-white/10 text-xs text-white/90 pointer-events-none z-10">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span>點歌佇列：<strong id="hudQueueCount" class="text-twitch-purpleLight">3</strong> 首</span>
+          </div>
+
+          <!-- Live Stream Overlay Alert Banner (Triggered on Follow/Sub/Cheer/Redeem) -->
+          <div id="streamAlertOverlay" class="hidden absolute top-14 left-1/2 -translate-x-1/2 z-20 pointer-events-none w-[90%] max-w-md">
+            <div class="rounded-xl bg-twitch-surface/95 border border-twitch-purple/80 shadow-[0_0_30px_rgba(145,71,255,0.45)] backdrop-blur-md px-5 py-3.5 text-center">
+              <div id="streamAlertTag" class="text-[11px] font-bold uppercase tracking-widest text-amber-300 mb-0.5">LIVE HOUSE 應援通知</div>
+              <div id="streamAlertTitle" class="text-base sm:text-lg font-extrabold text-white"></div>
+              <div id="streamAlertSub" class="text-xs text-twitch-muted mt-0.5"></div>
+            </div>
+          </div>
+
+          <!-- Paused Overlay Indicator -->
+          <div id="pausedOverlay" class="hidden absolute inset-0 bg-black/55 backdrop-blur-[2px] flex flex-col items-center justify-center z-10 cursor-pointer" onclick="togglePlayPause()">
+            <div class="w-16 h-16 rounded-full bg-twitch-purple/90 hover:bg-twitch-purple flex items-center justify-center shadow-xl transition-transform hover:scale-105">
+              <svg class="w-8 h-8 text-white ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            </div>
+            <span class="mt-3 text-xs font-semibold text-white/90 bg-black/60 px-3 py-1 rounded-full">直播已暫停・點擊繼續收看 MiLiのLive House</span>
+          </div>
+
+          <!-- Sound Prompt Pill (Encourages user gesture to hear Tone.js Live House chords) -->
+          <button
+            id="unmutePromptPill"
+            onclick="toggleMute()"
+            class="absolute bottom-14 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/75 hover:bg-twitch-purple text-white text-xs font-semibold border border-white/20 backdrop-blur-md transition-all shadow-lg"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
+            <span>點擊開啟 Live House 現場伴奏音訊</span>
+          </button>
+
+          <!-- TWITCH PLAYER CONTROL BAR (Appears on Hover / Tap) -->
+          <div class="absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-black/90 via-black/50 to-transparent px-3 sm:px-4 flex items-center justify-between opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity duration-200 z-20">
+            <!-- Left Player Controls -->
+            <div class="flex items-center gap-2 sm:gap-3">
+              <button id="playPauseBtn" onclick="togglePlayPause()" class="p-1.5 rounded hover:bg-white/15 text-white transition-colors" title="暫停 / 播放">
+                <svg id="pauseIcon" class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+                <svg id="playIcon" class="w-5 h-5 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </button>
+
+              <!-- Volume Control -->
+              <div class="flex items-center gap-1.5">
+                <button id="muteBtn" onclick="toggleMute()" class="p-1.5 rounded hover:bg-white/15 text-white transition-colors" title="靜音 / 取消靜音">
+                  <svg id="volumeOffIcon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15zm11.414-5l4 4m0-4l-4 4"/></svg>
+                  <svg id="volumeOnIcon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
+                </button>
+                <input
+                  id="volumeSlider"
+                  type="range"
+                  min="0"
+                  max="100"
+                  value="65"
+                  oninput="handleVolumeChange(this.value)"
+                  class="twitch-slider w-16 sm:w-24 hidden xs:block sm:block"
+                  aria-label="音量"
+                />
+              </div>
+
+              <!-- Live Status Indicator -->
+              <div class="hidden sm:flex items-center gap-1.5 text-xs font-semibold text-white ml-1">
+                <span class="w-2 h-2 rounded-full bg-twitch-live"></span>
+                <span>直播中</span>
+              </div>
+            </div>
+
+            <!-- Right Player Controls -->
+            <div class="flex items-center gap-1.5 sm:gap-2">
+              <button onclick="cycleQuality()" id="qualityBtn" class="px-2 py-1 rounded hover:bg-white/15 text-[11px] font-bold text-white/90 transition-colors" title="畫質設定">
+                1080p60
+              </button>
+              <button onclick="toggleTheatreMode()" class="hidden lg:block p-1.5 rounded hover:bg-white/15 text-white transition-colors" title="劇院模式">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M15 5v14"/></svg>
+              </button>
+              <button onclick="toggleFullscreen()" class="p-1.5 rounded hover:bg-white/15 text-white transition-colors" title="全螢幕">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           CHANNEL HEADER BAR (Avatar, Title, Tags, Follow/Sub, Stats)
+           ================================================================= -->
+      <section class="px-4 sm:px-6 py-4 border-b border-twitch-border/60 bg-twitch-bg">
+        <div class="flex flex-col md:flex-row md:items-start justify-between gap-4">
+
+          <!-- Left: Avatar + Channel Details -->
+          <div class="flex items-start gap-3.5 min-w-0">
+            <!-- Channel Avatar with Harmonious Live Ring & LIVE Pill -->
+            <div class="relative shrink-0 mt-0.5">
+              <div class="w-16 h-16 sm:w-[70px] sm:h-[70px] rounded-full p-[3px] bg-gradient-to-tr from-twitch-purple via-fuchsia-500 to-rose-400 shadow-lg">
+                <div class="w-full h-full rounded-full bg-[#1a1426] flex items-center justify-center overflow-hidden border-2 border-twitch-bg">
+                  <!-- Custom Illustrated SVG Avatar for MiLi -->
+                  <svg class="w-14 h-14" viewBox="0 0 64 64" fill="none">
+                    <circle cx="32" cy="32" r="32" fill="url(#miliAvatarGrad)"/>
+                    <!-- Subtle Musical Halo -->
+                    <circle cx="32" cy="32" r="24" stroke="rgba(255,255,255,0.22)" stroke-width="1.5" stroke-dasharray="4 3"/>
+                    <!-- Stylized Headphones + Mic Silhouette -->
+                    <path d="M19 33C19 25.268 24.82 19 32 19C39.18 19 45 25.268 45 33" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+                    <rect x="15" y="30" width="6" height="11" rx="3" fill="#F472B6"/>
+                    <rect x="43" y="30" width="6" height="11" rx="3" fill="#F472B6"/>
+                    <!-- Acoustic Note Emblem -->
+                    <path d="M34 27V39.5C34 41.433 32.209 43 30 43C27.791 43 26 41.433 26 39.5C26 37.567 27.791 36 30 36C30.73 36 31.41 36.17 32 36.47V29L39 26.5V31L34 32.8" fill="#FFFFFF"/>
+                    <defs>
+                      <linearGradient id="miliAvatarGrad" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#5B21B6"/>
+                        <stop offset="0.55" stop-color="#9147FF"/>
+                        <stop offset="1" stop-color="#EC4899"/>
+                      </linearGradient>
+                    </defs>
+                  </svg>
+                </div>
+              </div>
+              <span class="absolute -bottom-1.5 left-1/2 -translate-x-1/2 px-1.5 py-[1px] rounded bg-twitch-live text-[10px] font-extrabold tracking-wider text-white border-2 border-twitch-bg">
+                LIVE
+              </span>
+            </div>
+
+            <!-- Channel Name, Stream Title, Category & Tags -->
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <h1 id="channelNameHeading" class="text-lg sm:text-xl font-bold text-twitch-text tracking-tight truncate">MiLiのLive House</h1>
+                <!-- Twitch Verified Partner Checkmark -->
+                <span title="Twitch 認證合作夥伴" class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-twitch-purple text-white shrink-0">
+                  <svg class="w-2.5 h-2.5" fill="none" stroke="currentColor" stroke-width="3.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                </span>
+              </div>
+
+              <p id="streamTitleText" class="text-sm sm:text-[15px] font-semibold text-twitch-text mt-0.5 leading-snug">
+                【深夜歌回/開放點歌】週末不打烊🎸 MiLiのLive House 不插電駐唱夜 ✨ !點歌 !歌單 !DC
+              </p>
+
+              <!-- Category & Tags Row -->
+              <div class="flex items-center flex-wrap gap-2 mt-2">
+                <span id="streamCategoryText" class="text-xs sm:text-sm font-semibold text-twitch-purpleLight hover:underline cursor-pointer">音樂</span>
+                <div id="streamTagsContainer" class="flex items-center flex-wrap gap-1.5">
+                  <span class="px-2.5 py-0.5 rounded-full bg-twitch-hover hover:bg-twitch-border text-[11px] font-semibold text-twitch-muted cursor-pointer transition-colors">中文</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-twitch-hover hover:bg-twitch-border text-[11px] font-semibold text-twitch-muted cursor-pointer transition-colors">LiveHouse</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-twitch-hover hover:bg-twitch-border text-[11px] font-semibold text-twitch-muted cursor-pointer transition-colors">不插電歌回</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-twitch-hover hover:bg-twitch-border text-[11px] font-semibold text-twitch-muted cursor-pointer transition-colors">開放點歌</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-twitch-hover hover:bg-twitch-border text-[11px] font-semibold text-twitch-muted cursor-pointer transition-colors">療癒系</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Follow / Sub Buttons + Live Metrics -->
+          <div class="flex flex-col sm:items-end gap-2.5 shrink-0">
+            <!-- Primary Action Buttons -->
+            <div class="flex items-center flex-wrap gap-2">
+              <!-- Follow Button -->
+              <button
+                id="followBtn"
+                onclick="toggleFollow()"
+                class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-md bg-twitch-purple hover:bg-twitch-purpleHover text-white text-sm font-semibold transition-all active:scale-95"
+              >
+                <svg id="followHeartIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+                <span id="followBtnText">追隨</span>
+              </button>
+
+              <!-- Subscribe Button -->
+              <button
+                onclick="openSubModal()"
+                class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-md bg-twitch-hover hover:bg-twitch-border text-twitch-text text-sm font-semibold transition-all active:scale-95"
+              >
+                <svg class="w-4 h-4 text-twitch-purpleLight" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/></svg>
+                <span id="subBtnLabel">訂閱</span>
+                <svg class="w-3.5 h-3.5 text-twitch-muted" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+              </button>
+
+              <!-- Share Button -->
+              <button
+                onclick="copyStreamLink()"
+                class="p-2 rounded-md hover:bg-twitch-hover text-twitch-text transition-colors"
+                title="分享實況台連結"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+              </button>
+            </div>
+
+            <!-- Live Viewer Count & Uptime -->
+            <div class="flex items-center gap-4 text-xs sm:text-sm font-semibold">
+              <div class="flex items-center gap-1.5 text-rose-400" title="目前觀看人數">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/></svg>
+                <span id="viewerCountText">1,284</span>
+              </div>
+              <span id="streamUptimeText" class="text-twitch-muted tabular-nums" title="已開台時間">02:14:38</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MOBILE VIEW SWITCHER (Tabs for Chat vs Panels on small screens) -->
+      <div class="flex lg:hidden border-b border-twitch-border bg-twitch-surface sticky top-0 z-20">
+        <button id="mobileTabChat" onclick="switchMobileTab('chat')" class="flex-1 py-2.5 text-sm font-bold text-twitch-purpleLight border-b-2 border-twitch-purple transition-colors">
+          實況聊天室
+        </button>
+        <button id="mobileTabAbout" onclick="switchMobileTab('about')" class="flex-1 py-2.5 text-sm font-semibold text-twitch-muted border-b-2 border-transparent transition-colors">
+          關於頻道與面板
+        </button>
+      </div>
+
+      <!-- =================================================================
+           ABOUT SECTION & CUSTOM TWITCH PANELS (Harmonious Brand Suite)
+           ================================================================= -->
+      <section id="aboutAndPanelsSection" class="hidden lg:block max-w-6xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+        <!-- Twitch About Channel Card + Monthly Goal -->
+        <div class="bg-twitch-surface rounded-lg p-5 sm:p-6 border border-twitch-border/50 flex flex-col md:flex-row justify-between gap-6">
+          <div class="space-y-2.5 flex-1">
+            <div class="flex items-center gap-2">
+              <h2 class="text-lg font-bold text-twitch-text">關於 MiLiのLive House</h2>
+              <span class="px-2 py-0.5 rounded bg-twitch-purple/20 text-twitch-purpleLight text-[11px] font-bold">音樂駐唱空間</span>
+            </div>
+            <p class="text-sm font-semibold text-twitch-muted">
+              <span id="followerCountText" class="text-twitch-text font-bold">24.8萬</span> 位追隨者
+            </p>
+            <p class="text-sm text-twitch-text/90 leading-relaxed max-w-2xl">
+              歡迎推開這扇門，來到屬於我們的小型深夜 Live House 🌙 這裡沒有喧囂與壓力，只有木吉他、電鋼琴與最真誠的歌聲。無論今天過得好不好，都可以點一首歌、喝杯熱茶，讓 MiLi 陪你度過每一個溫暖的夜晚。
+            </p>
+
+            <!-- Monthly Goal Progress Bar (Twitch Sub Goal Widget) -->
+            <div class="pt-2 max-w-md">
+              <div class="flex items-center justify-between text-xs font-semibold mb-1.5">
+                <span class="text-twitch-text flex items-center gap-1.5">
+                  <span class="text-amber-400">★</span> 本月 Live House 錄音室麥克風升級目標
+                </span>
+                <span class="text-twitch-purpleLight tabular-nums"><span id="subGoalCount">342</span> / 500 訂閱</span>
+              </div>
+              <div class="w-full h-2.5 bg-twitch-bg rounded-full overflow-hidden border border-twitch-border">
+                <div id="subGoalBar" class="h-full bg-gradient-to-r from-twitch-purple via-fuchsia-500 to-rose-400 rounded-full transition-all duration-500" style="width: 68.4%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Social Media Links -->
+          <div class="flex flex-row md:flex-col flex-wrap gap-2 justify-start md:justify-center shrink-0 md:border-l md:border-twitch-border/60 md:pl-6">
+            <a href="index.html" class="flex items-center gap-2 text-xs font-semibold text-amber-300 hover:text-amber-200 transition-colors py-1">
+              <span class="w-6 h-6 rounded bg-amber-500/15 text-amber-300 flex items-center justify-center font-bold">🏠</span>
+              <span>MiLi 官方主網站</span>
+            </a>
+            <a href="youtube.html" class="flex items-center gap-2 text-xs font-semibold text-twitch-muted hover:text-twitch-text transition-colors py-1">
+              <span class="w-6 h-6 rounded bg-red-500/15 text-red-400 flex items-center justify-center font-bold">YT</span>
+              <span>YouTube 翻唱作品</span>
+            </a>
+            <a href="x.html" class="flex items-center gap-2 text-xs font-semibold text-twitch-muted hover:text-twitch-text transition-colors py-1">
+              <span class="w-6 h-6 rounded bg-zinc-500/20 text-zinc-200 flex items-center justify-center font-bold">𝕏</span>
+              <span>X (Twitter) 動態</span>
+            </a>
+            <a href="instagram.html" class="flex items-center gap-2 text-xs font-semibold text-twitch-muted hover:text-twitch-text transition-colors py-1">
+              <span class="w-6 h-6 rounded bg-pink-500/15 text-pink-400 flex items-center justify-center font-bold">IG</span>
+              <span>Instagram 駐唱日誌</span>
+            </a>
+            <a href="discord.html" class="flex items-center gap-2 text-xs font-semibold text-twitch-muted hover:text-twitch-text transition-colors py-1">
+              <span class="w-6 h-6 rounded bg-indigo-500/15 text-indigo-400 flex items-center justify-center font-bold">DC</span>
+              <span>Live House 觀眾群</span>
+            </a>
+            <a href="tiktok.html" class="flex items-center gap-2 text-xs font-semibold text-twitch-muted hover:text-twitch-text transition-colors py-1">
+              <span class="w-6 h-6 rounded bg-rose-500/15 text-rose-400 flex items-center justify-center font-bold">🎵</span>
+              <span>抖音 個人主頁</span>
+            </a>
+            <a href="index.html#contact" class="flex items-center gap-2 text-xs font-semibold text-twitch-muted hover:text-twitch-text transition-colors py-1">
+              <span class="w-6 h-6 rounded bg-amber-500/15 text-amber-300 flex items-center justify-center font-bold">✉</span>
+              <span>商案與駐唱邀約</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- TWITCH CUSTOM PANELS GRID (3-Column Harmonious Package) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5 pb-8">
+
+          <!-- PANEL 1: About MiLi -->
+          <article class="bg-twitch-surface rounded-lg overflow-hidden border border-twitch-border/50 flex flex-col">
+            <div class="h-16 px-4 bg-gradient-to-r from-[#2c1654] via-[#4c1d95] to-[#701a75] flex items-center justify-between border-b border-twitch-purple/30">
+              <div>
+                <div class="text-[10px] font-bold tracking-widest uppercase text-fuchsia-200/80">ABOUT SINGER</div>
+                <h3 class="text-base font-extrabold text-white tracking-wide">關於駐唱歌手 MiLi</h3>
+              </div>
+              <span class="text-2xl">🎙️</span>
+            </div>
+            <div class="p-4 text-sm text-twitch-muted space-y-2.5 leading-relaxed">
+              <p class="text-twitch-text">嗨！我是 <strong class="text-twitch-purpleLight">MiLi（米粒）</strong>，熱愛華語抒情、日系 City Pop 與不插電木吉他改編的獨立駐唱實況主。</p>
+              <ul class="space-y-1.5 text-xs">
+                <li class="flex justify-between border-b border-twitch-border/40 pb-1"><span>擅長曲風</span><span class="text-twitch-text font-medium">抒情 / R&B / 日文動漫 / 民謠</span></li>
+                <li class="flex justify-between border-b border-twitch-border/40 pb-1"><span>粉絲稱呼</span><span class="text-twitch-text font-medium">夜光聽眾 / 小米粒</span></li>
+                <li class="flex justify-between"><span>招牌飲品</span><span class="text-twitch-text font-medium">熱蜂蜜柚子茶 🍯</span></li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- PANEL 2: Interactive Song Request & Live Queue -->
+          <article class="bg-twitch-surface rounded-lg overflow-hidden border border-twitch-border/50 flex flex-col">
+            <div class="h-16 px-4 bg-gradient-to-r from-[#31175c] via-[#581c87] to-[#831843] flex items-center justify-between border-b border-fuchsia-500/30">
+              <div>
+                <div class="text-[10px] font-bold tracking-widest uppercase text-pink-200/80">SONG REQUEST</div>
+                <h3 class="text-base font-extrabold text-white tracking-wide">現場點歌佇列</h3>
+              </div>
+              <span class="text-2xl">🎸</span>
+            </div>
+            <div class="p-4 text-sm space-y-3 flex-1 flex flex-col justify-between">
+              <div id="panelSongQueue" class="space-y-1.5 text-xs">
+                <!-- Populated dynamically via JS -->
+              </div>
+              <div class="pt-2 border-t border-twitch-border/50 flex gap-2">
+                <input
+                  id="quickSongInput"
+                  type="text"
+                  placeholder="輸入想聽的歌名..."
+                  onkeydown="if(event.key==='Enter') handleQuickSongRequest()"
+                  class="flex-1 bg-twitch-bg border border-twitch-border focus:border-twitch-purple rounded px-2.5 py-1.5 text-xs text-twitch-text outline-none"
+                />
+                <button onclick="handleQuickSongRequest()" class="px-3 py-1.5 rounded bg-twitch-purple hover:bg-twitch-purpleHover text-white text-xs font-semibold transition-colors shrink-0">
+                  點歌
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- PANEL 3: Live Schedule -->
+          <article class="bg-twitch-surface rounded-lg overflow-hidden border border-twitch-border/50 flex flex-col">
+            <div class="h-16 px-4 bg-gradient-to-r from-[#1e1b4b] via-[#3b0764] to-[#4c1d95] flex items-center justify-between border-b border-indigo-400/30">
+              <div>
+                <div class="text-[10px] font-bold tracking-widest uppercase text-indigo-200/80">LIVE SCHEDULE</div>
+                <h3 class="text-base font-extrabold text-white tracking-wide">每週開門駐唱時間</h3>
+              </div>
+              <span class="text-2xl">🗓️</span>
+            </div>
+            <div class="p-4 text-xs space-y-2">
+              <div class="flex items-center justify-between p-2 rounded bg-twitch-bg/70 border border-twitch-border/40">
+                <span class="font-bold text-twitch-purpleLight">週三 WED</span>
+                <span class="text-twitch-text">21:00｜療癒抒情吉他夜</span>
+              </div>
+              <div class="flex items-center justify-between p-2 rounded bg-twitch-bg/70 border border-twitch-border/40">
+                <span class="font-bold text-fuchsia-400">週五 FRI</span>
+                <span class="text-twitch-text">21:30｜週末微醺點歌 Live</span>
+              </div>
+              <div class="flex items-center justify-between p-2 rounded bg-twitch-bg/70 border border-twitch-border/40">
+                <span class="font-bold text-amber-300">週日 SUN</span>
+                <span class="text-twitch-text">20:30｜電鋼琴雜談與新歌試唱</span>
+              </div>
+              <p class="text-[11px] text-twitch-muted pt-1">* 臨時加場與突襲練唱會提前於 Discord 與 IG 限動公告！</p>
+            </div>
+          </article>
+
+          <!-- PANEL 4: Live House Rules -->
+          <article class="bg-twitch-surface rounded-lg overflow-hidden border border-twitch-border/50 flex flex-col">
+            <div class="h-16 px-4 bg-gradient-to-r from-[#27272a] via-[#3b1d5a] to-[#5b21b6] flex items-center justify-between border-b border-twitch-purple/30">
+              <div>
+                <div class="text-[10px] font-bold tracking-widest uppercase text-purple-200/80">HOUSE RULES</div>
+                <h3 class="text-base font-extrabold text-white tracking-wide">Live House 入場公約</h3>
+              </div>
+              <span class="text-2xl">📜</span>
+            </div>
+            <div class="p-4 text-xs text-twitch-muted space-y-2 leading-relaxed">
+              <p><strong class="text-twitch-text">1. 友善聆聽：</strong>尊重彼此與所有觀眾，禁止人身攻擊、洗頻或引戰言論。</p>
+              <p><strong class="text-twitch-text">2. 理性點歌：</strong>點歌請使用 <code class="px-1 py-0.5 rounded bg-twitch-bg text-twitch-purpleLight">!點歌 歌名</code>，MiLi 會盡力完成每一首拿手曲目。</p>
+              <p><strong class="text-twitch-text">3. 保持隱私：</strong>請勿探詢實況主或觀眾的個人隱私，也不主動提及未參與話題的其他實況主。</p>
+            </div>
+          </article>
+
+          <!-- PANEL 5: Donate / Support -->
+          <article class="bg-twitch-surface rounded-lg overflow-hidden border border-twitch-border/50 flex flex-col">
+            <div class="h-16 px-4 bg-gradient-to-r from-[#4a1d96] via-[#7e22ce] to-[#be185d] flex items-center justify-between border-b border-rose-400/30">
+              <div>
+                <div class="text-[10px] font-bold tracking-widest uppercase text-rose-200/80">SUPPORT MILI</div>
+                <h3 class="text-base font-extrabold text-white tracking-wide">投幣贊助與小費箱</h3>
+              </div>
+              <span class="text-2xl">✨</span>
+            </div>
+            <div class="p-4 text-xs text-twitch-muted space-y-3 flex-1 flex flex-col justify-between">
+              <p class="leading-relaxed">你的陪伴與聊天就是最大的支持！如果行有餘力，歡迎透過訂閱、小奇點或小費箱贊助 Live House 的樂器與音訊設備升級 💛</p>
+              <div class="grid grid-cols-2 gap-2">
+                <button onclick="openCheerModal()" class="py-2 rounded-md bg-twitch-purple/20 hover:bg-twitch-purple/35 border border-twitch-purple/50 text-twitch-purpleLight font-bold transition-colors">
+                  💎 贈送小奇點
+                </button>
+                <button onclick="openSubModal()" class="py-2 rounded-md bg-fuchsia-500/20 hover:bg-fuchsia-500/35 border border-fuchsia-500/40 text-fuchsia-300 font-bold transition-colors">
+                  ⭐ 加入訂閱會員
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- PANEL 6: Audio Gear & Commands -->
+          <article class="bg-twitch-surface rounded-lg overflow-hidden border border-twitch-border/50 flex flex-col">
+            <div class="h-16 px-4 bg-gradient-to-r from-[#1f2937] via-[#312e81] to-[#581c87] flex items-center justify-between border-b border-indigo-400/30">
+              <div>
+                <div class="text-[10px] font-bold tracking-widest uppercase text-sky-200/80">AUDIO GEAR & BOT</div>
+                <h3 class="text-base font-extrabold text-white tracking-wide">駐唱設備與聊天指令</h3>
+              </div>
+              <span class="text-2xl">🎛️</span>
+            </div>
+            <div class="p-4 text-xs text-twitch-muted space-y-2">
+              <div class="grid grid-cols-2 gap-1.5 text-[11px]">
+                <div class="bg-twitch-bg p-2 rounded border border-twitch-border/40">
+                  <div class="text-twitch-muted">電容麥克風</div>
+                  <div class="text-twitch-text font-semibold mt-0.5">Neumann TLM 103</div>
+                </div>
+                <div class="bg-twitch-bg p-2 rounded border border-twitch-border/40">
+                  <div class="text-twitch-muted">錄音介面</div>
+                  <div class="text-twitch-text font-semibold mt-0.5">Apollo Twin X</div>
+                </div>
+              </div>
+              <div class="pt-1 flex flex-wrap gap-1.5">
+                <button onclick="runBotCommand('!歌單')" class="px-2 py-1 rounded bg-twitch-hover hover:bg-twitch-border text-twitch-purpleLight font-mono transition-colors">!歌單</button>
+                <button onclick="runBotCommand('!點歌 晴天')" class="px-2 py-1 rounded bg-twitch-hover hover:bg-twitch-border text-twitch-purpleLight font-mono transition-colors">!點歌</button>
+                <button onclick="runBotCommand('!安可')" class="px-2 py-1 rounded bg-twitch-hover hover:bg-twitch-border text-twitch-purpleLight font-mono transition-colors">!安可</button>
+                <button onclick="runBotCommand('!DC')" class="px-2 py-1 rounded bg-twitch-hover hover:bg-twitch-border text-twitch-purpleLight font-mono transition-colors">!DC</button>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </section>
+    </main>
+
+    <!-- ===================================================================
+         RIGHT SIDEBAR: LIVE CHAT (Authentic 340px Twitch Chat Panel)
+         =================================================================== -->
+    <aside id="chatSidebar" class="w-full lg:w-[340px] h-[540px] lg:h-full bg-twitch-surface border-t lg:border-t-0 lg:border-l border-twitch-border/70 flex flex-col shrink-0 relative">
+
+      <!-- Chat Top Header -->
+      <div class="h-12 px-3 border-b border-twitch-border/70 flex items-center justify-between shrink-0">
+        <button onclick="toggleChatCollapse()" class="hidden lg:block p-1.5 rounded hover:bg-twitch-hover text-twitch-muted hover:text-twitch-text transition-colors" title="收合聊天室">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 5l7 7-7 7M5 5l7 7-7 7"/></svg>
+        </button>
+        <span class="text-xs font-bold uppercase tracking-wider text-twitch-text mx-auto lg:mx-0">實況聊天室</span>
+        <div class="flex items-center gap-1">
+          <button id="simChatToggleBtn" onclick="toggleSimulatedChat()" class="p-1.5 rounded hover:bg-twitch-hover text-emerald-400 transition-colors" title="開啟/暫停模擬觀眾聊天">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Pinned Live House Notice / Top Supporters Ribbon -->
+      <div class="px-3 py-2 bg-[#141417] border-b border-twitch-border/60 flex items-center justify-between text-[11px] shrink-0">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="px-1.5 py-0.5 rounded bg-twitch-purple/25 text-twitch-purpleLight font-bold shrink-0">置頂</span>
+          <span class="text-twitch-text/90 truncate">點歌開放中 🎵 輸入 <strong class="text-twitch-purpleLight">!點歌 歌名</strong> 即可排歌！</span>
+        </div>
+      </div>
+
+      <!-- Chat Message Stream -->
+      <div id="chatMessages" class="flex-1 overflow-y-auto px-3 py-2.5 space-y-1.5 text-[13px] leading-relaxed scroll-smooth">
+        <!-- Populated dynamically with realistic Twitch badges & messages -->
+      </div>
+
+      <!-- Highlighted Next Message Indicator -->
+      <div id="highlightPendingBanner" class="hidden mx-3 mb-1.5 px-2.5 py-1 rounded bg-twitch-purple/25 border border-twitch-purple text-[11px] text-twitch-purpleLight flex items-center justify-between">
+        <span>✨ 下一則訊息將以「高亮樣式」送出</span>
+        <button onclick="cancelHighlightMode()" class="hover:text-white font-bold">✕</button>
+      </div>
+
+      <!-- Emote Picker Popover -->
+      <div id="emotePicker" class="hidden absolute bottom-24 right-3 left-3 bg-twitch-sidebar border border-twitch-border rounded-lg shadow-2xl p-3 z-30">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-bold text-twitch-text">MiLiのLive House 專屬表情符號</span>
+          <button onclick="toggleEmotePicker()" class="text-twitch-muted hover:text-white text-xs">✕</button>
+        </div>
+        <div class="grid grid-cols-5 gap-1.5">
+          <button onclick="insertEmote('miliHeart')" class="p-2 rounded hover:bg-twitch-hover flex flex-col items-center gap-0.5 transition-colors" title="miliHeart">
+            <span class="text-lg">💜</span><span class="text-[9px] text-twitch-muted">miliHeart</span>
+          </button>
+          <button onclick="insertEmote('miliSing')" class="p-2 rounded hover:bg-twitch-hover flex flex-col items-center gap-0.5 transition-colors" title="miliSing">
+            <span class="text-lg">🎤</span><span class="text-[9px] text-twitch-muted">miliSing</span>
+          </button>
+          <button onclick="insertEmote('miliGlow')" class="p-2 rounded hover:bg-twitch-hover flex flex-col items-center gap-0.5 transition-colors" title="miliGlow">
+            <span class="text-lg">✨</span><span class="text-[9px] text-twitch-muted">miliGlow</span>
+          </button>
+          <button onclick="insertEmote('miliClap')" class="p-2 rounded hover:bg-twitch-hover flex flex-col items-center gap-0.5 transition-colors" title="miliClap">
+            <span class="text-lg">👏</span><span class="text-[9px] text-twitch-muted">miliClap</span>
+          </button>
+          <button onclick="insertEmote('miliTea')" class="p-2 rounded hover:bg-twitch-hover flex flex-col items-center gap-0.5 transition-colors" title="miliTea">
+            <span class="text-lg">🍵</span><span class="text-[9px] text-twitch-muted">miliTea</span>
+          </button>
+          <button onclick="insertEmote('miliNote')" class="p-2 rounded hover:bg-twitch-hover flex flex-col items-center gap-0.5 transition-colors" title="miliNote">
+            <span class="text-lg">🎵</span><span class="text-[9px] text-twitch-muted">miliNote</span>
+          </button>
+          <button onclick="insertEmote('miliFire')" class="p-2 rounded hover:bg-twitch-hover flex flex-col items-center gap-0.5 transition-colors" title="miliFire">
+            <span class="text-lg">🔥</span><span class="text-[9px] text-twitch-muted">miliFire</span>
+          </button>
+          <button onclick="insertEmote('miliCry')" class="p-2 rounded hover:bg-twitch-hover flex flex-col items-center gap-0.5 transition-colors" title="miliCry">
+            <span class="text-lg">🥹</span><span class="text-[9px] text-twitch-muted">miliCry</span>
+          </button>
+          <button onclick="insertEmote('miliStar')" class="p-2 rounded hover:bg-twitch-hover flex flex-col items-center gap-0.5 transition-colors" title="miliStar">
+            <span class="text-lg">🌟</span><span class="text-[9px] text-twitch-muted">miliStar</span>
+          </button>
+          <button onclick="insertEmote('mili888')" class="p-2 rounded hover:bg-twitch-hover flex flex-col items-center gap-0.5 transition-colors" title="mili888">
+            <span class="text-lg">🎸</span><span class="text-[9px] text-twitch-muted">mili888</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Channel Points (米粒幣) Rewards Popover -->
+      <div id="channelPointsPopover" class="hidden absolute bottom-24 left-3 right-3 bg-twitch-sidebar border border-twitch-border rounded-lg shadow-2xl overflow-hidden z-30">
+        <div class="px-3.5 py-2.5 bg-gradient-to-r from-twitch-purple/30 to-fuchsia-600/20 border-b border-twitch-border flex items-center justify-between">
+          <div class="flex items-center gap-1.5">
+            <span class="text-sm">🌾</span>
+            <span class="text-xs font-bold text-white">米粒幣兌換獎勵</span>
+          </div>
+          <button onclick="toggleChannelPointsPopover()" class="text-twitch-muted hover:text-white text-xs">✕</button>
+        </div>
+        <div class="p-2.5 grid grid-cols-2 gap-2">
+          <button onclick="redeemReward('highlight', 200)" class="p-2.5 rounded-md bg-twitch-surface hover:bg-twitch-hover border border-twitch-border/70 text-left transition-colors">
+            <div class="text-lg mb-1">💬</div>
+            <div class="text-xs font-bold text-twitch-text">高亮我的訊息</div>
+            <div class="text-[11px] font-semibold text-amber-300 mt-1">🌾 200</div>
+          </button>
+          <button onclick="redeemReward('tea', 500)" class="p-2.5 rounded-md bg-twitch-surface hover:bg-twitch-hover border border-twitch-border/70 text-left transition-colors">
+            <div class="text-lg mb-1">🍯</div>
+            <div class="text-xs font-bold text-twitch-text">請 MiLi 喝柚子茶</div>
+            <div class="text-[11px] font-semibold text-amber-300 mt-1">🌾 500</div>
+          </button>
+          <button onclick="redeemReward('spotlight', 800)" class="p-2.5 rounded-md bg-twitch-surface hover:bg-twitch-hover border border-twitch-border/70 text-left transition-colors">
+            <div class="text-lg mb-1">🎇</div>
+            <div class="text-xs font-bold text-twitch-text">舞台霓虹應援特效</div>
+            <div class="text-[11px] font-semibold text-amber-300 mt-1">🌾 800</div>
+          </button>
+          <button onclick="redeemReward('encore', 1200)" class="p-2.5 rounded-md bg-twitch-surface hover:bg-twitch-hover border border-twitch-border/70 text-left transition-colors">
+            <div class="text-lg mb-1">🎸</div>
+            <div class="text-xs font-bold text-twitch-text">VIP 安可插播券</div>
+            <div class="text-[11px] font-semibold text-amber-300 mt-1">🌾 1,200</div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Chat Input & Bottom Actions -->
+      <div class="p-3 border-t border-twitch-border/70 bg-twitch-surface shrink-0">
+        <!-- Input Box -->
+        <div class="relative flex items-center">
+          <input
+            id="chatInput"
+            type="text"
+            placeholder="傳送訊息"
+            maxlength="200"
+            onkeydown="if(event.key==='Enter') sendUserChatMessage()"
+            class="w-full h-10 bg-twitch-bg border border-twitch-border hover:border-gray-500 focus:border-twitch-purple rounded-md pl-3 pr-16 text-sm text-twitch-text placeholder-twitch-muted outline-none transition-colors"
+          />
+          <div class="absolute right-1.5 flex items-center gap-0.5">
+            <button onclick="openCheerModal()" class="p-1.5 rounded hover:bg-twitch-hover text-twitch-muted hover:text-twitch-purpleLight transition-colors" title="使用小奇點加油">
+              <svg class="w-4 h-4" viewBox="0 0 20 20" fill="currentColor"><path d="M10 2L3 11l7 7 7-7-7-9zm0 3.2L14.2 11 10 15.2 5.8 11 10 5.2z"/></svg>
+            </button>
+            <button onclick="toggleEmotePicker()" class="p-1.5 rounded hover:bg-twitch-hover text-twitch-muted hover:text-twitch-text transition-colors" title="表情符號">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Bottom Action Row: Channel Points + Chat Button -->
+        <div class="flex items-center justify-between mt-2.5">
+          <!-- Channel Points Button -->
+          <button
+            onclick="toggleChannelPointsPopover()"
+            class="relative flex items-center gap-1.5 px-2 py-1 rounded hover:bg-twitch-hover text-xs font-bold text-twitch-text transition-colors"
+            title="米粒幣（頻道忠誠點數）"
+          >
+            <span class="w-5 h-5 rounded-full bg-gradient-to-tr from-twitch-purple to-amber-400 flex items-center justify-center text-[11px] shadow">🌾</span>
+            <span id="channelPointsText" class="tabular-nums">3,250</span>
+            <span id="pointsPopContainer" class="absolute -top-4 left-4 pointer-events-none"></span>
+          </button>
+
+          <div class="flex items-center gap-1.5">
+            <button onclick="toggleTimestamps()" id="timestampBtn" class="p-1.5 rounded hover:bg-twitch-hover text-twitch-muted hover:text-twitch-text transition-colors" title="顯示/隱藏時間戳記">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            </button>
+            <button
+              onclick="sendUserChatMessage()"
+              class="px-3.5 py-1.5 rounded-md bg-twitch-purple hover:bg-twitch-purpleHover text-white text-xs font-bold transition-colors active:scale-95"
+            >
+              聊天
+            </button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Floating Re-open Chat Button (Visible when Desktop Chat is collapsed) -->
+    <button
+      id="reopenChatBtn"
+      onclick="toggleChatCollapse()"
+      class="hidden fixed top-14 right-3 z-30 p-2 rounded-md bg-twitch-surface/90 hover:bg-twitch-hover border border-twitch-border text-twitch-text shadow-lg"
+      title="展開聊天室"
+    >
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 19l-7-7 7-7m8 14l-7-7 7-7"/></svg>
+    </button>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 1: SUBSCRIBE MODAL (Twitch Tier Selection)
+       ===================================================================== -->
+  <div id="subModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-twitch-surface border border-twitch-border rounded-xl overflow-hidden shadow-2xl">
+      <div class="p-4 bg-gradient-to-r from-twitch-purple/40 via-fuchsia-700/30 to-twitch-surface border-b border-twitch-border flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-bold text-white">訂閱 MiLiのLive House</h3>
+          <p class="text-xs text-twitch-muted">解鎖無廣告收看、專屬米粒徽章與 12 款 Live House 貼圖</p>
+        </div>
+        <button onclick="closeModal('subModal')" class="p-1 rounded hover:bg-twitch-hover text-twitch-muted hover:text-white">✕</button>
+      </div>
+      <div class="p-4 space-y-2.5">
+        <button onclick="completeSubscription('層級 1 訂閱', 'NT$77 / 月')" class="w-full p-3.5 rounded-lg bg-twitch-bg hover:bg-twitch-hover border border-twitch-purple/60 flex items-center justify-between transition-colors text-left">
+          <div>
+            <div class="text-sm font-bold text-white">層級 1・夜光聽眾席</div>
+            <div class="text-xs text-twitch-muted mt-0.5">無廣告・專屬徽章・1.2x 米粒幣累積</div>
+          </div>
+          <span class="px-3 py-1 rounded bg-twitch-purple text-white text-xs font-bold">NT$77</span>
+        </button>
+        <button onclick="completeSubscription('層級 2 訂閱', 'NT$154 / 月')" class="w-full p-3.5 rounded-lg bg-twitch-bg hover:bg-twitch-hover border border-twitch-border flex items-center justify-between transition-colors text-left">
+          <div>
+            <div class="text-sm font-bold text-white">層級 2・前排 VIP 沙發</div>
+            <div class="text-xs text-twitch-muted mt-0.5">包含層級 1＋額外專屬表情＋1.4x 米粒幣</div>
+          </div>
+          <span class="px-3 py-1 rounded bg-twitch-hover text-white text-xs font-bold">NT$154</span>
+        </button>
+        <button onclick="completeSubscription('贈送 5 份社群訂閱', 'NT$385')" class="w-full p-3.5 rounded-lg bg-twitch-bg hover:bg-twitch-hover border border-fuchsia-500/40 flex items-center justify-between transition-colors text-left">
+          <div>
+            <div class="text-sm font-bold text-fuchsia-300">🎁 贈送 5 份訂閱給現場聽眾</div>
+            <div class="text-xs text-twitch-muted mt-0.5">請 Live House 的大家一起聽歌！</div>
+          </div>
+          <span class="px-3 py-1 rounded bg-fuchsia-600 text-white text-xs font-bold">贈送</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 2: CHEER / BITS MODAL
+       ===================================================================== -->
+  <div id="cheerModal" class="hidden fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
+    <div class="w-full max-w-sm bg-twitch-surface border border-twitch-border rounded-xl overflow-hidden shadow-2xl">
+      <div class="p-4 border-b border-twitch-border flex items-center justify-between">
+        <h3 class="text-base font-bold text-white flex items-center gap-2">
+          <span class="text-twitch-purpleLight">💎</span> 使用小奇點加油
+        </h3>
+        <button onclick="closeModal('cheerModal')" class="p-1 rounded hover:bg-twitch-hover text-twitch-muted hover:text-white">✕</button>
+      </div>
+      <div class="p-4 space-y-3">
+        <p class="text-xs text-twitch-muted">選擇小奇點數量，為 MiLiのLive House 送上舞台歡呼與語音應援！</p>
+        <div class="grid grid-cols-3 gap-2">
+          <button onclick="sendCheer(100)" class="py-3 rounded-lg bg-twitch-bg hover:bg-twitch-hover border border-twitch-border text-center transition-colors">
+            <div class="text-base font-extrabold text-purple-400">100</div>
+            <div class="text-[10px] text-twitch-muted">小奇點</div>
+          </button>
+          <button onclick="sendCheer(500)" class="py-3 rounded-lg bg-twitch-bg hover:bg-twitch-hover border border-twitch-purple/60 text-center transition-colors">
+            <div class="text-base font-extrabold text-emerald-400">500</div>
+            <div class="text-[10px] text-twitch-muted">小奇點</div>
+          </button>
+          <button onclick="sendCheer(1000)" class="py-3 rounded-lg bg-twitch-bg hover:bg-twitch-hover border border-sky-400/60 text-center transition-colors">
+            <div class="text-base font-extrabold text-sky-400">1,000</div>
+            <div class="text-[10px] text-twitch-muted">小奇點</div>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 3: CUSTOMIZE STREAM STUDIO MODAL
+       ===================================================================== -->
+  <div id="customizeModal" class="hidden fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-twitch-surface border border-twitch-border rounded-xl overflow-hidden shadow-2xl">
+      <div class="p-4 border-b border-twitch-border flex items-center justify-between">
+        <h3 class="text-base font-bold text-white">🎛️ 自訂 MiLiのLive House 實況資訊</h3>
+        <button onclick="closeModal('customizeModal')" class="p-1 rounded hover:bg-twitch-hover text-twitch-muted hover:text-white">✕</button>
+      </div>
+      <div class="p-4 space-y-4 text-sm">
+        <div>
+          <label class="block text-xs font-bold text-twitch-muted mb-1">實況標題</label>
+          <input id="editTitleInput" type="text" class="w-full bg-twitch-bg border border-twitch-border focus:border-twitch-purple rounded-md px-3 py-2 text-sm text-twitch-text outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-twitch-muted mb-1">目前演唱曲目（畫面 HUD）</label>
+          <input id="editSongInput" type="text" class="w-full bg-twitch-bg border border-twitch-border focus:border-twitch-purple rounded-md px-3 py-2 text-sm text-twitch-text outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-twitch-muted mb-1.5">Live House 舞台燈光氛圍</label>
+          <div class="grid grid-cols-3 gap-2">
+            <button onclick="selectStageTheme('violet')" id="themeBtn-violet" class="py-2 px-2 rounded-md border text-xs font-bold bg-[#2c1654] border-twitch-purple text-white">紫羅蘭夜色</button>
+            <button onclick="selectStageTheme('amber')" id="themeBtn-amber" class="py-2 px-2 rounded-md border text-xs font-bold bg-[#3b2214] border-twitch-border text-amber-200">微醺琥珀暖光</button>
+            <button onclick="selectStageTheme('sakura')" id="themeBtn-sakura" class="py-2 px-2 rounded-md border text-xs font-bold bg-[#3d1432] border-twitch-border text-pink-200">霓虹櫻花粉</button>
+          </div>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button onclick="closeModal('customizeModal')" class="px-3.5 py-1.5 rounded-md bg-twitch-hover text-xs font-semibold text-twitch-text">取消</button>
+          <button onclick="saveStreamCustomization()" class="px-4 py-1.5 rounded-md bg-twitch-purple hover:bg-twitch-purpleHover text-xs font-bold text-white">套用變更</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       TOAST NOTIFICATION CONTAINER (No alert() used anywhere)
+       ===================================================================== -->
+  <div id="toastContainer" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- =====================================================================
+       APPLICATION JAVASCRIPT: Live Stage Canvas, Tone.js Audio & Twitch Logic
+       ===================================================================== -->
+  <script>
+    /*************************************************************************
+     * 1. GLOBAL STATE
+     *************************************************************************/
+    const state = {
+      isPlaying: true,
+      isMuted: true,
+      volume: 65,
+      isFollowing: false,
+      isSubscribed: false,
+      followerCount: 248120,
+      viewerCount: 1284,
+      subGoalCount: 342,
+      uptimeSeconds: 2 * 3600 + 14 * 60 + 38,
+      channelPoints: 3250,
+      highlightNextMessage: false,
+      showTimestamps: false,
+      simChatEnabled: true,
+      sidebarExpanded: true,
+      chatCollapsed: false,
+      theatreMode: false,
+      qualityOptions: ['1080p60', '720p60', '480p', '自動'],
+      qualityIndex: 0,
+      stageTheme: 'violet',
+      spotlightBurstTimer: 0,
+      currentSong: '夜空中最亮的星 (Acoustic Live)',
+      songQueue: [
+        { title: '擱淺 - 不插電版', requester: '微風吹過淡水' },
+        { title: 'Lemon - Acoustic Piano', requester: '夜光小貓' },
+        { title: '理想混蛋 - 不是因為天氣晴朗才愛你', requester: '熱拿鐵去冰' }
+      ]
+    };
+
+    // Theme palettes for the Live House stage canvas
+    const stageThemes = {
+      violet: {
+        bgTop: '#120a24',
+        bgBottom: '#09070f',
+        spot1: 'rgba(145, 71, 255, 0.34)',
+        spot2: 'rgba(236, 72, 153, 0.24)',
+        neonMain: '#e879f9',
+        neonGlow: '#9147ff',
+        barStart: '#9147ff',
+        barEnd: '#f472b6',
+        particle: '#d8b4fe'
+      },
+      amber: {
+        bgTop: '#21130b',
+        bgBottom: '#0c0806',
+        spot1: 'rgba(245, 158, 11, 0.30)',
+        spot2: 'rgba(239, 68, 68, 0.20)',
+        neonMain: '#fcd34d',
+        neonGlow: '#f59e0b',
+        barStart: '#f59e0b',
+        barEnd: '#fb7185',
+        particle: '#fde68a'
+      },
+      sakura: {
+        bgTop: '#230d20',
+        bgBottom: '#0d070c',
+        spot1: 'rgba(244, 114, 182, 0.34)',
+        spot2: 'rgba(168, 85, 247, 0.24)',
+        neonMain: '#f9a8d4',
+        neonGlow: '#ec4899',
+        barStart: '#ec4899',
+        barEnd: '#c084fc',
+        particle: '#fbcfe8'
+      }
+    };
+
+    /*************************************************************************
+     * 2. MOCK DATA: Followed Channels & Realistic Chat Audience
+     *************************************************************************/
+    const followedChannels = [
+      { name: 'MiLiのLive House', category: '音樂', viewers: '1,284', live: true, active: true, initials: 'ML', color: 'from-twitch-purple to-pink-500' },
+      { name: 'Kaito吉他小酒館', category: '音樂', viewers: '642', live: true, active: false, initials: 'KT', color: 'from-amber-500 to-orange-600' },
+      { name: '蘇打汽水電台', category: '聊天', viewers: '418', live: true, active: false, initials: 'SD', color: 'from-sky-500 to-indigo-500' },
+      { name: 'Lofi深夜咖啡廳', category: '音樂', viewers: '2.1千', live: true, active: false, initials: 'LF', color: 'from-emerald-500 to-teal-600' },
+      { name: '阿哲鍵盤手', category: '離線', viewers: '', live: false, active: false, initials: 'AZ', color: 'from-zinc-600 to-zinc-700' },
+    ];
+
+    const recommendedChannels = [
+      { name: '星野琴室 Piano', category: '音樂', viewers: '954', live: true, initials: 'XY', color: 'from-fuchsia-500 to-purple-700' },
+      { name: '民謠吉他手阿翔', category: '音樂', viewers: '312', live: true, initials: 'AX', color: 'from-rose-500 to-amber-500' },
+      { name: '雨夜白噪音空間', category: 'ASMR', viewers: '1.5千', live: true, initials: 'RN', color: 'from-blue-600 to-cyan-500' },
+    ];
+
+    const initialChatMessages = [
+      { user: 'MiLiBot', color: '#bf94ff', badges: ['mod'], text: '歡迎光臨 MiLiのLive House 🌙 今晚是週末不插電駐唱夜！輸入 !點歌 歌名 即可點歌。' },
+      { user: '夜光小貓', color: '#f472b6', badges: ['vip', 'sub'], text: '今晚的燈光跟收音都好舒服 miliHeart' },
+      { user: '微風吹過淡水', color: '#38bdf8', badges: ['sub'], text: '加班剛回到家就聽到這首，直接被治癒了 miliCry' },
+      { user: '熱拿鐵去冰', color: '#fbbf24', badges: ['sub'], text: '這段木吉他副歌起雞皮疙瘩了 888888 miliClap' },
+      { user: '星塵旅人', color: '#34d399', badges: [], text: '第一次路過這個實況台，氛圍好像真的在 Live House！先追隨了' },
+      { user: '柚子茶半糖', color: '#c084fc', badges: ['mod', 'sub'], text: '新來的朋友歡迎喔～可以點點下面的米粒幣互動！miliTea' }
+    ];
+
+    const simulatedChatPool = [
+      { user: '深夜聽歌人', color: '#60a5fa', badges: ['sub'], text: 'MiLi 的高音今天狀態超好！！miliSing' },
+      { user: '吉他弦斷了', color: '#fb923c', badges: [], text: '這和弦編排好細膩，聽起來超放鬆 miliGlow' },
+      { user: '紫羅蘭色天空', color: '#e879f9', badges: ['vip', 'sub'], text: 'miliClap miliClap miliClap 安可！！' },
+      { user: '貓咪踩鍵盤', color: '#4ade80', badges: ['sub'], text: '戴耳機聽簡直像坐第一排沙發 miliHeart' },
+      { user: '台南微糖', color: '#facc15', badges: [], text: '背景燈光好有質感，配茶剛好 miliTea' },
+      { user: '晴空萬里', color: '#f87171', badges: ['sub'], text: '好喜歡這首不插電版本 miliNote miliStar' },
+      { user: '失眠俱樂部', color: '#a78bfa', badges: [], text: '每天最期待的就是 MiLi 開門駐唱了' }
+    ];
+
+    const emoteMap = {
+      miliHeart: '💜',
+      miliSing: '🎤',
+      miliGlow: '✨',
+      miliClap: '👏',
+      miliTea: '🍵',
+      miliNote: '🎵',
+      miliFire: '🔥',
+      miliCry: '🥹',
+      miliStar: '🌟',
+      mili888: '🎸'
+    };
+
+    /*************************************************************************
+     * 3. SIDEBAR & SONG QUEUE RENDERING
+     *************************************************************************/
+    function renderSidebars() {
+      const renderItem = (ch) => `
+        <button
+          onclick="${ch.active ? "showToast('目前正在收看 MiLiのLive House')" : `showToast('目前保留在 MiLiのLive House，未切換至 ${ch.name}')`}"
+          class="w-full flex items-center gap-2.5 px-2 py-1.5 rounded-md transition-colors text-left ${ch.active ? 'bg-twitch-hover/90 ring-1 ring-twitch-purple/40' : 'hover:bg-twitch-hover'} ${!ch.live ? 'opacity-50' : ''}"
+          title="${ch.name}${ch.live ? ' - ' + ch.category + ' (' + ch.viewers + ')' : ' (離線)'}"
+        >
+          <div class="relative w-8 h-8 rounded-full bg-gradient-to-tr ${ch.color} flex items-center justify-center text-[11px] font-extrabold text-white shrink-0">
+            ${ch.initials}
+          </div>
+          <div class="sidebar-label hidden xl:flex flex-1 items-center justify-between min-w-0">
+            <div class="min-w-0 pr-2">
+              <div class="text-[13px] font-semibold text-twitch-text truncate">${ch.name}</div>
+              <div class="text-[11px] text-twitch-muted truncate">${ch.category}</div>
+            </div>
+            ${ch.live ? `
+              <div class="flex items-center gap-1 shrink-0 text-xs text-twitch-text">
+                <span class="w-2 h-2 rounded-full bg-twitch-live"></span>
+                <span class="tabular-nums">${ch.viewers}</span>
+              </div>
+            ` : `<span class="text-[11px] text-twitch-muted">離線</span>`}
+          </div>
+        </button>
+      `;
+
+      document.getElementById('followedList').innerHTML = followedChannels.map(renderItem).join('');
+      document.getElementById('recommendedList').innerHTML = recommendedChannels.map(renderItem).join('');
+    }
+
+    function renderSongQueue() {
+      const container = document.getElementById('panelSongQueue');
+      document.getElementById('hudQueueCount').textContent = state.songQueue.length;
+      if (state.songQueue.length === 0) {
+        container.innerHTML = '<div class="text-twitch-muted text-center py-4">目前佇列尚無歌曲，快來點第一首歌！</div>';
+        return;
+      }
+      container.innerHTML = state.songQueue.slice(0, 5).map((item, idx) => `
+        <div class="flex items-center justify-between gap-2 p-2 rounded bg-twitch-bg/80 border border-twitch-border/40">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="w-5 h-5 rounded-full bg-twitch-purple/25 text-twitch-purpleLight text-[10px] font-bold flex items-center justify-center shrink-0">${idx + 1}</span>
+            <span class="text-twitch-text font-medium truncate">${escapeHtml(item.title)}</span>
+          </div>
+          <span class="text-[10px] text-twitch-muted shrink-0">by ${escapeHtml(item.requester)}</span>
+        </div>
+      `).join('');
+    }
+
+    /*************************************************************************
+     * 4. TWITCH LIVE CHAT SYSTEM
+     *************************************************************************/
+    function getBadgeHtml(badge) {
+      switch (badge) {
+        case 'broadcaster':
+          return `<span class="inline-flex items-center justify-center w-4 h-4 rounded-[3px] bg-twitch-live text-white text-[9px] font-bold mr-1 align-middle" title="實況主">🎥</span>`;
+        case 'mod':
+          return `<span class="inline-flex items-center justify-center w-4 h-4 rounded-[3px] bg-emerald-500 text-white text-[9px] font-bold mr-1 align-middle" title="管理員">⚔</span>`;
+        case 'vip':
+          return `<span class="inline-flex items-center justify-center w-4 h-4 rounded-[3px] bg-pink-500 text-white text-[9px] font-bold mr-1 align-middle" title="VIP">💎</span>`;
+        case 'sub':
+          return `<span class="inline-flex items-center justify-center w-4 h-4 rounded-[3px] bg-twitch-purple text-white text-[9px] font-bold mr-1 align-middle" title="訂閱者">★</span>`;
+        default:
+          return '';
+      }
+    }
+
+    function formatEmotes(rawText) {
+      let safe = escapeHtml(rawText);
+      Object.keys(emoteMap).forEach((key) => {
+        const regex = new RegExp(`\\b${key}\\b`, 'g');
+        safe = safe.replace(regex, `<span class="inline-block text-base align-middle mx-0.5" title="${key}">${emoteMap[key]}</span>`);
+      });
+      return safe;
+    }
+
+    function appendChatMessage({ user, color, badges = [], text, highlighted = false, system = false }) {
+      const feed = document.getElementById('chatMessages');
+      const div = document.createElement('div');
+
+      if (system) {
+        div.className = 'px-2.5 py-1.5 rounded bg-twitch-purple/20 border-l-2 border-twitch-purple text-xs text-twitch-text';
+        div.innerHTML = `<span class="font-bold text-twitch-purpleLight">✨ 系統通知：</span>${escapeHtml(text)}`;
+      } else {
+        const now = new Date();
+        const ts = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+        div.className = highlighted
+          ? 'px-2.5 py-1.5 rounded bg-twitch-purple/30 border-l-4 border-twitch-purple text-white break-words'
+          : 'px-1.5 py-0.5 rounded hover:bg-twitch-hover/50 break-words';
+
+        const badgesHtml = badges.map(getBadgeHtml).join('');
+        const timeHtml = `<span class="chat-timestamp ${state.showTimestamps ? 'inline' : 'hidden'} text-[11px] text-twitch-muted mr-1.5 tabular-nums">${ts}</span>`;
+
+        div.innerHTML = `${timeHtml}${badgesHtml}<span class="font-bold cursor-pointer hover:underline" style="color:${color}">${escapeHtml(user)}</span><span class="text-twitch-muted mr-1">:</span><span class="text-twitch-text">${formatEmotes(text)}</span>`;
+      }
+
+      feed.appendChild(div);
+
+      // Keep chat feed performant (max 90 messages)
+      while (feed.children.length > 90) {
+        feed.removeChild(feed.firstChild);
+      }
+      feed.scrollTop = feed.scrollHeight;
+    }
+
+    function sendUserChatMessage() {
+      const input = document.getElementById('chatInput');
+      const text = input.value.trim();
+      if (!text) return;
+
+      const isHighlighted = state.highlightNextMessage;
+      state.highlightNextMessage = false;
+      document.getElementById('highlightPendingBanner').classList.add('hidden');
+
+      appendChatMessage({
+        user: 'MiLi_LiveHouse',
+        color: '#f472b6',
+        badges: state.isSubscribed ? ['broadcaster', 'sub'] : ['broadcaster'],
+        text,
+        highlighted: isHighlighted
+      });
+
+      input.value = '';
+      handleChatCommands(text, 'MiLi_LiveHouse');
+    }
+
+    function handleChatCommands(text, sender) {
+      const lower = text.toLowerCase();
+
+      if (lower.startsWith('!點歌') || lower.startsWith('!sr')) {
+        const songName = text.replace(/^(!點歌|!sr)\s*/i, '').trim();
+        if (songName) {
+          addSongToQueue(songName, sender);
+        } else {
+          setTimeout(() => {
+            appendChatMessage({
+              user: 'MiLiBot',
+              color: '#bf94ff',
+              badges: ['mod'],
+              text: '請在指令後方加上歌名喔！範例：!點歌 晴天 🎵'
+            });
+          }, 400);
+        }
+      } else if (lower === '!歌單' || lower === '!songlist') {
+        setTimeout(() => {
+          appendChatMessage({
+            user: 'MiLiBot',
+            color: '#bf94ff',
+            badges: ['mod'],
+            text: `🎶 目前演唱：《${state.currentSong}》｜待唱佇列共 ${state.songQueue.length} 首，歡迎隨時 !點歌！`
+          });
+        }, 400);
+      } else if (lower === '!安可') {
+        triggerSpotlightBurst();
+        setTimeout(() => {
+          appendChatMessage({
+            user: '夜光小貓',
+            color: '#f472b6',
+            badges: ['vip', 'sub'],
+            text: '安可！！安可！！miliClap miliGlow'
+          });
+        }, 500);
+      } else if (lower === '!dc' || lower === '!discord') {
+        setTimeout(() => {
+          appendChatMessage({
+            user: 'MiLiBot',
+            color: '#bf94ff',
+            badges: ['mod'],
+            text: '💬 歡迎加入 MiLiのLive House 專屬 Discord 聽眾群：discord.gg/mili-livehouse'
+          });
+        }, 400);
+      }
+    }
+
+    function runBotCommand(cmd) {
+      document.getElementById('chatInput').value = cmd;
+      sendUserChatMessage();
+    }
+
+    function addSongToQueue(title, requester) {
+      state.songQueue.push({ title, requester });
+      renderSongQueue();
+      triggerStreamAlert('🎵 收到新點歌！', `《${title}》`, `由 ${requester} 點播，已加入駐唱佇列`);
+      setTimeout(() => {
+        appendChatMessage({
+          user: 'MiLiBot',
+          color: '#bf94ff',
+          badges: ['mod'],
+          text: `✅ 已將《${title}》加入點歌佇列（第 ${state.songQueue.length} 順位）！miliNote`
+        });
+      }, 350);
+    }
+
+    function handleQuickSongRequest() {
+      const input = document.getElementById('quickSongInput');
+      const song = input.value.trim();
+      if (!song) {
+        showToast('請輸入想點播的歌名 🎵');
+        return;
+      }
+      input.value = '';
+      addSongToQueue(song, '現場聽眾');
+    }
+
+    /*************************************************************************
+     * 5. LIVE STAGE CANVAS ANIMATION (MiLiのLive House Atmospheric Visual)
+     *************************************************************************/
+    const canvas = document.getElementById('liveStageCanvas');
+    const ctx = canvas.getContext('2d');
+    let canvasW = 0, canvasH = 0;
+    const eqBars = new Array(44).fill(0).map(() => Math.random() * 0.4 + 0.15);
+    const particles = new Array(36).fill(0).map(() => ({
+      x: Math.random(),
+      y: Math.random(),
+      r: Math.random() * 2.2 + 0.8,
+      vx: (Math.random() - 0.5) * 0.00035,
+      vy: -(Math.random() * 0.00045 + 0.00015),
+      alpha: Math.random() * 0.5 + 0.25
+    }));
+
+    function resizeStageCanvas() {
+      try {
+        const container = document.getElementById('streamViewport');
+        const rect = container.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvasW = rect.width;
+        canvasH = rect.height;
+        canvas.width = Math.floor(canvasW * dpr);
+        canvas.height = Math.floor(canvasH * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      } catch (err) {
+        console.error('Canvas resize error:', err);
+      }
+    }
+
+    function drawLiveStage(timestamp) {
+      try {
+        if (!canvasW || !canvasH) {
+          requestAnimationFrame(drawLiveStage);
+          return;
+        }
+
+        const t = timestamp * 0.001;
+        const theme = stageThemes[state.stageTheme] || stageThemes.violet;
+
+        // 1. Deep Atmospheric Live House Backdrop
+        const bgGrad = ctx.createLinearGradient(0, 0, 0, canvasH);
+        bgGrad.addColorStop(0, theme.bgTop);
+        bgGrad.addColorStop(1, theme.bgBottom);
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, canvasW, canvasH);
+
+        // 2. Subtle Acoustic Wall Vertical Slats
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.025)';
+        ctx.lineWidth = 1;
+        const slatGap = Math.max(22, canvasW / 36);
+        for (let x = 0; x < canvasW; x += slatGap) {
+          ctx.beginPath();
+          ctx.moveTo(x, 0);
+          ctx.lineTo(x, canvasH * 0.78);
+          ctx.stroke();
+        }
+
+        // 3. Gentle Swaying Stage Spotlights
+        const burstBoost = state.spotlightBurstTimer > 0 ? 1.55 : 1;
+        if (state.spotlightBurstTimer > 0) state.spotlightBurstTimer -= 0.016;
+
+        const drawSpotlight = (originX, sway, color) => {
+          const targetX = originX + Math.sin(t * 0.65 + sway) * (canvasW * 0.14);
+          const grad = ctx.createRadialGradient(originX, 0, 10, targetX, canvasH * 0.68, canvasH * 0.85);
+          grad.addColorStop(0, color);
+          grad.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.moveTo(originX - 24, 0);
+          ctx.lineTo(originX + 24, 0);
+          ctx.lineTo(targetX + canvasW * 0.24 * burstBoost, canvasH);
+          ctx.lineTo(targetX - canvasW * 0.24 * burstBoost, canvasH);
+          ctx.closePath();
+          ctx.fill();
+        };
+
+        drawSpotlight(canvasW * 0.22, 0, theme.spot1);
+        drawSpotlight(canvasW * 0.78, 2.2, theme.spot2);
+
+        // 4. Stage Floor Horizon & Reflection Glow
+        const floorY = canvasH * 0.78;
+        const floorGrad = ctx.createLinearGradient(0, floorY, 0, canvasH);
+        floorGrad.addColorStop(0, 'rgba(145, 71, 255, 0.14)');
+        floorGrad.addColorStop(0.25, 'rgba(15, 10, 26, 0.92)');
+        floorGrad.addColorStop(1, '#06050a');
+        ctx.fillStyle = floorGrad;
+        ctx.fillRect(0, floorY, canvasW, canvasH - floorY);
+
+        ctx.strokeStyle = 'rgba(255,255,255,0.08)';
+        ctx.beginPath();
+        ctx.moveTo(0, floorY);
+        ctx.lineTo(canvasW, floorY);
+        ctx.stroke();
+
+        // 5. Floating Bokeh Light Particles
+        particles.forEach((p) => {
+          if (state.isPlaying) {
+            p.x += p.vx;
+            p.y += p.vy * (state.spotlightBurstTimer > 0 ? 3 : 1);
+            if (p.y < -0.05) { p.y = 1.05; p.x = Math.random(); }
+            if (p.x < -0.05) p.x = 1.05;
+            if (p.x > 1.05) p.x = -0.05;
+          }
+          ctx.beginPath();
+          ctx.arc(p.x * canvasW, p.y * canvasH, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = theme.particle;
+          ctx.globalAlpha = p.alpha * (0.65 + 0.35 * Math.sin(t * 2 + p.x * 10));
+          ctx.fill();
+        });
+        ctx.globalAlpha = 1;
+
+        // 6. Central Neon Sign: "MiLi の Live House"
+        const centerX = canvasW * 0.5;
+        const signY = canvasH * 0.34;
+        const baseFontSize = Math.max(20, Math.min(canvasW * 0.054, 54));
+
+        // Neon Arch Frame behind text
+        ctx.save();
+        ctx.strokeStyle = theme.neonMain;
+        ctx.shadowColor = theme.neonGlow;
+        ctx.shadowBlur = 18 + Math.sin(t * 2.5) * 4;
+        ctx.lineWidth = Math.max(1.5, canvasW * 0.0025);
+        const frameW = Math.min(canvasW * 0.56, 460);
+        const frameH = baseFontSize * 2.15;
+        roundRectPath(ctx, centerX - frameW / 2, signY - frameH / 2, frameW, frameH, 16);
+        ctx.stroke();
+
+        // Main Neon Script
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.font = `800 ${baseFontSize}px "Inter", "Noto Sans TC", sans-serif`;
+        ctx.fillStyle = '#ffffff';
+        ctx.shadowColor = theme.neonGlow;
+        ctx.shadowBlur = 24;
+        ctx.fillText('MiLi の Live House', centerX, signY - baseFontSize * 0.12);
+
+        // Subtitle under Neon Sign
+        ctx.shadowBlur = 10;
+        ctx.font = `600 ${Math.max(10, baseFontSize * 0.28)}px "Inter", "Noto Sans TC", sans-serif`;
+        ctx.fillStyle = theme.neonMain;
+        ctx.fillText('ACOUSTIC NIGHT • UNPLUGGED SESSIONS', centerX, signY + baseFontSize * 0.58);
+        ctx.restore();
+
+        // 7. Animated Audio Spectrum Equalizer Bars
+        const barCount = eqBars.length;
+        const eqWidth = Math.min(canvasW * 0.64, 560);
+        const startX = centerX - eqWidth / 2;
+        const barStep = eqWidth / barCount;
+        const barWidth = Math.max(3, barStep * 0.58);
+        const maxBarH = canvasH * 0.19;
+
+        const barGrad = ctx.createLinearGradient(startX, floorY - maxBarH, startX + eqWidth, floorY);
+        barGrad.addColorStop(0, theme.barStart);
+        barGrad.addColorStop(1, theme.barEnd);
+
+        for (let i = 0; i < barCount; i++) {
+          const distCenter = 1 - Math.abs(i - barCount / 2) / (barCount / 2);
+          if (state.isPlaying) {
+            const target = (0.14 + Math.sin(t * 4.2 + i * 0.45) * 0.25 + Math.cos(t * 2.1 - i * 0.28) * 0.22 + 0.35) * (0.35 + distCenter * 0.75);
+            const activeScale = state.isMuted ? 0.65 : 1.05;
+            eqBars[i] += (Math.max(0.08, target * activeScale) - eqBars[i]) * 0.16;
+          }
+          const h = eqBars[i] * maxBarH;
+          const bx = startX + i * barStep;
+
+          // Main upward bar
+          ctx.fillStyle = barGrad;
+          ctx.globalAlpha = 0.85;
+          roundRectPath(ctx, bx, floorY - h - 2, barWidth, h, 3);
+          ctx.fill();
+
+          // Soft mirror reflection on stage floor
+          ctx.globalAlpha = 0.2;
+          roundRectPath(ctx, bx, floorY + 3, barWidth, h * 0.38, 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+
+        // 8. Stylized Studio Condenser Mic Silhouette (Center Foreground)
+        const micX = centerX;
+        const micStandBottom = canvasH * 0.94;
+        const micHeadY = floorY - canvasH * 0.06;
+        ctx.save();
+        ctx.strokeStyle = 'rgba(255,255,255,0.22)';
+        ctx.fillStyle = '#18181b';
+        ctx.lineWidth = 2.5;
+        // Stand pole
+        ctx.beginPath();
+        ctx.moveTo(micX, micHeadY + 18);
+        ctx.lineTo(micX, micStandBottom);
+        ctx.stroke();
+        // Mic capsule
+        roundRectPath(ctx, micX - 8, micHeadY - 12, 16, 26, 8);
+        ctx.fill();
+        ctx.strokeStyle = theme.neonMain;
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+        ctx.restore();
+      } catch (err) {
+        console.error('Stage render error:', err);
+      }
+
+      requestAnimationFrame(drawLiveStage);
+    }
+
+    function roundRectPath(context, x, y, w, h, r) {
+      context.beginPath();
+      context.moveTo(x + r, y);
+      context.arcTo(x + w, y, x + w, y + h, r);
+      context.arcTo(x + w, y + h, x, y + h, r);
+      context.arcTo(x, y + h, x, y, r);
+      context.arcTo(x, y, x + w, y, r);
+      context.closePath();
+    }
+
+    /*************************************************************************
+     * 6. OPTIONAL TONE.JS LIVE HOUSE ELECTRIC PIANO AMBIENCE
+     *************************************************************************/
+    let pianoSynth = null;
+    let chordLoop = null;
+    let audioInitialized = false;
+
+    async function initLiveHouseAudio() {
+      if (audioInitialized || typeof Tone === 'undefined') return;
+      try {
+        await Tone.start();
+        const reverb = new Tone.Reverb({ decay: 3.8, wet: 0.42 }).toDestination();
+        pianoSynth = new Tone.PolySynth(Tone.Synth, {
+          oscillator: { type: 'triangle' },
+          envelope: { attack: 0.08, decay: 0.9, sustain: 0.35, release: 2.2 }
+        }).connect(reverb);
+
+        updateAudioVolume();
+
+        // Warm Jazz / City-Pop Live House progression (Fmaj7 -> Em7 -> Dm7 -> Cmaj7)
+        const chords = [
+          ['F3', 'A3', 'C4', 'E4'],
+          ['E3', 'G3', 'B3', 'D4'],
+          ['D3', 'F3', 'A3', 'C4'],
+          ['C3', 'G3', 'B3', 'E4']
+        ];
+        let step = 0;
+
+        chordLoop = new Tone.Loop((time) => {
+          if (state.isPlaying && !state.isMuted && pianoSynth) {
+            pianoSynth.triggerAttackRelease(chords[step % chords.length], '2n', time, 0.35);
+            step++;
+          }
+        }, '1m').start(0);
+
+        Tone.Transport.bpm.value = 72;
+        Tone.Transport.start();
+        audioInitialized = true;
+      } catch (err) {
+        console.warn('Tone.js audio init skipped:', err);
+      }
+    }
+
+    function updateAudioVolume() {
+      if (!pianoSynth) return;
+      try {
+        const db = state.isMuted || state.volume <= 0 ? -Infinity : -28 + (state.volume / 100) * 20;
+        pianoSynth.volume.value = db;
+      } catch (err) {
+        console.warn('Volume update error:', err);
+      }
+    }
+
+    /*************************************************************************
+     * 7. PLAYER & UI INTERACTIVE HANDLERS
+     *************************************************************************/
+    function togglePlayPause() {
+      state.isPlaying = !state.isPlaying;
+      document.getElementById('pauseIcon').classList.toggle('hidden', !state.isPlaying);
+      document.getElementById('playIcon').classList.toggle('hidden', state.isPlaying);
+      document.getElementById('pausedOverlay').classList.toggle('hidden', state.isPlaying);
+    }
+
+    async function toggleMute() {
+      state.isMuted = !state.isMuted;
+      if (!state.isMuted) {
+        await initLiveHouseAudio();
+        document.getElementById('unmutePromptPill').classList.add('hidden');
+        showToast('🔊 已開啟 MiLiのLive House 現場伴奏音訊');
+      } else {
+        showToast('🔇 已靜音');
+      }
+      document.getElementById('volumeOffIcon').classList.toggle('hidden', !state.isMuted);
+      document.getElementById('volumeOnIcon').classList.toggle('hidden', state.isMuted);
+      updateAudioVolume();
+    }
+
+    async function handleVolumeChange(val) {
+      state.volume = Number(val);
+      if (state.volume > 0 && state.isMuted) {
+        state.isMuted = false;
+        await initLiveHouseAudio();
+        document.getElementById('unmutePromptPill').classList.add('hidden');
+        document.getElementById('volumeOffIcon').classList.add('hidden');
+        document.getElementById('volumeOnIcon').classList.remove('hidden');
+      }
+      updateAudioVolume();
+    }
+
+    function cycleQuality() {
+      state.qualityIndex = (state.qualityIndex + 1) % state.qualityOptions.length;
+      const q = state.qualityOptions[state.qualityIndex];
+      document.getElementById('qualityBtn').textContent = q;
+      showToast(`畫質已切換為 ${q}`);
+    }
+
+    function toggleTheatreMode() {
+      state.theatreMode = !state.theatreMode;
+      const leftSidebar = document.getElementById('leftSidebar');
+      if (state.theatreMode) {
+        leftSidebar.classList.add('lg:hidden');
+        showToast('已開啟劇院模式');
+      } else {
+        leftSidebar.classList.remove('lg:hidden');
+        showToast('已退出劇院模式');
+      }
+      setTimeout(resizeStageCanvas, 150);
+    }
+
+    function toggleFullscreen() {
+      const vp = document.getElementById('streamViewport');
+      try {
+        if (!document.fullscreenElement) {
+          vp.requestFullscreen && vp.requestFullscreen();
+        } else {
+          document.exitFullscreen && document.exitFullscreen();
+        }
+      } catch (err) {
+        showToast('目前預覽環境不支援原生全螢幕');
+      }
+    }
+
+    function toggleLeftSidebar() {
+      state.sidebarExpanded = !state.sidebarExpanded;
+      const sidebar = document.getElementById('leftSidebar');
+      const labels = sidebar.querySelectorAll('.sidebar-label');
+      const title = document.getElementById('sidebarTitle');
+      const arrow = document.getElementById('sidebarArrowIcon');
+
+      if (state.sidebarExpanded) {
+        sidebar.classList.replace('xl:w-12', 'xl:w-60');
+        sidebar.classList.add('xl:w-60');
+        title.classList.remove('xl:hidden');
+        labels.forEach(el => el.classList.remove('xl:hidden'));
+        arrow.classList.remove('rotate-180');
+      } else {
+        sidebar.classList.remove('xl:w-60');
+        sidebar.classList.add('xl:w-12');
+        title.classList.add('xl:hidden');
+        labels.forEach(el => el.classList.add('xl:hidden'));
+        arrow.classList.add('rotate-180');
+      }
+      setTimeout(resizeStageCanvas, 220);
+    }
+
+    function toggleChatCollapse() {
+      state.chatCollapsed = !state.chatCollapsed;
+      const chat = document.getElementById('chatSidebar');
+      const reopen = document.getElementById('reopenChatBtn');
+      chat.classList.toggle('lg:hidden', state.chatCollapsed);
+      reopen.classList.toggle('hidden', !state.chatCollapsed);
+      setTimeout(resizeStageCanvas, 150);
+    }
+
+    function switchMobileTab(tab) {
+      const chat = document.getElementById('chatSidebar');
+      const about = document.getElementById('aboutAndPanelsSection');
+      const btnChat = document.getElementById('mobileTabChat');
+      const btnAbout = document.getElementById('mobileTabAbout');
+
+      if (tab === 'chat') {
+        chat.classList.remove('hidden');
+        about.classList.add('hidden');
+        btnChat.className = 'flex-1 py-2.5 text-sm font-bold text-twitch-purpleLight border-b-2 border-twitch-purple transition-colors';
+        btnAbout.className = 'flex-1 py-2.5 text-sm font-semibold text-twitch-muted border-b-2 border-transparent transition-colors';
+      } else {
+        chat.classList.add('hidden');
+        about.classList.remove('hidden');
+        btnAbout.className = 'flex-1 py-2.5 text-sm font-bold text-twitch-purpleLight border-b-2 border-twitch-purple transition-colors';
+        btnChat.className = 'flex-1 py-2.5 text-sm font-semibold text-twitch-muted border-b-2 border-transparent transition-colors';
+      }
+    }
+
+    /*************************************************************************
+     * 8. CHANNEL INTERACTIONS: Follow, Subscribe, Cheer, Channel Points
+     *************************************************************************/
+    function toggleFollow() {
+      state.isFollowing = !state.isFollowing;
+      const btn = document.getElementById('followBtn');
+      const text = document.getElementById('followBtnText');
+      const heart = document.getElementById('followHeartIcon');
+
+      if (state.isFollowing) {
+        state.followerCount += 1;
+        btn.className = 'flex items-center gap-1.5 px-3.5 py-1.5 rounded-md bg-twitch-hover hover:bg-twitch-border text-twitch-text text-sm font-semibold transition-all active:scale-95';
+        text.textContent = '已追隨';
+        heart.setAttribute('fill', '#f472b6');
+        heart.setAttribute('stroke', '#f472b6');
+        triggerStreamAlert('💜 新夜光聽眾入場！', '感謝追隨 MiLiのLive House', '歡迎隨時在聊天室一起聽歌聊天～');
+        showToast('已追隨 MiLiのLive House 💜');
+      } else {
+        state.followerCount -= 1;
+        btn.className = 'flex items-center gap-1.5 px-3.5 py-1.5 rounded-md bg-twitch-purple hover:bg-twitch-purpleHover text-white text-sm font-semibold transition-all active:scale-95';
+        text.textContent = '追隨';
+        heart.setAttribute('fill', 'none');
+        heart.setAttribute('stroke', 'currentColor');
+        showToast('已取消追隨');
+      }
+      document.getElementById('followerCountText').textContent = (state.followerCount / 10000).toFixed(1) + '萬';
+    }
+
+    function openSubModal() { document.getElementById('subModal').classList.remove('hidden'); }
+    function openCheerModal() { document.getElementById('cheerModal').classList.remove('hidden'); }
+    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+
+    function completeSubscription(tierName, price) {
+      closeModal('subModal');
+      state.isSubscribed = true;
+      const addCount = tierName.includes('5 份') ? 5 : 1;
+      state.subGoalCount = Math.min(500, state.subGoalCount + addCount);
+      document.getElementById('subGoalCount').textContent = state.subGoalCount;
+      document.getElementById('subGoalBar').style.width = `${(state.subGoalCount / 500) * 100}%`;
+      document.getElementById('subBtnLabel').textContent = '已訂閱';
+
+      triggerSpotlightBurst();
+      triggerStreamAlert('⭐ 感謝訂閱支持！', `你已完成「${tierName}」`, `謝謝支持 MiLiのLive House (${price}) 💜`);
+      appendChatMessage({ system: true, text: `感謝加入 MiLiのLive House ${tierName}！歡迎入座專屬聽眾席 ⭐` });
+    }
+
+    function sendCheer(amount) {
+      closeModal('cheerModal');
+      triggerSpotlightBurst();
+      triggerStreamAlert('💎 小奇點舞台應援！', `送出了 ${amount} 個小奇點！`, 'MiLi：謝謝你的小奇點，這首歌獻給你 🎤');
+      appendChatMessage({
+        user: 'MiLi_LiveHouse',
+        color: '#f472b6',
+        badges: ['broadcaster', 'sub'],
+        text: `Cheer${amount} 今晚的 Live House 太好聽了！miliFire`,
+        highlighted: true
+      });
+    }
+
+    function toggleEmotePicker() {
+      document.getElementById('channelPointsPopover').classList.add('hidden');
+      document.getElementById('emotePicker').classList.toggle('hidden');
+    }
+
+    function insertEmote(code) {
+      const input = document.getElementById('chatInput');
+      input.value = (input.value ? input.value + ' ' : '') + code + ' ';
+      input.focus();
+      document.getElementById('emotePicker').classList.add('hidden');
+    }
+
+    function toggleChannelPointsPopover() {
+      document.getElementById('emotePicker').classList.add('hidden');
+      document.getElementById('channelPointsPopover').classList.toggle('hidden');
+    }
+
+    function redeemReward(type, cost) {
+      if (state.channelPoints < cost) {
+        showToast(`米粒幣不足！還差 ${cost - state.channelPoints} 🌾`);
+        return;
+      }
+      state.channelPoints -= cost;
+      document.getElementById('channelPointsText').textContent = state.channelPoints.toLocaleString();
+      document.getElementById('channelPointsPopover').classList.add('hidden');
+
+      if (type === 'highlight') {
+        state.highlightNextMessage = true;
+        document.getElementById('highlightPendingBanner').classList.remove('hidden');
+        document.getElementById('chatInput').focus();
+        showToast('已兌換「高亮我的訊息」，請輸入訊息送出！');
+      } else if (type === 'tea') {
+        triggerStreamAlert('🍯 暖心飲品外送！', '請 MiLi 喝了一杯熱蜂蜜柚子茶', 'MiLi 喝一口潤潤喉，馬上繼續唱 🍵');
+        appendChatMessage({ system: true, text: '已使用 500 米粒幣兌換「請 MiLi 喝熱蜂蜜柚子茶」🍯' });
+      } else if (type === 'spotlight') {
+        triggerSpotlightBurst();
+        triggerStreamAlert('🎇 霓虹應援啟動！', '全場舞台燈光與星塵閃耀！', '感謝點亮 MiLiのLive House ✨');
+        appendChatMessage({ system: true, text: '已使用 800 米粒幣啟動「舞台霓虹應援特效」🎇' });
+      } else if (type === 'encore') {
+        triggerSpotlightBurst();
+        addSongToQueue('安可特別曲目 (VIP 插播)', '米粒幣 VIP');
+      }
+    }
+
+    function cancelHighlightMode() {
+      state.highlightNextMessage = false;
+      document.getElementById('highlightPendingBanner').classList.add('hidden');
+    }
+
+    function triggerSpotlightBurst() {
+      state.spotlightBurstTimer = 3.5;
+    }
+
+    /*************************************************************************
+     * 9. STREAM STUDIO CUSTOMIZATION MODAL
+     *************************************************************************/
+    let pendingStageTheme = state.stageTheme;
+
+    function openCustomizeModal() {
+      document.getElementById('editTitleInput').value = document.getElementById('streamTitleText').textContent.trim();
+      document.getElementById('editSongInput').value = state.currentSong;
+      pendingStageTheme = state.stageTheme;
+      updateThemeButtonsUI();
+      document.getElementById('customizeModal').classList.remove('hidden');
+    }
+
+    function selectStageTheme(themeKey) {
+      pendingStageTheme = themeKey;
+      state.stageTheme = themeKey;
+      updateThemeButtonsUI();
+    }
+
+    function updateThemeButtonsUI() {
+      ['violet', 'amber', 'sakura'].forEach((k) => {
+        const btn = document.getElementById(`themeBtn-${k}`);
+        if (k === pendingStageTheme) {
+          btn.classList.add('border-twitch-purple', 'ring-2', 'ring-twitch-purple/60');
+          btn.classList.remove('border-twitch-border');
+        } else {
+          btn.classList.remove('border-twitch-purple', 'ring-2', 'ring-twitch-purple/60');
+          btn.classList.add('border-twitch-border');
+        }
+      });
+    }
+
+    function saveStreamCustomization() {
+      const newTitle = document.getElementById('editTitleInput').value.trim();
+      const newSong = document.getElementById('editSongInput').value.trim();
+      if (newTitle) document.getElementById('streamTitleText').textContent = newTitle;
+      if (newSong) {
+        state.currentSong = newSong;
+        document.getElementById('hudCurrentSong').textContent = newSong;
+      }
+      state.stageTheme = pendingStageTheme;
+      closeModal('customizeModal');
+      showToast('✅ 已更新 MiLiのLive House 實況資訊與舞台燈光！');
+    }
+
+    /*************************************************************************
+     * 10. UTILITIES: Alerts, Toasts, Timestamps, Clipboard, Live Timers
+     *************************************************************************/
+    let alertTimeout = null;
+    function triggerStreamAlert(tag, title, sub) {
+      const overlay = document.getElementById('streamAlertOverlay');
+      document.getElementById('streamAlertTag').textContent = tag;
+      document.getElementById('streamAlertTitle').textContent = title;
+      document.getElementById('streamAlertSub').textContent = sub;
+
+      overlay.classList.remove('hidden', 'animate-alert-out');
+      overlay.classList.add('animate-alert-in');
+
+      clearTimeout(alertTimeout);
+      alertTimeout = setTimeout(() => {
+        overlay.classList.remove('animate-alert-in');
+        overlay.classList.add('animate-alert-out');
+        setTimeout(() => overlay.classList.add('hidden'), 300);
+      }, 4200);
+    }
+
+    function showToast(message) {
+      const container = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      el.className = 'px-4 py-2 rounded-lg bg-twitch-sidebar border border-twitch-purple/60 text-xs font-semibold text-white shadow-xl backdrop-blur-md transition-all';
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(8px)';
+        setTimeout(() => el.remove(), 250);
+      }, 2600);
+    }
+
+    function copyStreamLink() {
+      try {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = 'https://www.twitch.tv/mili_livehouse';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        showToast('🔗 已複製實況台連結：twitch.tv/mili_livehouse');
+      } catch (err) {
+        showToast('連結：twitch.tv/mili_livehouse');
+      }
+    }
+
+    function handleTopSearch() {
+      const q = document.getElementById('topSearchInput').value.trim();
+      if (!q) return;
+      showToast(`搜尋「${q}」：推薦你繼續留在 MiLiのLive House 🎵`);
+    }
+
+    function toggleTimestamps() {
+      state.showTimestamps = !state.showTimestamps;
+      document.querySelectorAll('.chat-timestamp').forEach((el) => {
+        el.classList.toggle('hidden', !state.showTimestamps);
+        el.classList.toggle('inline', state.showTimestamps);
+      });
+      showToast(state.showTimestamps ? '已顯示聊天室時間戳記' : '已隱藏聊天室時間戳記');
+    }
+
+    function toggleSimulatedChat() {
+      state.simChatEnabled = !state.simChatEnabled;
+      const btn = document.getElementById('simChatToggleBtn');
+      btn.classList.toggle('text-emerald-400', state.simChatEnabled);
+      btn.classList.toggle('text-twitch-muted', !state.simChatEnabled);
+      showToast(state.simChatEnabled ? '已開啟模擬觀眾聊天互動' : '已暫停模擬觀眾聊天');
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function startLiveTimers() {
+      // 1. Live Uptime Clock & Subtle Viewer Count Fluctuation
+      setInterval(() => {
+        if (!state.isPlaying) return;
+        state.uptimeSeconds += 1;
+        const hrs = String(Math.floor(state.uptimeSeconds / 3600)).padStart(2, '0');
+        const mins = String(Math.floor((state.uptimeSeconds % 3600) / 60)).padStart(2, '0');
+        const secs = String(state.uptimeSeconds % 60).padStart(2, '0');
+        document.getElementById('streamUptimeText').textContent = `${hrs}:${mins}:${secs}`;
+
+        if (state.uptimeSeconds % 5 === 0) {
+          const delta = Math.floor(Math.random() * 11) - 4;
+          state.viewerCount = Math.max(980, state.viewerCount + delta);
+          document.getElementById('viewerCountText').textContent = state.viewerCount.toLocaleString();
+        }
+      }, 1000);
+
+      // 2. Passive Channel Points (+10 米粒幣 every 15s)
+      setInterval(() => {
+        if (!state.isPlaying) return;
+        state.channelPoints += 10;
+        document.getElementById('channelPointsText').textContent = state.channelPoints.toLocaleString();
+        const pop = document.getElementById('pointsPopContainer');
+        pop.innerHTML = `<span class="inline-block text-[11px] font-bold text-amber-300 animate-points-pop">+10</span>`;
+      }, 15000);
+
+      // 3. Natural Simulated Audience Messages
+      setInterval(() => {
+        if (!state.simChatEnabled || !state.isPlaying) return;
+        const randomMsg = simulatedChatPool[Math.floor(Math.random() * simulatedChatPool.length)];
+        appendChatMessage(randomMsg);
+      }, 6500);
+    }
+
+    /*************************************************************************
+     * 11. INITIALIZATION ON WINDOW LOAD
+     *************************************************************************/
+    window.addEventListener('resize', resizeStageCanvas);
+
+    window.onload = function () {
+      renderSidebars();
+      renderSongQueue();
+      initialChatMessages.forEach(appendChatMessage);
+      resizeStageCanvas();
+      requestAnimationFrame(drawLiveStage);
+      startLiveTimers();
+    };
+  </script>
+</body>
+</html>

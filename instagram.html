@@ -1,0 +1,2205 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>MiLiのLive House (@mili.livehouse) • Instagram 相片與影片</title>
+
+  <!-- Google Fonts: Inter & Noto Sans TC for authentic IG typography in Taiwan -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,500&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans TC', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+            serif: ['Playfair Display', 'Noto Sans TC', 'serif'],
+          },
+          colors: {
+            ig: {
+              bgDark: '#000000',
+              surfaceDark: '#121212',
+              elevatedDark: '#262626',
+              borderDark: '#262626',
+              mutedDark: '#A8A8A8',
+              blue: '#0095F6',
+              blueHover: '#1877F2',
+              red: '#FF3040',
+              borderLight: '#DBDBDB',
+              surfaceLight: '#FAFAFA',
+              mutedLight: '#737373',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Hide scrollbars while preserving smooth horizontal scroll for highlights */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Official Instagram Story Ring Gradient */
+    .ig-story-ring {
+      background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+    }
+
+    /* Subtle heart pop animation for double-tap */
+    @keyframes heartPop {
+      0% { transform: scale(0); opacity: 0; }
+      20% { transform: scale(1.2); opacity: 0.95; }
+      45% { transform: scale(0.95); opacity: 1; }
+      75% { transform: scale(1.05); opacity: 1; }
+      100% { transform: scale(0); opacity: 0; }
+    }
+    .animate-heart-pop {
+      animation: heartPop 0.85s cubic-bezier(0.17, 0.89, 0.32, 1.28) forwards;
+    }
+
+    /* Like button bounce */
+    @keyframes likeBounce {
+      0% { transform: scale(1); }
+      35% { transform: scale(1.28); }
+      70% { transform: scale(0.92); }
+      100% { transform: scale(1); }
+    }
+    .animate-like-bounce {
+      animation: likeBounce 0.32s ease-out;
+    }
+
+    /* Modal entrance transition */
+    @keyframes modalFadeIn {
+      from { opacity: 0; transform: scale(0.96); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .animate-modal {
+      animation: modalFadeIn 0.18s ease-out forwards;
+    }
+
+    /* Subtle noise texture overlay for live house art cards */
+    .art-grain {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 0);
+      background-size: 16px 16px;
+    }
+
+    /* Prevent iOS tap highlight */
+    * {
+      -webkit-tap-highlight-color: transparent;
+    }
+  </style>
+</head>
+
+<body class="bg-white dark:bg-ig-bgDark text-neutral-900 dark:text-neutral-50 font-sans antialiased selection:bg-pink-500/30 overflow-x-hidden transition-colors duration-200">
+
+  <!-- ==================== DESKTOP LEFT SIDEBAR (Official IG Web Layout) ==================== -->
+  <aside class="hidden md:flex fixed top-0 left-0 h-screen w-[72px] xl:w-[244px] border-r border-ig-borderLight dark:border-ig-borderDark bg-white dark:bg-ig-bgDark flex-col justify-between px-3 py-6 z-30 transition-colors duration-200">
+    <div>
+      <!-- Instagram Wordmark / Logo -->
+      <div class="px-3 pt-2 pb-7 mb-1 flex items-center cursor-pointer" onclick="scrollToTop()">
+        <!-- Wordmark for XL screens -->
+        <span class="hidden xl:block text-[22px] font-serif italic font-semibold tracking-tight select-none">Instagram</span>
+        <!-- Camera Icon for Medium screens -->
+        <svg class="xl:hidden w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="2" y="2" width="20" height="20" rx="5"></rect>
+          <circle cx="12" cy="12" r="4"></circle>
+          <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle>
+        </svg>
+      </div>
+
+      <!-- Primary Navigation Items -->
+      <nav class="space-y-1.5" aria-label="主導覽列">
+        <button onclick="showToast('已回到 MiLiのLive House 個人檔案')" class="w-full flex items-center gap-4 p-3 rounded-xl hover:bg-neutral-100 dark:hover:bg-neutral-900 transition-colors group">
+          <svg class="w-6 h-6 group-hover:scale-105 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 10.5L12 3l9 7.5"></path>
+            <path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"></path>
+          </svg>
+          <span class="hidden xl:inline text-[15px]">首頁</span>
+        </button>
+
+        <button onclick="openSearchToast()" class="w-full flex items-center gap-4 p-3 rounded-xl hover:bg-neutral-100 dark:hover:bg-neutral-900 transition-colors group">
+          <svg class="w-6 h-6 group-hover:scale-105 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7.5"></circle>
+            <line x1="20.5" y1="20.5" x2="16.4" y2="16.4"></line>
+          </svg>
+          <span class="hidden xl:inline text-[15px]">搜尋</span>
+        </button>
+
+        <button onclick="switchTab('reels')" class="w-full flex items-center gap-4 p-3 rounded-xl hover:bg-neutral-100 dark:hover:bg-neutral-900 transition-colors group">
+          <svg class="w-6 h-6 group-hover:scale-105 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="4"></rect>
+            <line x1="3" y1="8.5" x2="21" y2="8.5"></line>
+            <line x1="9" y1="3" x2="7.5" y2="8.5"></line>
+            <line x1="15.5" y1="3" x2="14" y2="8.5"></line>
+            <polygon points="10.2 12 15.2 14.8 10.2 17.6 10.2 12" fill="currentColor" stroke="none"></polygon>
+          </svg>
+          <span class="hidden xl:inline text-[15px]">連續短片</span>
+        </button>
+
+        <button onclick="openMessageModal()" class="w-full flex items-center gap-4 p-3 rounded-xl hover:bg-neutral-100 dark:hover:bg-neutral-900 transition-colors group relative">
+          <div class="relative">
+            <svg class="w-6 h-6 group-hover:scale-105 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+            </svg>
+            <span class="absolute -top-1 -right-1.5 bg-ig-red text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">2</span>
+          </div>
+          <span class="hidden xl:inline text-[15px]">訊息</span>
+        </button>
+
+        <button onclick="showToast('通知：有 14 位樂迷剛剛按讚了你的 11 月演出表')" class="w-full flex items-center gap-4 p-3 rounded-xl hover:bg-neutral-100 dark:hover:bg-neutral-900 transition-colors group relative">
+          <div class="relative">
+            <svg class="w-6 h-6 group-hover:scale-105 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+            </svg>
+            <span class="absolute top-0 right-0 w-2 h-2 bg-ig-red rounded-full"></span>
+          </div>
+          <span class="hidden xl:inline text-[15px]">通知</span>
+        </button>
+
+        <button onclick="openCreatePostModal()" class="w-full flex items-center gap-4 p-3 rounded-xl hover:bg-neutral-100 dark:hover:bg-neutral-900 transition-colors group">
+          <svg class="w-6 h-6 group-hover:scale-105 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+            <line x1="12" y1="8" x2="12" y2="16"></line>
+            <line x1="8" y1="12" x2="16" y2="12"></line>
+          </svg>
+          <span class="hidden xl:inline text-[15px]">建立</span>
+        </button>
+
+        <!-- Active Profile Item -->
+        <button onclick="scrollToTop()" class="w-full flex items-center gap-4 p-3 rounded-xl hover:bg-neutral-100 dark:hover:bg-neutral-900 transition-colors group">
+          <div id="sidebar-avatar" class="w-6 h-6 rounded-full ring-2 ring-neutral-900 dark:ring-white overflow-hidden shrink-0"></div>
+          <span class="hidden xl:inline text-[15px] font-bold">個人檔案</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Bottom Sidebar Controls: Theme & View Mode -->
+    <div class="space-y-1.5 pt-4 border-t border-ig-borderLight/60 dark:border-ig-borderDark/60">
+      <button onclick="toggleViewMode()" class="w-full flex items-center gap-4 p-3 rounded-xl hover:bg-neutral-100 dark:hover:bg-neutral-900 transition-colors text-left" title="切換主理人 / 訪客視角">
+        <svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+          <circle cx="12" cy="12" r="3"></circle>
+        </svg>
+        <span id="sidebar-viewmode-label" class="hidden xl:inline text-[14px]">預覽訪客視角</span>
+      </button>
+
+      <button onclick="toggleTheme()" class="w-full flex items-center gap-4 p-3 rounded-xl hover:bg-neutral-100 dark:hover:bg-neutral-900 transition-colors text-left" title="切換深淺色主題">
+        <svg id="theme-icon-sun" class="w-6 h-6 shrink-0 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+        <svg id="theme-icon-moon" class="w-6 h-6 shrink-0 block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+        <span id="sidebar-theme-label" class="hidden xl:inline text-[14px]">切換淺色模式</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ==================== MOBILE TOP NAVIGATION BAR (Official IG Mobile App) ==================== -->
+  <header class="md:hidden sticky top-0 z-30 h-[48px] px-4 flex items-center justify-between bg-white/95 dark:bg-ig-bgDark/95 backdrop-blur-md border-b border-ig-borderLight/60 dark:border-ig-borderDark/70 transition-colors">
+    <button onclick="toggleViewMode()" class="flex items-center gap-1.5 font-bold text-[19px] tracking-tight">
+      <svg class="w-4 h-4 opacity-80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+      </svg>
+      <span id="mobile-header-username">mili.livehouse</span>
+      <!-- Verified Badge -->
+      <svg class="w-[17px] h-[17px] text-ig-blue shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-label="已驗證">
+        <path d="M12 2l2.39 1.66 2.9-.12 1.01 2.73 2.38 1.68-.79 2.8 1.29 2.6-2.06 2.04-.12 2.9-2.73 1.01-1.68 2.38-2.8-.79-2.6 1.29-2.04-2.06-2.9-.12-1.01-2.73-2.38-1.68.79-2.8-1.29-2.6 2.06-2.04.12-2.9 2.73-1.01L9.61 3.66 12 2zm-1.15 13.78l5.3-5.3-1.18-1.18-4.12 4.12-1.92-1.92-1.18 1.18 3.1 3.1z"></path>
+      </svg>
+      <svg class="w-3.5 h-3.5 opacity-75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="6 9 12 15 18 9"></polyline>
+      </svg>
+    </button>
+
+    <div class="flex items-center gap-4">
+      <button onclick="openCreatePostModal()" aria-label="新增貼文" class="p-1 active:scale-90 transition-transform">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+          <line x1="12" y1="8" x2="12" y2="16"></line>
+          <line x1="8" y1="12" x2="16" y2="12"></line>
+        </svg>
+      </button>
+      <button onclick="toggleTheme()" aria-label="切換深淺模式" class="p-1 active:scale-90 transition-transform">
+        <svg class="w-6 h-6 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="4.5"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        </svg>
+        <svg class="w-6 h-6 block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+      <button onclick="openSettingsSheet()" aria-label="更多選單" class="p-1 active:scale-90 transition-transform">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN PROFILE CONTAINER ==================== -->
+  <main class="md:ml-[72px] xl:ml-[244px] pb-20 md:pb-12 transition-all duration-200">
+    <div class="max-w-[935px] mx-auto px-0 md:px-5 pt-4 md:pt-8">
+
+      <!-- ==================== PROFILE HEADER SECTION ==================== -->
+      <section class="px-4 md:px-0 mb-5 md:mb-10">
+        <!-- DESKTOP HEADER LAYOUT -->
+        <div class="hidden md:grid grid-cols-[290px_1fr] gap-8 items-start">
+          <!-- Large Avatar with IG Story Gradient Ring -->
+          <div class="flex flex-col items-center justify-center pt-1">
+            <button onclick="openStoryViewer(0)" class="relative group focus:outline-none" aria-label="觀看限時動態">
+              <div class="w-[162px] h-[162px] rounded-full p-[3.5px] ig-story-ring transition-transform duration-200 group-hover:scale-[1.02]">
+                <div class="w-full h-full rounded-full p-[4px] bg-white dark:bg-ig-bgDark">
+                  <div id="desktop-avatar" class="w-full h-full rounded-full overflow-hidden"></div>
+                </div>
+              </div>
+              <!-- Subtle Live / Music Note Bubble (Authentic IG Notes Style!) -->
+              <div onclick="event.stopPropagation(); openNoteModal();" class="absolute -top-3 left-1/2 -translate-x-1/2 bg-white dark:bg-[#262626] text-neutral-900 dark:text-neutral-100 text-[11px] font-medium px-3 py-1.5 rounded-2xl shadow-lg border border-neutral-200/80 dark:border-neutral-700/80 whitespace-nowrap max-w-[160px] truncate hover:scale-105 transition-transform cursor-pointer" title="點擊編輯便利貼">
+                <span id="desktop-note-text">🎵 今晚 20:00 不插電開場</span>
+              </div>
+            </button>
+          </div>
+
+          <!-- Profile Info Column -->
+          <div class="flex flex-col space-y-4">
+            <!-- Row 1: Username + Verified + Action Buttons -->
+            <div class="flex flex-wrap items-center gap-3">
+              <div class="flex items-center gap-1.5 mr-2">
+                <h1 id="desktop-username" class="text-[20px] font-normal tracking-tight">mili.livehouse</h1>
+                <svg class="w-[18px] h-[18px] text-ig-blue shrink-0" viewBox="0 0 24 24" fill="currentColor" title="已驗證帳號">
+                  <path d="M12 2l2.39 1.66 2.9-.12 1.01 2.73 2.38 1.68-.79 2.8 1.29 2.6-2.06 2.04-.12 2.9-2.73 1.01-1.68 2.38-2.8-.79-2.6 1.29-2.04-2.06-2.9-.12-1.01-2.73-2.38-1.68.79-2.8-1.29-2.6 2.06-2.04.12-2.9 2.73-1.01L9.61 3.66 12 2zm-1.15 13.78l5.3-5.3-1.18-1.18-4.12 4.12-1.92-1.92-1.18 1.18 3.1 3.1z"></path>
+                </svg>
+              </div>
+
+              <!-- Dynamic Action Buttons (Owner vs Visitor View) -->
+              <div id="desktop-action-buttons" class="flex items-center gap-2"></div>
+
+              <!-- Options Gear Icon -->
+              <button onclick="openSettingsSheet()" class="p-1.5 rounded-lg hover:bg-neutral-100 dark:hover:bg-neutral-900 transition-colors" aria-label="設定與選項">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="3"></circle>
+                  <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                </svg>
+              </button>
+            </div>
+
+            <!-- Row 2: Stats (Posts / Followers / Following) -->
+            <div class="flex items-center gap-9 text-[15px]">
+              <div><span id="desktop-stat-posts" class="font-semibold">9</span> <span class="text-neutral-700 dark:text-neutral-200">貼文</span></div>
+              <button onclick="showToast('目前共有 ' + profileData.followersDisplay + ' 位樂迷追蹤 MiLiのLive House')" class="hover:opacity-75 transition-opacity">
+                <span id="desktop-stat-followers" class="font-semibold">1.2萬</span> <span class="text-neutral-700 dark:text-neutral-200">位粉絲</span>
+              </button>
+              <button onclick="showToast('追蹤中：獨立樂團、調酒師與音樂創作者共 ' + profileData.following + ' 位')" class="hover:opacity-75 transition-opacity">
+                <span id="desktop-stat-following" class="font-semibold">168</span> <span class="text-neutral-700 dark:text-neutral-200">追蹤中</span>
+              </button>
+            </div>
+
+            <!-- Row 3: Display Name, Category, Bio, Link -->
+            <div class="text-[14px] leading-[1.45] space-y-0.5">
+              <div id="desktop-display-name" class="font-semibold text-[14.5px]">MiLiのLive House 🌙🎸</div>
+              <div id="desktop-category" class="text-ig-mutedLight dark:text-ig-mutedDark text-[13.5px]">現場音樂展演空間・深夜微醺小酒館</div>
+              <div id="desktop-bio" class="whitespace-pre-line pt-1 text-neutral-900 dark:text-neutral-100"></div>
+              <div class="pt-1 flex items-center gap-1.5">
+                <svg class="w-3.5 h-3.5 text-[#00376B] dark:text-[#E0F1FF] -rotate-45 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                </svg>
+                <a id="desktop-link" href="javascript:void(0)" onclick="openBookingModal()" class="font-semibold text-[#00376B] dark:text-[#E0F1FF] hover:underline">linktr.ee/mili.livehouse</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MOBILE HEADER LAYOUT (Authentic IG Mobile Proportions) -->
+        <div class="md:hidden">
+          <div class="flex items-center gap-6 mb-3.5">
+            <!-- Mobile Avatar + Note -->
+            <button onclick="openStoryViewer(0)" class="relative shrink-0 focus:outline-none" aria-label="觀看限時動態">
+              <div class="w-[86px] h-[86px] rounded-full p-[2.5px] ig-story-ring">
+                <div class="w-full h-full rounded-full p-[2.5px] bg-white dark:bg-ig-bgDark">
+                  <div id="mobile-avatar" class="w-full h-full rounded-full overflow-hidden"></div>
+                </div>
+              </div>
+              <div onclick="event.stopPropagation(); openNoteModal();" class="absolute -top-2.5 left-1/2 -translate-x-1/2 bg-white dark:bg-[#262626] text-[10px] font-medium px-2 py-1 rounded-xl shadow border border-neutral-200 dark:border-neutral-700 whitespace-nowrap max-w-[100px] truncate">
+                <span id="mobile-note-text">🎵 20:00 開唱</span>
+              </div>
+            </button>
+
+            <!-- Mobile Stats Grid -->
+            <div class="flex-1 grid grid-cols-3 text-center">
+              <div>
+                <div id="mobile-stat-posts" class="font-bold text-[16px] leading-tight">9</div>
+                <div class="text-[13px] text-neutral-700 dark:text-neutral-300">貼文</div>
+              </div>
+              <button onclick="showToast('目前共有 ' + profileData.followersDisplay + ' 位樂迷追蹤')">
+                <div id="mobile-stat-followers" class="font-bold text-[16px] leading-tight">1.2萬</div>
+                <div class="text-[13px] text-neutral-700 dark:text-neutral-300">粉絲</div>
+              </button>
+              <button onclick="showToast('追蹤中共 ' + profileData.following + ' 位音樂夥伴')">
+                <div id="mobile-stat-following" class="font-bold text-[16px] leading-tight">168</div>
+                <div class="text-[13px] text-neutral-700 dark:text-neutral-300">追蹤中</div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Mobile Bio Block -->
+          <div class="text-[13.5px] leading-[1.42] space-y-0.5 mb-3.5">
+            <div id="mobile-display-name" class="font-semibold">MiLiのLive House 🌙🎸</div>
+            <div id="mobile-category" class="text-ig-mutedLight dark:text-ig-mutedDark text-[12.5px]">現場音樂展演空間・深夜微醺小酒館</div>
+            <div id="mobile-bio" class="whitespace-pre-line pt-0.5"></div>
+            <div class="pt-0.5 flex items-center gap-1">
+              <svg class="w-3.5 h-3.5 text-[#00376B] dark:text-[#E0F1FF] -rotate-45 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+              </svg>
+              <a id="mobile-link" href="javascript:void(0)" onclick="openBookingModal()" class="font-semibold text-[#00376B] dark:text-[#E0F1FF]">linktr.ee/mili.livehouse</a>
+            </div>
+          </div>
+
+          <!-- Mobile Action Buttons Row -->
+          <div id="mobile-action-buttons" class="flex items-center gap-1.5"></div>
+        </div>
+      </section>
+
+      <!-- ==================== STORY HIGHLIGHTS ROW ==================== -->
+      <section class="px-4 md:px-6 mb-5 md:mb-10" aria-label="精選動態">
+        <div id="highlights-container" class="flex items-start gap-4 md:gap-9 overflow-x-auto no-scrollbar py-1">
+          <!-- Dynamically populated by JS -->
+        </div>
+      </section>
+
+      <!-- ==================== PROFILE CONTENT TABS (POSTS / REELS / TAGGED) ==================== -->
+      <nav class="border-t border-ig-borderLight dark:border-ig-borderDark flex justify-around md:justify-center md:gap-16" aria-label="個人檔案分類">
+        <button id="tab-posts" onclick="switchTab('posts')" class="tab-btn relative flex items-center justify-center gap-1.5 py-3 md:py-3.5 w-1/3 md:w-auto text-[12px] font-semibold tracking-wider uppercase transition-colors">
+          <svg class="w-5 h-5 md:w-3.5 md:h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="18" height="18"></rect>
+            <line x1="9" y1="3" x2="9" y2="21"></line>
+            <line x1="15" y1="3" x2="15" y2="21"></line>
+            <line x1="3" y1="9" x2="21" y2="9"></line>
+            <line x1="3" y1="15" x2="21" y2="15"></line>
+          </svg>
+          <span class="hidden md:inline">貼文</span>
+        </button>
+
+        <button id="tab-reels" onclick="switchTab('reels')" class="tab-btn relative flex items-center justify-center gap-1.5 py-3 md:py-3.5 w-1/3 md:w-auto text-[12px] font-semibold tracking-wider uppercase transition-colors">
+          <svg class="w-5 h-5 md:w-3.5 md:h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="4"></rect>
+            <line x1="3" y1="8.5" x2="21" y2="8.5"></line>
+            <line x1="9" y1="3" x2="7.5" y2="8.5"></line>
+            <line x1="15.5" y1="3" x2="14" y2="8.5"></line>
+            <polygon points="10.2 12 15.2 14.8 10.2 17.6 10.2 12" fill="currentColor" stroke="none"></polygon>
+          </svg>
+          <span class="hidden md:inline">連續短片</span>
+        </button>
+
+        <button id="tab-tagged" onclick="switchTab('tagged')" class="tab-btn relative flex items-center justify-center gap-1.5 py-3 md:py-3.5 w-1/3 md:w-auto text-[12px] font-semibold tracking-wider uppercase transition-colors">
+          <svg class="w-5 h-5 md:w-3.5 md:h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          <span class="hidden md:inline">已標註</span>
+        </button>
+      </nav>
+
+      <!-- ==================== 3-COLUMN FEED GRID ==================== -->
+      <section id="feed-grid" class="grid grid-cols-3 gap-[2px] md:gap-1 min-h-[320px]">
+        <!-- Dynamically populated by JS -->
+      </section>
+
+      <!-- ==================== AUTHENTIC IG SUBTLE FOOTER ==================== -->
+      <footer class="hidden md:block mt-14 mb-6 text-center text-[12px] text-ig-mutedLight dark:text-ig-mutedDark space-y-3">
+        <div class="flex flex-wrap justify-center gap-x-4 gap-y-1.5">
+          <a href="index.html" class="font-semibold text-amber-500 hover:underline">🏠 官方主網站</a>
+          <a href="youtube.html" class="hover:underline">YouTube</a>
+          <a href="x.html" class="hover:underline">X (Twitter)</a>
+          <a href="twitch.html" class="hover:underline">Twitch</a>
+          <a href="discord.html" class="hover:underline">Discord</a>
+          <a href="tiktok.html" class="hover:underline">抖音</a>
+          <span class="hover:underline cursor-pointer" onclick="openBookingModal()">演出預約</span>
+          <span class="hover:underline cursor-pointer" onclick="openEditProfileModal()">編輯檔案</span>
+          <span class="hover:underline cursor-pointer" onclick="openShareCardModal()">分享名片</span>
+          <span class="hover:underline cursor-pointer" onclick="toggleViewMode()">視角切換</span>
+          <span class="hover:underline cursor-pointer" onclick="toggleTheme()">深淺模式</span>
+        </div>
+        <div>© 2026 MiLiのLive House • Designed for Instagram</div>
+      </footer>
+    </div>
+  </main>
+
+  <!-- ==================== MOBILE BOTTOM NAVIGATION BAR ==================== -->
+  <nav class="md:hidden fixed bottom-0 left-0 right-0 h-[50px] bg-white/95 dark:bg-ig-bgDark/95 backdrop-blur-md border-t border-ig-borderLight dark:border-ig-borderDark flex items-center justify-around px-2 z-30">
+    <button onclick="scrollToTop(); switchTab('posts')" aria-label="首頁" class="p-2 active:scale-90 transition-transform">
+      <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 10.5L12 3l9 7.5"></path>
+        <path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"></path>
+      </svg>
+    </button>
+    <button onclick="openSearchToast()" aria-label="搜尋" class="p-2 active:scale-90 transition-transform">
+      <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+        <circle cx="11" cy="11" r="7.5"></circle>
+        <line x1="20.5" y1="20.5" x2="16.4" y2="16.4"></line>
+      </svg>
+    </button>
+    <button onclick="openCreatePostModal()" aria-label="建立貼文" class="p-2 active:scale-90 transition-transform">
+      <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+        <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+        <line x1="12" y1="8" x2="12" y2="16"></line>
+        <line x1="8" y1="12" x2="16" y2="12"></line>
+      </svg>
+    </button>
+    <button onclick="switchTab('reels')" aria-label="連續短片" class="p-2 active:scale-90 transition-transform">
+      <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="18" height="18" rx="4"></rect>
+        <line x1="3" y1="8.5" x2="21" y2="8.5"></line>
+        <polygon points="10.2 12 15.2 14.8 10.2 17.6 10.2 12" fill="currentColor" stroke="none"></polygon>
+      </svg>
+    </button>
+    <button onclick="scrollToTop()" aria-label="個人檔案" class="p-2 active:scale-90 transition-transform">
+      <div id="mobile-nav-avatar" class="w-6 h-6 rounded-full ring-[1.8px] ring-neutral-900 dark:ring-white overflow-hidden"></div>
+    </button>
+  </nav>
+
+  <!-- ==================== MODAL 1: POST DETAIL VIEWER (Authentic IG Modal) ==================== -->
+  <div id="post-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-[2px] p-0 md:p-6" onclick="closePostModal(event)">
+    <!-- Close button desktop -->
+    <button onclick="closePostModal()" class="hidden md:flex fixed top-5 right-6 text-white/90 hover:text-white p-2 z-50" aria-label="關閉">
+      <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+
+    <div class="animate-modal w-full h-full md:h-[min(86vh,720px)] md:max-w-[1040px] bg-white dark:bg-ig-bgDark md:rounded-r-xl md:rounded-l-sm overflow-hidden flex flex-col md:flex-row border-0 md:border border-ig-borderLight dark:border-ig-borderDark shadow-2xl" onclick="event.stopPropagation()">
+      <!-- Mobile Modal Top Header -->
+      <div class="md:hidden flex items-center justify-between px-4 py-3 border-b border-ig-borderLight dark:border-ig-borderDark shrink-0">
+        <button onclick="closePostModal()" class="p-1">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+        <span class="font-semibold text-[15px]">貼文</span>
+        <div class="w-6"></div>
+      </div>
+
+      <!-- Left: Visual Canvas (Double-tap to Like) -->
+      <div id="modal-visual-wrap" class="relative w-full aspect-square md:aspect-auto md:flex-1 bg-black flex items-center justify-center overflow-hidden select-none shrink-0 cursor-pointer" ondblclick="handleDoubleTapLike()">
+        <div id="modal-post-visual" class="w-full h-full"></div>
+        <!-- Double-Tap Big Heart Overlay -->
+        <div id="modal-doubletap-heart" class="pointer-events-none absolute inset-0 flex items-center justify-center opacity-0">
+          <svg class="w-24 h-24 text-white drop-shadow-[0_6px_24px_rgba(0,0,0,0.45)]" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Right: Author Header, Caption, Comments, Actions -->
+      <div class="w-full md:w-[390px] lg:w-[420px] flex flex-col flex-1 md:flex-initial md:h-full bg-white dark:bg-ig-bgDark border-l border-ig-borderLight dark:border-ig-borderDark overflow-hidden">
+        <!-- Post Author Header -->
+        <div class="flex items-center justify-between px-4 py-3 border-b border-ig-borderLight dark:border-ig-borderDark shrink-0">
+          <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-full p-[1.5px] ig-story-ring">
+              <div id="modal-author-avatar" class="w-full h-full rounded-full overflow-hidden bg-black"></div>
+            </div>
+            <div class="leading-tight">
+              <div class="flex items-center gap-1">
+                <span id="modal-author-name" class="font-semibold text-[13.5px]">mili.livehouse</span>
+                <svg class="w-3.5 h-3.5 text-ig-blue" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2l2.39 1.66 2.9-.12 1.01 2.73 2.38 1.68-.79 2.8 1.29 2.6-2.06 2.04-.12 2.9-2.73 1.01-1.68 2.38-2.8-.79-2.6 1.29-2.04-2.06-2.9-.12-1.01-2.73-2.38-1.68.79-2.8-1.29-2.6 2.06-2.04.12-2.9 2.73-1.01L9.61 3.66 12 2zm-1.15 13.78l5.3-5.3-1.18-1.18-4.12 4.12-1.92-1.92-1.18 1.18 3.1 3.1z"></path>
+                </svg>
+              </div>
+              <div id="modal-location" class="text-[11.5px] text-ig-mutedLight dark:text-ig-mutedDark">MiLiのLive House</div>
+            </div>
+          </div>
+          <button onclick="copyPostLink()" class="p-1.5 hover:opacity-60 transition-opacity" title="複製貼文連結">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+              <circle cx="5" cy="12" r="1.8"></circle>
+              <circle cx="12" cy="12" r="1.8"></circle>
+              <circle cx="19" cy="12" r="1.8"></circle>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Scrollable Caption + Comments -->
+        <div id="modal-comments-list" class="flex-1 overflow-y-auto px-4 py-3.5 space-y-4 text-[13.5px]">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- Action Icons & Stats -->
+        <div class="border-t border-ig-borderLight dark:border-ig-borderDark px-4 pt-3 pb-2 shrink-0">
+          <div class="flex items-center justify-between mb-2">
+            <div class="flex items-center gap-4">
+              <button id="modal-like-btn" onclick="toggleCurrentPostLike()" class="hover:opacity-70 transition-opacity" aria-label="按讚">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                </svg>
+              </button>
+              <button onclick="document.getElementById('modal-comment-input').focus()" class="hover:opacity-70 transition-opacity" aria-label="留言">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                </svg>
+              </button>
+              <button onclick="copyPostLink()" class="hover:opacity-70 transition-opacity" aria-label="分享">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="22" y1="2" x2="11" y2="13"></line>
+                  <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
+              </button>
+            </div>
+            <button id="modal-save-btn" onclick="toggleCurrentPostSave()" class="hover:opacity-70 transition-opacity" aria-label="珍藏">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+              </svg>
+            </button>
+          </div>
+          <div id="modal-likes-count" class="font-semibold text-[13.5px]"></div>
+          <div id="modal-timestamp" class="text-[11px] uppercase tracking-wide text-ig-mutedLight dark:text-ig-mutedDark mt-0.5"></div>
+        </div>
+
+        <!-- Add Comment Input -->
+        <form onsubmit="submitComment(event)" class="border-t border-ig-borderLight dark:border-ig-borderDark px-4 py-2.5 flex items-center gap-2 shrink-0">
+          <input id="modal-comment-input" type="text" placeholder="留言⋯⋯" autocomplete="off" class="flex-1 bg-transparent text-[13.5px] focus:outline-none placeholder:text-ig-mutedLight dark:placeholder:text-ig-mutedDark" />
+          <button type="submit" class="text-ig-blue font-semibold text-[13.5px] hover:text-ig-blueHover disabled:opacity-40 transition-colors">發佈</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 2: STORY / HIGHLIGHT VIEWER ==================== -->
+  <div id="story-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#121212]/95 backdrop-blur-md">
+    <div class="relative w-full h-full sm:w-[410px] sm:h-[min(90vh,730px)] sm:rounded-2xl overflow-hidden bg-black shadow-2xl flex flex-col">
+      <!-- Progress Bars -->
+      <div id="story-progress-bars" class="absolute top-3 left-3 right-3 z-20 flex gap-1.5"></div>
+
+      <!-- Top Header -->
+      <div class="absolute top-6 left-3 right-3 z-20 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div id="story-avatar" class="w-8 h-8 rounded-full overflow-hidden ring-1 ring-white/40"></div>
+          <div class="text-white leading-tight drop-shadow">
+            <div class="flex items-center gap-1.5">
+              <span id="story-title" class="font-semibold text-[13.5px]">mili.livehouse</span>
+              <span id="story-time" class="text-[12px] text-white/75">2小時</span>
+            </div>
+            <div id="story-subtitle" class="text-[11px] text-white/80">🎵 MiLi Acoustic Session</div>
+          </div>
+        </div>
+        <button onclick="closeStoryViewer()" class="text-white/90 hover:text-white p-1.5" aria-label="關閉限時動態">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Story Visual Area -->
+      <div id="story-content" class="w-full h-full relative flex items-center justify-center select-none">
+        <!-- Rendered dynamically -->
+      </div>
+
+      <!-- Invisible Tap Navigation Zones -->
+      <div class="absolute inset-y-16 left-0 w-1/3 z-10 cursor-pointer" onclick="prevStorySlide()"></div>
+      <div class="absolute inset-y-16 right-0 w-2/3 z-10 cursor-pointer" onclick="nextStorySlide()"></div>
+
+      <!-- Story Footer Reply Bar -->
+      <div class="absolute bottom-4 left-3 right-3 z-20 flex items-center gap-2.5">
+        <form onsubmit="sendStoryReply(event)" class="flex-1 flex items-center border border-white/35 rounded-full px-4 py-2 bg-black/30 backdrop-blur-md">
+          <input id="story-reply-input" type="text" placeholder="傳送訊息給 mili.livehouse⋯⋯" class="w-full bg-transparent text-white text-[13px] placeholder:text-white/70 focus:outline-none" />
+        </form>
+        <button onclick="reactStoryHeart()" class="p-2 text-white hover:scale-110 active:scale-95 transition-transform" aria-label="傳送愛心">
+          <svg id="story-heart-icon" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 3: EDIT PROFILE MODAL ==================== -->
+  <div id="edit-profile-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-[2px] p-4" onclick="closeModal('edit-profile-modal')">
+    <div class="animate-modal w-full max-w-[460px] bg-white dark:bg-[#262626] rounded-2xl overflow-hidden shadow-2xl border border-ig-borderLight dark:border-neutral-700" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between px-4 py-3.5 border-b border-ig-borderLight dark:border-neutral-700">
+        <button onclick="closeModal('edit-profile-modal')" class="text-[14px] text-neutral-500 dark:text-neutral-300">取消</button>
+        <h2 class="font-semibold text-[15px]">編輯個人檔案</h2>
+        <button onclick="saveProfileEdits()" class="text-[14px] font-semibold text-ig-blue hover:text-ig-blueHover">完成</button>
+      </div>
+
+      <div class="p-5 space-y-4 max-h-[75vh] overflow-y-auto text-[14px]">
+        <!-- Avatar Uploader -->
+        <div class="flex flex-col items-center gap-2 pb-2">
+          <div id="edit-avatar-preview" class="w-20 h-20 rounded-full overflow-hidden ring-2 ring-neutral-300 dark:ring-neutral-600"></div>
+          <label class="text-ig-blue font-semibold text-[13px] cursor-pointer hover:underline">
+            更換專屬大頭貼
+            <input type="file" accept="image/*" class="hidden" onchange="handleAvatarUpload(event)" />
+          </label>
+        </div>
+
+        <div>
+          <label class="block text-[12px] text-ig-mutedLight dark:text-ig-mutedDark mb-1">帳號名稱 (Username)</label>
+          <input id="edit-username" type="text" class="w-full px-3 py-2 rounded-lg bg-neutral-100 dark:bg-neutral-900 border border-transparent focus:border-ig-blue focus:outline-none" />
+        </div>
+        <div>
+          <label class="block text-[12px] text-ig-mutedLight dark:text-ig-mutedDark mb-1">名稱 (Name)</label>
+          <input id="edit-display-name" type="text" class="w-full px-3 py-2 rounded-lg bg-neutral-100 dark:bg-neutral-900 border border-transparent focus:border-ig-blue focus:outline-none" />
+        </div>
+        <div>
+          <label class="block text-[12px] text-ig-mutedLight dark:text-ig-mutedDark mb-1">帳號類別</label>
+          <input id="edit-category" type="text" class="w-full px-3 py-2 rounded-lg bg-neutral-100 dark:bg-neutral-900 border border-transparent focus:border-ig-blue focus:outline-none" />
+        </div>
+        <div>
+          <label class="block text-[12px] text-ig-mutedLight dark:text-ig-mutedDark mb-1">個人簡介 (Bio)</label>
+          <textarea id="edit-bio" rows="4" class="w-full px-3 py-2 rounded-lg bg-neutral-100 dark:bg-neutral-900 border border-transparent focus:border-ig-blue focus:outline-none resize-none"></textarea>
+        </div>
+        <div>
+          <label class="block text-[12px] text-ig-mutedLight dark:text-ig-mutedDark mb-1">外部連結</label>
+          <input id="edit-link" type="text" class="w-full px-3 py-2 rounded-lg bg-neutral-100 dark:bg-neutral-900 border border-transparent focus:border-ig-blue focus:outline-none" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 4: CREATE NEW POST MODAL ==================== -->
+  <div id="create-post-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-[2px] p-4" onclick="closeModal('create-post-modal')">
+    <div class="animate-modal w-full max-w-[480px] bg-white dark:bg-[#262626] rounded-2xl overflow-hidden shadow-2xl border border-ig-borderLight dark:border-neutral-700" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between px-4 py-3.5 border-b border-ig-borderLight dark:border-neutral-700">
+        <button onclick="closeModal('create-post-modal')" class="text-[14px] text-neutral-500 dark:text-neutral-300">取消</button>
+        <h2 class="font-semibold text-[15px]">建立新貼文</h2>
+        <button onclick="publishNewPost()" class="text-[14px] font-semibold text-ig-blue hover:text-ig-blueHover">分享</button>
+      </div>
+
+      <div class="p-5 space-y-4 max-h-[78vh] overflow-y-auto text-[14px]">
+        <!-- Upload or Pick Curated Theme -->
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-[12.5px] font-medium text-ig-mutedLight dark:text-ig-mutedDark">選擇圖片或 Live House 氛圍海報</span>
+            <label class="text-ig-blue text-[12.5px] font-semibold cursor-pointer hover:underline">
+              上傳照片
+              <input id="new-post-file" type="file" accept="image/*" class="hidden" onchange="handleNewPostImageUpload(event)" />
+            </label>
+          </div>
+
+          <!-- Preview Box -->
+          <div id="new-post-preview" class="w-full aspect-square max-h-[240px] mx-auto rounded-xl overflow-hidden bg-neutral-900 border border-neutral-200 dark:border-neutral-700"></div>
+
+          <!-- Curated Poster Presets -->
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" onclick="selectPresetArt('midnight')" class="py-1.5 px-2 rounded-lg text-[12px] bg-neutral-100 dark:bg-neutral-800 hover:ring-2 ring-ig-blue transition">🌙 深夜演出</button>
+            <button type="button" onclick="selectPresetArt('amber')" class="py-1.5 px-2 rounded-lg text-[12px] bg-neutral-100 dark:bg-neutral-800 hover:ring-2 ring-ig-blue transition">🥃 微醺特調</button>
+            <button type="button" onclick="selectPresetArt('neon')" class="py-1.5 px-2 rounded-lg text-[12px] bg-neutral-100 dark:bg-neutral-800 hover:ring-2 ring-ig-blue transition">🎸 霓虹舞台</button>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[12px] text-ig-mutedLight dark:text-ig-mutedDark mb-1">撰寫說明文字</label>
+          <textarea id="new-post-caption" rows="3" placeholder="記錄今晚 MiLiのLive House 的演出與微光⋯⋯" class="w-full px-3 py-2 rounded-lg bg-neutral-100 dark:bg-neutral-900 focus:outline-none focus:ring-1 focus:ring-ig-blue resize-none"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-[12px] text-ig-mutedLight dark:text-ig-mutedDark mb-1">新增地點</label>
+          <input id="new-post-location" type="text" value="MiLiのLive House" class="w-full px-3 py-2 rounded-lg bg-neutral-100 dark:bg-neutral-900 focus:outline-none focus:ring-1 focus:ring-ig-blue" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 5: SHARE PROFILE CARD (IG Nametag Style) ==================== -->
+  <div id="share-card-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4" onclick="closeModal('share-card-modal')">
+    <div class="animate-modal w-full max-w-[340px] flex flex-col items-center gap-4" onclick="event.stopPropagation()">
+      <!-- Gradient Card -->
+      <div id="nametag-bg" onclick="cycleNametagTheme()" class="w-full rounded-3xl p-6 bg-gradient-to-br from-[#2b1055] via-[#75206b] to-[#d97736] shadow-2xl cursor-pointer transition-all duration-300 select-none">
+        <div class="bg-white rounded-2xl p-6 flex flex-col items-center text-neutral-900 shadow-lg">
+          <div id="share-card-avatar" class="w-16 h-16 rounded-full overflow-hidden mb-3 ring-2 ring-pink-500/40"></div>
+          <!-- Stylized Vector QR Code -->
+          <svg class="w-36 h-36 my-1 text-neutral-900" viewBox="0 0 120 120" fill="currentColor">
+            <rect x="8" y="8" width="28" height="28" rx="5" fill="none" stroke="currentColor" stroke-width="6"/>
+            <rect x="16" y="16" width="12" height="12" rx="2"/>
+            <rect x="84" y="8" width="28" height="28" rx="5" fill="none" stroke="currentColor" stroke-width="6"/>
+            <rect x="92" y="16" width="12" height="12" rx="2"/>
+            <rect x="8" y="84" width="28" height="28" rx="5" fill="none" stroke="currentColor" stroke-width="6"/>
+            <rect x="16" y="92" width="12" height="12" rx="2"/>
+            <rect x="46" y="12" width="8" height="8" rx="2"/><rect x="62" y="12" width="12" height="8" rx="2"/>
+            <rect x="46" y="28" width="16" height="8" rx="2"/><rect x="68" y="28" width="8" height="14" rx="2"/>
+            <rect x="12" y="48" width="14" height="8" rx="2"/><rect x="34" y="48" width="8" height="16" rx="2"/>
+            <rect x="50" y="48" width="20" height="20" rx="5" fill="#d97736"/>
+            <path d="M56 54v8l7-4-7-4z" fill="white"/>
+            <rect x="78" y="48" width="12" height="8" rx="2"/><rect x="98" y="48" width="10" height="18" rx="2"/>
+            <rect x="12" y="64" width="12" height="10" rx="2"/><rect x="78" y="64" width="12" height="12" rx="2"/>
+            <rect x="46" y="78" width="10" height="10" rx="2"/><rect x="62" y="78" width="14" height="8" rx="2"/>
+            <rect x="84" y="84" width="12" height="12" rx="2"/><rect x="102" y="84" width="8" height="24" rx="2"/>
+            <rect x="46" y="96" width="24" height="10" rx="2"/><rect x="78" y="102" width="16" height="8" rx="2"/>
+          </svg>
+          <div id="share-card-username" class="mt-2 font-bold text-[17px] tracking-wide bg-gradient-to-r from-purple-700 via-pink-600 to-amber-600 bg-clip-text text-transparent">@MILI.LIVEHOUSE</div>
+          <div class="text-[11px] text-neutral-500 mt-0.5">點擊卡片可切換漸層背景</div>
+        </div>
+      </div>
+
+      <div class="w-full grid grid-cols-2 gap-2.5">
+        <button onclick="copyProfileLink()" class="py-2.5 px-4 rounded-xl bg-white dark:bg-[#262626] font-semibold text-[13.5px] shadow hover:opacity-90 transition">複製個人檔案連結</button>
+        <button onclick="closeModal('share-card-modal')" class="py-2.5 px-4 rounded-xl bg-white/15 text-white font-semibold text-[13.5px] backdrop-blur hover:bg-white/25 transition">關閉</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 6: NOTE EDITOR & BOOKING / OPTIONS SHEET ==================== -->
+  <div id="note-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-[2px] p-4" onclick="closeModal('note-modal')">
+    <div class="animate-modal w-full max-w-[360px] bg-white dark:bg-[#262626] rounded-2xl overflow-hidden shadow-2xl border border-ig-borderLight dark:border-neutral-700" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-ig-borderLight dark:border-neutral-700">
+        <button onclick="closeModal('note-modal')" class="text-[13.5px] text-neutral-500">取消</button>
+        <span class="font-semibold text-[14.5px]">更新便利貼</span>
+        <button onclick="saveNote()" class="text-[13.5px] font-semibold text-ig-blue">分享</button>
+      </div>
+      <div class="p-5 flex flex-col items-center gap-3">
+        <input id="note-input" type="text" maxlength="24" placeholder="分享今晚的歌單或心情⋯⋯" class="w-full text-center px-3 py-2.5 rounded-xl bg-neutral-100 dark:bg-neutral-900 text-[14px] focus:outline-none focus:ring-1 focus:ring-ig-blue" />
+        <span class="text-[11.5px] text-ig-mutedLight dark:text-ig-mutedDark">樂迷點進你的主頁時，會在頭像上方看見這則音樂便利貼</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings / More Action Sheet -->
+  <div id="settings-sheet" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-[2px] p-4" onclick="closeModal('settings-sheet')">
+    <div class="animate-modal w-full max-w-[360px] bg-white dark:bg-[#262626] rounded-2xl overflow-hidden shadow-2xl divide-y divide-ig-borderLight dark:divide-neutral-700 text-[14px] text-center" onclick="event.stopPropagation()">
+      <button onclick="closeModal('settings-sheet'); openEditProfileModal();" class="w-full py-3.5 hover:bg-neutral-50 dark:hover:bg-neutral-800 font-medium">編輯個人檔案</button>
+      <button onclick="closeModal('settings-sheet'); toggleViewMode();" id="sheet-viewmode-btn" class="w-full py-3.5 hover:bg-neutral-50 dark:hover:bg-neutral-800 font-medium">切換為訪客視角預覽</button>
+      <button onclick="closeModal('settings-sheet'); toggleTheme();" id="sheet-theme-btn" class="w-full py-3.5 hover:bg-neutral-50 dark:hover:bg-neutral-800 font-medium">切換深色 / 淺色主題</button>
+      <button onclick="closeModal('settings-sheet'); openShareCardModal();" class="w-full py-3.5 hover:bg-neutral-50 dark:hover:bg-neutral-800 font-medium">顯示帳號 QR 名片</button>
+      <button onclick="closeModal('settings-sheet'); openBookingModal();" class="w-full py-3.5 hover:bg-neutral-50 dark:hover:bg-neutral-800 font-medium text-ig-blue">MiLi 演出場次與預約資訊</button>
+      <button onclick="closeModal('settings-sheet')" class="w-full py-3.5 hover:bg-neutral-50 dark:hover:bg-neutral-800 text-neutral-500">取消</button>
+    </div>
+  </div>
+
+  <!-- Live House Linktree / Booking Quick Sheet -->
+  <div id="booking-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4" onclick="closeModal('booking-modal')">
+    <div class="animate-modal w-full max-w-[390px] bg-[#141118] text-white rounded-3xl overflow-hidden shadow-2xl border border-amber-500/25" onclick="event.stopPropagation()">
+      <div class="p-6 text-center bg-gradient-to-b from-amber-500/15 via-purple-900/20 to-transparent">
+        <div id="booking-avatar" class="w-16 h-16 rounded-full mx-auto overflow-hidden ring-2 ring-amber-400/70 mb-3"></div>
+        <h3 class="font-serif text-[20px] font-semibold tracking-wide">MiLiのLive House</h3>
+        <p class="text-[12.5px] text-neutral-300 mt-1">週三至週日 19:30 – 01:00｜現場演出・黑膠微醺</p>
+      </div>
+      <div class="px-5 pb-6 space-y-2.5 text-[13.5px]">
+        <a href="index.html" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-amber-500 to-rose-500 font-semibold text-white shadow hover:opacity-95 transition flex items-center justify-between">
+          <span>🏠 前往 MiLi の Live House 官方主網站</span>
+          <span>→</span>
+        </a>
+        <div class="grid grid-cols-2 gap-2">
+          <a href="youtube.html" class="py-2.5 px-3 rounded-xl bg-white/10 hover:bg-white/15 transition flex items-center justify-between text-[12.5px]">
+            <span>▶️ YouTube</span>
+            <span>→</span>
+          </a>
+          <a href="x.html" class="py-2.5 px-3 rounded-xl bg-white/10 hover:bg-white/15 transition flex items-center justify-between text-[12.5px]">
+            <span>𝕏 Twitter</span>
+            <span>→</span>
+          </a>
+          <a href="twitch.html" class="py-2.5 px-3 rounded-xl bg-white/10 hover:bg-white/15 transition flex items-center justify-between text-[12.5px]">
+            <span>🟣 Twitch</span>
+            <span>→</span>
+          </a>
+          <a href="discord.html" class="py-2.5 px-3 rounded-xl bg-white/10 hover:bg-white/15 transition flex items-center justify-between text-[12.5px]">
+            <span>💬 Discord</span>
+            <span>→</span>
+          </a>
+        </div>
+        <a href="tiktok.html" class="w-full py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/15 transition flex items-center justify-between text-[12.5px]">
+          <span>🎵 抖音 個人主頁</span>
+          <span>→</span>
+        </a>
+        <button onclick="closeModal('booking-modal'); showToast('已為你開啟 11 月演出席次預約表單 ✨')" class="w-full py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/15 transition flex items-center justify-between">
+          <span>🎫 線上預約本週 Live 席次</span>
+          <span>→</span>
+        </button>
+        <button onclick="closeModal('booking-modal'); openStoryViewer(1)" class="w-full py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/15 transition flex items-center justify-between">
+          <span>📅 查看 11 月份完整演出排程</span>
+          <span>→</span>
+        </button>
+        <button onclick="closeModal('booking-modal'); openStoryViewer(2)" class="w-full py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/15 transition flex items-center justify-between">
+          <span>🍸 深夜限定特調酒單</span>
+          <span>→</span>
+        </button>
+        <button onclick="closeModal('booking-modal')" class="w-full pt-2 text-[12.5px] text-neutral-400 hover:text-white transition">返回 Instagram 個人檔案</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FLOATING TOAST NOTIFICATION (Replaces alert()) ==================== -->
+  <div id="toast" class="fixed bottom-16 md:bottom-7 left-1/2 -translate-x-1/2 z-[60] pointer-events-none opacity-0 translate-y-2 transition-all duration-200">
+    <div id="toast-message" class="bg-neutral-900 dark:bg-neutral-100 text-white dark:text-neutral-900 text-[13px] font-medium px-4 py-2.5 rounded-xl shadow-xl whitespace-nowrap max-w-[90vw] truncate"></div>
+  </div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    /**
+     * MiLiのLive House Instagram Profile Application
+     * Fully self-contained state, vector Live House art generator, and interactive IG flows.
+     */
+
+    // ------------------------------------------------------------------
+    // 1. PROFILE STATE
+    // ------------------------------------------------------------------
+    const profileData = {
+      username: 'mili.livehouse',
+      displayName: 'MiLiのLive House 🌙🎸',
+      category: '現場音樂展演空間・深夜微醺小酒館',
+      bio: '把城市喧囂留在門外，讓原音與微光填滿夜晚。\n🎤 每週五、六 20:30 不插電 & 獨立樂團現場\n🍸 深夜特調｜黑膠選樂｜包場合作請私訊小盒子\n📍 週三－週日 19:30–01:00（每週一、二公休）',
+      link: 'linktr.ee/mili.livehouse',
+      note: '🎵 今晚 20:00 不插電開場',
+      followersCount: 12480,
+      followersDisplay: '1.2萬',
+      following: 168,
+      isVisitorMode: false,
+      isFollowing: false,
+      customAvatarUrl: null,
+    };
+
+    let currentTab = 'posts'; // 'posts' | 'reels' | 'tagged'
+    let activePostId = null;
+    let activeHighlightIndex = 0;
+    let activeSlideIndex = 0;
+    let storyTimer = null;
+    let newPostDraftImageUrl = null;
+    let newPostPresetKey = 'midnight';
+    let nametagThemeIdx = 0;
+
+    const nametagGradients = [
+      'from-[#2b1055] via-[#75206b] to-[#d97736]',
+      'from-[#0f2027] via-[#203a43] to-[#2c5364]',
+      'from-[#833ab4] via-[#fd1d1d] to-[#fcb045]',
+      'from-[#141e30] via-[#3f2b96] to-[#a8c0ff]',
+    ];
+
+    // ------------------------------------------------------------------
+    // 2. CURATED VECTOR ARTWORK GENERATOR (Cohesive IG Live House Aesthetic)
+    // ------------------------------------------------------------------
+
+    /**
+     * Generates the default MiLiのLive House circular avatar SVG.
+     */
+    function getAvatarMarkup(sizeClass = 'w-full h-full') {
+      if (profileData.customAvatarUrl) {
+        return `<img src="${profileData.customAvatarUrl}" alt="MiLiのLive House" class="${sizeClass} object-cover" />`;
+      }
+      return `
+        <svg viewBox="0 0 200 200" class="${sizeClass}" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="av-bg-${Math.random().toString(36).slice(2,7)}" cx="50%" cy="35%" r="70%">
+              <stop offset="0%" stop-color="#3B1D5A"/>
+              <stop offset="55%" stop-color="#170E24"/>
+              <stop offset="100%" stop-color="#09070D"/>
+            </radialGradient>
+            <linearGradient id="av-neon" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FBBF24"/>
+              <stop offset="55%" stop-color="#F472B6"/>
+              <stop offset="100%" stop-color="#A855F7"/>
+            </linearGradient>
+          </defs>
+          <rect width="200" height="200" fill="#140D1E"/>
+          <circle cx="100" cy="85" r="78" fill="#581C87" opacity="0.32"/>
+          <circle cx="100" cy="100" r="82" fill="none" stroke="url(#av-neon)" stroke-width="2.5" opacity="0.85"/>
+          <circle cx="100" cy="100" r="74" fill="none" stroke="#FDE68A" stroke-width="0.7" stroke-dasharray="3 4" opacity="0.5"/>
+          <!-- Crescent Moon + Musical Glow -->
+          <path d="M128 45a16 16 0 1 1-19 20 12.5 12.5 0 0 0 19-20z" fill="#FDE68A" opacity="0.95"/>
+          <text x="100" y="106" text-anchor="middle" fill="#FFFFFF" font-family="Playfair Display, serif" font-style="italic" font-weight="600" font-size="40" letter-spacing="1">MiLi</text>
+          <text x="100" y="128" text-anchor="middle" fill="#FDE68A" font-family="Inter, sans-serif" font-weight="600" font-size="11.5" letter-spacing="3.5">LIVE HOUSE</text>
+          <line x1="62" y1="142" x2="138" y2="142" stroke="url(#av-neon)" stroke-width="1.5" stroke-linecap="round" opacity="0.75"/>
+          <text x="100" y="158" text-anchor="middle" fill="#E9D5FF" font-family="Inter, sans-serif" font-size="8.5" letter-spacing="2.2" opacity="0.75">EST. 2026</text>
+        </svg>
+      `;
+    }
+
+    /**
+     * Curated artistic visuals for Posts, Reels, and Highlights so the entire 3x3 grid feels harmonious.
+     */
+    function renderArtwork(artType, customImgUrl = null) {
+      if (customImgUrl) {
+        return `<img src="${customImgUrl}" alt="Post image" class="w-full h-full object-cover" />`;
+      }
+
+      const artworks = {
+        // 1. Pinned Monthly Lineup Editorial Poster
+        lineup: `
+          <div class="w-full h-full bg-gradient-to-br from-[#16131C] via-[#1E1726] to-[#0E0C12] art-grain relative flex flex-col justify-between p-5 sm:p-7 text-amber-50 select-none overflow-hidden">
+            <div class="absolute -top-12 -right-12 w-40 h-40 rounded-full bg-amber-500/20 blur-2xl"></div>
+            <div class="absolute -bottom-10 -left-10 w-36 h-36 rounded-full bg-rose-500/15 blur-2xl"></div>
+            <div class="flex items-center justify-between text-[10px] sm:text-[11px] tracking-[0.22em] text-amber-300/90 font-medium z-10">
+              <span>MILI LIVE HOUSE</span>
+              <span>VOL. 11</span>
+            </div>
+            <div class="my-auto z-10 space-y-2.5">
+              <div class="font-serif italic text-[24px] sm:text-[34px] leading-none text-white">November<br/><span class="text-amber-300">Sessions</span></div>
+              <div class="w-10 h-[1.5px] bg-amber-400/80"></div>
+              <div class="space-y-1 text-[10px] sm:text-[12px] text-neutral-300 font-light tracking-wide">
+                <div class="flex justify-between"><span>11.21 FRI</span><span class="text-white font-medium">晚風不插電</span></div>
+                <div class="flex justify-between"><span>11.22 SAT</span><span class="text-white font-medium">城市微光四重奏</span></div>
+                <div class="flex justify-between"><span>11.28 FRI</span><span class="text-white font-medium">黑膠微醺之夜</span></div>
+              </div>
+            </div>
+            <div class="flex items-center justify-between text-[9px] sm:text-[10px] tracking-[0.18em] text-neutral-400 z-10">
+              <span>OPEN 19:30</span>
+              <span>LINK IN BIO ↗</span>
+            </div>
+          </div>
+        `,
+
+        // 2. Pinned Neon Facade Sign
+        neonSign: `
+          <div class="w-full h-full bg-[#0C0912] relative flex items-center justify-center overflow-hidden select-none">
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_48%,rgba(236,72,153,0.26),rgba(139,92,246,0.12)_45%,transparent_72%)]"></div>
+            <svg viewBox="0 0 400 400" class="w-full h-full">
+              <!-- Subtle brick lines -->
+              <g stroke="#ffffff" stroke-opacity="0.04" stroke-width="1">
+                <line x1="0" y1="60" x2="400" y2="60"/><line x1="0" y1="120" x2="400" y2="120"/>
+                <line x1="0" y1="180" x2="400" y2="180"/><line x1="0" y1="240" x2="400" y2="240"/>
+                <line x1="0" y1="300" x2="400" y2="300"/><line x1="0" y1="360" x2="400" y2="360"/>
+              </g>
+              <!-- Outer Neon Frame -->
+              <rect x="46" y="88" width="308" height="224" rx="28" fill="none" stroke="#F472B6" stroke-width="3.5" opacity="0.85"/>
+              <rect x="54" y="96" width="292" height="208" rx="22" fill="none" stroke="#FDE68A" stroke-width="1" opacity="0.5"/>
+              <!-- Neon Script -->
+              <text x="200" y="192" text-anchor="middle" fill="#FFF1F2" font-family="Playfair Display, serif" font-style="italic" font-size="60" style="filter: drop-shadow(0 0 14px rgba(244,114,182,0.9));">MiLiの</text>
+              <text x="200" y="246" text-anchor="middle" fill="#FEF3C7" font-family="Inter, sans-serif" font-weight="600" font-size="25" letter-spacing="8" style="filter: drop-shadow(0 0 12px rgba(251,191,36,0.85));">LIVE HOUSE</text>
+              <circle cx="316" cy="130" r="8" fill="#FDE68A" opacity="0.9" style="filter: drop-shadow(0 0 10px #FBBF24);"/>
+              <text x="200" y="286" text-anchor="middle" fill="#D8B4FE" font-family="Inter, sans-serif" font-size="11" letter-spacing="4" opacity="0.85">MUSIC • DRINKS • NIGHT</text>
+            </svg>
+          </div>
+        `,
+
+        // 3. Acoustic Spotlight & Vintage Mic
+        acoustic: `
+          <div class="w-full h-full bg-[#110D10] relative flex items-center justify-center overflow-hidden select-none">
+            <svg viewBox="0 0 400 400" class="w-full h-full">
+              <defs>
+                <linearGradient id="spot-beam" x1="50%" y1="0%" x2="50%" y2="100%">
+                  <stop offset="0%" stop-color="#FDE68A" stop-opacity="0.45"/>
+                  <stop offset="65%" stop-color="#F59E0B" stop-opacity="0.14"/>
+                  <stop offset="100%" stop-color="#110D10" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <!-- Warm Stage Spotlight Cone -->
+              <polygon points="175,0 225,0 355,400 45,400" fill="url(#spot-beam)"/>
+              <!-- Bokeh Dust Particles -->
+              <circle cx="130" cy="140" r="3" fill="#FDE68A" opacity="0.45"/>
+              <circle cx="265" cy="185" r="4" fill="#FDBA74" opacity="0.35"/>
+              <circle cx="160" cy="250" r="2.5" fill="#FEF3C7" opacity="0.5"/>
+              <circle cx="245" cy="115" r="2" fill="#FDE68A" opacity="0.6"/>
+              <!-- Vintage Microphone Silhouette -->
+              <rect x="178" y="138" width="44" height="72" rx="22" fill="#272026" stroke="#FBBF24" stroke-width="2.5"/>
+              <line x1="182" y1="156" x2="218" y2="156" stroke="#FDE68A" stroke-width="1.5" opacity="0.65"/>
+              <line x1="180" y1="170" x2="220" y2="170" stroke="#FDE68A" stroke-width="1.5" opacity="0.65"/>
+              <line x1="182" y1="184" x2="218" y2="184" stroke="#FDE68A" stroke-width="1.5" opacity="0.65"/>
+              <path d="M166 184a34 34 0 0 0 68 0" fill="none" stroke="#F59E0B" stroke-width="3" stroke-linecap="round"/>
+              <line x1="200" y1="218" x2="200" y2="390" stroke="#F59E0B" stroke-width="4"/>
+              <!-- Caption Tag -->
+              <text x="200" y="356" text-anchor="middle" fill="#FEF3C7" font-family="Inter, sans-serif" font-size="11" letter-spacing="4" opacity="0.75">UNPLUGGED FRIDAY</text>
+            </svg>
+          </div>
+        `,
+
+        // 4. Signature Cocktail
+        cocktail: `
+          <div class="w-full h-full bg-gradient-to-b from-[#1E1318] via-[#2B1517] to-[#120B0D] relative flex items-center justify-center overflow-hidden select-none">
+            <svg viewBox="0 0 400 400" class="w-full h-full">
+              <circle cx="200" cy="215" r="115" fill="#F59E0B" opacity="0.14"/>
+              <circle cx="255" cy="140" r="65" fill="#EC4899" opacity="0.12"/>
+              <!-- Rocks Glass -->
+              <path d="M132 162 L144 304 Q145 316 158 316 L242 316 Q255 316 256 304 L268 162 Z" fill="rgba(255,255,255,0.06)" stroke="#FDE68A" stroke-width="2" stroke-opacity="0.65"/>
+              <!-- Amber Whiskey / Tea Infusion Liquid -->
+              <path d="M138 206 L146 298 Q147 308 158 308 L242 308 Q253 308 254 298 L262 206 Z" fill="#D97706" opacity="0.78"/>
+              <!-- Translucent Ice Cube -->
+              <rect x="168" y="218" width="54" height="54" rx="8" transform="rotate(-11 195 245)" fill="#FEF3C7" fill-opacity="0.28" stroke="#FEF3C7" stroke-opacity="0.55" stroke-width="1.5"/>
+              <!-- Citrus Twist Garnish -->
+              <path d="M210 198 C226 168, 260 172, 248 198" fill="none" stroke="#FB923C" stroke-width="5" stroke-linecap="round"/>
+              <!-- Floating Sparkles -->
+              <circle cx="152" cy="128" r="2.5" fill="#FDE68A" opacity="0.7"/>
+              <circle cx="258" cy="118" r="2" fill="#F9A8D4" opacity="0.6"/>
+              <text x="200" y="80" text-anchor="middle" fill="#FDE68A" font-family="Playfair Display, serif" font-style="italic" font-size="22">Midnight Amber</text>
+              <text x="200" y="356" text-anchor="middle" fill="#FDBA74" font-family="Inter, sans-serif" font-size="10.5" letter-spacing="3.5" opacity="0.75">HOUSE SIGNATURE</text>
+            </svg>
+          </div>
+        `,
+
+        // 5. Spinning Vinyl Record
+        vinyl: `
+          <div class="w-full h-full bg-gradient-to-br from-[#1C1917] via-[#261E1A] to-[#0F0D0C] relative flex items-center justify-center overflow-hidden select-none">
+            <svg viewBox="0 0 400 400" class="w-full h-full">
+              <!-- Record Disc -->
+              <circle cx="188" cy="204" r="134" fill="#0B0A0A" stroke="#44403C" stroke-width="2"/>
+              <circle cx="188" cy="204" r="115" fill="none" stroke="#292524" stroke-width="1.5"/>
+              <circle cx="188" cy="204" r="98" fill="none" stroke="#292524" stroke-width="1.5"/>
+              <circle cx="188" cy="204" r="82" fill="none" stroke="#292524" stroke-width="1.5"/>
+              <!-- Subtle Light Reflection Arc -->
+              <path d="M96 135 A118 118 0 0 1 230 94" fill="none" stroke="#FDE68A" stroke-width="6" stroke-linecap="round" opacity="0.16"/>
+              <!-- Center Label -->
+              <circle cx="188" cy="204" r="46" fill="#EA580C"/>
+              <circle cx="188" cy="204" r="38" fill="none" stroke="#FEF3C7" stroke-width="1" stroke-dasharray="2 3" opacity="0.7"/>
+              <text x="188" y="196" text-anchor="middle" fill="#FFF7ED" font-family="Playfair Display, serif" font-style="italic" font-size="13">MiLi</text>
+              <text x="188" y="220" text-anchor="middle" fill="#FED7AA" font-family="Inter, sans-serif" font-size="7.5" letter-spacing="1.5">SIDE A • 33RPM</text>
+              <circle cx="188" cy="204" r="6" fill="#0B0A0A"/>
+              <!-- Tonearm -->
+              <circle cx="332" cy="108" r="20" fill="#292524" stroke="#A8A29E" stroke-width="2"/>
+              <path d="M332 108 L302 225 L268 260" fill="none" stroke="#D6D3D1" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="256" y="254" width="18" height="10" rx="2" transform="rotate(-42 265 259)" fill="#F59E0B"/>
+            </svg>
+          </div>
+        `,
+
+        // 6. Cozy Warm Edison Bulbs Lounge
+        lounge: `
+          <div class="w-full h-full bg-gradient-to-b from-[#17121E] via-[#231824] to-[#120E14] relative flex items-center justify-center overflow-hidden select-none">
+            <svg viewBox="0 0 400 400" class="w-full h-full">
+              <!-- Hanging Wires -->
+              <line x1="105" y1="0" x2="105" y2="145" stroke="#525252" stroke-width="2"/>
+              <line x1="200" y1="0" x2="200" y2="105" stroke="#525252" stroke-width="2"/>
+              <line x1="295" y1="0" x2="295" y2="165" stroke="#525252" stroke-width="2"/>
+              <!-- Warm Glows -->
+              <circle cx="105" cy="168" r="56" fill="#F59E0B" opacity="0.22"/>
+              <circle cx="200" cy="128" r="68" fill="#FBBF24" opacity="0.24"/>
+              <circle cx="295" cy="188" r="52" fill="#FB923C" opacity="0.2"/>
+              <!-- Bulbs -->
+              <ellipse cx="105" cy="168" rx="14" ry="20" fill="#FEF3C7" fill-opacity="0.28" stroke="#FDE68A" stroke-width="1.5"/>
+              <ellipse cx="200" cy="128" rx="16" ry="23" fill="#FEF3C7" fill-opacity="0.35" stroke="#FDE68A" stroke-width="1.8"/>
+              <ellipse cx="295" cy="188" rx="13" ry="18" fill="#FEF3C7" fill-opacity="0.26" stroke="#FDBA74" stroke-width="1.5"/>
+              <!-- Filaments -->
+              <path d="M101 162 L105 174 L109 162" fill="none" stroke="#FDE68A" stroke-width="2"/>
+              <path d="M195 121 L200 136 L205 121" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+              <path d="M291 183 L295 194 L299 183" fill="none" stroke="#FDE68A" stroke-width="2"/>
+              <!-- Cozy Bar Horizon -->
+              <line x1="40" y1="312" x2="360" y2="312" stroke="#FDE68A" stroke-opacity="0.35" stroke-width="2"/>
+              <text x="200" y="348" text-anchor="middle" fill="#FDE68A" font-family="Inter, sans-serif" font-size="11" letter-spacing="4" opacity="0.8">COZY ACOUSTIC CORNER</text>
+            </svg>
+          </div>
+        `,
+
+        // 7. Soundcheck Mixing Console
+        soundcheck: `
+          <div class="w-full h-full bg-[#0E1117] relative flex items-center justify-center overflow-hidden select-none">
+            <svg viewBox="0 0 400 400" class="w-full h-full">
+              <rect x="42" y="70" width="316" height="260" rx="18" fill="#161B22" stroke="#30363D" stroke-width="2"/>
+              <!-- Channel Strips & Glowing Faders -->
+              <g>
+                <line x1="95" y1="120" x2="95" y2="285" stroke="#30363D" stroke-width="5" stroke-linecap="round"/>
+                <rect x="81" y="180" width="28" height="16" rx="4" fill="#34D399"/>
+                <circle cx="95" cy="100" r="6" fill="#34D399" opacity="0.9"/>
+
+                <line x1="165" y1="120" x2="165" y2="285" stroke="#30363D" stroke-width="5" stroke-linecap="round"/>
+                <rect x="151" y="145" width="28" height="16" rx="4" fill="#FBBF24"/>
+                <circle cx="165" cy="100" r="6" fill="#FBBF24" opacity="0.9"/>
+
+                <line x1="235" y1="120" x2="235" y2="285" stroke="#30363D" stroke-width="5" stroke-linecap="round"/>
+                <rect x="221" y="210" width="28" height="16" rx="4" fill="#F472B6"/>
+                <circle cx="235" cy="100" r="6" fill="#F472B6" opacity="0.9"/>
+
+                <line x1="305" y1="120" x2="305" y2="285" stroke="#30363D" stroke-width="5" stroke-linecap="round"/>
+                <rect x="291" y="162" width="28" height="16" rx="4" fill="#60A5FA"/>
+                <circle cx="305" cy="100" r="6" fill="#60A5FA" opacity="0.9"/>
+              </g>
+              <text x="200" y="362" text-anchor="middle" fill="#9CA3AF" font-family="Inter, sans-serif" font-size="11" letter-spacing="4">SOUNDCHECK 18:30</text>
+            </svg>
+          </div>
+        `,
+
+        // 8. Retro Cassette Mixtape
+        cassette: `
+          <div class="w-full h-full bg-gradient-to-tr from-[#1A1025] via-[#2D183D] to-[#1D2B45] relative flex items-center justify-center overflow-hidden select-none">
+            <svg viewBox="0 0 400 400" class="w-full h-full">
+              <rect x="52" y="112" width="296" height="176" rx="18" fill="#1F162B" stroke="#E879F9" stroke-width="2.5" stroke-opacity="0.7"/>
+              <rect x="74" y="132" width="252" height="92" rx="10" fill="#FDF2F8"/>
+              <rect x="74" y="132" width="252" height="24" rx="10" fill="#F472B6"/>
+              <text x="200" y="148" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="700" font-size="10.5" letter-spacing="3">MILI MIXTAPE VOL. 04</text>
+              <!-- Tape Window -->
+              <rect x="112" y="168" width="176" height="40" rx="20" fill="#1E1B2E"/>
+              <circle cx="148" cy="188" r="14" fill="none" stroke="#FDE68A" stroke-width="3" stroke-dasharray="5 3"/>
+              <circle cx="252" cy="188" r="14" fill="none" stroke="#38BDF8" stroke-width="3" stroke-dasharray="5 3"/>
+              <rect x="172" y="178" width="56" height="20" rx="4" fill="#312E48"/>
+              <!-- Bottom Trapezoid -->
+              <path d="M112 288 L128 248 L272 248 L288 288 Z" fill="#130D1B" stroke="#A855F7" stroke-opacity="0.45"/>
+              <text x="200" y="336" text-anchor="middle" fill="#E9D5FF" font-family="Inter, sans-serif" font-size="10.5" letter-spacing="3.5" opacity="0.85">CITY POP &amp; INDIE NIGHT</text>
+            </svg>
+          </div>
+        `,
+
+        // 9. Audience & Dreamy Bokeh Stage Lights
+        crowd: `
+          <div class="w-full h-full bg-gradient-to-b from-[#130C21] via-[#2A1636] to-[#0B0910] relative flex items-center justify-center overflow-hidden select-none">
+            <svg viewBox="0 0 400 400" class="w-full h-full">
+              <!-- Dreamy Bokeh Orbs -->
+              <circle cx="95" cy="105" r="44" fill="#F59E0B" opacity="0.28"/>
+              <circle cx="195" cy="85" r="56" fill="#EC4899" opacity="0.26"/>
+              <circle cx="305" cy="115" r="48" fill="#8B5CF6" opacity="0.32"/>
+              <circle cx="148" cy="165" r="24" fill="#FDE68A" opacity="0.35"/>
+              <circle cx="252" cy="158" r="30" fill="#F9A8D4" opacity="0.28"/>
+              <!-- Stage Haze -->
+              <rect x="0" y="210" width="400" height="190" fill="url(#crowd-fade)" opacity="0.9"/>
+              <defs>
+                <linearGradient id="crowd-fade" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#1E102B" stop-opacity="0"/>
+                  <stop offset="55%" stop-color="#0C0811" stop-opacity="0.88"/>
+                  <stop offset="100%" stop-color="#07050A" stop-opacity="1"/>
+                </linearGradient>
+              </defs>
+              <!-- Intimate Audience Silhouettes -->
+              <g fill="#09070D">
+                <circle cx="72" cy="318" r="24"/><ellipse cx="72" cy="382" rx="44" ry="48"/>
+                <circle cx="152" cy="306" r="26"/><ellipse cx="152" cy="378" rx="48" ry="52"/>
+                <circle cx="238" cy="312" r="25"/><ellipse cx="238" cy="382" rx="46" ry="50"/>
+                <circle cx="322" cy="322" r="23"/><ellipse cx="322" cy="384" rx="42" ry="46"/>
+              </g>
+              <text x="200" y="236" text-anchor="middle" fill="#FFFBEB" font-family="Playfair Display, serif" font-style="italic" font-size="24" opacity="0.92">Thank You For Listening</text>
+              <text x="200" y="262" text-anchor="middle" fill="#FDE68A" font-family="Inter, sans-serif" font-size="10" letter-spacing="4" opacity="0.8">MILIのLIVE HOUSE</text>
+            </svg>
+          </div>
+        `,
+
+        // Extra Presets for Create Post & Tagged & Reels
+        midnight: `
+          <div class="w-full h-full bg-gradient-to-br from-[#0F172A] via-[#311042] to-[#09090B] relative flex flex-col items-center justify-center p-6 text-center select-none">
+            <div class="w-24 h-24 rounded-full bg-amber-400/20 blur-xl absolute"></div>
+            <div class="text-[11px] tracking-[0.28em] text-amber-300/90 uppercase mb-2 z-10">Tonight At MiLi</div>
+            <div class="font-serif italic text-[32px] text-white leading-tight z-10">Live Music<br/>Under Neon</div>
+            <div class="mt-4 w-12 h-[1.5px] bg-pink-400/80 z-10"></div>
+          </div>
+        `,
+        amber: `
+          <div class="w-full h-full bg-gradient-to-br from-[#2E1508] via-[#451A03] to-[#140B07] relative flex flex-col items-center justify-center p-6 text-center select-none">
+            <div class="text-[11px] tracking-[0.26em] text-amber-300/90 uppercase mb-2">Late Night Bar</div>
+            <div class="font-serif italic text-[30px] text-amber-50 leading-tight">Warm Lights<br/>&amp; Slow Jazz</div>
+          </div>
+        `,
+        neon: `
+          <div class="w-full h-full bg-gradient-to-tr from-[#1E0B36] via-[#581C87] to-[#BE185D] relative flex flex-col items-center justify-center p-6 text-center select-none">
+            <div class="text-[11px] tracking-[0.26em] text-pink-200 uppercase mb-2">On Stage</div>
+            <div class="font-serif italic text-[32px] text-white leading-tight">MiLiの<br/>Live House</div>
+          </div>
+        `,
+      };
+
+      return artworks[artType] || artworks.midnight;
+    }
+
+    // ------------------------------------------------------------------
+    // 3. DATA: STORY HIGHLIGHTS, POSTS, REELS, TAGGED
+    // ------------------------------------------------------------------
+    const highlights = [
+      {
+        id: 'hl-live',
+        label: '演出現場',
+        icon: '🎸',
+        ringColor: 'from-amber-400/80 to-rose-500/80',
+        slides: [
+          {
+            art: 'acoustic',
+            time: '精選 • 3天前',
+            subtitle: '🎵 晚風樂團 - 城市微光 (Live)',
+            overlayTitle: '週五不插電之夜',
+            overlaySub: '全場安靜到只剩木吉他與呼吸聲 ✨',
+          },
+          {
+            art: 'crowd',
+            time: '精選 • 3天前',
+            subtitle: '🎵 安可曲現場大合唱',
+            overlayTitle: '謝謝昨晚的每一位',
+            overlaySub: '下週五 20:30 我們老地方見 🌙',
+          }
+        ]
+      },
+      {
+        id: 'hl-schedule',
+        label: '11月排程',
+        icon: '📅',
+        ringColor: 'from-purple-400/80 to-indigo-500/80',
+        slides: [
+          {
+            art: 'lineup',
+            time: '精選 • 1週前',
+            subtitle: '📅 November Lineup',
+            overlayTitle: '11 月演出席次開放預約',
+            overlaySub: '點擊主頁連結即可線上保留座位',
+          }
+        ]
+      },
+      {
+        id: 'hl-drinks',
+        label: '微醺酒單',
+        icon: '🍸',
+        ringColor: 'from-orange-400/80 to-amber-600/80',
+        slides: [
+          {
+            art: 'cocktail',
+            time: '精選 • 2週前',
+            subtitle: '🍸 House Signature Cocktail',
+            overlayTitle: '深夜特調《微光琥珀》',
+            overlaySub: '伯爵茶琴酒 × 煙燻柑橘 × 溫潤蜂蜜（可做無酒精版）',
+          }
+        ]
+      },
+      {
+        id: 'hl-vinyl',
+        label: '黑膠選樂',
+        icon: '💿',
+        ringColor: 'from-pink-400/80 to-purple-600/80',
+        slides: [
+          {
+            art: 'vinyl',
+            time: '精選 • 3週前',
+            subtitle: '💿 MiLi Vinyl Selection',
+            overlayTitle: '開唱前的黑膠暖場時光',
+            overlaySub: '19:30–20:30 歡迎點播架上收藏唱片',
+          }
+        ]
+      },
+      {
+        id: 'hl-space',
+        label: '空間一隅',
+        icon: '🌙',
+        ringColor: 'from-teal-400/80 to-blue-500/80',
+        slides: [
+          {
+            art: 'lounge',
+            time: '精選 • 1個月前',
+            subtitle: '🌙 MiLiのLive House',
+            overlayTitle: '35 席剛好的近距離',
+            overlaySub: '沒有舞台高牆，只有剛剛好的微光與音場',
+          }
+        ]
+      }
+    ];
+
+    const postsData = [
+      {
+        id: 'p1',
+        tab: 'posts',
+        art: 'lineup',
+        pinned: true,
+        isCarousel: false,
+        isVideo: false,
+        likes: 842,
+        liked: false,
+        saved: false,
+        location: 'MiLiのLive House',
+        timestamp: '2 天前',
+        caption: '【11 月演出排程正式公開 🌙】\n\n秋末微涼的夜晚，最適合躲進暖黃燈光裡聽一場剛剛好的現場。\n本月份我們邀請了三組風格迥異的獨立音樂人，從不插電民謠到深夜黑膠派對，每週五、六準時開唱。\n\n🎫 座位有限（每場僅 35 席），預約請點擊主頁連結！\n#MiLiのLiveHouse #LiveHouse #獨立音樂 #台南夜生活 #不插電演出',
+        comments: [
+          { user: 'yuna.music_', text: '已經搶到 11/21 的前排座位了！超期待 🎸✨', time: '1天' },
+          { user: 'kai_vinyl', text: '黑膠微醺之夜必去！！', time: '20小時' }
+        ]
+      },
+      {
+        id: 'p2',
+        tab: 'posts',
+        art: 'neonSign',
+        pinned: true,
+        isCarousel: false,
+        isVideo: false,
+        likes: 1294,
+        liked: true,
+        saved: true,
+        location: 'MiLiのLive House',
+        timestamp: '5 天前',
+        caption: '當巷口的霓虹招牌亮起，就是 MiLiのLive House 醒來的時刻。\n\n謝謝每一個推開門走進來的你，無論今天過得好不好，這裡永遠留著一盞燈、一杯微醺，和一首接住你的歌。✨\n\n#MiLiLiveHouse #深夜音樂空間 #微光計畫',
+        comments: [
+          { user: 'lin_acoustic', text: '這個霓虹燈現場看真的超有氛圍 🥹', time: '4天' }
+        ]
+      },
+      {
+        id: 'p3',
+        tab: 'posts',
+        art: 'acoustic',
+        pinned: false,
+        isCarousel: true,
+        isVideo: false,
+        likes: 615,
+        liked: false,
+        saved: false,
+        location: 'MiLiのLive House 舞台區',
+        timestamp: '1 週前',
+        caption: 'Unplugged Friday 🎙️\n\n拿掉厚重的編曲，只剩下木吉他弦震動與主唱的呼吸聲。\n昨晚最後一首安可曲全場一起輕聲哼唱，雞皮疙瘩掉滿地。\n\n📸 左滑看更多現場微光瞬間\n#不插電 #現場演出 #AcousticNight',
+        comments: [
+          { user: 'momo.ch', text: '昨晚真的聽到眼眶泛淚，音響調得太舒服了', time: '6天' }
+        ]
+      },
+      {
+        id: 'p4',
+        tab: 'posts',
+        art: 'cocktail',
+        pinned: false,
+        isCarousel: false,
+        isVideo: false,
+        likes: 538,
+        liked: false,
+        saved: false,
+        location: 'MiLi Bar 吧檯',
+        timestamp: '1 週前',
+        caption: '秋季限定特調《微光琥珀 Midnight Amber》🥃🍊\n\n以冷泡伯爵茶浸漬琴酒為基底，帶出淡淡佛手柑與炙燒橘皮香氣，尾韻溫潤柔和，非常適合配著慢板爵士慢慢啜飲。\n（同步提供無酒精 Mocktail 版本，不喝酒也能享受微醺氛圍！）\n\n#MiLi特調 #深夜酒單 #LiveHouseBar',
+        comments: [
+          { user: 'sara.drinks', text: '無酒精版也超好喝！上次喝完還想續杯', time: '5天' }
+        ]
+      },
+      {
+        id: 'p5',
+        tab: 'posts',
+        art: 'vinyl',
+        pinned: false,
+        isCarousel: false,
+        isVideo: false,
+        likes: 479,
+        liked: false,
+        saved: false,
+        location: 'MiLi 黑膠試聽角',
+        timestamp: '2 週前',
+        caption: '唱針落下那一秒的細微沙沙聲，是數位串流無法取代的浪漫。💿\n\n開唱前一小時（19:30–20:30）是我們的黑膠自由選樂時光，歡迎在唱片架挑一張你喜歡的專輯交給吧檯播放。\n\n#黑膠唱片 #VinylNight #CityPop',
+        comments: []
+      },
+      {
+        id: 'p6',
+        tab: 'posts',
+        art: 'lounge',
+        pinned: false,
+        isCarousel: true,
+        isVideo: false,
+        likes: 712,
+        liked: false,
+        saved: false,
+        location: 'MiLiのLive House',
+        timestamp: '2 週前',
+        caption: '我們刻意把燈光調暗了一點，把座位留得寬鬆了一點。💡\n\n希望這裡不只是聽團的地方，更是下班後可以放心獨處、或和摯友小聲聊天的秘密基地。\n\n#空間美學 #微光座席 #MiLiのLiveHouse',
+        comments: [
+          { user: 'eric_design', text: '愛迪生燈泡配深色木質調超協調！', time: '2週' }
+        ]
+      },
+      {
+        id: 'p7',
+        tab: 'posts',
+        art: 'soundcheck',
+        pinned: false,
+        isCarousel: false,
+        isVideo: false,
+        likes: 388,
+        liked: false,
+        saved: false,
+        location: '控台幕後 Soundcheck',
+        timestamp: '3 週前',
+        caption: '18:30 Soundcheck 🎛️\n\n每一場動人的演出背後，都是音控師與樂手反覆確認每一個頻率的專注時刻。準備好迎接今晚的樂迷了！\n\n#Soundcheck #幕後日常 #音控日常',
+        comments: []
+      },
+      {
+        id: 'p8',
+        tab: 'posts',
+        art: 'cassette',
+        pinned: false,
+        isCarousel: false,
+        isVideo: false,
+        likes: 645,
+        liked: false,
+        saved: false,
+        location: 'MiLiのLive House',
+        timestamp: '3 週前',
+        caption: '【MiLi Mixtape Vol.04 限定卡帶企劃 📼】\n\n收錄本月四組駐唱音樂人的現場原音節錄，每捲皆為手工編號限量發行。把 MiLi 的夜晚帶回家反覆倒帶聆聽。\n\n#Mixtape #卡帶 #限量周邊',
+        comments: [
+          { user: 'retro.kid', text: '這個配色太好看了吧！現場還有現貨嗎？', time: '3週' }
+        ]
+      },
+      {
+        id: 'p9',
+        tab: 'posts',
+        art: 'crowd',
+        pinned: false,
+        isCarousel: false,
+        isVideo: false,
+        likes: 920,
+        liked: false,
+        saved: false,
+        location: 'MiLiのLive House',
+        timestamp: '1 個月前',
+        caption: '致每一位願意慢下來聽完一首歌的你。🌙\n\n從第一場只有 12 位觀眾，到現在每週末座無虛席，MiLiのLive House 的每個故事都是因為你們才完整。\n\n#ThankYouForListening #MiLiのLiveHouse',
+        comments: [
+          { user: 'hannah.l', text: '從開幕第一個月追到現在，永遠支持 MiLi ❤️', time: '4週' }
+        ]
+      }
+    ];
+
+    const reelsData = [
+      {
+        id: 'r1',
+        tab: 'reels',
+        art: 'acoustic',
+        views: '1.8萬',
+        likes: 1120,
+        liked: false,
+        saved: false,
+        location: 'MiLiのLive House',
+        timestamp: '3 天前',
+        caption: '30 秒帶你感受週五不插電現場的魔力 🎸✨ 記得開聲音聽！ #Reels #LiveMusic #MiLiのLiveHouse',
+        comments: [{ user: 'kenji.gt', text: '這吉他音色太溫柔了吧！', time: '2天' }]
+      },
+      {
+        id: 'r2',
+        tab: 'reels',
+        art: 'cocktail',
+        views: '9,420',
+        likes: 684,
+        liked: false,
+        saved: false,
+        location: 'MiLi Bar',
+        timestamp: '1 週前',
+        caption: 'ASMR｜深夜吧檯搖製《微光琥珀》的療癒冰塊聲 🥃🧊 #調酒ASMR #深夜小酒館',
+        comments: []
+      },
+      {
+        id: 'r3',
+        tab: 'reels',
+        art: 'neonSign',
+        views: '2.4萬',
+        likes: 1580,
+        liked: false,
+        saved: false,
+        location: 'MiLiのLive House',
+        timestamp: '2 週前',
+        caption: '推開這扇門，從白天切換成音樂模式 🚪🌙 #開門瞬間 #LiveHouse日常',
+        comments: []
+      }
+    ];
+
+    const taggedData = [
+      {
+        id: 't1',
+        tab: 'tagged',
+        art: 'crowd',
+        authorOverride: 'yuna.music_',
+        likes: 342,
+        liked: false,
+        saved: false,
+        location: 'MiLiのLive House',
+        timestamp: '4 天前',
+        caption: '昨晚在 @mili.livehouse 聽完表演直接被圈粉！燈光跟調酒都滿分，下次還要帶朋友來 🌙🎸',
+        comments: [{ user: 'mili.livehouse', text: '謝謝 Yuna 來玩！期待下次再見面 ✨', time: '4天' }]
+      },
+      {
+        id: 't2',
+        tab: 'tagged',
+        art: 'vinyl',
+        authorOverride: 'kai_vinyl',
+        likes: 218,
+        liked: false,
+        saved: false,
+        location: 'MiLiのLive House',
+        timestamp: '1 週前',
+        caption: '在 @mili.livehouse 挖到超愛的 City Pop 黑膠，音場真的調得很有水準 💿🔥',
+        comments: []
+      },
+      {
+        id: 't3',
+        tab: 'tagged',
+        art: 'amber',
+        authorOverride: 'sara.drinks',
+        likes: 295,
+        liked: false,
+        saved: false,
+        location: 'MiLiのLive House',
+        timestamp: '2 週前',
+        caption: '週五下班後的儀式感就是來 @mili.livehouse 點一杯特調聽現場 🥃🎶',
+        comments: []
+      }
+    ];
+
+    // ------------------------------------------------------------------
+    // 4. RENDERING FUNCTIONS
+    // ------------------------------------------------------------------
+
+    function renderProfile() {
+      // Sync usernames, display names, bios, links, notes
+      document.getElementById('mobile-header-username').textContent = profileData.username;
+      document.getElementById('desktop-username').textContent = profileData.username;
+      document.getElementById('desktop-display-name').textContent = profileData.displayName;
+      document.getElementById('mobile-display-name').textContent = profileData.displayName;
+      document.getElementById('desktop-category').textContent = profileData.category;
+      document.getElementById('mobile-category').textContent = profileData.category;
+      document.getElementById('desktop-bio').textContent = profileData.bio;
+      document.getElementById('mobile-bio').textContent = profileData.bio;
+      document.getElementById('desktop-link').textContent = profileData.link;
+      document.getElementById('mobile-link').textContent = profileData.link;
+      document.getElementById('desktop-note-text').textContent = profileData.note;
+      document.getElementById('mobile-note-text').textContent = profileData.note;
+      document.getElementById('share-card-username').textContent = '@' + profileData.username.toUpperCase();
+
+      // Sync stats
+      const postCount = postsData.length;
+      document.getElementById('desktop-stat-posts').textContent = postCount;
+      document.getElementById('mobile-stat-posts').textContent = postCount;
+      document.getElementById('desktop-stat-followers').textContent = profileData.followersDisplay;
+      document.getElementById('mobile-stat-followers').textContent = profileData.followersDisplay;
+      document.getElementById('desktop-stat-following').textContent = profileData.following;
+      document.getElementById('mobile-stat-following').textContent = profileData.following;
+
+      // Sync avatars across all slots
+      const avatarSlots = ['sidebar-avatar', 'desktop-avatar', 'mobile-avatar', 'mobile-nav-avatar', 'share-card-avatar', 'booking-avatar'];
+      avatarSlots.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = getAvatarMarkup();
+      });
+
+      // Render Action Buttons (Owner vs Visitor View)
+      const desktopBtns = document.getElementById('desktop-action-buttons');
+      const mobileBtns = document.getElementById('mobile-action-buttons');
+
+      if (!profileData.isVisitorMode) {
+        // Owner View (Authentic IG Own Profile Buttons)
+        desktopBtns.innerHTML = `
+          <button onclick="openEditProfileModal()" class="px-4 py-[7px] rounded-lg bg-[#EFEFEF] hover:bg-[#DBDBDB] dark:bg-[#363636] dark:hover:bg-[#262626] text-[13.5px] font-semibold transition-colors">編輯個人檔案</button>
+          <button onclick="openShareCardModal()" class="px-4 py-[7px] rounded-lg bg-[#EFEFEF] hover:bg-[#DBDBDB] dark:bg-[#363636] dark:hover:bg-[#262626] text-[13.5px] font-semibold transition-colors">分享個人檔案</button>
+        `;
+        mobileBtns.innerHTML = `
+          <button onclick="openEditProfileModal()" class="flex-1 py-[7px] rounded-lg bg-[#EFEFEF] dark:bg-[#262626] active:opacity-75 text-[13px] font-semibold transition">編輯個人檔案</button>
+          <button onclick="openShareCardModal()" class="flex-1 py-[7px] rounded-lg bg-[#EFEFEF] dark:bg-[#262626] active:opacity-75 text-[13px] font-semibold transition">分享個人檔案</button>
+          <button onclick="toggleViewMode()" class="px-2.5 py-[7px] rounded-lg bg-[#EFEFEF] dark:bg-[#262626] active:opacity-75 transition" title="預覽訪客視角" aria-label="預覽訪客視角">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+          </button>
+        `;
+      } else {
+        // Visitor View (How fans see your IG!)
+        const followBtnClass = profileData.isFollowing
+          ? 'bg-[#EFEFEF] hover:bg-[#DBDBDB] dark:bg-[#363636] dark:hover:bg-[#262626] text-neutral-900 dark:text-white'
+          : 'bg-ig-blue hover:bg-ig-blueHover text-white';
+        const followLabel = profileData.isFollowing ? '追蹤中' : '追蹤';
+
+        desktopBtns.innerHTML = `
+          <button onclick="toggleFollow()" class="px-5 py-[7px] rounded-lg ${followBtnClass} text-[13.5px] font-semibold transition-colors">${followLabel}</button>
+          <button onclick="openMessageModal()" class="px-4 py-[7px] rounded-lg bg-[#EFEFEF] hover:bg-[#DBDBDB] dark:bg-[#363636] dark:hover:bg-[#262626] text-[13.5px] font-semibold transition-colors">發送訊息</button>
+          <button onclick="openBookingModal()" class="px-4 py-[7px] rounded-lg bg-[#EFEFEF] hover:bg-[#DBDBDB] dark:bg-[#363636] dark:hover:bg-[#262626] text-[13.5px] font-semibold transition-colors">預約席次</button>
+        `;
+        mobileBtns.innerHTML = `
+          <button onclick="toggleFollow()" class="flex-1 py-[7px] rounded-lg ${followBtnClass} active:opacity-80 text-[13px] font-semibold transition">${followLabel}</button>
+          <button onclick="openMessageModal()" class="flex-1 py-[7px] rounded-lg bg-[#EFEFEF] dark:bg-[#262626] active:opacity-75 text-[13px] font-semibold transition">發送訊息</button>
+          <button onclick="openBookingModal()" class="flex-1 py-[7px] rounded-lg bg-[#EFEFEF] dark:bg-[#262626] active:opacity-75 text-[13px] font-semibold transition">預約席次</button>
+        `;
+      }
+
+      // Sync view mode labels
+      const viewLabel = profileData.isVisitorMode ? '切回主理人視角' : '預覽訪客視角';
+      document.getElementById('sidebar-viewmode-label').textContent = viewLabel;
+      document.getElementById('sheet-viewmode-btn').textContent = viewLabel;
+    }
+
+    function renderHighlights() {
+      const container = document.getElementById('highlights-container');
+      const itemsHtml = highlights.map((hl, idx) => `
+        <button onclick="openStoryViewer(${idx})" class="flex flex-col items-center gap-1.5 shrink-0 group focus:outline-none">
+          <div class="w-[66px] h-[66px] md:w-[82px] md:h-[82px] rounded-full p-[2px] bg-neutral-300 dark:bg-neutral-700 group-hover:scale-[1.03] transition-transform">
+            <div class="w-full h-full rounded-full p-[3px] bg-white dark:bg-ig-bgDark">
+              <div class="w-full h-full rounded-full bg-gradient-to-br ${hl.ringColor} flex items-center justify-center text-[24px] md:text-[28px] shadow-inner">
+                <span class="drop-shadow-sm">${hl.icon}</span>
+              </div>
+            </div>
+          </div>
+          <span class="text-[11.5px] md:text-[12px] font-medium max-w-[74px] md:max-w-[84px] truncate text-neutral-800 dark:text-neutral-200">${hl.label}</span>
+        </button>
+      `).join('');
+
+      // Add "新增" circle in Owner Mode (Authentic IG Profile detail)
+      const addBtnHtml = !profileData.isVisitorMode ? `
+        <button onclick="openCreatePostModal()" class="flex flex-col items-center gap-1.5 shrink-0 group focus:outline-none">
+          <div class="w-[66px] h-[66px] md:w-[82px] md:h-[82px] rounded-full p-[2px] border border-neutral-300 dark:border-neutral-700 flex items-center justify-center bg-neutral-50 dark:bg-neutral-900/60 group-hover:bg-neutral-100 dark:group-hover:bg-neutral-800 transition-colors">
+            <svg class="w-7 h-7 text-neutral-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+              <line x1="12" y1="6" x2="12" y2="18"></line>
+              <line x1="6" y1="12" x2="18" y2="12"></line>
+            </svg>
+          </div>
+          <span class="text-[11.5px] md:text-[12px] font-medium text-neutral-700 dark:text-neutral-300">新增</span>
+        </button>
+      ` : '';
+
+      container.innerHTML = itemsHtml + addBtnHtml;
+    }
+
+    function renderTabs() {
+      const tabs = ['posts', 'reels', 'tagged'];
+      tabs.forEach(t => {
+        const el = document.getElementById('tab-' + t);
+        if (t === currentTab) {
+          el.className = 'tab-btn relative flex items-center justify-center gap-1.5 py-3 md:py-3.5 w-1/3 md:w-auto text-[12px] font-semibold tracking-wider uppercase text-neutral-900 dark:text-white border-t-[1.5px] border-neutral-900 dark:border-white -mt-[1px] transition-colors';
+        } else {
+          el.className = 'tab-btn relative flex items-center justify-center gap-1.5 py-3 md:py-3.5 w-1/3 md:w-auto text-[12px] font-semibold tracking-wider uppercase text-ig-mutedLight dark:text-ig-mutedDark hover:text-neutral-700 dark:hover:text-neutral-200 transition-colors';
+        }
+      });
+    }
+
+    function getActiveDataset() {
+      if (currentTab === 'reels') return reelsData;
+      if (currentTab === 'tagged') return taggedData;
+      return postsData;
+    }
+
+    function renderGrid() {
+      const grid = document.getElementById('feed-grid');
+      const items = getActiveDataset();
+      const aspectClass = currentTab === 'reels' ? 'aspect-[9/16]' : 'aspect-square';
+
+      grid.innerHTML = items.map(item => {
+        // Top-right badge: Pinned, Carousel, or Reel
+        let badgeHtml = '';
+        if (item.pinned) {
+          badgeHtml = `
+            <div class="absolute top-2 right-2 z-10 text-white drop-shadow-[0_1px_4px_rgba(0,0,0,0.75)]" title="已置頂">
+              <svg class="w-4 h-4 md:w-[18px] md:h-[18px]" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M16 3H8v2l2 2v4l-3 3v2h4v5l1 1 1-1v-5h4v-2l-3-3V7l2-2V3z"/>
+              </svg>
+            </div>
+          `;
+        } else if (item.isCarousel) {
+          badgeHtml = `
+            <div class="absolute top-2 right-2 z-10 text-white drop-shadow-[0_1px_4px_rgba(0,0,0,0.75)]" title="多張相片">
+              <svg class="w-4 h-4 md:w-[18px] md:h-[18px]" viewBox="0 0 24 24" fill="currentColor">
+                <rect x="7" y="3" width="14" height="14" rx="2.5"></rect>
+                <path d="M4 8v10a3 3 0 0 0 3 3h10v-2H7a1 1 0 0 1-1-1V8H4z" opacity="0.85"></path>
+              </svg>
+            </div>
+          `;
+        } else if (currentTab === 'reels') {
+          badgeHtml = `
+            <div class="absolute bottom-2 left-2 z-10 flex items-center gap-1 text-white text-[12px] font-semibold drop-shadow-[0_1px_4px_rgba(0,0,0,0.85)]">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+              <span>${item.views}</span>
+            </div>
+          `;
+        }
+
+        return `
+          <div onclick="openPostModal('${item.id}')" class="relative ${aspectClass} bg-neutral-900 overflow-hidden cursor-pointer group">
+            <div class="w-full h-full transition-transform duration-300 group-hover:scale-[1.03]">
+              ${renderArtwork(item.art, item.customImgUrl)}
+            </div>
+            ${badgeHtml}
+            <!-- Official IG Desktop Hover Overlay (Likes & Comments Count) -->
+            <div class="hidden md:flex absolute inset-0 bg-black/45 opacity-0 group-hover:opacity-100 transition-opacity duration-150 items-center justify-center gap-6 text-white font-bold text-[15px] z-10">
+              <div class="flex items-center gap-1.5">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                <span>${item.likes.toLocaleString()}</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                <span>${item.comments.length}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ------------------------------------------------------------------
+    // 5. POST DETAIL MODAL INTERACTIONS
+    // ------------------------------------------------------------------
+
+    function findPostById(id) {
+      return [...postsData, ...reelsData, ...taggedData].find(p => p.id === id);
+    }
+
+    function openPostModal(postId) {
+      const post = findPostById(postId);
+      if (!post) return;
+      activePostId = postId;
+
+      document.getElementById('modal-post-visual').innerHTML = renderArtwork(post.art, post.customImgUrl);
+      document.getElementById('modal-author-avatar').innerHTML = getAvatarMarkup();
+      document.getElementById('modal-author-name').textContent = post.authorOverride || profileData.username;
+      document.getElementById('modal-location').textContent = post.location || 'MiLiのLive House';
+      document.getElementById('modal-timestamp').textContent = post.timestamp;
+
+      renderModalCommentsAndActions(post);
+
+      const modal = document.getElementById('post-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function renderModalCommentsAndActions(post) {
+      const author = post.authorOverride || profileData.username;
+      const listEl = document.getElementById('modal-comments-list');
+
+      // Caption as first comment entry (Official IG style)
+      let html = `
+        <div class="flex gap-3">
+          <div class="w-8 h-8 rounded-full overflow-hidden shrink-0 bg-black">${getAvatarMarkup()}</div>
+          <div class="flex-1 leading-relaxed">
+            <span class="font-semibold mr-1.5">${escapeHtml(author)}</span>
+            <span class="whitespace-pre-line text-neutral-800 dark:text-neutral-100">${escapeHtml(post.caption)}</span>
+            <div class="text-[11.5px] text-ig-mutedLight dark:text-ig-mutedDark mt-1.5">${post.timestamp}</div>
+          </div>
+        </div>
+      `;
+
+      // User comments
+      if (post.comments.length > 0) {
+        html += post.comments.map(c => `
+          <div class="flex gap-3">
+            <div class="w-8 h-8 rounded-full bg-gradient-to-br from-purple-500/70 to-amber-500/70 text-white text-[12px] font-bold flex items-center justify-center shrink-0 uppercase">
+              ${escapeHtml(c.user.slice(0, 1))}
+            </div>
+            <div class="flex-1 leading-snug">
+              <span class="font-semibold mr-1.5">${escapeHtml(c.user)}</span>
+              <span class="text-neutral-800 dark:text-neutral-200">${escapeHtml(c.text)}</span>
+              <div class="text-[11px] text-ig-mutedLight dark:text-ig-mutedDark mt-1 flex gap-3">
+                <span>${c.time}</span>
+                <span class="font-medium cursor-pointer hover:underline" onclick="document.getElementById('modal-comment-input').value='@${escapeHtml(c.user)} '; document.getElementById('modal-comment-input').focus();">回覆</span>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      listEl.innerHTML = html;
+
+      // Update Likes count & icons
+      document.getElementById('modal-likes-count').textContent = `${post.likes.toLocaleString()} 個讚`;
+
+      const likeBtn = document.getElementById('modal-like-btn');
+      likeBtn.innerHTML = post.liked
+        ? `<svg class="w-6 h-6 text-ig-red animate-like-bounce" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`
+        : `<svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>`;
+
+      const saveBtn = document.getElementById('modal-save-btn');
+      saveBtn.innerHTML = post.saved
+        ? `<svg class="w-6 h-6 text-neutral-900 dark:text-white" viewBox="0 0 24 24" fill="currentColor"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>`
+        : `<svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>`;
+    }
+
+    function toggleCurrentPostLike() {
+      const post = findPostById(activePostId);
+      if (!post) return;
+      post.liked = !post.liked;
+      post.likes += post.liked ? 1 : -1;
+      renderModalCommentsAndActions(post);
+      renderGrid();
+    }
+
+    function handleDoubleTapLike() {
+      const post = findPostById(activePostId);
+      if (!post) return;
+      if (!post.liked) {
+        post.liked = true;
+        post.likes += 1;
+        renderModalCommentsAndActions(post);
+        renderGrid();
+      }
+      const heart = document.getElementById('modal-doubletap-heart');
+      heart.classList.remove('animate-heart-pop');
+      void heart.offsetWidth; // trigger reflow
+      heart.classList.add('animate-heart-pop');
+    }
+
+    function toggleCurrentPostSave() {
+      const post = findPostById(activePostId);
+      if (!post) return;
+      post.saved = !post.saved;
+      renderModalCommentsAndActions(post);
+      showToast(post.saved ? '已儲存至珍藏' : '已從珍藏移除');
+    }
+
+    function submitComment(e) {
+      e.preventDefault();
+      const input = document.getElementById('modal-comment-input');
+      const text = input.value.trim();
+      if (!text) return;
+
+      const post = findPostById(activePostId);
+      if (!post) return;
+
+      post.comments.push({
+        user: profileData.isVisitorMode ? 'music_lover' : profileData.username,
+        text,
+        time: '剛剛'
+      });
+      input.value = '';
+      renderModalCommentsAndActions(post);
+      renderGrid();
+
+      const listEl = document.getElementById('modal-comments-list');
+      listEl.scrollTop = listEl.scrollHeight;
+    }
+
+    function closePostModal(e) {
+      if (e && e.target !== document.getElementById('post-modal')) return;
+      const modal = document.getElementById('post-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+      activePostId = null;
+    }
+
+    // ------------------------------------------------------------------
+    // 6. STORY / HIGHLIGHT VIEWER
+    // ------------------------------------------------------------------
+
+    function openStoryViewer(hlIndex) {
+      activeHighlightIndex = hlIndex;
+      activeSlideIndex = 0;
+      const modal = document.getElementById('story-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      renderStorySlide();
+    }
+
+    function renderStorySlide() {
+      clearTimeout(storyTimer);
+      const hl = highlights[activeHighlightIndex];
+      const slide = hl.slides[activeSlideIndex];
+
+      document.getElementById('story-avatar').innerHTML = getAvatarMarkup();
+      document.getElementById('story-title').textContent = hl.label;
+      document.getElementById('story-time').textContent = slide.time;
+      document.getElementById('story-subtitle').textContent = slide.subtitle;
+
+      // Progress bars
+      const barsEl = document.getElementById('story-progress-bars');
+      barsEl.innerHTML = hl.slides.map((_, idx) => {
+        let widthStyle = idx < activeSlideIndex ? '100%' : '0%';
+        const isCurrent = idx === activeSlideIndex;
+        return `
+          <div class="h-[2.5px] flex-1 bg-white/30 rounded-full overflow-hidden">
+            <div id="${isCurrent ? 'active-story-bar' : ''}" class="h-full bg-white rounded-full transition-all" style="width:${widthStyle}"></div>
+          </div>
+        `;
+      }).join('');
+
+      // Visual & overlay caption
+      document.getElementById('story-content').innerHTML = `
+        <div class="w-full h-full relative">
+          ${renderArtwork(slide.art)}
+          <div class="absolute inset-0 bg-gradient-to-b from-black/45 via-transparent to-black/75"></div>
+          <div class="absolute bottom-20 left-5 right-5 text-white drop-shadow-lg space-y-1.5">
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-white/20 backdrop-blur-md">${hl.icon} ${hl.label}</span>
+            <h3 class="text-[20px] font-bold leading-snug">${slide.overlayTitle}</h3>
+            <p class="text-[13.5px] text-white/85 leading-relaxed">${slide.overlaySub}</p>
+          </div>
+        </div>
+      `;
+
+      // Animate progress bar smoothly
+      requestAnimationFrame(() => {
+        const bar = document.getElementById('active-story-bar');
+        if (bar) {
+          bar.style.transition = 'width 5.2s linear';
+          bar.style.width = '100%';
+        }
+      });
+
+      storyTimer = setTimeout(() => {
+        nextStorySlide();
+      }, 5200);
+    }
+
+    function nextStorySlide() {
+      const hl = highlights[activeHighlightIndex];
+      if (activeSlideIndex < hl.slides.length - 1) {
+        activeSlideIndex++;
+        renderStorySlide();
+      } else if (activeHighlightIndex < highlights.length - 1) {
+        activeHighlightIndex++;
+        activeSlideIndex = 0;
+        renderStorySlide();
+      } else {
+        closeStoryViewer();
+      }
+    }
+
+    function prevStorySlide() {
+      if (activeSlideIndex > 0) {
+        activeSlideIndex--;
+        renderStorySlide();
+      } else if (activeHighlightIndex > 0) {
+        activeHighlightIndex--;
+        activeSlideIndex = highlights[activeHighlightIndex].slides.length - 1;
+        renderStorySlide();
+      } else {
+        renderStorySlide();
+      }
+    }
+
+    function closeStoryViewer() {
+      clearTimeout(storyTimer);
+      const modal = document.getElementById('story-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function reactStoryHeart() {
+      const icon = document.getElementById('story-heart-icon');
+      icon.setAttribute('fill', '#FF3040');
+      icon.setAttribute('stroke', '#FF3040');
+      icon.classList.add('animate-like-bounce');
+      showToast('已送出愛心 ❤️');
+      setTimeout(() => {
+        icon.setAttribute('fill', 'none');
+        icon.setAttribute('stroke', 'currentColor');
+        icon.classList.remove('animate-like-bounce');
+      }, 800);
+    }
+
+    function sendStoryReply(e) {
+      e.preventDefault();
+      const input = document.getElementById('story-reply-input');
+      if (!input.value.trim()) return;
+      input.value = '';
+      showToast('已傳送限時動態回覆 ✉️');
+    }
+
+    // ------------------------------------------------------------------
+    // 7. EDIT PROFILE, CREATE POST, NOTE, SHARE & UTILITIES
+    // ------------------------------------------------------------------
+
+    function openEditProfileModal() {
+      document.getElementById('edit-avatar-preview').innerHTML = getAvatarMarkup();
+      document.getElementById('edit-username').value = profileData.username;
+      document.getElementById('edit-display-name').value = profileData.displayName;
+      document.getElementById('edit-category').value = profileData.category;
+      document.getElementById('edit-bio').value = profileData.bio;
+      document.getElementById('edit-link').value = profileData.link;
+      openModal('edit-profile-modal');
+    }
+
+    function handleAvatarUpload(e) {
+      try {
+        const file = e.target.files[0];
+        if (!file) return;
+        const objectUrl = URL.createObjectURL(file);
+        profileData.customAvatarUrl = objectUrl;
+        document.getElementById('edit-avatar-preview').innerHTML = getAvatarMarkup();
+        showToast('大頭貼已更新預覽');
+      } catch (err) {
+        showToast('圖片載入失敗，請重試');
+      }
+    }
+
+    function saveProfileEdits() {
+      profileData.username = document.getElementById('edit-username').value.trim() || profileData.username;
+      profileData.displayName = document.getElementById('edit-display-name').value.trim() || profileData.displayName;
+      profileData.category = document.getElementById('edit-category').value.trim();
+      profileData.bio = document.getElementById('edit-bio').value.trim();
+      profileData.link = document.getElementById('edit-link').value.trim();
+      renderProfile();
+      closeModal('edit-profile-modal');
+      showToast('個人檔案已儲存 ✨');
+    }
+
+    function openCreatePostModal() {
+      newPostDraftImageUrl = null;
+      newPostPresetKey = 'midnight';
+      document.getElementById('new-post-caption').value = '';
+      document.getElementById('new-post-location').value = 'MiLiのLive House';
+      document.getElementById('new-post-file').value = '';
+      document.getElementById('new-post-preview').innerHTML = renderArtwork(newPostPresetKey);
+      openModal('create-post-modal');
+    }
+
+    function selectPresetArt(key) {
+      newPostDraftImageUrl = null;
+      newPostPresetKey = key;
+      document.getElementById('new-post-preview').innerHTML = renderArtwork(key);
+    }
+
+    function handleNewPostImageUpload(e) {
+      try {
+        const file = e.target.files[0];
+        if (!file) return;
+        newPostDraftImageUrl = URL.createObjectURL(file);
+        document.getElementById('new-post-preview').innerHTML = `<img src="${newPostDraftImageUrl}" class="w-full h-full object-cover" alt="Preview"/>`;
+      } catch (err) {
+        showToast('無法讀取圖片檔案');
+      }
+    }
+
+    function publishNewPost() {
+      const caption = document.getElementById('new-post-caption').value.trim() || '今晚的 MiLiのLive House，一樣有好聽的現場與微光。🌙🎸 #MiLiのLiveHouse';
+      const location = document.getElementById('new-post-location').value.trim() || 'MiLiのLive House';
+
+      const newPost = {
+        id: 'p-' + Date.now(),
+        tab: 'posts',
+        art: newPostPresetKey,
+        customImgUrl: newPostDraftImageUrl,
+        pinned: false,
+        isCarousel: false,
+        isVideo: false,
+        likes: 1,
+        liked: true,
+        saved: false,
+        location,
+        timestamp: '剛剛',
+        caption,
+        comments: []
+      };
+
+      postsData.unshift(newPost);
+      currentTab = 'posts';
+      renderProfile();
+      renderTabs();
+      renderGrid();
+      closeModal('create-post-modal');
+      showToast('新貼文已發佈至個人檔案 🎉');
+    }
+
+    function openNoteModal() {
+      document.getElementById('note-input').value = profileData.note;
+      openModal('note-modal');
+    }
+
+    function saveNote() {
+      const val = document.getElementById('note-input').value.trim();
+      if (val) {
+        profileData.note = val;
+        renderProfile();
+        showToast('音樂便利貼已更新 🎵');
+      }
+      closeModal('note-modal');
+    }
+
+    function openShareCardModal() { openModal('share-card-modal'); }
+    function openSettingsSheet() { openModal('settings-sheet'); }
+    function openBookingModal() { openModal('booking-modal'); }
+
+    function cycleNametagTheme() {
+      nametagThemeIdx = (nametagThemeIdx + 1) % nametagGradients.length;
+      const el = document.getElementById('nametag-bg');
+      el.className = `w-full rounded-3xl p-6 bg-gradient-to-br ${nametagGradients[nametagThemeIdx]} shadow-2xl cursor-pointer transition-all duration-300 select-none`;
+    }
+
+    function switchTab(tab) {
+      currentTab = tab;
+      renderTabs();
+      renderGrid();
+    }
+
+    function toggleViewMode() {
+      profileData.isVisitorMode = !profileData.isVisitorMode;
+      renderProfile();
+      renderHighlights();
+      showToast(profileData.isVisitorMode ? '已切換為「訪客視角」預覽 👀' : '已切回「帳號主理人視角」');
+    }
+
+    function toggleFollow() {
+      profileData.isFollowing = !profileData.isFollowing;
+      renderProfile();
+      showToast(profileData.isFollowing ? '已追蹤 @' + profileData.username + ' 🎉' : '已取消追蹤');
+    }
+
+    function toggleTheme() {
+      const htmlEl = document.documentElement;
+      const isDark = htmlEl.classList.toggle('dark');
+      document.getElementById('sidebar-theme-label').textContent = isDark ? '切換淺色模式' : '切換深色模式';
+      showToast(isDark ? '已切換為 IG 深色模式 🌙' : '已切換為 IG 淺色模式 ☀️');
+    }
+
+    function openMessageModal() {
+      showToast('小盒子訊息：收到 2 則演出席次與包場詢問 ✉️');
+    }
+
+    function openSearchToast() {
+      showToast('搜尋推薦：#MiLiのLiveHouse #獨立音樂 #不插電');
+    }
+
+    function copyTextToClipboard(text, successMsg) {
+      try {
+        const temp = document.createElement('textarea');
+        temp.value = text;
+        temp.style.position = 'fixed';
+        temp.style.opacity = '0';
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+        showToast(successMsg);
+      } catch (err) {
+        showToast('已準備好連結：' + text);
+      }
+    }
+
+    function copyProfileLink() {
+      copyTextToClipboard(`https://instagram.com/${profileData.username}`, '已複製個人檔案連結 🔗');
+    }
+
+    function copyPostLink() {
+      copyTextToClipboard(`https://instagram.com/${profileData.username}/p/${activePostId}`, '已複製貼文連結 🔗');
+    }
+
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+    }
+
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const wrap = document.getElementById('toast');
+      const textEl = document.getElementById('toast-message');
+      textEl.textContent = msg;
+      wrap.classList.remove('opacity-0', 'translate-y-2');
+      wrap.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        wrap.classList.add('opacity-0', 'translate-y-2');
+        wrap.classList.remove('opacity-100', 'translate-y-0');
+      }, 2400);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // Keyboard shortcut: ESC closes any open modal
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closePostModal();
+        closeStoryViewer();
+        ['edit-profile-modal', 'create-post-modal', 'share-card-modal', 'note-modal', 'settings-sheet', 'booking-modal'].forEach(closeModal);
+      }
+    });
+
+    // ------------------------------------------------------------------
+    // 8. INITIALIZE ON LOAD
+    // ------------------------------------------------------------------
+    window.addEventListener('DOMContentLoaded', () => {
+      renderProfile();
+      renderHighlights();
+      renderTabs();
+      renderGrid();
+    });
+  </script>
+</body>
+</html>

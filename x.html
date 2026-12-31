@@ -1,0 +1,1953 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MiLiのLive House (@MiLi_LiveHouse) / X</title>
+  <!-- 載入 Inter 與 思源黑體 (Noto Sans TC) 以確保中英文字體協調 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <!-- 載入 Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // 設定 Tailwind 自訂字體與動畫，確保完全以 Tailwind 工具類別驅動樣式
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans TC"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+          keyframes: {
+            heartPop: {
+              '0%': { transform: 'scale(1)' },
+              '40%': { transform: 'scale(1.35)' },
+              '100%': { transform: 'scale(1)' },
+            },
+            fadeSlideUp: {
+              '0%': { opacity: '0', transform: 'translateY(10px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+            eqBar: {
+              '0%, 100%': { transform: 'scaleY(0.35)' },
+              '50%': { transform: 'scaleY(1)' },
+            }
+          },
+          animation: {
+            heartPop: 'heartPop 0.28s ease-out',
+            fadeSlideUp: 'fadeSlideUp 0.22s ease-out',
+            eq1: 'eqBar 0.9s ease-in-out infinite',
+            eq2: 'eqBar 0.7s ease-in-out infinite 0.15s',
+            eq3: 'eqBar 1.1s ease-in-out infinite 0.3s',
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body id="app-body" class="font-sans antialiased bg-[#000000] text-[#e7e9ea] transition-colors duration-200 selection:bg-[#1d9bf0]/30 overflow-x-hidden">
+
+  <!-- 主容器：還原 X 經典 1265px 置中三欄式結構 -->
+  <div class="max-w-[1265px] mx-auto flex justify-center min-h-screen relative">
+
+    <!-- ==================== 左側導覽列 (Desktop / Tablet) ==================== -->
+    <header class="hidden sm:flex flex-col justify-between sticky top-0 h-screen w-[72px] xl:w-[275px] px-2 xl:px-3 py-2 shrink-0 select-none">
+      <div class="flex flex-col items-center xl:items-start gap-1">
+        <!-- X 品牌標誌按鈕 -->
+        <button onclick="scrollToTop()" aria-label="回到頂部" class="theme-hover w-12 h-12 rounded-full flex items-center justify-center transition-colors mb-1">
+          <svg viewBox="0 0 24 24" class="w-7 h-7 fill-current" aria-hidden="true">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path>
+          </svg>
+        </button>
+
+        <!-- 導覽選單項目 -->
+        <nav class="flex flex-col gap-1 w-full items-center xl:items-start" aria-label="主導覽">
+          <button onclick="switchNav('home')" data-nav="home" class="nav-item theme-hover group flex items-center gap-5 p-3 xl:pr-6 rounded-full transition-colors">
+            <svg viewBox="0 0 24 24" class="w-[26px] h-[26px] fill-current shrink-0"><path d="M12 1.696L.622 8.807l1.06 1.696L3 9.679V19.5C3 20.881 4.119 22 5.5 22h13c1.381 0 2.5-1.119 2.5-2.5V9.679l1.318.824 1.06-1.696L12 1.696zM12 16.5c-1.933 0-3.5-1.567-3.5-3.5s1.567-3.5 3.5-3.5 3.5 1.567 3.5 3.5-1.567 3.5-3.5 3.5z"></path></svg>
+            <span class="hidden xl:inline text-[20px] leading-6">首頁</span>
+          </button>
+
+          <button onclick="focusSearch()" data-nav="explore" class="nav-item theme-hover group flex items-center gap-5 p-3 xl:pr-6 rounded-full transition-colors">
+            <svg viewBox="0 0 24 24" class="w-[26px] h-[26px] fill-current shrink-0"><path d="M10.25 3.75c-3.59 0-6.5 2.91-6.5 6.5s2.91 6.5 6.5 6.5c1.795 0 3.419-.726 4.596-1.904 1.178-1.177 1.904-2.801 1.904-4.596 0-3.59-2.91-6.5-6.5-6.5zm-8.5 6.5c0-4.694 3.806-8.5 8.5-8.5s8.5 3.806 8.5 8.5c0 1.986-.682 3.815-1.824 5.262l4.781 4.781-1.414 1.414-4.781-4.781c-1.447 1.142-3.276 1.824-5.262 1.824-4.694 0-8.5-3.806-8.5-8.5z"></path></svg>
+            <span class="hidden xl:inline text-[20px] leading-6">探索</span>
+          </button>
+
+          <button onclick="showNotificationsModal()" data-nav="notifications" class="nav-item theme-hover group flex items-center gap-5 p-3 xl:pr-6 rounded-full transition-colors relative">
+            <div class="relative">
+              <svg viewBox="0 0 24 24" class="w-[26px] h-[26px] fill-current shrink-0"><path d="M19.993 9.042C19.48 5.017 16.054 2 11.996 2s-7.49 3.021-7.999 7.051L2.866 18H7.1c.463 2.282 2.481 4 4.9 4s4.437-1.718 4.9-4h4.236l-1.143-8.958zM12 20c-1.306 0-2.417-.835-2.829-2h5.658c-.412 1.165-1.523 2-2.829 2zm-6.866-4l.847-6.698C6.364 6.272 8.941 4 11.996 4s5.627 2.268 6.013 5.295L18.864 16H5.134z"></path></svg>
+              <span id="notif-badge" class="accent-bg absolute -top-1 -right-1 text-white text-[11px] font-bold min-w-[18px] h-[18px] px-1 rounded-full flex items-center justify-center">3</span>
+            </div>
+            <span class="hidden xl:inline text-[20px] leading-6">通知</span>
+          </button>
+
+          <button onclick="showToast('已進入 MiLi の 樂迷信箱（目前無未讀私訊）')" data-nav="messages" class="nav-item theme-hover group flex items-center gap-5 p-3 xl:pr-6 rounded-full transition-colors">
+            <svg viewBox="0 0 24 24" class="w-[26px] h-[26px] fill-current shrink-0"><path d="M1.998 5.5c0-1.381 1.119-2.5 2.5-2.5h15c1.381 0 2.5 1.119 2.5 2.5v13c0 1.381-1.119 2.5-2.5 2.5h-15c-1.381 0-2.5-1.119-2.5-2.5v-13zm2.5-.5c-.276 0-.5.224-.5.5v2.764l8 3.638 8-3.636V5.5c0-.276-.224-.5-.5-.5h-15zm15.5 5.463l-8 3.636-8-3.638V18.5c0 .276.224.5.5.5h15c.276 0 .5-.224.5-.5v-8.037z"></path></svg>
+            <span class="hidden xl:inline text-[20px] leading-6">訊息</span>
+          </button>
+
+          <button onclick="switchTab('bookmarks')" data-nav="bookmarks" class="nav-item theme-hover group flex items-center gap-5 p-3 xl:pr-6 rounded-full transition-colors">
+            <svg viewBox="0 0 24 24" class="w-[26px] h-[26px] fill-current shrink-0"><path d="M4 4.5C4 3.12 5.119 2 6.5 2h11C18.881 2 20 3.12 20 4.5v18.44l-8-5.71-8 5.71V4.5zM6.5 4c-.276 0-.5.22-.5.5v14.56l6-4.29 6 4.29V4.5c0-.28-.224-.5-.5-.5h-11z"></path></svg>
+            <span class="hidden xl:inline text-[20px] leading-6">書籤</span>
+          </button>
+
+          <button onclick="switchTab('posts')" data-nav="profile" class="nav-item theme-hover group flex items-center gap-5 p-3 xl:pr-6 rounded-full transition-colors font-bold">
+            <svg viewBox="0 0 24 24" class="w-[26px] h-[26px] fill-current shrink-0"><path d="M17.863 13.44c1.477 1.58 2.366 3.8 2.632 6.46l.11 1.1H3.395l.11-1.1c.266-2.66 1.155-4.88 2.632-6.46C7.627 11.85 9.648 11 12 11s4.373.85 5.863 2.44zM12 2C9.791 2 8 3.79 8 6s1.791 4 4 4 4-1.79 4-4-1.791-4-4-4z"></path></svg>
+            <span class="hidden xl:inline text-[20px] leading-6">個人資料</span>
+          </button>
+
+          <!-- 外觀與氛圍切換按鈕 -->
+          <button onclick="openAppearanceModal()" class="theme-hover group flex items-center gap-5 p-3 xl:pr-6 rounded-full transition-colors">
+            <svg viewBox="0 0 24 24" class="w-[26px] h-[26px] fill-current shrink-0"><path d="M12 2C6.486 2 2 6.486 2 12s4.486 10 10 10c1.466 0 2.961-.371 4.442-1.104l.615-.305-.423-.54c-.886-1.132-1.134-2.16-.757-3.14.378-.984 1.329-1.56 2.553-1.56h.57c1.654 0 3-1.346 3-3C22 6.486 17.514 2 12 2zm0 2c4.411 0 8 3.589 8 8 0 .551-.449 1-1 1h-.57c-2.067 0-3.782 1.079-4.421 2.742-.487 1.268-.311 2.662.456 3.922A7.94 7.94 0 0 1 12 20c-4.411 0-8-3.589-8-8s3.589-8 8-8zm-4.5 6a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm2.5-3.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm4 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm2.5 3.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"></path></svg>
+            <span class="hidden xl:inline text-[20px] leading-6">顯示設定</span>
+          </button>
+        </nav>
+
+        <!-- 發佈貼文按鈕 (X 經典大圓角按鈕) -->
+        <button onclick="openComposeModal()" class="accent-bg hover:brightness-95 active:scale-[0.98] text-white font-bold rounded-full mt-4 w-12 h-12 xl:w-[230px] xl:h-[52px] flex items-center justify-center shadow-lg transition-all">
+          <svg viewBox="0 0 24 24" class="w-6 h-6 fill-current xl:hidden"><path d="M23 3c-6.62-.1-10.38 2.421-13.05 6.03C7.29 12.61 6 17.331 6 22h2c0-1.007.07-2.012.19-3H12c4.1 0 7.48-3.082 7.94-7.054C22.79 10.147 23.17 6.359 23 3zm-7 8h-1.5v2H16c-.63-.016-1.2-.08-1.72-.188C16.95 15.24 14.68 17 12 17H8.55c.57-2.512 1.57-4.851 3-6.78 2.16-2.912 5.29-4.911 9.45-5.187C20.95 8.079 19.9 11 16 11zM4 9V6H1V4h3V1h2v3h3v2H6v3H4z"></path></svg>
+          <span class="hidden xl:inline text-[17px]">發佈</span>
+        </button>
+      </div>
+
+      <!-- 左下角帳號資訊膠囊 -->
+      <button onclick="openEditProfileModal()" class="theme-hover flex items-center justify-between w-full p-3 rounded-full transition-colors mb-2 text-left">
+        <div class="flex items-center gap-3 min-w-0">
+          <div id="sidebar-avatar" class="w-10 h-10 rounded-full overflow-hidden shrink-0 ring-1 ring-white/15"></div>
+          <div class="hidden xl:block min-w-0">
+            <div id="sidebar-name" class="font-bold text-[15px] leading-5 truncate">MiLiのLive House</div>
+            <div id="sidebar-handle" class="theme-muted text-[14px] leading-4 truncate">@MiLi_LiveHouse</div>
+          </div>
+        </div>
+        <svg viewBox="0 0 24 24" class="hidden xl:block w-5 h-5 fill-current shrink-0 opacity-80"><path d="M3 12c0-1.1.9-2 2-2s2 .9 2 2-.9 2-2 2-2-.9-2-2zm9 2c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm7 0c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2z"></path></svg>
+      </button>
+    </header>
+
+    <!-- ==================== 中央主要內容欄 (Profile + Feed) ==================== -->
+    <main class="w-full max-w-[600px] min-h-screen border-x theme-border pb-20 sm:pb-12">
+
+      <!-- 置頂毛玻璃導覽標頭 -->
+      <div class="sticky top-0 z-30 theme-glass backdrop-blur-md px-4 h-[53px] flex items-center justify-between border-b theme-border/60">
+        <div class="flex items-center gap-6 min-w-0">
+          <button onclick="resetFilters()" aria-label="返回全部貼文" class="theme-hover w-9 h-9 -ml-2 rounded-full flex items-center justify-center transition-colors shrink-0">
+            <svg viewBox="0 0 24 24" class="w-5 h-5 fill-current"><path d="M7.414 13l5.043 5.04-1.414 1.42L3.586 12l7.457-7.46 1.414 1.42L7.414 11H21v2H7.414z"></path></svg>
+          </button>
+          <div class="min-w-0">
+            <div class="flex items-center gap-1">
+              <h1 id="header-name" class="font-bold text-[19px] leading-6 truncate">MiLiのLive House</h1>
+              <!-- 藍勾勾認證圖示 -->
+              <svg viewBox="0 0 22 22" class="w-[18px] h-[18px] accent-text fill-current shrink-0" aria-label="已認證帳號"><path d="M20.396 11c-.018-.646-.215-1.275-.57-1.816-.354-.54-.852-.972-1.438-1.246.223-.607.27-1.264.14-1.897-.131-.634-.437-1.218-.882-1.687-.47-.445-1.053-.75-1.687-.882-.633-.13-1.29-.083-1.897.14-.273-.587-.704-1.086-1.245-1.44S11.647 1.62 11 1.604c-.646.017-1.273.213-1.813.568s-.969.854-1.24 1.44c-.608-.223-1.267-.272-1.902-.14-.635.13-1.22.436-1.69.882-.445.47-.749 1.055-.878 1.688-.13.633-.08 1.29.144 1.896-.587.274-1.087.705-1.443 1.245-.356.54-.555 1.17-.574 1.817.02.647.218 1.276.574 1.817.356.54.856.972 1.443 1.245-.224.606-.274 1.263-.144 1.896.13.634.433 1.218.877 1.688.47.443 1.054.747 1.687.878.633.132 1.29.084 1.897-.136.274.586.705 1.084 1.246 1.439.54.354 1.17.551 1.816.569.647-.016 1.276-.213 1.817-.567s.972-.854 1.245-1.44c.604.239 1.266.296 1.903.164.636-.132 1.22-.447 1.68-.907.46-.46.776-1.044.908-1.681s.075-1.299-.165-1.903c.586-.274 1.084-.705 1.439-1.246.354-.54.551-1.17.569-1.816zM9.662 14.85l-3.429-3.428 1.293-1.302 2.072 2.072 4.4-4.794 1.347 1.246z"></path></svg>
+            </div>
+            <p id="header-post-count" class="theme-muted text-[13px] leading-4">6 則貼文</p>
+          </div>
+        </div>
+        <!-- 行動裝置快速切換顯示設定 -->
+        <button onclick="openAppearanceModal()" class="sm:hidden theme-hover p-2 rounded-full" aria-label="顯示設定">
+          <svg viewBox="0 0 24 24" class="w-5 h-5 fill-current"><path d="M12 2C6.486 2 2 6.486 2 12s4.486 10 10 10c1.466 0 2.961-.371 4.442-1.104l.615-.305-.423-.54c-.886-1.132-1.134-2.16-.757-3.14.378-.984 1.329-1.56 2.553-1.56h.57c1.654 0 3-1.346 3-3C22 6.486 17.514 2 12 2z"></path></svg>
+        </button>
+      </div>
+
+      <!-- 個人主頁區域 -->
+      <section aria-label="個人簡介">
+        <!-- 橫幅 Banner (3:1 比例，內建精緻 Live House 舞台霓虹 SVG 插畫) -->
+        <div id="profile-banner" onclick="openBannerPreview()" class="relative w-full aspect-[3/1] overflow-hidden cursor-pointer group bg-[#0e0b16]">
+          <!-- 由 JS 渲染專屬 Live House 橫幅 -->
+        </div>
+
+        <!-- 頭像與右側操作按鈕列 -->
+        <div class="px-4 pb-3">
+          <div class="flex justify-between items-start relative">
+            <!-- 圓形頭像 (疊合於橫幅左下) -->
+            <div id="profile-avatar-wrap" onclick="openEditProfileModal()" title="點擊編輯頭像與個人資料" class="-mt-[14%] sm:-mt-[67px] w-[22%] min-w-[84px] max-w-[134px] aspect-square rounded-full p-1 theme-bg cursor-pointer relative z-10 group">
+              <div id="profile-avatar" class="w-full h-full rounded-full overflow-hidden ring-1 ring-white/10 group-hover:brightness-90 transition"></div>
+              <!-- 正在演出 ON AIR 綠/紅小圓點 -->
+              <span title="Live House 營業中" class="absolute bottom-2 right-2 w-4 h-4 rounded-full bg-emerald-400 ring-2 ring-black"></span>
+            </div>
+
+            <!-- 操作按鈕群組 -->
+            <div class="flex items-center gap-2 pt-3">
+              <!-- 切換視角按鈕（主人模式 / 訪客預覽） -->
+              <button id="view-mode-btn" onclick="toggleVisitorMode()" title="切換為訪客視角查看關注按鈕" class="theme-border border theme-hover rounded-full p-2 transition-colors">
+                <svg viewBox="0 0 24 24" class="w-[18px] h-[18px] fill-current"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"></path></svg>
+              </button>
+
+              <!-- 分享個人主頁 -->
+              <button onclick="copyProfileLink()" title="複製個人主頁連結" class="theme-border border theme-hover rounded-full p-2 transition-colors">
+                <svg viewBox="0 0 24 24" class="w-[18px] h-[18px] fill-current"><path d="M12 2.59l5.7 5.7-1.41 1.42L13 6.41V16h-2V6.41l-3.3 3.3-1.41-1.42L12 2.59zM21 15l-.02 3.51c0 1.38-1.12 2.49-2.5 2.49H5.5C4.11 21 3 19.88 3 18.5V15h2v3.5c0 .28.22.5.5.5h12.98c.28 0 .5-.22.5-.5L19 15h2z"></path></svg>
+              </button>
+
+              <!-- 主人模式：編輯個人資料 / 訪客模式：跟隨按鈕 -->
+              <button id="primary-profile-btn" onclick="handlePrimaryProfileBtn()" class="theme-border border theme-hover font-bold text-[15px] px-4 py-1.5 rounded-full transition-all">
+                編輯個人資料
+              </button>
+            </div>
+          </div>
+
+          <!-- 帳號名稱與 Handle -->
+          <div class="mt-3">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <h2 id="profile-name" class="font-extrabold text-[20px] leading-6 tracking-tight">MiLiのLive House</h2>
+              <svg viewBox="0 0 22 22" class="w-[19px] h-[19px] accent-text fill-current shrink-0" aria-label="已認證"><path d="M20.396 11c-.018-.646-.215-1.275-.57-1.816-.354-.54-.852-.972-1.438-1.246.223-.607.27-1.264.14-1.897-.131-.634-.437-1.218-.882-1.687-.47-.445-1.053-.75-1.687-.882-.633-.13-1.29-.083-1.897.14-.273-.587-.704-1.086-1.245-1.44S11.647 1.62 11 1.604c-.646.017-1.273.213-1.813.568s-.969.854-1.24 1.44c-.608-.223-1.267-.272-1.902-.14-.635.13-1.22.436-1.69.882-.445.47-.749 1.055-.878 1.688-.13.633-.08 1.29.144 1.896-.587.274-1.087.705-1.443 1.245-.356.54-.555 1.17-.574 1.817.02.647.218 1.276.574 1.817.356.54.856.972 1.443 1.245-.224.606-.274 1.263-.144 1.896.13.634.433 1.218.877 1.688.47.443 1.054.747 1.687.878.633.132 1.29.084 1.897-.136.274.586.705 1.084 1.246 1.439.54.354 1.17.551 1.816.569.647-.016 1.276-.213 1.817-.567s.972-.854 1.245-1.44c.604.239 1.266.296 1.903.164.636-.132 1.22-.447 1.68-.907.46-.46.776-1.044.908-1.681s.075-1.299-.165-1.903c.586-.274 1.084-.705 1.439-1.246.354-.54.551-1.17.569-1.816zM9.662 14.85l-3.429-3.428 1.293-1.302 2.072 2.072 4.4-4.794 1.347 1.246z"></path></svg>
+              <!-- 專屬音樂場館徽章 -->
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full border theme-border theme-muted tracking-wide">LIVE HOUSE</span>
+            </div>
+            <p id="profile-handle" class="theme-muted text-[15px] leading-5 mt-0.5">@MiLi_LiveHouse</p>
+          </div>
+
+          <!-- 自我介紹 Bio -->
+          <div id="profile-bio" class="mt-3 text-[15px] leading-[1.45] whitespace-pre-line break-words"></div>
+
+          <!-- 地點、網站、加入日期 Metadata -->
+          <div class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-[14px] theme-muted">
+            <span class="inline-flex items-center gap-1">
+              <svg viewBox="0 0 24 24" class="w-[17px] h-[17px] fill-current"><path d="M12 7c-1.93 0-3.5 1.57-3.5 3.5S10.07 14 12 14s3.5-1.57 3.5-3.5S13.93 7 12 7zm0 5c-.827 0-1.5-.673-1.5-1.5S11.173 9 12 9s1.5.673 1.5 1.5S12.827 12 12 12zm0-10c-4.687 0-8.5 3.813-8.5 8.5 0 5.967 7.621 11.116 7.945 11.332l.555.37.555-.37c.324-.216 7.945-5.365 7.945-11.332C20.5 5.813 16.687 2 12 2zm0 17.77c-1.665-1.241-6.5-5.196-6.5-9.27C5.5 6.916 8.416 4 12 4s6.5 2.916 6.5 6.5c0 4.073-4.835 8.028-6.5 9.27z"></path></svg>
+              <span id="profile-location">台南・深夜不插電角落</span>
+            </span>
+            <a id="profile-website" href="index.html" class="inline-flex items-center gap-1 accent-text hover:underline" title="前往 MiLi の Live House 主網站">
+              <svg viewBox="0 0 24 24" class="w-[17px] h-[17px] fill-current theme-muted"><path d="M18.36 5.64c-1.95-1.96-5.11-1.96-7.07 0L9.88 7.05 8.46 5.64l1.42-1.42c2.73-2.73 7.16-2.73 9.9 0 2.73 2.74 2.73 7.17 0 9.9l-1.42 1.42-1.41-1.42 1.41-1.41c1.96-1.96 1.96-5.12 0-7.07zm-2.12 3.53l-7.07 7.07-1.41-1.41 7.07-7.07 1.41 1.41zm-12.02.71l1.42-1.42 1.41 1.42-1.41 1.41c-1.96 1.96-1.96 5.12 0 7.07 1.95 1.96 5.11 1.96 7.07 0l1.41-1.41 1.42 1.41-1.42 1.42c-2.73 2.73-7.16 2.73-9.9 0-2.73-2.74-2.73-7.17 0-9.9z"></path></svg>
+              <span id="profile-website-text">mili-livehouse.fm</span>
+            </a>
+            <span class="inline-flex items-center gap-1">
+              <svg viewBox="0 0 24 24" class="w-[17px] h-[17px] fill-current"><path d="M7 4V3h2v1h6V3h2v1h1.5C19.89 4 21 5.12 21 6.5v12c0 1.38-1.11 2.5-2.5 2.5h-13C4.12 21 3 19.88 3 18.5v-12C3 5.12 4.12 4 5.5 4H7zm0 2H5.5c-.27 0-.5.22-.5.5v12c0 .28.23.5.5.5h13c.28 0 .5-.22.5-.5v-12c0-.28-.22-.5-.5-.5H17v1h-2V6H9v1H7V6zm0 6h2v-2H7v2zm0 4h2v-2H7v2zm4-4h2v-2h-2v2zm0 4h2v-2h-2v2zm4-4h2v-2h-2v2z"></path></svg>
+              <span>2023年8月 加入</span>
+            </span>
+          </div>
+
+          <!-- 正在跟隨 / 跟隨者 數據 -->
+          <div class="mt-3 flex items-center gap-5 text-[14px]">
+            <button onclick="showToast('正在跟隨 186 位音樂夥伴與樂團')" class="hover:underline">
+              <span id="following-count" class="font-bold">186</span>
+              <span class="theme-muted ml-1">正在跟隨</span>
+            </button>
+            <button onclick="showToast('感謝 12,840 位深夜聽眾的陪伴！')" class="hover:underline">
+              <span id="followers-count" class="font-bold">12,840</span>
+              <span class="theme-muted ml-1">跟隨者</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- X 個人主頁分類分頁列 (Tabs) -->
+        <div class="flex border-b theme-border mt-1 overflow-x-auto no-scrollbar" role="tablist">
+          <button onclick="switchTab('posts')" data-tab="posts" role="tab" class="tab-btn flex-1 min-w-[76px] h-[52px] theme-hover flex items-center justify-center relative text-[15px] font-bold transition-colors">
+            <span>貼文</span>
+            <span class="tab-indicator accent-bg absolute bottom-0 h-[4px] w-12 rounded-full"></span>
+          </button>
+          <button onclick="switchTab('replies')" data-tab="replies" role="tab" class="tab-btn flex-1 min-w-[76px] h-[52px] theme-hover flex items-center justify-center relative text-[15px] font-medium theme-muted transition-colors">
+            <span>回覆</span>
+            <span class="tab-indicator accent-bg hidden absolute bottom-0 h-[4px] w-12 rounded-full"></span>
+          </button>
+          <button onclick="switchTab('highlights')" data-tab="highlights" role="tab" class="tab-btn flex-1 min-w-[76px] h-[52px] theme-hover flex items-center justify-center relative text-[15px] font-medium theme-muted transition-colors">
+            <span>精選</span>
+            <span class="tab-indicator accent-bg hidden absolute bottom-0 h-[4px] w-12 rounded-full"></span>
+          </button>
+          <button onclick="switchTab('media')" data-tab="media" role="tab" class="tab-btn flex-1 min-w-[76px] h-[52px] theme-hover flex items-center justify-center relative text-[15px] font-medium theme-muted transition-colors">
+            <span>影音</span>
+            <span class="tab-indicator accent-bg hidden absolute bottom-0 h-[4px] w-12 rounded-full"></span>
+          </button>
+          <button onclick="switchTab('likes')" data-tab="likes" role="tab" class="tab-btn flex-1 min-w-[76px] h-[52px] theme-hover flex items-center justify-center relative text-[15px] font-medium theme-muted transition-colors">
+            <span>喜歡</span>
+            <span class="tab-indicator accent-bg hidden absolute bottom-0 h-[4px] w-12 rounded-full"></span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 快速發文列 (專屬主人視角，點擊可直接撰寫) -->
+      <div id="inline-composer-bar" class="px-4 py-3 border-b theme-border flex items-center gap-3">
+        <div id="composer-mini-avatar" class="w-10 h-10 rounded-full overflow-hidden shrink-0"></div>
+        <button onclick="openComposeModal()" class="flex-1 text-left theme-muted text-[16px] py-2 px-1 hover:opacity-80 transition">
+          今晚的 Live House 發生了什麼新鮮事？
+        </button>
+        <button onclick="openComposeModal()" class="accent-bg hover:brightness-95 text-white text-[14px] font-bold px-4 py-1.5 rounded-full transition shrink-0">
+          發佈
+        </button>
+      </div>
+
+      <!-- 搜尋或標籤篩選提示條 (有篩選時才顯示) -->
+      <div id="active-filter-bar" class="hidden px-4 py-2.5 border-b theme-border theme-card flex items-center justify-between text-[14px]">
+        <span id="active-filter-text" class="truncate"></span>
+        <button onclick="resetFilters()" class="accent-text font-semibold hover:underline ml-3 shrink-0">清除篩選</button>
+      </div>
+
+      <!-- 動態貼文時間軸容器 -->
+      <section id="timeline-feed" aria-label="貼文時間軸" class="divide-y theme-divide">
+        <!-- 由 JavaScript 動態渲染所有貼文 -->
+      </section>
+    </main>
+
+    <!-- ==================== 右側邊欄 (搜尋 / Live 演出 / 趨勢 / 推薦跟隨) ==================== -->
+    <aside class="hidden lg:block w-[350px] pl-7 pr-2 py-2 shrink-0">
+      <div class="sticky top-2 flex flex-col gap-4">
+
+        <!-- 搜尋列 (即時篩選 MiLi の 貼文) -->
+        <div class="relative group">
+          <svg viewBox="0 0 24 24" class="w-[18px] h-[18px] fill-current theme-muted absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none group-focus-within:text-[#1d9bf0]"><path d="M10.25 3.75c-3.59 0-6.5 2.91-6.5 6.5s2.91 6.5 6.5 6.5c1.795 0 3.419-.726 4.596-1.904 1.178-1.177 1.904-2.801 1.904-4.596 0-3.59-2.91-6.5-6.5-6.5zm-8.5 6.5c0-4.694 3.806-8.5 8.5-8.5s8.5 3.806 8.5 8.5c0 1.986-.682 3.815-1.824 5.262l4.781 4.781-1.414 1.414-4.781-4.781c-1.447 1.142-3.276 1.824-5.262 1.824-4.694 0-8.5-3.806-8.5-8.5z"></path></svg>
+          <input id="search-input" type="text" placeholder="搜尋 MiLi の 貼文與標籤" oninput="handleSearch(this.value)" class="w-full theme-card rounded-full py-2.5 pl-11 pr-9 text-[15px] outline-none border border-transparent focus:border-[#1d9bf0] transition-colors placeholder:opacity-70" />
+          <button id="clear-search-btn" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full accent-bg text-white flex items-center justify-center text-xs">✕</button>
+        </div>
+
+        <!-- Live House 專屬卡片：X Spaces 風格的「深夜不插電試聽室」 -->
+        <div class="rounded-2xl border theme-border overflow-hidden theme-card">
+          <div class="bg-gradient-to-r from-[#2c124c] via-[#4a1a6b] to-[#1e2749] p-4 text-white">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <!-- 跳動等化器圖示 -->
+                <div class="flex items-end gap-[2px] h-3.5">
+                  <span id="eq-1" class="w-[3px] h-full bg-amber-300 rounded-full origin-bottom"></span>
+                  <span id="eq-2" class="w-[3px] h-full bg-pink-400 rounded-full origin-bottom"></span>
+                  <span id="eq-3" class="w-[3px] h-full bg-sky-300 rounded-full origin-bottom"></span>
+                </div>
+                <span class="text-[12px] font-bold tracking-wider uppercase text-amber-200">Live House 音場預覽</span>
+              </div>
+              <span class="text-[11px] bg-white/15 px-2 py-0.5 rounded-full backdrop-blur-sm">218 人在線</span>
+            </div>
+            <h3 class="font-bold text-[17px] mt-2 leading-snug">MiLi の 深夜不插電・試音室 🎸</h3>
+            <p class="text-[13px] text-white/80 mt-1">週五 22:00 準時開門，先來聽一段今晚的暖場電鋼琴和弦吧。</p>
+            <button id="ambient-play-btn" onclick="toggleAmbientMusic()" class="mt-3 w-full bg-white text-[#181026] hover:bg-white/90 font-bold text-[14px] py-2 rounded-full flex items-center justify-center gap-2 transition active:scale-[0.98]">
+              <svg id="ambient-icon-play" viewBox="0 0 24 24" class="w-4 h-4 fill-current"><path d="M8 5v14l11-7z"></path></svg>
+              <svg id="ambient-icon-pause" viewBox="0 0 24 24" class="w-4 h-4 fill-current hidden"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"></path></svg>
+              <span id="ambient-btn-text">播放 Live House 暖場氛圍音</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 流行趨勢卡片 (還原 X What's happening) -->
+        <div class="rounded-2xl border theme-border theme-card overflow-hidden">
+          <h3 class="font-extrabold text-[19px] px-4 pt-3 pb-2">流行趨勢</h3>
+          <div class="divide-y theme-divide/40">
+            <button onclick="filterByTag('#MiLiのLiveHouse')" class="w-full text-left px-4 py-3 theme-hover transition-colors block">
+              <div class="text-[13px] theme-muted flex justify-between">
+                <span>音樂・台灣流行趨勢</span>
+                <span>···</span>
+              </div>
+              <div class="font-bold text-[15px] mt-0.5">#MiLiのLiveHouse</div>
+              <div class="text-[13px] theme-muted mt-0.5">4,820 則貼文</div>
+            </button>
+            <button onclick="filterByTag('#深夜點歌時間')" class="w-full text-left px-4 py-3 theme-hover transition-colors block">
+              <div class="text-[13px] theme-muted flex justify-between">
+                <span>獨立音樂・即時熱議</span>
+                <span>···</span>
+              </div>
+              <div class="font-bold text-[15px] mt-0.5">#深夜點歌時間</div>
+              <div class="text-[13px] theme-muted mt-0.5">2,190 則貼文</div>
+            </button>
+            <button onclick="filterByTag('#不插電現場')" class="w-full text-left px-4 py-3 theme-hover transition-colors block">
+              <div class="text-[13px] theme-muted flex justify-between">
+                <span>演出現場・推薦</span>
+                <span>···</span>
+              </div>
+              <div class="font-bold text-[15px] mt-0.5">#不插電現場</div>
+              <div class="text-[13px] theme-muted mt-0.5">1,540 則貼文</div>
+            </button>
+            <button onclick="filterByTag('#新歌試唱')" class="w-full text-left px-4 py-3 theme-hover transition-colors block">
+              <div class="text-[13px] theme-muted flex justify-between">
+                <span>創作分享</span>
+                <span>···</span>
+              </div>
+              <div class="font-bold text-[15px] mt-0.5">#新歌試唱</div>
+              <div class="text-[13px] theme-muted mt-0.5">980 則貼文</div>
+            </button>
+          </div>
+          <button onclick="resetFilters()" class="w-full text-left px-4 py-3 text-[14px] accent-text theme-hover transition-colors">
+            顯示全部貼文
+          </button>
+        </div>
+
+        <!-- 推薦跟隨卡片 (樂團夥伴 / 音樂好友) -->
+        <div class="rounded-2xl border theme-border theme-card overflow-hidden">
+          <h3 class="font-extrabold text-[19px] px-4 pt-3 pb-2">樂團夥伴與推薦</h3>
+          <div id="who-to-follow-list">
+            <!-- 由 JS 渲染推薦跟隨清單 -->
+          </div>
+        </div>
+
+        <!-- X 頁尾文字 -->
+        <footer class="px-4 text-[13px] theme-muted leading-5 flex flex-wrap gap-x-3 gap-y-1 pb-6">
+          <a href="index.html" class="accent-text font-medium hover:underline">🏠 返回主網站</a>
+          <a href="youtube.html" class="hover:underline">YouTube</a>
+          <a href="twitch.html" class="hover:underline">Twitch</a>
+          <a href="instagram.html" class="hover:underline">Instagram</a>
+          <a href="discord.html" class="hover:underline">Discord</a>
+          <a href="tiktok.html" class="hover:underline">抖音</a>
+          <a href="javascript:void(0)" onclick="showToast('MiLiのLive House 專屬社群頁面')" class="hover:underline">服務條款</a>
+          <a href="javascript:void(0)" onclick="showToast('所有資料皆儲存在你的瀏覽器本機')" class="hover:underline">隱私權政策</a>
+          <a href="javascript:void(0)" onclick="openAppearanceModal()" class="hover:underline">顯示設定</a>
+          <span>© 2026 MiLiのLive House</span>
+        </footer>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ==================== 行動裝置底部導覽列 & 浮動發文鍵 ==================== -->
+  <button onclick="openComposeModal()" aria-label="發佈貼文" class="sm:hidden fixed right-4 bottom-16 z-40 w-14 h-14 rounded-full accent-bg text-white shadow-xl flex items-center justify-center active:scale-95 transition">
+    <svg viewBox="0 0 24 24" class="w-6 h-6 fill-current"><path d="M23 3c-6.62-.1-10.38 2.421-13.05 6.03C7.29 12.61 6 17.331 6 22h2c0-1.007.07-2.012.19-3H12c4.1 0 7.48-3.082 7.94-7.054C22.79 10.147 23.17 6.359 23 3zm-7 8h-1.5v2H16c-.63-.016-1.2-.08-1.72-.188C16.95 15.24 14.68 17 12 17H8.55c.57-2.512 1.57-4.851 3-6.78 2.16-2.912 5.29-4.911 9.45-5.187C20.95 8.079 19.9 11 16 11zM4 9V6H1V4h3V1h2v3h3v2H6v3H4z"></path></svg>
+  </button>
+
+  <nav class="sm:hidden fixed bottom-0 left-0 right-0 z-40 h-[54px] theme-glass backdrop-blur-md border-t theme-border flex items-center justify-around">
+    <button onclick="switchTab('posts'); scrollToTop()" class="p-3" aria-label="主頁">
+      <svg viewBox="0 0 24 24" class="w-6 h-6 fill-current"><path d="M12 1.696L.622 8.807l1.06 1.696L3 9.679V19.5C3 20.881 4.119 22 5.5 22h13c1.381 0 2.5-1.119 2.5-2.5V9.679l1.318.824 1.06-1.696L12 1.696z"></path></svg>
+    </button>
+    <button onclick="toggleAmbientMusic()" class="p-3 relative" aria-label="播放氛圍音樂">
+      <svg viewBox="0 0 24 24" class="w-6 h-6 fill-current"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"></path></svg>
+    </button>
+    <button onclick="showNotificationsModal()" class="p-3 relative" aria-label="通知">
+      <svg viewBox="0 0 24 24" class="w-6 h-6 fill-current"><path d="M19.993 9.042C19.48 5.017 16.054 2 11.996 2s-7.49 3.021-7.999 7.051L2.866 18H7.1c.463 2.282 2.481 4 4.9 4s4.437-1.718 4.9-4h4.236l-1.143-8.958z"></path></svg>
+      <span class="accent-bg absolute top-2 right-2 w-2 h-2 rounded-full"></span>
+    </button>
+    <button onclick="switchTab('bookmarks')" class="p-3" aria-label="書籤">
+      <svg viewBox="0 0 24 24" class="w-6 h-6 fill-current"><path d="M4 4.5C4 3.12 5.119 2 6.5 2h11C18.881 2 20 3.12 20 4.5v18.44l-8-5.71-8 5.71V4.5z"></path></svg>
+    </button>
+  </nav>
+
+  <!-- ==================== 彈窗 1：發佈新貼文 Modal ==================== -->
+  <div id="compose-modal" class="hidden fixed inset-0 z-50 bg-[#5b7083]/45 backdrop-blur-[2px] flex items-start justify-center pt-8 sm:pt-14 px-3">
+    <div class="theme-bg w-full max-w-[600px] rounded-2xl border theme-border shadow-2xl overflow-hidden animate-fadeSlideUp">
+      <div class="flex items-center justify-between px-4 py-3 border-b theme-border/60">
+        <button onclick="closeModal('compose-modal')" class="theme-hover w-9 h-9 -ml-2 rounded-full flex items-center justify-center text-lg">✕</button>
+        <span class="text-[14px] font-semibold theme-muted">發佈至 MiLiのLive House</span>
+      </div>
+      <div class="p-4 flex gap-3">
+        <div id="modal-compose-avatar" class="w-10 h-10 rounded-full overflow-hidden shrink-0"></div>
+        <div class="flex-1 min-w-0">
+          <textarea id="compose-textarea" rows="4" maxlength="280" oninput="updateCharCount()" placeholder="分享今晚的歌單、練團點滴，或是想對聽眾說的話..." class="w-full bg-transparent text-[18px] leading-relaxed outline-none resize-none placeholder:opacity-60"></textarea>
+
+          <!-- 選填：音樂標籤 -->
+          <div id="compose-music-box" class="hidden mb-3">
+            <div class="flex items-center gap-2 theme-card border theme-border rounded-xl px-3 py-2">
+              <span class="text-sm">🎵</span>
+              <input id="compose-music-input" type="text" placeholder="輸入曲目名稱，例如：深夜不插電 - Demo ver." class="flex-1 bg-transparent text-[14px] outline-none" />
+              <button onclick="toggleComposeMusic()" class="theme-muted hover:opacity-100 text-xs">移除</button>
+            </div>
+          </div>
+
+          <!-- 選填：附加視覺海報或圖片連結 -->
+          <div id="compose-media-box" class="hidden mb-3">
+            <div class="theme-card border theme-border rounded-xl p-3 space-y-2">
+              <div class="flex items-center justify-between text-[13px] theme-muted">
+                <span>選擇附圖類型</span>
+                <button onclick="toggleComposeMedia()" class="hover:underline">移除附圖</button>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="selectPresetMedia('stage')" id="preset-stage" class="preset-media-btn px-3 py-1.5 rounded-lg border theme-border text-[13px] theme-hover">🎸 舞台暖光卡</button>
+                <button type="button" onclick="selectPresetMedia('poster')" id="preset-poster" class="preset-media-btn px-3 py-1.5 rounded-lg border theme-border text-[13px] theme-hover">🌙 演出海報卡</button>
+                <button type="button" onclick="selectPresetMedia('vinyl')" id="preset-vinyl" class="preset-media-btn px-3 py-1.5 rounded-lg border theme-border text-[13px] theme-hover">💿 黑膠唱片卡</button>
+              </div>
+              <input id="compose-img-url" type="url" placeholder="或貼上圖片網址 (選填)..." class="w-full bg-transparent border theme-border rounded-lg px-3 py-1.5 text-[13px] outline-none focus:border-[#1d9bf0]" />
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between pt-3 border-t theme-border mt-2">
+            <div class="flex items-center gap-1">
+              <button type="button" onclick="toggleComposeMedia()" title="附加舞台視覺或圖片" class="accent-text theme-hover p-2 rounded-full transition">
+                <svg viewBox="0 0 24 24" class="w-5 h-5 fill-current"><path d="M3 5.5C3 4.119 4.119 3 5.5 3h13C19.881 3 21 4.119 21 5.5v13c0 1.381-1.119 2.5-2.5 2.5h-13C4.119 21 3 19.881 3 18.5v-13zM5.5 5c-.276 0-.5.224-.5.5v9.086l3-3 3 3 5-5 3 3V5.5c0-.276-.224-.5-.5-.5h-13zM19 15.414l-3-3-5 5-3-3-3 3V18.5c0 .276.224.5.5.5h13c.276 0 .5-.224.5-.5v-3.086zM9.75 7C8.784 7 8 7.784 8 8.75s.784 1.75 1.75 1.75 1.75-.784 1.75-1.75S10.716 7 9.75 7z"></path></svg>
+              </button>
+              <button type="button" onclick="toggleComposeMusic()" title="加入正在聆聽 / 演唱曲目" class="accent-text theme-hover p-2 rounded-full transition">
+                <svg viewBox="0 0 24 24" class="w-5 h-5 fill-current"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"></path></svg>
+              </button>
+              <button type="button" onclick="insertHashtag('#MiLiのLiveHouse ')" title="插入專屬標籤" class="accent-text theme-hover px-2.5 py-1.5 rounded-full text-[13px] font-bold transition">
+                #標籤
+              </button>
+            </div>
+            <div class="flex items-center gap-3">
+              <span id="char-count" class="text-[13px] theme-muted">0 / 280</span>
+              <button id="submit-post-btn" onclick="publishNewPost()" class="accent-bg hover:brightness-95 disabled:opacity-50 text-white font-bold text-[15px] px-5 py-1.5 rounded-full transition">
+                發佈
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 彈窗 2：編輯個人資料 Modal ==================== -->
+  <div id="edit-profile-modal" class="hidden fixed inset-0 z-50 bg-[#5b7083]/45 backdrop-blur-[2px] flex items-center justify-center p-3">
+    <div class="theme-bg w-full max-w-[580px] max-h-[90vh] overflow-y-auto rounded-2xl border theme-border shadow-2xl animate-fadeSlideUp">
+      <div class="sticky top-0 z-10 theme-glass backdrop-blur-md flex items-center justify-between px-4 py-3 border-b theme-border">
+        <div class="flex items-center gap-4">
+          <button onclick="closeModal('edit-profile-modal')" class="theme-hover w-9 h-9 -ml-2 rounded-full flex items-center justify-center text-lg">✕</button>
+          <h3 class="font-bold text-[19px]">編輯個人資料</h3>
+        </div>
+        <button onclick="saveProfileEdits()" class="bg-[#eff3f4] text-[#0f1419] hover:opacity-90 font-bold text-[14px] px-4 py-1.5 rounded-full transition">
+          儲存
+        </button>
+      </div>
+      <div class="p-4 space-y-4">
+        <div>
+          <label class="block text-[13px] theme-muted mb-1">名稱</label>
+          <input id="edit-name" type="text" maxlength="40" class="w-full bg-transparent border theme-border rounded-lg px-3 py-2.5 text-[15px] outline-none focus:border-[#1d9bf0]" />
+        </div>
+        <div>
+          <label class="block text-[13px] theme-muted mb-1">帳號代碼 (Handle)</label>
+          <input id="edit-handle" type="text" maxlength="25" class="w-full bg-transparent border theme-border rounded-lg px-3 py-2.5 text-[15px] outline-none focus:border-[#1d9bf0]" />
+        </div>
+        <div>
+          <label class="block text-[13px] theme-muted mb-1">自我介紹</label>
+          <textarea id="edit-bio" rows="4" maxlength="220" class="w-full bg-transparent border theme-border rounded-lg px-3 py-2.5 text-[15px] outline-none focus:border-[#1d9bf0] resize-none"></textarea>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[13px] theme-muted mb-1">地點</label>
+            <input id="edit-location" type="text" maxlength="40" class="w-full bg-transparent border theme-border rounded-lg px-3 py-2.5 text-[15px] outline-none focus:border-[#1d9bf0]" />
+          </div>
+          <div>
+            <label class="block text-[13px] theme-muted mb-1">網站連結文字</label>
+            <input id="edit-website" type="text" maxlength="40" class="w-full bg-transparent border theme-border rounded-lg px-3 py-2.5 text-[15px] outline-none focus:border-[#1d9bf0]" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-[13px] theme-muted mb-1">自訂頭像圖片網址（留空則使用專屬 Live House 繪製頭像）</label>
+          <input id="edit-avatar-url" type="url" placeholder="https://..." class="w-full bg-transparent border theme-border rounded-lg px-3 py-2.5 text-[14px] outline-none focus:border-[#1d9bf0]" />
+        </div>
+        <div class="pt-2 border-t theme-border flex items-center justify-between">
+          <span class="text-[13px] theme-muted">想還原成初始設定嗎？</span>
+          <button onclick="resetAllData()" class="text-rose-500 hover:underline text-[13px] font-semibold">重置預設資料</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 彈窗 3：顯示設定 (X 原生背景與強調色切換) ==================== -->
+  <div id="appearance-modal" class="hidden fixed inset-0 z-50 bg-[#5b7083]/45 backdrop-blur-[2px] flex items-center justify-center p-3">
+    <div class="theme-bg w-full max-w-[520px] rounded-2xl border theme-border shadow-2xl p-6 animate-fadeSlideUp">
+      <div class="text-center mb-5">
+        <h3 class="font-extrabold text-[22px]">自訂你的檢視畫面</h3>
+        <p class="theme-muted text-[14px] mt-1">這些設定會影響此頁面上的所有配色與背景氛圍。</p>
+      </div>
+
+      <!-- 強調色選擇 -->
+      <div class="mb-5">
+        <div class="text-[13px] font-bold theme-muted mb-2">強調色</div>
+        <div class="theme-card rounded-xl p-3 flex items-center justify-around">
+          <button onclick="setAccent('#1d9bf0')" data-accent="#1d9bf0" class="accent-choice w-10 h-10 rounded-full bg-[#1d9bf0] flex items-center justify-center text-white font-bold ring-offset-2 ring-offset-black transition">✓</button>
+          <button onclick="setAccent('#f59e0b')" data-accent="#f59e0b" class="accent-choice w-10 h-10 rounded-full bg-[#f59e0b] flex items-center justify-center text-white font-bold transition"></button>
+          <button onclick="setAccent('#f91880')" data-accent="#f91880" class="accent-choice w-10 h-10 rounded-full bg-[#f91880] flex items-center justify-center text-white font-bold transition"></button>
+          <button onclick="setAccent('#7856ff')" data-accent="#7856ff" class="accent-choice w-10 h-10 rounded-full bg-[#7856ff] flex items-center justify-center text-white font-bold transition"></button>
+          <button onclick="setAccent('#00ba7c')" data-accent="#00ba7c" class="accent-choice w-10 h-10 rounded-full bg-[#00ba7c] flex items-center justify-center text-white font-bold transition"></button>
+        </div>
+      </div>
+
+      <!-- 背景模式選擇 (完全比照 X：預設淺色 / 微暗 / 深邃黑夜) -->
+      <div class="mb-6">
+        <div class="text-[13px] font-bold theme-muted mb-2">背景模式</div>
+        <div class="grid grid-cols-3 gap-2.5">
+          <button onclick="setTheme('light')" data-theme-btn="light" class="theme-choice rounded-xl border-2 border-[#eff3f4] bg-white text-[#0f1419] py-4 px-2 font-bold text-[14px] flex items-center justify-center gap-2 transition">
+            <span class="w-4 h-4 rounded-full border border-slate-400 inline-block"></span>日間
+          </button>
+          <button onclick="setTheme('dim')" data-theme-btn="dim" class="theme-choice rounded-xl border-2 border-[#38444d] bg-[#15202b] text-[#f7f9f9] py-4 px-2 font-bold text-[14px] flex items-center justify-center gap-2 transition">
+            <span class="w-4 h-4 rounded-full border border-slate-500 inline-block"></span>微暗
+          </button>
+          <button onclick="setTheme('lightsout')" data-theme-btn="lightsout" class="theme-choice rounded-xl border-2 border-[#2f3336] bg-black text-[#e7e9ea] py-4 px-2 font-bold text-[14px] flex items-center justify-center gap-2 transition">
+            <span class="w-4 h-4 rounded-full border border-slate-500 inline-block"></span>黑夜
+          </button>
+        </div>
+      </div>
+
+      <div class="flex justify-center">
+        <button onclick="closeModal('appearance-modal')" class="accent-bg hover:brightness-95 text-white font-bold px-8 py-2 rounded-full transition">完成</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 彈窗 4：回覆貼文 Modal ==================== -->
+  <div id="reply-modal" class="hidden fixed inset-0 z-50 bg-[#5b7083]/45 backdrop-blur-[2px] flex items-start justify-center pt-10 px-3">
+    <div class="theme-bg w-full max-w-[600px] rounded-2xl border theme-border shadow-2xl overflow-hidden animate-fadeSlideUp">
+      <div class="flex items-center justify-between px-4 py-3 border-b theme-border/60">
+        <button onclick="closeModal('reply-modal')" class="theme-hover w-9 h-9 -ml-2 rounded-full flex items-center justify-center text-lg">✕</button>
+        <span class="text-[14px] font-semibold theme-muted">回覆貼文</span>
+      </div>
+      <div class="p-4">
+        <!-- 原貼文摘要與連線 -->
+        <div id="reply-target-preview" class="flex gap-3 pb-3"></div>
+        <!-- 回覆輸入框 -->
+        <div class="flex gap-3 pt-1">
+          <div id="reply-user-avatar" class="w-10 h-10 rounded-full overflow-hidden shrink-0"></div>
+          <div class="flex-1">
+            <textarea id="reply-textarea" rows="3" maxlength="280" placeholder="發佈你的回覆..." class="w-full bg-transparent text-[17px] outline-none resize-none placeholder:opacity-60"></textarea>
+            <div class="flex justify-end pt-3 border-t theme-border mt-2">
+              <button onclick="submitReply()" class="accent-bg hover:brightness-95 text-white font-bold text-[15px] px-5 py-1.5 rounded-full transition">回覆</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 彈窗 5：通知清單 Modal ==================== -->
+  <div id="notifications-modal" class="hidden fixed inset-0 z-50 bg-[#5b7083]/45 backdrop-blur-[2px] flex items-center justify-center p-3">
+    <div class="theme-bg w-full max-w-[500px] rounded-2xl border theme-border shadow-2xl overflow-hidden animate-fadeSlideUp">
+      <div class="flex items-center justify-between px-4 py-3 border-b theme-border">
+        <h3 class="font-bold text-[18px]">最新通知</h3>
+        <button onclick="closeModal('notifications-modal')" class="theme-hover w-9 h-9 rounded-full flex items-center justify-center">✕</button>
+      </div>
+      <div class="divide-y theme-divide max-h-[65vh] overflow-y-auto">
+        <div class="p-4 flex gap-3 theme-hover">
+          <span class="text-pink-500 text-xl">♥</span>
+          <div class="text-[14px] leading-snug">
+            <span class="font-bold">吉他手阿澤</span> 與其他 42 人喜歡了你的釘選貼文
+            <p class="theme-muted mt-1">「歡迎來到 MiLiのLive House！每週五深夜 22:00 不插電駐唱...」</p>
+          </div>
+        </div>
+        <div class="p-4 flex gap-3 theme-hover">
+          <span class="text-emerald-500 text-xl">↻</span>
+          <div class="text-[14px] leading-snug">
+            <span class="font-bold">調音師 Sora</span> 轉發了你的貼文
+            <p class="theme-muted mt-1">「秋末不插電特別場海報出爐！這次準備了三首全新改編曲目...」</p>
+          </div>
+        </div>
+        <div class="p-4 flex gap-3 theme-hover">
+          <span class="accent-text text-xl">★</span>
+          <div class="text-[14px] leading-snug">
+            <span class="font-bold">深夜爵士貓</span> 跟隨了你
+            <p class="theme-muted mt-1">剛剛・來自推薦音樂人</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 彈窗 6：圖片 / 橫幅預覽燈箱 ==================== -->
+  <div id="lightbox-modal" onclick="closeModal('lightbox-modal')" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div onclick="event.stopPropagation()" class="relative max-w-[820px] w-full">
+      <button onclick="closeModal('lightbox-modal')" class="absolute -top-11 right-0 bg-black/70 hover:bg-black text-white w-9 h-9 rounded-full flex items-center justify-center border border-white/20">✕</button>
+      <div id="lightbox-content" class="rounded-2xl overflow-hidden border border-white/15 shadow-2xl"></div>
+    </div>
+  </div>
+
+  <!-- ==================== 底部 Toast 通知膠囊 ==================== -->
+  <div id="toast-container" class="fixed bottom-16 sm:bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none transition-all duration-300 opacity-0 translate-y-3">
+    <div id="toast-message" class="accent-bg text-white text-[14px] font-semibold px-5 py-2.5 rounded-lg shadow-xl whitespace-nowrap"></div>
+  </div>
+
+  <script>
+    /**
+     * =========================================================================
+     * MiLiのLive House — 專屬 X (Twitter) 互動應用程式邏輯
+     * 包含：狀態管理、本機儲存、專屬 SVG 視覺藝術、貼文互動、投票、搜尋與 Web Audio 氛圍音
+     * =========================================================================
+     */
+
+    // 預設帳號設定資料
+    const DEFAULT_PROFILE = {
+      name: 'MiLiのLive House',
+      handle: '@MiLi_LiveHouse',
+      bio: '🌙 用一杯溫熱的音樂，接住每一個還沒睡的靈魂。\n🎸 獨立創作 / 深夜不插電現場 / 每週五 22:00 準時開門\n📩 演出合作與點歌許願請私訊・#MiLiのLiveHouse #深夜點歌時間',
+      location: '台南・深夜不插電角落',
+      website: 'mili-livehouse.fm',
+      avatarUrl: '',
+      followers: 12840,
+      following: 186,
+    };
+
+    // 推薦跟隨的樂團夥伴清單
+    const RECOMMENDED_ACCOUNTS = [
+      { id: 'u1', name: '吉他手阿澤 🎸', handle: '@Aze_Acoustic', color: '#f59e0b', initials: '澤', followed: true },
+      { id: 'u2', name: '調音師 Sora 🎛️', handle: '@Sora_SoundLab', color: '#6366f1', initials: 'S', followed: false },
+      { id: 'u3', name: '深夜爵士貓 🎷', handle: '@MidnightJazzCat', color: '#ec4899', initials: '貓', followed: false },
+    ];
+
+    // 初始精選貼文資料（完整還原 X 的釘選、海報、投票、引用、音樂卡片）
+    const DEFAULT_POSTS = [
+      {
+        id: 'p1',
+        pinned: true,
+        highlight: true,
+        time: '11月18日',
+        text: '歡迎來到 MiLiのLive House 🌙✨\n\n這裡沒有華麗的距離感，只有暖黃的聚光燈、木吉他的弦音，和陪你度過深夜的歌聲。\n\n📅 每週五 22:00｜深夜不插電直播\n📅 每週日 21:00｜聽眾點歌許願夜\n\n把這則貼文存起來，隨時推開門進來坐坐吧 🎸\n#MiLiのLiveHouse #不插電現場',
+        musicTag: 'MiLi - 深夜暖場前奏 (Live Acoustic Ver.)',
+        mediaType: 'stage',
+        mediaUrl: '',
+        likes: 1248,
+        reposts: 316,
+        replies: [
+          { id: 'r1', author: '吉他手阿澤 🎸', handle: '@Aze_Acoustic', time: '2天前', text: '本週五的新編曲已經調好音色了，大家敬請期待！🔥' },
+          { id: 'r2', author: '小雨聽音樂', handle: '@rainy_melody', time: '1天前', text: '每次加班完點進 MiLi 的 Live House 都覺得被治癒了 💛' }
+        ],
+        views: '3.4萬',
+        liked: true,
+        reposted: false,
+        bookmarked: true,
+      },
+      {
+        id: 'p2',
+        pinned: false,
+        highlight: true,
+        time: '3小時',
+        text: '這週五的 #深夜點歌時間 要來決定主題歌單啦！大家這禮拜的心情比較想聽哪一種風格呢？投票截止到週四晚上 10 點喔 🗳️🎶',
+        poll: {
+          options: [
+            { text: '🌧️ 城市微雨・治癒系華語抒情', votes: 184 },
+            { text: '🌙 深夜獨白・日系 City Pop & 動漫不插電', votes: 249 },
+            { text: '☕ 咖啡館角落・英文民謠木吉他', votes: 112 },
+            { text: '✨ MiLi 原創 Demo 搶先試聽場', votes: 165 }
+          ],
+          votedIndex: null,
+          endsText: '剩餘 1 天'
+        },
+        likes: 342,
+        reposts: 58,
+        replies: [
+          { id: 'r3', author: '調音師 Sora 🎛️', handle: '@Sora_SoundLab', time: '2小時', text: '偷偷投了原創 Demo 一票，那首新歌副歌超好聽！' }
+        ],
+        views: '8,420',
+        liked: false,
+        reposted: false,
+        bookmarked: false,
+      },
+      {
+        id: 'p3',
+        pinned: false,
+        highlight: true,
+        time: '昨天',
+        text: '【演出預告】秋末微涼，我們準備了一場特別的「星光不插電之夜」🌟\n\n重新編排了 8 首最受歡迎的點播曲目，現場也會有溫柔的弦樂鋪底。把時間留給自己，週六晚間九點半不見不散！\n\n#MiLiのLiveHouse #不插電現場 #新歌試唱',
+        mediaType: 'poster',
+        mediaUrl: '',
+        likes: 892,
+        reposts: 214,
+        replies: [],
+        views: '1.9萬',
+        liked: false,
+        reposted: true,
+        bookmarked: false,
+      },
+      {
+        id: 'p4',
+        pinned: false,
+        highlight: false,
+        time: '11月16日',
+        text: '剛試音完把麥克風架收好，突然想起昨晚安可曲時大家在聊天室刷滿的星星 🌟\n謝謝你們讓這個小小的音樂角落一直亮著燈。晚安，祝好夢。',
+        quote: {
+          author: '深夜爵士貓 🎷',
+          handle: '@MidnightJazzCat',
+          time: '11月15日',
+          text: '昨晚在 @MiLi_LiveHouse 聽完最後一首安可曲，戴著耳機走在回家的路上，覺得整個城市的風都變溫柔了。'
+        },
+        likes: 526,
+        reposts: 74,
+        replies: [],
+        views: '1.1萬',
+        liked: true,
+        reposted: false,
+        bookmarked: false,
+      },
+      {
+        id: 'p5',
+        pinned: false,
+        highlight: false,
+        time: '11月12日',
+        text: '最近迷上把黑膠唱盤的細微沙沙聲混進開場前奏裡，有種一推開老木門、走進地下室 Live House 的儀式感 💿✨\n#新歌試唱 #MiLiのLiveHouse',
+        musicTag: 'Analog Warmth — Vinyl Intro Loop',
+        mediaType: 'vinyl',
+        mediaUrl: '',
+        likes: 418,
+        reposts: 63,
+        replies: [],
+        views: '9,150',
+        liked: false,
+        reposted: false,
+        bookmarked: false,
+      }
+    ];
+
+    // 應用程式全域狀態
+    let state = {
+      profile: { ...DEFAULT_PROFILE },
+      posts: [],
+      recommended: JSON.parse(JSON.stringify(RECOMMENDED_ACCOUNTS)),
+      theme: 'lightsout', // 'lightsout' | 'dim' | 'light'
+      accent: '#1d9bf0',
+      activeTab: 'posts', // 'posts' | 'replies' | 'highlights' | 'media' | 'likes' | 'bookmarks'
+      searchQuery: '',
+      visitorMode: false,
+      visitorFollowing: false,
+      selectedPresetMedia: '',
+      replyingToPostId: null,
+    };
+
+    // ==================== 本機儲存讀寫 (含錯誤保護) ====================
+    function loadState() {
+      try {
+        const savedProfile = localStorage.getItem('mili_x_profile_v1');
+        const savedPosts = localStorage.getItem('mili_x_posts_v1');
+        const savedUi = localStorage.getItem('mili_x_ui_v1');
+        if (savedProfile) state.profile = { ...DEFAULT_PROFILE, ...JSON.parse(savedProfile) };
+        if (savedPosts) {
+          state.posts = JSON.parse(savedPosts);
+        } else {
+          state.posts = JSON.parse(JSON.stringify(DEFAULT_POSTS));
+        }
+        if (savedUi) {
+          const ui = JSON.parse(savedUi);
+          state.theme = ui.theme || 'lightsout';
+          state.accent = ui.accent || '#1d9bf0';
+        }
+      } catch (err) {
+        console.warn('讀取本機設定失敗，使用預設資料：', err);
+        state.profile = { ...DEFAULT_PROFILE };
+        state.posts = JSON.parse(JSON.stringify(DEFAULT_POSTS));
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem('mili_x_profile_v1', JSON.stringify(state.profile));
+        localStorage.setItem('mili_x_posts_v1', JSON.stringify(state.posts));
+        localStorage.setItem('mili_x_ui_v1', JSON.stringify({ theme: state.theme, accent: state.accent }));
+      } catch (err) {
+        console.warn('儲存本機設定失敗：', err);
+      }
+    }
+
+    // ==================== 專屬 SVG 藝術素材產生器 ====================
+
+    // 1. 專屬 Live House 頭像 SVG (若使用者未自訂 URL)
+    function getAvatarMarkup(sizeClass = 'w-full h-full') {
+      if (state.profile.avatarUrl && state.profile.avatarUrl.trim() !== '') {
+        const safeUrl = escapeHtml(state.profile.avatarUrl.trim());
+        return `<img src="${safeUrl}" alt="${escapeHtml(state.profile.name)}" onerror="this.onerror=null;this.src='https://placehold.co/200x200/1b122c/f59e0b?text=MiLi';" class="${sizeClass} object-cover" />`;
+      }
+      return `
+        <svg viewBox="0 0 200 200" class="${sizeClass} block" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="avBg" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#1a1033"/>
+              <stop offset="55%" stop-color="#2e1549"/>
+              <stop offset="100%" stop-color="#0f172a"/>
+            </linearGradient>
+            <radialGradient id="avGlow" cx="50%" cy="42%" r="50%">
+              <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.42"/>
+              <stop offset="65%" stop-color="#ec4899" stop-opacity="0.16"/>
+              <stop offset="100%" stop-color="#1a1033" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect width="200" height="200" fill="url(#avBg)"/>
+          <circle cx="100" cy="88" r="85" fill="url(#avGlow)"/>
+          <!-- 霓虹弦月與音符光環 -->
+          <circle cx="100" cy="100" r="76" fill="none" stroke="#fbbf24" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="6 6"/>
+          <path d="M132 52a36 36 0 1 1-42 54 28 28 0 1 0 42-54z" fill="#fde68a" opacity="0.9"/>
+          <!-- 復古舞台麥克風剪影 -->
+          <rect x="86" y="64" width="28" height="44" rx="14" fill="#f8fafc" stroke="#f59e0b" stroke-width="2.5"/>
+          <line x1="89" y1="78" x2="111" y2="78" stroke="#334155" stroke-width="2"/>
+          <line x1="89" y1="86" x2="111" y2="86" stroke="#334155" stroke-width="2"/>
+          <line x1="89" y1="94" x2="111" y2="94" stroke="#334155" stroke-width="2"/>
+          <path d="M76 96c0 14 10.5 25 24 25s24-11 24-25" fill="none" stroke="#f472b6" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="100" y1="121" x2="100" y2="142" stroke="#f472b6" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="84" y1="142" x2="116" y2="142" stroke="#f472b6" stroke-width="3.5" stroke-linecap="round"/>
+          <!-- MiLi 標誌字 -->
+          <text x="100" y="172" text-anchor="middle" fill="#fef3c7" font-family="Inter, sans-serif" font-weight="800" font-size="22" letter-spacing="2">MiLi</text>
+        </svg>
+      `;
+    }
+
+    // 2. 專屬橫幅 Banner SVG (3:1 深夜 Live House 舞台霓虹感)
+    function getBannerSvg() {
+      return `
+        <svg viewBox="0 0 900 300" class="w-full h-full object-cover block group-hover:scale-[1.01] transition-transform duration-500" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="bnSky" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#090714"/>
+              <stop offset="48%" stop-color="#1e1035"/>
+              <stop offset="100%" stop-color="#0f172a"/>
+            </linearGradient>
+            <linearGradient id="spotLeft" x1="0%" y1="0%" x2="60%" y2="100%">
+              <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.38"/>
+              <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="spotRight" x1="100%" y1="0%" x2="40%" y2="100%">
+              <stop offset="0%" stop-color="#ec4899" stop-opacity="0.34"/>
+              <stop offset="100%" stop-color="#ec4899" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="neonText" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#fde68a"/>
+              <stop offset="50%" stop-color="#f9a8d4"/>
+              <stop offset="100%" stop-color="#93c5fd"/>
+            </linearGradient>
+          </defs>
+          <rect width="900" height="300" fill="url(#bnSky)"/>
+          <!-- 舞台雙側聚光燈束 -->
+          <polygon points="140,0 320,0 520,300 40,300" fill="url(#spotLeft)"/>
+          <polygon points="580,0 760,0 860,300 380,300" fill="url(#spotRight)"/>
+          <!-- 柔和背景散景光點 -->
+          <circle cx="110" cy="85" r="24" fill="#fbbf24" opacity="0.12"/>
+          <circle cx="790" cy="70" r="32" fill="#f472b6" opacity="0.12"/>
+          <circle cx="710" cy="215" r="18" fill="#38bdf8" opacity="0.16"/>
+          <circle cx="215" cy="220" r="15" fill="#fbbf24" opacity="0.18"/>
+          <!-- 聲波線條裝飾 -->
+          <path d="M0 245 Q 112 210, 225 245 T 450 245 T 675 245 T 900 245" fill="none" stroke="#f59e0b" stroke-opacity="0.22" stroke-width="2"/>
+          <path d="M0 262 Q 112 285, 225 258 T 450 262 T 675 255 T 900 262" fill="none" stroke="#ec4899" stroke-opacity="0.22" stroke-width="1.5"/>
+          <!-- 霓虹燈框招牌 -->
+          <rect x="235" y="72" width="430" height="132" rx="22" fill="#0d081c" fill-opacity="0.62" stroke="url(#neonText)" stroke-width="2.5"/>
+          <rect x="243" y="80" width="414" height="116" rx="16" fill="none" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1"/>
+          <text x="450" y="136" text-anchor="middle" fill="url(#neonText)" font-family="Inter, Noto Sans TC, sans-serif" font-weight="800" font-size="38" letter-spacing="2">MiLiのLive House</text>
+          <text x="450" y="170" text-anchor="middle" fill="#cbd5e1" font-family="Inter, sans-serif" font-weight="500" font-size="14" letter-spacing="4">ACOUSTIC NIGHT • OPEN EVERY FRIDAY 22:00</text>
+          <!-- 右下角微小裝飾音符 -->
+          <text x="820" y="270" fill="#fde68a" opacity="0.45" font-size="22">♪</text>
+          <text x="846" y="255" fill="#f9a8d4" opacity="0.4" font-size="18">♫</text>
+        </svg>
+      `;
+    }
+
+    // 3. 貼文附帶的高質感 Live House 視覺卡片 SVG
+    function getMediaCardMarkup(type, customUrl) {
+      if (customUrl && customUrl.trim() !== '') {
+        const safeUrl = escapeHtml(customUrl.trim());
+        return `
+          <div onclick="openLightbox('img', '${safeUrl}')" class="mt-3 rounded-2xl overflow-hidden border theme-border cursor-pointer group">
+            <img src="${safeUrl}" alt="貼文附圖" onerror="this.onerror=null;this.src='https://placehold.co/800x450/1a1033/fde68a?text=MiLi+Live+House';" class="w-full max-h-[380px] object-cover group-hover:scale-[1.01] transition-transform duration-300" />
+          </div>
+        `;
+      }
+      if (type === 'stage') {
+        return `
+          <div onclick="openLightbox('svg', 'stage')" class="mt-3 rounded-2xl overflow-hidden border theme-border cursor-pointer group">
+            ${getPresetSvg('stage')}
+          </div>
+        `;
+      }
+      if (type === 'poster') {
+        return `
+          <div onclick="openLightbox('svg', 'poster')" class="mt-3 rounded-2xl overflow-hidden border theme-border cursor-pointer group">
+            ${getPresetSvg('poster')}
+          </div>
+        `;
+      }
+      if (type === 'vinyl') {
+        return `
+          <div onclick="openLightbox('svg', 'vinyl')" class="mt-3 rounded-2xl overflow-hidden border theme-border cursor-pointer group">
+            ${getPresetSvg('vinyl')}
+          </div>
+        `;
+      }
+      return '';
+    }
+
+    function getPresetSvg(type) {
+      if (type === 'stage') {
+        return `
+          <svg viewBox="0 0 800 420" class="w-full h-auto block" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="stBg" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#140c24"/><stop offset="100%" stop-color="#281436"/>
+              </linearGradient>
+              <radialGradient id="stWarm" cx="50%" cy="35%" r="55%">
+                <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.45"/><stop offset="100%" stop-color="#140c24" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <rect width="800" height="420" fill="url(#stBg)"/>
+            <rect width="800" height="420" fill="url(#stWarm)"/>
+            <!-- 木紋舞台地板透視 -->
+            <path d="M0 320 L800 320 L800 420 L0 420 Z" fill="#1c1118"/>
+            <line x1="0" y1="320" x2="800" y2="320" stroke="#fbbf24" stroke-opacity="0.35" stroke-width="2"/>
+            <!-- 串燈 -->
+            <path d="M0 55 Q 200 115 400 75 T 800 65" fill="none" stroke="#fde68a" stroke-opacity="0.4" stroke-width="1.5"/>
+            <circle cx="130" cy="83" r="6" fill="#fef08a"/><circle cx="265" cy="92" r="6" fill="#fde68a"/>
+            <circle cx="400" cy="75" r="7" fill="#fef08a"/><circle cx="540" cy="82" r="6" fill="#fde68a"/>
+            <circle cx="675" cy="78" r="6" fill="#fef08a"/>
+            <!-- 中央不插電舞台剪影 -->
+            <ellipse cx="400" cy="340" rx="145" ry="22" fill="#fbbf24" opacity="0.16"/>
+            <!-- 高腳椅與木吉他 -->
+            <line x1="365" y1="255" x2="352" y2="340" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>
+            <line x1="405" y1="255" x2="418" y2="340" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>
+            <ellipse cx="385" cy="252" rx="28" ry="8" fill="#475569"/>
+            <!-- 麥克風架 -->
+            <line x1="455" y1="155" x2="455" y2="340" stroke="#e2e8f0" stroke-width="3"/>
+            <rect x="448" y="138" width="14" height="22" rx="7" fill="#fbbf24"/>
+            <path d="M430 340 L480 340" stroke="#e2e8f0" stroke-width="4" stroke-linecap="round"/>
+            <!-- 資訊文字疊層 -->
+            <rect x="34" y="34" width="166" height="32" rx="16" fill="#000" fill-opacity="0.45" stroke="#fbbf24" stroke-opacity="0.5"/>
+            <text x="117" y="55" text-anchor="middle" fill="#fde68a" font-family="Inter, sans-serif" font-size="13" font-weight="700">● FRIDAY 22:00 LIVE</text>
+            <text x="44" y="382" fill="#f8fafc" font-family="Inter, Noto Sans TC, sans-serif" font-size="22" font-weight="800">MiLiのLive House — 深夜木吉他角落</text>
+          </svg>
+        `;
+      }
+      if (type === 'poster') {
+        return `
+          <svg viewBox="0 0 800 440" class="w-full h-auto block" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="psBg" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#0f172a"/><stop offset="50%" stop-color="#311042"/><stop offset="100%" stop-color="#1e1b4b"/>
+              </linearGradient>
+            </defs>
+            <rect width="800" height="440" fill="url(#psBg)"/>
+            <circle cx="620" cy="140" r="130" fill="#ec4899" opacity="0.14"/>
+            <circle cx="170" cy="340" r="140" fill="#38bdf8" opacity="0.12"/>
+            <rect x="28" y="28" width="744" height="384" rx="20" fill="none" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1.5"/>
+            <text x="68" y="96" fill="#f9a8d4" font-family="Inter, sans-serif" font-size="14" font-weight="700" letter-spacing="4">SPECIAL ACOUSTIC SESSION</text>
+            <text x="68" y="168" fill="#ffffff" font-family="Noto Sans TC, sans-serif" font-size="44" font-weight="800">秋末星光・不插電之夜</text>
+            <text x="68" y="216" fill="#cbd5e1" font-family="Noto Sans TC, sans-serif" font-size="20" font-weight="500">8 首精選點播改編 × 現場弦樂特別編制</text>
+            <line x1="68" y1="262" x2="430" y2="262" stroke="#f59e0b" stroke-width="2" stroke-opacity="0.7"/>
+            <text x="68" y="308" fill="#fde68a" font-family="Inter, Noto Sans TC, sans-serif" font-size="22" font-weight="700">SAT 21:30 OPEN｜免費入場・線上同步直播</text>
+            <text x="68" y="356" fill="#94a3b8" font-family="Inter, sans-serif" font-size="15">HOSTED BY MiLiのLive House (@MiLi_LiveHouse)</text>
+            <!-- 右側月亮星軌插畫 -->
+            <circle cx="635" cy="220" r="78" fill="none" stroke="#fde68a" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="5 7"/>
+            <path d="M660 175a50 50 0 1 1-58 76 38 38 0 1 0 58-76z" fill="#fde68a" opacity="0.92"/>
+          </svg>
+        `;
+      }
+      return `
+        <svg viewBox="0 0 800 400" class="w-full h-auto block" xmlns="http://www.w3.org/2000/svg">
+          <rect width="800" height="400" fill="#12131a"/>
+          <circle cx="240" cy="200" r="145" fill="#09090d" stroke="#272736" stroke-width="3"/>
+          <circle cx="240" cy="200" r="122" fill="none" stroke="#ffffff" stroke-opacity="0.06" stroke-width="1.5"/>
+          <circle cx="240" cy="200" r="98" fill="none" stroke="#ffffff" stroke-opacity="0.06" stroke-width="1.5"/>
+          <circle cx="240" cy="200" r="74" fill="none" stroke="#ffffff" stroke-opacity="0.06" stroke-width="1.5"/>
+          <circle cx="240" cy="200" r="52" fill="#f59e0b"/>
+          <circle cx="240" cy="200" r="10" fill="#12131a"/>
+          <text x="240" y="182" text-anchor="middle" fill="#12131a" font-family="Inter, sans-serif" font-size="11" font-weight="800">MiLi</text>
+          <text x="240" y="224" text-anchor="middle" fill="#12131a" font-family="Inter, sans-serif" font-size="9" font-weight="700">SIDE A</text>
+          <!-- 右側曲目資訊 -->
+          <text x="435" y="138" fill="#fbbf24" font-family="Inter, sans-serif" font-size="13" font-weight="700" letter-spacing="3">NOW SPINNING • VINYL</text>
+          <text x="435" y="188" fill="#f8fafc" font-family="Noto Sans TC, sans-serif" font-size="30" font-weight="800">深夜黑膠開場曲</text>
+          <text x="435" y="226" fill="#94a3b8" font-family="Inter, Noto Sans TC, sans-serif" font-size="16">Analog Warmth — Live House Session</text>
+          <rect x="435" y="262" width="290" height="6" rx="3" fill="#272736"/>
+          <rect x="435" y="262" width="172" height="6" rx="3" fill="#f59e0b"/>
+          <text x="435" y="290" fill="#64748b" font-family="Inter, sans-serif" font-size="13">02:18</text>
+          <text x="692" y="290" fill="#64748b" font-family="Inter, sans-serif" font-size="13">03:45</text>
+        </svg>
+      `;
+    }
+
+    // ==================== 主題與強調色引擎 (100% 協調還原 X 三大主題) ====================
+    function applyAppearance() {
+      const body = document.getElementById('app-body');
+      const themes = {
+        lightsout: {
+          bg: '#000000',
+          text: '#e7e9ea',
+          muted: '#71767b',
+          border: '#2f3336',
+          card: '#16181c',
+          hover: 'rgba(231, 233, 234, 0.08)',
+          glass: 'rgba(0, 0, 0, 0.68)',
+        },
+        dim: {
+          bg: '#15202b',
+          text: '#f7f9f9',
+          muted: '#8b98a5',
+          border: '#38444d',
+          card: '#1e2732',
+          hover: 'rgba(247, 249, 249, 0.08)',
+          glass: 'rgba(21, 32, 43, 0.72)',
+        },
+        light: {
+          bg: '#ffffff',
+          text: '#0f1419',
+          muted: '#536471',
+          border: '#eff3f4',
+          card: '#f7f9f9',
+          hover: 'rgba(15, 20, 25, 0.06)',
+          glass: 'rgba(255, 255, 255, 0.82)',
+        }
+      };
+
+      const t = themes[state.theme] || themes.lightsout;
+      body.style.backgroundColor = t.bg;
+      body.style.color = t.text;
+
+      // 動態注入輕量 CSS 變數樣式表以控制主題色與強調色切換，不影響任何佈局
+      let styleEl = document.getElementById('dynamic-theme-vars');
+      if (!styleEl) {
+        styleEl = document.createElement('style');
+        styleEl.id = 'dynamic-theme-vars';
+        document.head.appendChild(styleEl);
+      }
+      styleEl.textContent = `
+        .theme-bg { background-color: ${t.bg}; color: ${t.text}; }
+        .theme-card { background-color: ${t.card}; }
+        .theme-muted { color: ${t.muted}; }
+        .theme-border { border-color: ${t.border}; }
+        .theme-divide > :not([hidden]) ~ :not([hidden]) { border-color: ${t.border}; }
+        .theme-hover:hover { background-color: ${t.hover}; }
+        .theme-glass { background-color: ${t.glass}; }
+        .accent-bg { background-color: ${state.accent}; }
+        .accent-text { color: ${state.accent}; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+      `;
+
+      // 更新外觀設定彈窗內的選取狀態標記
+      document.querySelectorAll('.accent-choice').forEach(btn => {
+        btn.textContent = btn.dataset.accent === state.accent ? '✓' : '';
+      });
+      document.querySelectorAll('.theme-choice').forEach(btn => {
+        btn.style.borderColor = btn.dataset.themeBtn === state.theme ? state.accent : '';
+      });
+    }
+
+    function setTheme(mode) {
+      state.theme = mode;
+      applyAppearance();
+      saveState();
+    }
+
+    function setAccent(color) {
+      state.accent = color;
+      applyAppearance();
+      saveState();
+    }
+
+    // ==================== 渲染個人主頁與側邊欄 ====================
+    function renderProfile() {
+      const p = state.profile;
+      document.title = `${p.name} (${p.handle}) / X`;
+
+      document.getElementById('header-name').textContent = p.name;
+      document.getElementById('profile-name').textContent = p.name;
+      document.getElementById('sidebar-name').textContent = p.name;
+
+      document.getElementById('profile-handle').textContent = p.handle;
+      document.getElementById('sidebar-handle').textContent = p.handle;
+
+      document.getElementById('profile-bio').innerHTML = formatRichText(p.bio);
+      document.getElementById('profile-location').textContent = p.location;
+      document.getElementById('profile-website-text').textContent = p.website;
+      document.getElementById('following-count').textContent = p.following.toLocaleString();
+      document.getElementById('followers-count').textContent = (p.followers + (state.visitorFollowing ? 1 : 0)).toLocaleString();
+      document.getElementById('header-post-count').textContent = `${state.posts.length} 則貼文`;
+
+      // 渲染橫幅與所有頭像位置
+      document.getElementById('profile-banner').innerHTML = getBannerSvg();
+      const avatarHtml = getAvatarMarkup();
+      document.getElementById('profile-avatar').innerHTML = avatarHtml;
+      document.getElementById('sidebar-avatar').innerHTML = avatarHtml;
+      document.getElementById('composer-mini-avatar').innerHTML = avatarHtml;
+      document.getElementById('modal-compose-avatar').innerHTML = avatarHtml;
+      document.getElementById('reply-user-avatar').innerHTML = avatarHtml;
+
+      // 依主人模式 / 訪客模式切換主要操作按鈕
+      const primaryBtn = document.getElementById('primary-profile-btn');
+      const inlineComposer = document.getElementById('inline-composer-bar');
+      if (state.visitorMode) {
+        inlineComposer.classList.add('hidden');
+        if (state.visitorFollowing) {
+          primaryBtn.textContent = '正在跟隨';
+          primaryBtn.className = 'theme-border border theme-hover font-bold text-[15px] px-4 py-1.5 rounded-full transition-all';
+        } else {
+          primaryBtn.textContent = '跟隨';
+          primaryBtn.className = 'bg-[#eff3f4] text-[#0f1419] hover:opacity-90 font-bold text-[15px] px-5 py-1.5 rounded-full transition-all';
+        }
+      } else {
+        inlineComposer.classList.remove('hidden');
+        primaryBtn.textContent = '編輯個人資料';
+        primaryBtn.className = 'theme-border border theme-hover font-bold text-[15px] px-4 py-1.5 rounded-full transition-all';
+      }
+    }
+
+    // 渲染右側「樂團夥伴與推薦」
+    function renderRecommended() {
+      const container = document.getElementById('who-to-follow-list');
+      container.innerHTML = state.recommended.map(u => `
+        <div class="px-4 py-3 theme-hover transition-colors flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <div style="background-color: ${u.color}" class="w-10 h-10 rounded-full flex items-center justify-center text-white font-bold text-[15px] shrink-0">
+              ${u.initials}
+            </div>
+            <div class="min-w-0">
+              <div class="font-bold text-[15px] truncate">${escapeHtml(u.name)}</div>
+              <div class="theme-muted text-[14px] truncate">${escapeHtml(u.handle)}</div>
+            </div>
+          </div>
+          <button onclick="toggleFollowRecommended('${u.id}')" class="${u.followed
+            ? 'border theme-border theme-hover text-[14px] font-bold px-4 py-1.5 rounded-full shrink-0'
+            : 'bg-[#eff3f4] text-[#0f1419] hover:opacity-90 text-[14px] font-bold px-4 py-1.5 rounded-full shrink-0'
+          } transition">
+            ${u.followed ? '正在跟隨' : '跟隨'}
+          </button>
+        </div>
+      `).join('');
+    }
+
+    // ==================== 渲染貼文動態時間軸 ====================
+    function renderTimeline() {
+      const feed = document.getElementById('timeline-feed');
+      let list = [...state.posts];
+
+      // 依目前分頁篩選
+      if (state.activeTab === 'replies') {
+        list = list.filter(p => p.replies && p.replies.length > 0);
+      } else if (state.activeTab === 'highlights') {
+        list = list.filter(p => p.highlight || p.pinned);
+      } else if (state.activeTab === 'media') {
+        list = list.filter(p => p.mediaType || p.mediaUrl);
+      } else if (state.activeTab === 'likes') {
+        list = list.filter(p => p.liked);
+      } else if (state.activeTab === 'bookmarks') {
+        list = list.filter(p => p.bookmarked);
+      }
+
+      // 依搜尋關鍵字或標籤篩選
+      const q = state.searchQuery.trim().toLowerCase();
+      const filterBar = document.getElementById('active-filter-bar');
+      const filterText = document.getElementById('active-filter-text');
+      if (q) {
+        list = list.filter(p =>
+          p.text.toLowerCase().includes(q) ||
+          (p.musicTag && p.musicTag.toLowerCase().includes(q))
+        );
+        filterBar.classList.remove('hidden');
+        filterText.textContent = `篩選結果：「${state.searchQuery}」（共 ${list.length} 則）`;
+      } else if (state.activeTab === 'bookmarks') {
+        filterBar.classList.remove('hidden');
+        filterText.textContent = `已收藏的書籤貼文（共 ${list.length} 則）`;
+      } else {
+        filterBar.classList.add('hidden');
+      }
+
+      // 釘選貼文置頂（僅於「貼文」分頁且無搜尋時）
+      if (state.activeTab === 'posts' && !q) {
+        list.sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0));
+      }
+
+      if (list.length === 0) {
+        feed.innerHTML = `
+          <div class="py-16 px-8 text-center">
+            <div class="text-3xl mb-3">🎸</div>
+            <div class="font-bold text-[19px]">這裡還沒有符合的貼文</div>
+            <p class="theme-muted text-[14px] mt-1.5">試著切換其他分頁，或發佈一則新的 Live House 動態吧！</p>
+            <button onclick="resetFilters()" class="mt-4 accent-bg text-white font-bold text-[14px] px-5 py-2 rounded-full">查看全部貼文</button>
+          </div>
+        `;
+        return;
+      }
+
+      feed.innerHTML = list.map(post => renderPostCard(post)).join('');
+    }
+
+    // 渲染單一 X 貼文卡片
+    function renderPostCard(post) {
+      const p = state.profile;
+      const totalPollVotes = post.poll ? post.poll.options.reduce((sum, o) => sum + o.votes, 0) : 0;
+
+      // 音樂曲目標籤卡片
+      const musicBadgeHtml = post.musicTag ? `
+        <div onclick="toggleAmbientMusic()" class="mt-2.5 inline-flex items-center gap-2 px-3 py-1.5 rounded-full theme-card border theme-border text-[13px] cursor-pointer hover:border-[#1d9bf0] transition max-w-full">
+          <span class="accent-text shrink-0">🎵</span>
+          <span class="truncate font-medium">${escapeHtml(post.musicTag)}</span>
+          <span class="theme-muted text-[11px] shrink-0">點擊試聽</span>
+        </div>
+      ` : '';
+
+      // 投票互動卡片
+      const pollHtml = post.poll ? `
+        <div class="mt-3 space-y-2">
+          ${post.poll.options.map((opt, idx) => {
+            const hasVoted = post.poll.votedIndex !== null;
+            const pct = totalPollVotes > 0 ? Math.round((opt.votes / totalPollVotes) * 100) : 0;
+            const isChosen = post.poll.votedIndex === idx;
+            if (!hasVoted) {
+              return `
+                <button onclick="votePoll('${post.id}', ${idx})" class="w-full py-2 px-4 rounded-full border accent-text font-bold text-[14px] text-center theme-hover transition" style="border-color: ${state.accent}">
+                  ${escapeHtml(opt.text)}
+                </button>
+              `;
+            }
+            return `
+              <div class="relative rounded-lg overflow-hidden theme-card border theme-border px-3 py-2 flex items-center justify-between text-[14px]">
+                <div style="width: ${pct}%; background-color: ${isChosen ? state.accent : 'rgba(113,118,123,0.3)'}; opacity: ${isChosen ? '0.32' : '0.28'}" class="absolute inset-y-0 left-0 transition-all duration-500"></div>
+                <span class="relative z-10 ${isChosen ? 'font-bold' : ''}">${escapeHtml(opt.text)} ${isChosen ? '✓' : ''}</span>
+                <span class="relative z-10 font-bold ml-2">${pct}%</span>
+              </div>
+            `;
+          }).join('')}
+          <div class="text-[13px] theme-muted pt-0.5">${totalPollVotes.toLocaleString()} 票 · ${escapeHtml(post.poll.endsText)}</div>
+        </div>
+      ` : '';
+
+      // 引用推文區塊 (Quote Post)
+      const quoteHtml = post.quote ? `
+        <div class="mt-3 rounded-2xl border theme-border p-3 theme-hover transition-colors">
+          <div class="flex items-center gap-1.5 text-[14px]">
+            <span class="w-5 h-5 rounded-full bg-pink-500 text-white text-[11px] font-bold flex items-center justify-center shrink-0">貓</span>
+            <span class="font-bold truncate">${escapeHtml(post.quote.author)}</span>
+            <span class="theme-muted truncate">${escapeHtml(post.quote.handle)}</span>
+            <span class="theme-muted">· ${escapeHtml(post.quote.time)}</span>
+          </div>
+          <p class="mt-1 text-[14px] leading-relaxed">${formatRichText(post.quote.text)}</p>
+        </div>
+      ` : '';
+
+      // 回覆清單展開區塊（當貼文有回覆且位於回覆分頁，或剛回覆時顯示最新一條）
+      const repliesPreviewHtml = (post.replies && post.replies.length > 0 && (state.activeTab === 'replies' || post.showReplies)) ? `
+        <div class="mt-3 pt-2.5 border-t theme-border/60 space-y-2.5">
+          ${post.replies.map(r => `
+            <div class="flex gap-2.5 text-[14px]">
+              <div class="w-7 h-7 rounded-full theme-card border theme-border flex items-center justify-center font-bold text-[12px] shrink-0">
+                ${escapeHtml(r.author.charAt(0))}
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="font-bold">${escapeHtml(r.author)}</span>
+                  <span class="theme-muted text-[13px]">${escapeHtml(r.handle)} · ${escapeHtml(r.time)}</span>
+                </div>
+                <p class="mt-0.5 leading-snug">${formatRichText(r.text)}</p>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      ` : '';
+
+      return `
+        <article class="px-4 py-3 theme-hover transition-colors animate-fadeSlideUp">
+          ${post.pinned ? `
+            <div class="flex items-center gap-3 text-[13px] font-bold theme-muted mb-1.5 pl-7">
+              <svg viewBox="0 0 24 24" class="w-4 h-4 fill-current"><path d="M7 4.5C7 3.12 8.12 2 9.5 2h5C15.88 2 17 3.12 17 4.5v5.26L20.12 16H13v5l-1 2-1-2v-5H3.88L7 9.76V4.5z"></path></svg>
+              <span>已釘選</span>
+            </div>
+          ` : ''}
+
+          <div class="flex gap-3">
+            <!-- 發佈者圓形頭像 -->
+            <div class="w-10 h-10 rounded-full overflow-hidden shrink-0 ring-1 ring-white/10">
+              ${getAvatarMarkup()}
+            </div>
+
+            <!-- 貼文右側主體 -->
+            <div class="flex-1 min-w-0">
+              <!-- 名稱、藍勾、Handle、時間、更多操作 -->
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-1 min-w-0 text-[15px] leading-5">
+                  <span class="font-bold truncate hover:underline cursor-pointer">${escapeHtml(p.name)}</span>
+                  <svg viewBox="0 0 22 22" class="w-[17px] h-[17px] accent-text fill-current shrink-0"><path d="M20.396 11c-.018-.646-.215-1.275-.57-1.816-.354-.54-.852-.972-1.438-1.246.223-.607.27-1.264.14-1.897-.131-.634-.437-1.218-.882-1.687-.47-.445-1.053-.75-1.687-.882-.633-.13-1.29-.083-1.897.14-.273-.587-.704-1.086-1.245-1.44S11.647 1.62 11 1.604c-.646.017-1.273.213-1.813.568s-.969.854-1.24 1.44c-.608-.223-1.267-.272-1.902-.14-.635.13-1.22.436-1.69.882-.445.47-.749 1.055-.878 1.688-.13.633-.08 1.29.144 1.896-.587.274-1.087.705-1.443 1.245-.356.54-.555 1.17-.574 1.817.02.647.218 1.276.574 1.817.356.54.856.972 1.443 1.245-.224.606-.274 1.263-.144 1.896.13.634.433 1.218.877 1.688.47.443 1.054.747 1.687.878.633.132 1.29.084 1.897-.136.274.586.705 1.084 1.246 1.439.54.354 1.17.551 1.816.569.647-.016 1.276-.213 1.817-.567s.972-.854 1.245-1.44c.604.239 1.266.296 1.903.164.636-.132 1.22-.447 1.68-.907.46-.46.776-1.044.908-1.681s.075-1.299-.165-1.903c.586-.274 1.084-.705 1.439-1.246.354-.54.551-1.17.569-1.816zM9.662 14.85l-3.429-3.428 1.293-1.302 2.072 2.072 4.4-4.794 1.347 1.246z"></path></svg>
+                  <span class="theme-muted truncate">${escapeHtml(p.handle)}</span>
+                  <span class="theme-muted shrink-0">· ${escapeHtml(post.time)}</span>
+                </div>
+                <div class="flex items-center gap-1 shrink-0">
+                  ${!state.visitorMode ? `
+                    <button onclick="togglePinPost('${post.id}')" title="${post.pinned ? '取消釘選' : '釘選至頂部'}" class="theme-muted hover:text-[#1d9bf0] p-1.5 rounded-full transition">
+                      <svg viewBox="0 0 24 24" class="w-4 h-4 fill-current"><path d="M7 4.5C7 3.12 8.12 2 9.5 2h5C15.88 2 17 3.12 17 4.5v5.26L20.12 16H13v5l-1 2-1-2v-5H3.88L7 9.76V4.5z"></path></svg>
+                    </button>
+                    <button onclick="deletePost('${post.id}')" title="刪除此貼文" class="theme-muted hover:text-rose-500 p-1.5 rounded-full transition">
+                      <svg viewBox="0 0 24 24" class="w-4 h-4 fill-current"><path d="M16 6V4.5C16 3.12 14.88 2 13.5 2h-3C9.11 2 8 3.12 8 4.5V6H3v2h1.06l.81 11.21C4.98 20.78 6.28 22 7.86 22h8.27c1.58 0 2.88-1.22 3-2.79L19.93 8H21V6h-5zm-6-1.5c0-.28.22-.5.5-.5h3c.27 0 .5.22.5.5V6h-4V4.5zm7.13 14.57c-.04.52-.47.93-1 .93H7.86c-.53 0-.96-.41-1-.93L6.07 8h11.85l-.79 11.07z"></path></svg>
+                    </button>
+                  ` : ''}
+                </div>
+              </div>
+
+              <!-- 貼文正文 -->
+              <div class="mt-1 text-[15px] leading-[1.48] whitespace-pre-line break-words">
+                ${formatRichText(post.text)}
+              </div>
+
+              <!-- 附加元素：音樂標籤 / 附圖 / 投票 / 引用 -->
+              ${musicBadgeHtml}
+              ${getMediaCardMarkup(post.mediaType, post.mediaUrl)}
+              ${pollHtml}
+              ${quoteHtml}
+              ${repliesPreviewHtml}
+
+              <!-- X 經典 5 顆底部互動按鈕列 -->
+              <div class="mt-3 -ml-2 flex items-center justify-between max-w-[460px] theme-muted select-none">
+                <!-- 回覆 -->
+                <button onclick="openReplyModal('${post.id}')" class="group flex items-center gap-1 hover:text-[#1d9bf0] transition-colors">
+                  <span class="p-2 rounded-full group-hover:bg-[#1d9bf0]/15 transition-colors">
+                    <svg viewBox="0 0 24 24" class="w-[18px] h-[18px] fill-current"><path d="M1.751 10c0-4.42 3.584-8 8.005-8h4.366c4.49 0 8.129 3.64 8.129 8.13 0 2.96-1.607 5.68-4.196 7.11l-8.054 4.46v-3.69h-.067c-4.49.1-8.183-3.51-8.183-8.01zm8.005-6c-3.317 0-6.005 2.69-6.005 6 0 3.37 2.77 6.08 6.138 6.01l.351-.01h1.761v2.3l5.087-2.81c1.951-1.08 3.163-3.13 3.163-5.36 0-3.39-2.744-6.13-6.129-6.13H9.756z"></path></svg>
+                  </span>
+                  <span class="text-[13px]">${post.replies ? post.replies.length : 0}</span>
+                </button>
+
+                <!-- 轉發 -->
+                <button onclick="toggleRepost('${post.id}')" class="group flex items-center gap-1 ${post.reposted ? 'text-[#00ba7c]' : 'hover:text-[#00ba7c]'} transition-colors">
+                  <span class="p-2 rounded-full group-hover:bg-[#00ba7c]/15 transition-colors">
+                    <svg viewBox="0 0 24 24" class="w-[18px] h-[18px] fill-current"><path d="M4.5 3.88l4.432 4.14-1.364 1.46L5.5 7.55V16c0 1.1.896 2 2 2H13v2H7.5c-2.209 0-4-1.79-4-4V7.55L1.432 9.48.068 8.02 4.5 3.88zM16.5 6H11V4h5.5c2.209 0 4 1.79 4 4v8.45l2.068-1.93 1.364 1.46-4.432 4.14-4.432-4.14 1.364-1.46 2.068 1.93V8c0-1.1-.896-2-2-2z"></path></svg>
+                  </span>
+                  <span class="text-[13px]">${post.reposts}</span>
+                </button>
+
+                <!-- 喜歡 -->
+                <button onclick="toggleLike('${post.id}', this)" class="group flex items-center gap-1 ${post.liked ? 'text-[#f91880]' : 'hover:text-[#f91880]'} transition-colors">
+                  <span class="p-2 rounded-full group-hover:bg-[#f91880]/15 transition-colors">
+                    ${post.liked
+                      ? `<svg viewBox="0 0 24 24" class="w-[18px] h-[18px] fill-current animate-heartPop"><path d="M20.884 13.19c-1.351 2.48-4.001 5.12-8.379 7.67l-.503.3-.504-.3c-4.379-2.55-7.029-5.19-8.382-7.67-1.36-2.5-1.41-4.86-.514-6.67.887-1.79 2.647-2.91 4.601-3.01 1.651-.09 3.368.56 4.798 2.01 1.429-1.45 3.146-2.1 4.796-2.01 1.954.1 3.714 1.22 4.601 3.01.896 1.81.846 4.17-.514 6.67z"></path></svg>`
+                      : `<svg viewBox="0 0 24 24" class="w-[18px] h-[18px] fill-current"><path d="M16.697 5.5c-1.222-.06-2.679.51-3.89 2.16l-.805 1.09-.806-1.09C9.984 6.01 8.526 5.44 7.304 5.5c-1.243.07-2.349.78-2.91 1.91-.552 1.12-.633 2.78.479 4.82 1.074 1.97 3.257 4.27 7.129 6.61 3.87-2.34 6.052-4.64 7.126-6.61 1.111-2.04 1.03-3.7.477-4.82-.561-1.13-1.666-1.84-2.908-1.91zm4.187 7.69c-1.351 2.48-4.001 5.12-8.379 7.67l-.503.3-.504-.3c-4.379-2.55-7.029-5.19-8.382-7.67-1.36-2.5-1.41-4.86-.514-6.67.887-1.79 2.647-2.91 4.601-3.01 1.651-.09 3.368.56 4.798 2.01 1.429-1.45 3.146-2.1 4.796-2.01 1.954.1 3.714 1.22 4.601 3.01.896 1.81.846 4.17-.514 6.67z"></path></svg>`
+                    }
+                  </span>
+                  <span class="text-[13px]">${post.likes}</span>
+                </button>
+
+                <!-- 觀看次數 -->
+                <button onclick="showToast('這則貼文已觸及 ${post.views} 次瀏覽')" class="group flex items-center gap-1 hover:text-[#1d9bf0] transition-colors">
+                  <span class="p-2 rounded-full group-hover:bg-[#1d9bf0]/15 transition-colors">
+                    <svg viewBox="0 0 24 24" class="w-[18px] h-[18px] fill-current"><path d="M8.75 21V3h2v18h-2zM18 21V8.5h2V21h-2zM4 21l.004-10h2L6 21H4zm9.248 0v-7h2v7h-2z"></path></svg>
+                  </span>
+                  <span class="text-[13px]">${escapeHtml(post.views)}</span>
+                </button>
+
+                <!-- 書籤與分享 -->
+                <div class="flex items-center">
+                  <button onclick="toggleBookmark('${post.id}')" title="加入書籤" class="p-2 rounded-full ${post.bookmarked ? 'accent-text' : 'hover:text-[#1d9bf0]'} hover:bg-[#1d9bf0]/15 transition-colors">
+                    <svg viewBox="0 0 24 24" class="w-[18px] h-[18px] fill-current">
+                      ${post.bookmarked
+                        ? '<path d="M4 4.5C4 3.12 5.119 2 6.5 2h11C18.881 2 20 3.12 20 4.5v18.44l-8-5.71-8 5.71V4.5z"></path>'
+                        : '<path d="M4 4.5C4 3.12 5.119 2 6.5 2h11C18.881 2 20 3.12 20 4.5v18.44l-8-5.71-8 5.71V4.5zM6.5 4c-.276 0-.5.22-.5.5v14.56l6-4.29 6 4.29V4.5c0-.28-.224-.5-.5-.5h-11z"></path>'
+                      }
+                    </svg>
+                  </button>
+                  <button onclick="sharePost('${post.id}')" title="複製貼文連結" class="p-2 rounded-full hover:text-[#1d9bf0] hover:bg-[#1d9bf0]/15 transition-colors">
+                    <svg viewBox="0 0 24 24" class="w-[18px] h-[18px] fill-current"><path d="M12 2.59l5.7 5.7-1.41 1.42L13 6.41V16h-2V6.41l-3.3 3.3-1.41-1.42L12 2.59zM21 15l-.02 3.51c0 1.38-1.12 2.49-2.5 2.49H5.5C4.11 21 3 19.88 3 18.5V15h2v3.5c0 .28.22.5.5.5h12.98c.28 0 .5-.22.5-.5L19 15h2z"></path></svg>
+                  </button>
+                </div>
+              </div>
+
+              ${post.replies && post.replies.length > 0 && state.activeTab !== 'replies' ? `
+                <button onclick="toggleShowReplies('${post.id}')" class="mt-1 text-[13px] accent-text hover:underline">
+                  ${post.showReplies ? '收合回覆' : `查看 ${post.replies.length} 則回覆`}
+                </button>
+              ` : ''}
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    // ==================== 貼文與分頁互動函式 ====================
+    function switchTab(tab) {
+      state.activeTab = tab;
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const isActive = btn.dataset.tab === tab;
+        const indicator = btn.querySelector('.tab-indicator');
+        if (isActive) {
+          btn.classList.add('font-bold');
+          btn.classList.remove('font-medium', 'theme-muted');
+          indicator.classList.remove('hidden');
+        } else {
+          btn.classList.remove('font-bold');
+          btn.classList.add('font-medium', 'theme-muted');
+          indicator.classList.add('hidden');
+        }
+      });
+      renderTimeline();
+    }
+
+    function switchNav(nav) {
+      if (nav === 'home') {
+        resetFilters();
+        scrollToTop();
+        showToast('目前位於 MiLiのLive House 主頁時間軸');
+      }
+    }
+
+    function toggleLike(id) {
+      const post = state.posts.find(p => p.id === id);
+      if (!post) return;
+      post.liked = !post.liked;
+      post.likes += post.liked ? 1 : -1;
+      saveState();
+      renderTimeline();
+    }
+
+    function toggleRepost(id) {
+      const post = state.posts.find(p => p.id === id);
+      if (!post) return;
+      post.reposted = !post.reposted;
+      post.reposts += post.reposted ? 1 : -1;
+      saveState();
+      renderTimeline();
+      showToast(post.reposted ? '已轉發貼文' : '已取消轉發');
+    }
+
+    function toggleBookmark(id) {
+      const post = state.posts.find(p => p.id === id);
+      if (!post) return;
+      post.bookmarked = !post.bookmarked;
+      saveState();
+      renderTimeline();
+      showToast(post.bookmarked ? '已加入書籤' : '已從書籤移除');
+    }
+
+    function toggleShowReplies(id) {
+      const post = state.posts.find(p => p.id === id);
+      if (!post) return;
+      post.showReplies = !post.showReplies;
+      renderTimeline();
+    }
+
+    function togglePinPost(id) {
+      state.posts.forEach(p => {
+        if (p.id === id) {
+          p.pinned = !p.pinned;
+        } else {
+          p.pinned = false;
+        }
+      });
+      saveState();
+      renderTimeline();
+      showToast('已更新釘選貼文狀態');
+    }
+
+    function deletePost(id) {
+      state.posts = state.posts.filter(p => p.id !== id);
+      saveState();
+      renderProfile();
+      renderTimeline();
+      showToast('已刪除該則貼文');
+    }
+
+    function votePoll(postId, optIdx) {
+      const post = state.posts.find(p => p.id === postId);
+      if (!post || !post.poll || post.poll.votedIndex !== null) return;
+      post.poll.votedIndex = optIdx;
+      post.poll.options[optIdx].votes += 1;
+      saveState();
+      renderTimeline();
+      showToast('感謝投票！週五歌單就靠你了 🎶');
+    }
+
+    function toggleFollowRecommended(id) {
+      const u = state.recommended.find(x => x.id === id);
+      if (!u) return;
+      u.followed = !u.followed;
+      state.profile.following += u.followed ? 1 : -1;
+      saveState();
+      renderProfile();
+      renderRecommended();
+      showToast(u.followed ? `已跟隨 ${u.name}` : `已取消跟隨 ${u.name}`);
+    }
+
+    function toggleVisitorMode() {
+      state.visitorMode = !state.visitorMode;
+      renderProfile();
+      renderTimeline();
+      showToast(state.visitorMode ? '已切換為「訪客預覽視角」' : '已切回「帳號主人視角」');
+    }
+
+    function handlePrimaryProfileBtn() {
+      if (state.visitorMode) {
+        state.visitorFollowing = !state.visitorFollowing;
+        renderProfile();
+        showToast(state.visitorFollowing ? '已跟隨 MiLiのLive House！歡迎入座 🎸' : '已取消跟隨');
+      } else {
+        openEditProfileModal();
+      }
+    }
+
+    // ==================== 發文、回覆與編輯資料彈窗邏輯 ====================
+    function openComposeModal() {
+      document.getElementById('compose-modal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('compose-textarea').focus(), 60);
+    }
+
+    function updateCharCount() {
+      const val = document.getElementById('compose-textarea').value;
+      document.getElementById('char-count').textContent = `${val.length} / 280`;
+    }
+
+    function toggleComposeMusic() {
+      const box = document.getElementById('compose-music-box');
+      box.classList.toggle('hidden');
+      if (box.classList.contains('hidden')) {
+        document.getElementById('compose-music-input').value = '';
+      }
+    }
+
+    function toggleComposeMedia() {
+      const box = document.getElementById('compose-media-box');
+      box.classList.toggle('hidden');
+      if (box.classList.contains('hidden')) {
+        state.selectedPresetMedia = '';
+        document.getElementById('compose-img-url').value = '';
+        updatePresetBtnStyles();
+      }
+    }
+
+    function selectPresetMedia(type) {
+      state.selectedPresetMedia = state.selectedPresetMedia === type ? '' : type;
+      updatePresetBtnStyles();
+    }
+
+    function updatePresetBtnStyles() {
+      document.querySelectorAll('.preset-media-btn').forEach(btn => {
+        const isSel = btn.id === `preset-${state.selectedPresetMedia}`;
+        btn.style.borderColor = isSel ? state.accent : '';
+        btn.style.color = isSel ? state.accent : '';
+      });
+    }
+
+    function insertHashtag(tag) {
+      const ta = document.getElementById('compose-textarea');
+      ta.value += (ta.value.endsWith(' ') || ta.value === '' ? '' : ' ') + tag;
+      updateCharCount();
+      ta.focus();
+    }
+
+    function publishNewPost() {
+      const text = document.getElementById('compose-textarea').value.trim();
+      const musicTag = document.getElementById('compose-music-input').value.trim();
+      const mediaUrl = document.getElementById('compose-img-url').value.trim();
+
+      if (!text && !state.selectedPresetMedia && !mediaUrl) {
+        showToast('請先輸入貼文內容或選擇附圖喔！');
+        return;
+      }
+
+      const newPost = {
+        id: 'p_' + Date.now(),
+        pinned: false,
+        highlight: false,
+        time: '剛剛',
+        text: text || '分享一張 Live House 現場紀錄 🎸',
+        musicTag: musicTag,
+        mediaType: mediaUrl ? '' : state.selectedPresetMedia,
+        mediaUrl: mediaUrl,
+        likes: 1,
+        reposts: 0,
+        replies: [],
+        views: '1',
+        liked: true,
+        reposted: false,
+        bookmarked: false,
+      };
+
+      state.posts.unshift(newPost);
+      saveState();
+
+      // 重置發文表單
+      document.getElementById('compose-textarea').value = '';
+      document.getElementById('compose-music-input').value = '';
+      document.getElementById('compose-img-url').value = '';
+      document.getElementById('compose-music-box').classList.add('hidden');
+      document.getElementById('compose-media-box').classList.add('hidden');
+      state.selectedPresetMedia = '';
+      updatePresetBtnStyles();
+      updateCharCount();
+
+      closeModal('compose-modal');
+      switchTab('posts');
+      renderProfile();
+      showToast('已成功發佈新貼文！✨');
+    }
+
+    function openReplyModal(postId) {
+      const post = state.posts.find(p => p.id === postId);
+      if (!post) return;
+      state.replyingToPostId = postId;
+
+      document.getElementById('reply-target-preview').innerHTML = `
+        <div class="flex flex-col items-center shrink-0">
+          <div class="w-10 h-10 rounded-full overflow-hidden">${getAvatarMarkup()}</div>
+          <div class="w-[2px] flex-1 theme-card mt-2 min-h-[24px]"></div>
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="flex items-center gap-1.5 text-[14px]">
+            <span class="font-bold">${escapeHtml(state.profile.name)}</span>
+            <span class="theme-muted">${escapeHtml(state.profile.handle)} · ${escapeHtml(post.time)}</span>
+          </div>
+          <p class="mt-1 text-[14px] line-clamp-3">${escapeHtml(post.text)}</p>
+          <p class="mt-2 text-[13px] theme-muted">正在回覆 <span class="accent-text">${escapeHtml(state.profile.handle)}</span></p>
+        </div>
+      `;
+
+      document.getElementById('reply-textarea').value = '';
+      document.getElementById('reply-modal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('reply-textarea').focus(), 60);
+    }
+
+    function submitReply() {
+      const text = document.getElementById('reply-textarea').value.trim();
+      if (!text) {
+        showToast('請輸入回覆內容');
+        return;
+      }
+      const post = state.posts.find(p => p.id === state.replyingToPostId);
+      if (!post) return;
+
+      if (!post.replies) post.replies = [];
+      post.replies.push({
+        id: 'r_' + Date.now(),
+        author: state.profile.name,
+        handle: state.profile.handle,
+        time: '剛剛',
+        text: text,
+      });
+      post.showReplies = true;
+
+      saveState();
+      closeModal('reply-modal');
+      renderTimeline();
+      showToast('已發佈回覆 💬');
+    }
+
+    function openEditProfileModal() {
+      document.getElementById('edit-name').value = state.profile.name;
+      document.getElementById('edit-handle').value = state.profile.handle;
+      document.getElementById('edit-bio').value = state.profile.bio;
+      document.getElementById('edit-location').value = state.profile.location;
+      document.getElementById('edit-website').value = state.profile.website;
+      document.getElementById('edit-avatar-url').value = state.profile.avatarUrl || '';
+      document.getElementById('edit-profile-modal').classList.remove('hidden');
+    }
+
+    function saveProfileEdits() {
+      const name = document.getElementById('edit-name').value.trim();
+      let handle = document.getElementById('edit-handle').value.trim();
+      if (!name) {
+        showToast('名稱不能留空喔！');
+        return;
+      }
+      if (handle && !handle.startsWith('@')) handle = '@' + handle;
+
+      state.profile.name = name;
+      state.profile.handle = handle || '@MiLi_LiveHouse';
+      state.profile.bio = document.getElementById('edit-bio').value.trim();
+      state.profile.location = document.getElementById('edit-location').value.trim() || 'Live House';
+      state.profile.website = document.getElementById('edit-website').value.trim() || 'mili-livehouse.fm';
+      state.profile.avatarUrl = document.getElementById('edit-avatar-url').value.trim();
+
+      saveState();
+      renderProfile();
+      renderTimeline();
+      closeModal('edit-profile-modal');
+      showToast('個人資料已更新並儲存！');
+    }
+
+    function resetAllData() {
+      try {
+        localStorage.removeItem('mili_x_profile_v1');
+        localStorage.removeItem('mili_x_posts_v1');
+        localStorage.removeItem('mili_x_ui_v1');
+      } catch (e) {}
+      state.profile = { ...DEFAULT_PROFILE };
+      state.posts = JSON.parse(JSON.stringify(DEFAULT_POSTS));
+      state.theme = 'lightsout';
+      state.accent = '#1d9bf0';
+      applyAppearance();
+      renderProfile();
+      renderTimeline();
+      closeModal('edit-profile-modal');
+      showToast('已恢復為 MiLiのLive House 初始設定');
+    }
+
+    // ==================== 搜尋、燈箱、剪貼簿與輔助工具 ====================
+    function handleSearch(val) {
+      state.searchQuery = val;
+      document.getElementById('clear-search-btn').classList.toggle('hidden', !val);
+      renderTimeline();
+    }
+
+    function clearSearch() {
+      document.getElementById('search-input').value = '';
+      handleSearch('');
+    }
+
+    function filterByTag(tag) {
+      const input = document.getElementById('search-input');
+      if (input) input.value = tag;
+      state.activeTab = 'posts';
+      handleSearch(tag);
+      scrollToTop();
+    }
+
+    function resetFilters() {
+      clearSearch();
+      switchTab('posts');
+    }
+
+    function focusSearch() {
+      const input = document.getElementById('search-input');
+      if (input && window.innerWidth >= 1024) {
+        input.focus();
+      } else {
+        showToast('點擊任何 #標籤 即可快速篩選主題貼文');
+      }
+    }
+
+    function openAppearanceModal() {
+      document.getElementById('appearance-modal').classList.remove('hidden');
+    }
+
+    function showNotificationsModal() {
+      document.getElementById('notif-badge').classList.add('hidden');
+      document.getElementById('notifications-modal').classList.remove('hidden');
+    }
+
+    function openBannerPreview() {
+      document.getElementById('lightbox-content').innerHTML = getBannerSvg();
+      document.getElementById('lightbox-modal').classList.remove('hidden');
+    }
+
+    function openLightbox(kind, value) {
+      const box = document.getElementById('lightbox-content');
+      if (kind === 'img') {
+        box.innerHTML = `<img src="${value}" alt="圖片預覽" class="w-full max-h-[80vh] object-contain bg-black" />`;
+      } else {
+        box.innerHTML = getPresetSvg(value);
+      }
+      document.getElementById('lightbox-modal').classList.remove('hidden');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // 使用相容於 iframe 的 document.execCommand('copy') 複製文字
+    function copyTextFallback(text, successMsg) {
+      try {
+        const temp = document.createElement('textarea');
+        temp.value = text;
+        temp.style.position = 'fixed';
+        temp.style.opacity = '0';
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+        showToast(successMsg);
+      } catch (err) {
+        showToast(successMsg);
+      }
+    }
+
+    function copyProfileLink() {
+      copyTextFallback(`https://x.com/${state.profile.handle.replace('@', '')}`, '已複製個人主頁連結！');
+    }
+
+    function sharePost(postId) {
+      copyTextFallback(`https://x.com/${state.profile.handle.replace('@', '')}/status/${postId}`, '已複製貼文連結！');
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const container = document.getElementById('toast-container');
+      const textEl = document.getElementById('toast-message');
+      textEl.textContent = msg;
+      container.classList.remove('opacity-0', 'translate-y-3');
+      container.classList.add('opacity-100', 'translate-y-0');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        container.classList.add('opacity-0', 'translate-y-3');
+        container.classList.remove('opacity-100', 'translate-y-0');
+      }, 2500);
+    }
+
+    // 防止 XSS 並將 #標籤 與 @提及 轉成可點擊高亮連結
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function formatRichText(text) {
+      const escaped = escapeHtml(text);
+      return escaped
+        .replace(/(#[\w\u4e00-\u9fff\u3040-\u30ff]+)/g, `<button onclick="filterByTag('$1')" class="accent-text hover:underline font-normal inline">$1</button>`)
+        .replace(/(@[\w_]+)/g, `<span class="accent-text hover:underline cursor-pointer">$1</span>`);
+    }
+
+    // ==================== Web Audio API：Live House 深夜電鋼琴暖場和弦 ====================
+    let audioCtx = null;
+    let ambientTimer = null;
+    let isPlayingAmbient = false;
+
+    function toggleAmbientMusic() {
+      if (isPlayingAmbient) {
+        stopAmbientMusic();
+        showToast('已暫停 Live House 暖場氛圍音');
+      } else {
+        startAmbientMusic();
+        showToast('🎵 正在播放 MiLi の 深夜電鋼琴暖場和弦');
+      }
+    }
+
+    function startAmbientMusic() {
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) {
+          showToast('目前瀏覽器不支援網頁音效合成');
+          return;
+        }
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        isPlayingAmbient = true;
+        updateAmbientUi(true);
+
+        // 溫暖的爵士 Lo-Fi 和弦進行：Cmaj7 -> Am7 -> Fmaj7 -> G6
+        const chords = [
+          [261.63, 329.63, 392.00, 493.88],
+          [220.00, 261.63, 329.63, 392.00],
+          [174.61, 220.00, 261.63, 329.63],
+          [196.00, 246.94, 293.66, 329.63],
+        ];
+        let step = 0;
+
+        const playChord = () => {
+          if (!isPlayingAmbient || !audioCtx) return;
+          const now = audioCtx.currentTime;
+          const notes = chords[step % chords.length];
+          step++;
+
+          notes.forEach((freq, idx) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.06);
+
+            gain.gain.setValueAtTime(0.0001, now + idx * 0.06);
+            gain.gain.exponentialRampToValueAtTime(0.032, now + idx * 0.06 + 0.12);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.06 + 2.8);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + idx * 0.06);
+            osc.stop(now + idx * 0.06 + 2.9);
+          });
+        };
+
+        playChord();
+        ambientTimer = setInterval(playChord, 3000);
+      } catch (err) {
+        console.warn('音效播放錯誤：', err);
+      }
+    }
+
+    function stopAmbientMusic() {
+      isPlayingAmbient = false;
+      if (ambientTimer) {
+        clearInterval(ambientTimer);
+        ambientTimer = null;
+      }
+      updateAmbientUi(false);
+    }
+
+    function updateAmbientUi(playing) {
+      const btnText = document.getElementById('ambient-btn-text');
+      const iconPlay = document.getElementById('ambient-icon-play');
+      const iconPause = document.getElementById('ambient-icon-pause');
+      const eq1 = document.getElementById('eq-1');
+      const eq2 = document.getElementById('eq-2');
+      const eq3 = document.getElementById('eq-3');
+
+      if (btnText) btnText.textContent = playing ? '暫停暖場氛圍音' : '播放 Live House 暖場氛圍音';
+      if (iconPlay) iconPlay.classList.toggle('hidden', playing);
+      if (iconPause) iconPause.classList.toggle('hidden', !playing);
+
+      [eq1, eq2, eq3].forEach((el, i) => {
+        if (!el) return;
+        const anim = i === 0 ? 'animate-eq1' : i === 1 ? 'animate-eq2' : 'animate-eq3';
+        el.classList.toggle(anim, playing);
+      });
+    }
+
+    // ESC 鍵關閉任何開啟中的彈窗
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        ['compose-modal', 'edit-profile-modal', 'appearance-modal', 'reply-modal', 'notifications-modal', 'lightbox-modal']
+          .forEach(id => closeModal(id));
+      }
+    });
+
+    // 初始化應用程式
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      applyAppearance();
+      renderProfile();
+      renderRecommended();
+      renderTimeline();
+    });
+  </script>
+</body>
+</html>
