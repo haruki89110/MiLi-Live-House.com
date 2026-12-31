@@ -3,13 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="MiLiのLive House (@MiLi_LiveHouse) 官方 X (Twitter) — 甜點嶼音樂貓貓 VTuber 撲朔 MiLi 最新開台行程、插畫發表、原創單曲與周邊公告。" />
   <title>MiLiのLive House (@MiLi_LiveHouse) / X</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
   <!-- 載入 Inter 與 思源黑體 (Noto Sans TC) 以確保中英文字體協調 -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;800&display=swap" rel="stylesheet" />
-  <!-- 載入 Tailwind CSS CDN -->
+  <!-- 載入 Tailwind CSS CDN 與 MiLi 原創音訊合成器 -->
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/mili-audio.js"></script>
   <script>
     // 設定 Tailwind 自訂字體與動畫，確保完全以 Tailwind 工具類別驅動樣式
     tailwind.config = {
@@ -201,7 +204,7 @@
           <div class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-[14px] theme-muted">
             <span class="inline-flex items-center gap-1">
               <svg viewBox="0 0 24 24" class="w-[17px] h-[17px] fill-current"><path d="M12 7c-1.93 0-3.5 1.57-3.5 3.5S10.07 14 12 14s3.5-1.57 3.5-3.5S13.93 7 12 7zm0 5c-.827 0-1.5-.673-1.5-1.5S11.173 9 12 9s1.5.673 1.5 1.5S12.827 12 12 12zm0-10c-4.687 0-8.5 3.813-8.5 8.5 0 5.967 7.621 11.116 7.945 11.332l.555.37.555-.37c.324-.216 7.945-5.365 7.945-11.332C20.5 5.813 16.687 2 12 2zm0 17.77c-1.665-1.241-6.5-5.196-6.5-9.27C5.5 6.916 8.416 4 12 4s6.5 2.916 6.5 6.5c0 4.073-4.835 8.028-6.5 9.27z"></path></svg>
-              <span id="profile-location">台南・深夜不插電角落</span>
+              <span id="profile-location">甜點嶼・MiLi の Live House</span>
             </span>
             <a id="profile-website" href="index.html" class="inline-flex items-center gap-1 accent-text hover:underline" title="前往 MiLi の Live House 主網站">
               <svg viewBox="0 0 24 24" class="w-[17px] h-[17px] fill-current theme-muted"><path d="M18.36 5.64c-1.95-1.96-5.11-1.96-7.07 0L9.88 7.05 8.46 5.64l1.42-1.42c2.73-2.73 7.16-2.73 9.9 0 2.73 2.74 2.73 7.17 0 9.9l-1.42 1.42-1.41-1.42 1.41-1.41c1.96-1.96 1.96-5.12 0-7.07zm-2.12 3.53l-7.07 7.07-1.41-1.41 7.07-7.07 1.41 1.41zm-12.02.71l1.42-1.42 1.41 1.42-1.41 1.41c-1.96 1.96-1.96 5.12 0 7.07 1.95 1.96 5.11 1.96 7.07 0l1.41-1.41 1.42 1.41-1.42 1.42c-2.73 2.73-7.16 2.73-9.9 0-2.73-2.74-2.73-7.17 0-9.9z"></path></svg>
@@ -630,39 +633,39 @@
     const DEFAULT_PROFILE = {
       name: 'MiLiのLive House',
       handle: '@MiLi_LiveHouse',
-      bio: '🌙 用一杯溫熱的音樂，接住每一個還沒睡的靈魂。\n🎸 獨立創作 / 深夜不插電現場 / 每週五 22:00 準時開門\n📩 演出合作與點歌許願請私訊・#MiLiのLiveHouse #深夜點歌時間',
-      location: '台南・深夜不插電角落',
-      website: 'mili-livehouse.fm',
-      avatarUrl: '',
+      bio: '🍰 甜點嶼上的藝術系音樂貓貓 VTuber 撲朔 MiLi 參上~★\n🎨 專長：油畫・電繪・貝斯｜🎤 駐唱・翻唱・原創歌曲\n📩 合作聯絡：mili@livehouse.com・#MiLiのLiveHouse #MiLiArt',
+      location: '甜點嶼 Sweet Island 🍰・VTuber Live House',
+      website: 'MiLi-Live-House.com',
+      avatarUrl: 'assets/mili-avatar.jpg',
       followers: 12840,
       following: 186,
     };
 
-    // 推薦跟隨的樂團夥伴清單
+    // 推薦跟隨的夥伴與創作帳號清單
     const RECOMMENDED_ACCOUNTS = [
-      { id: 'u1', name: '吉他手阿澤 🎸', handle: '@Aze_Acoustic', color: '#f59e0b', initials: '澤', followed: true },
+      { id: 'u1', name: 'Pei Pei 🌟 特別來賓', handle: '@PeiPei_Blog', color: '#f59e0b', initials: 'P', followed: true },
       { id: 'u2', name: '調音師 Sora 🎛️', handle: '@Sora_SoundLab', color: '#6366f1', initials: 'S', followed: false },
-      { id: 'u3', name: '深夜爵士貓 🎷', handle: '@MidnightJazzCat', color: '#ec4899', initials: '貓', followed: false },
+      { id: 'u3', name: '麻糬小幽靈應援團 👻', handle: '@MochiGhost_MiLi', color: '#ec4899', initials: '幽', followed: true },
     ];
 
-    // 初始精選貼文資料（完整還原 X 的釘選、海報、投票、引用、音樂卡片）
+    // 初始精選貼文資料（收錄 MiLi 演唱會主視覺、貝斯翻唱、夏日祭典插畫、原創單曲、周邊與實況）
     const DEFAULT_POSTS = [
       {
         id: 'p1',
         pinned: true,
         highlight: true,
-        time: '11月18日',
-        text: '歡迎來到 MiLiのLive House 🌙✨\n\n這裡沒有華麗的距離感，只有暖黃的聚光燈、木吉他的弦音，和陪你度過深夜的歌聲。\n\n📅 每週五 22:00｜深夜不插電直播\n📅 每週日 21:00｜聽眾點歌許願夜\n\n把這則貼文存起來，隨時推開門進來坐坐吧 🎸\n#MiLiのLiveHouse #不插電現場',
-        musicTag: 'MiLi - 深夜暖場前奏 (Live Acoustic Ver.)',
+        time: '12月25日',
+        text: '【置頂】歡迎光臨甜點嶼！MiLi の Live House 初配信 ＆ 2027 演唱會主視覺正式公開 🍰🎤✨\n\n每週三・五・日 21:00 準時開門唱歌聊天，還有電繪創作與音遊實況！\n把這則貼文存起來，帶著麻糬小幽靈一起進場應援吧 🧡\n\n#MiLiのLiveHouse #不插電現場 #VTuber',
+        musicTag: 'MiLi - 甜點嶼的微風 (1st Original Demo)',
         mediaType: 'stage',
-        mediaUrl: '',
-        likes: 1248,
-        reposts: 316,
+        mediaUrl: 'assets/work_live_concert.jpg',
+        likes: 2480,
+        reposts: 618,
         replies: [
-          { id: 'r1', author: '吉他手阿澤 🎸', handle: '@Aze_Acoustic', time: '2天前', text: '本週五的新編曲已經調好音色了，大家敬請期待！🔥' },
-          { id: 'r2', author: '小雨聽音樂', handle: '@rainy_melody', time: '1天前', text: '每次加班完點進 MiLi 的 Live House 都覺得被治癒了 💛' }
+          { id: 'r1', author: 'Pei Pei 🌟 特別來賓', handle: '@PeiPei_Blog', time: '2天前', text: '主視覺超可愛！！2月14日聯動直播我已經準備好了，大家不見不散！🔥' },
+          { id: 'r2', author: '小雨聽音樂', handle: '@rainy_melody', time: '1天前', text: '台下舉螢光棒的麻糬小幽靈太萌了吧 💛 準時報到！' }
         ],
-        views: '3.4萬',
+        views: '5.6萬',
         liked: true,
         reposted: false,
         bookmarked: true,
@@ -672,25 +675,18 @@
         pinned: false,
         highlight: true,
         time: '3小時',
-        text: '這週五的 #深夜點歌時間 要來決定主題歌單啦！大家這禮拜的心情比較想聽哪一種風格呢？投票截止到週四晚上 10 點喔 🗳️🎶',
-        poll: {
-          options: [
-            { text: '🌧️ 城市微雨・治癒系華語抒情', votes: 184 },
-            { text: '🌙 深夜獨白・日系 City Pop & 動漫不插電', votes: 249 },
-            { text: '☕ 咖啡館角落・英文民謠木吉他', votes: 112 },
-            { text: '✨ MiLi 原創 Demo 搶先試聽場', votes: 165 }
-          ],
-          votedIndex: null,
-          endsText: '剩餘 1 天'
-        },
-        likes: 342,
-        reposts: 58,
+        text: '【新曲推播🎸】最新貝斯實錄翻唱《戀愛裁判 (Bass & Vocal Cover)》MV 已上架 YouTube！\n\n這次自己錄了超彈跳的電貝斯低音線，連小幽靈都戴上耳機在音箱上搖擺～快來聽聽看並留言告訴我最喜歡哪一段 🧡\n\n#MiLiのLiveHouse #新歌試唱 #BassCover',
+        musicTag: 'MiLi - 戀愛裁判 (Bass & Vocal Cover)',
+        mediaType: 'stage',
+        mediaUrl: 'assets/work_bass_cover.jpg',
+        likes: 1520,
+        reposts: 384,
         replies: [
-          { id: 'r3', author: '調音師 Sora 🎛️', handle: '@Sora_SoundLab', time: '2小時', text: '偷偷投了原創 Demo 一票，那首新歌副歌超好聽！' }
+          { id: 'r3', author: '調音師 Sora 🎛️', handle: '@Sora_SoundLab', time: '2小時', text: '這首的貝斯 Slap 音色跟副歌合音超搭，混音的時候聽超爽！' }
         ],
-        views: '8,420',
-        liked: false,
-        reposted: false,
+        views: '3.1萬',
+        liked: true,
+        reposted: true,
         bookmarked: false,
       },
       {
@@ -698,51 +694,81 @@
         pinned: false,
         highlight: true,
         time: '昨天',
-        text: '【演出預告】秋末微涼，我們準備了一場特別的「星光不插電之夜」🌟\n\n重新編排了 8 首最受歡迎的點播曲目，現場也會有溫柔的弦樂鋪底。把時間留給自己，週六晚間九點半不見不散！\n\n#MiLiのLiveHouse #不插電現場 #新歌試唱',
+        text: '【全新插畫系列公開🎆】《夏日祭典》柑橘浴衣 MiLi 完稿啦！\n\n夏天就是要穿柑橘花紋浴衣逛煙火祭典吃糖漬橘子串 🍊✨\n這張插畫之後也會印製成活動限定明信片送給大家喔～\n\n#MiLiArt #夏日祭典 #MiLiのLiveHouse',
         mediaType: 'poster',
-        mediaUrl: '',
-        likes: 892,
-        reposts: 214,
-        replies: [],
-        views: '1.9萬',
+        mediaUrl: 'assets/work_summer_festival.jpg',
+        likes: 1890,
+        reposts: 462,
+        replies: [
+          { id: 'r4', author: '麻糬小幽靈應援團 👻', handle: '@MochiGhost_MiLi', time: '18小時', text: '浴衣上的柳橙花紋細節也太精緻，明信片必收！！' }
+        ],
+        views: '4.2萬',
         liked: false,
-        reposted: true,
-        bookmarked: false,
+        reposted: false,
+        bookmarked: true,
       },
       {
         id: 'p4',
         pinned: false,
-        highlight: false,
-        time: '11月16日',
-        text: '剛試音完把麥克風架收好，突然想起昨晚安可曲時大家在聊天室刷滿的星星 🌟\n謝謝你們讓這個小小的音樂角落一直亮著燈。晚安，祝好夢。',
-        quote: {
-          author: '深夜爵士貓 🎷',
-          handle: '@MidnightJazzCat',
-          time: '11月15日',
-          text: '昨晚在 @MiLi_LiveHouse 聽完最後一首安可曲，戴著耳機走在回家的路上，覺得整個城市的風都變溫柔了。'
+        highlight: true,
+        time: '2天前',
+        text: '【原創單曲 Demo 公開🎵】這週的 #深夜點歌時間 想先聽哪一首原創曲的完整編曲版？投票截止到週四晚間 10 點喔 🗳️🎶\n\n兩首的 Demo 都已經放上官方主網站可以免費線上試聽囉！',
+        musicTag: 'MiLi - 柑橘汽水夜曲 (City-Pop Demo)',
+        mediaType: 'vinyl',
+        mediaUrl: 'assets/work_sweet_breeze.jpg',
+        poll: {
+          options: [
+            { text: '🍰 《甜點嶼的微風》午後治癒系原音完整版', votes: 312 },
+            { text: '🍊 《柑橘汽水夜曲》深夜 City-Pop 貝斯版', votes: 289 },
+            { text: '🎸 觀眾許願熱門動漫神曲貝斯組曲', votes: 196 },
+            { text: '🎨 邊畫新插畫邊唱歌的棉花糖雜談台', votes: 158 }
+          ],
+          votedIndex: null,
+          endsText: '剩餘 1 天'
         },
-        likes: 526,
-        reposts: 74,
+        likes: 942,
+        reposts: 158,
         replies: [],
-        views: '1.1萬',
-        liked: true,
+        views: '2.1萬',
+        liked: false,
         reposted: false,
         bookmarked: false,
       },
       {
         id: 'p5',
         pinned: false,
-        highlight: false,
-        time: '11月12日',
-        text: '最近迷上把黑膠唱盤的細微沙沙聲混進開場前奏裡，有種一推開老木門、走進地下室 Live House 的儀式感 💿✨\n#新歌試唱 #MiLiのLiveHouse',
-        musicTag: 'Analog Warmth — Vinyl Intro Loop',
-        mediaType: 'vinyl',
-        mediaUrl: '',
-        likes: 418,
-        reposts: 63,
+        highlight: true,
+        time: '4天前',
+        text: '【官方周邊通販第一彈🛍️】實體打樣終於熱騰騰送到甜點嶼啦！\n\n✨ Q 版棒棒糖麥克風壓克力立牌\n✨ 柑橘＆麻糬小幽靈造型胸章組\n✨ MiLi 原創手繪帆布提袋 ＆ 貼紙\n\n還有想要什麼周邊歡迎到棉花糖或 Discord 許願喔 🧡\n#MiLiのLiveHouse #官方周邊',
+        mediaType: 'poster',
+        mediaUrl: 'assets/work_merch_showcase.jpg',
+        likes: 1360,
+        reposts: 295,
         replies: [],
-        views: '9,150',
+        views: '2.8萬',
         liked: false,
+        reposted: false,
+        bookmarked: false,
+      },
+      {
+        id: 'p6',
+        pinned: false,
+        highlight: false,
+        time: '6天前',
+        text: '今晚 21:00 Twitch 實況台開打《世界計畫》Master 新曲挑戰！🎮🎵\n戴好柑橘貓耳耳機了，這次一定要在大家見證下拿下 FULL COMBO（小幽靈已經在旁邊幫我加油了👻）\n\n#MiLiのLiveHouse #遊戲實況',
+        mediaType: 'stage',
+        mediaUrl: 'assets/work_game_rhythm.jpg',
+        quote: {
+          author: '麻糬小幽靈應援團 👻',
+          handle: '@MochiGhost_MiLi',
+          time: '6天前',
+          text: '上次 @MiLi_LiveHouse 差最後一個音符斷連的時候海豚音震碎了整個甜點嶼，今天我們準備好應援棒了！'
+        },
+        likes: 826,
+        reposts: 124,
+        replies: [],
+        views: '1.7萬',
+        liked: true,
         reposted: false,
         bookmarked: false,
       }
@@ -754,7 +780,7 @@
       posts: [],
       recommended: JSON.parse(JSON.stringify(RECOMMENDED_ACCOUNTS)),
       theme: 'lightsout', // 'lightsout' | 'dim' | 'light'
-      accent: '#1d9bf0',
+      accent: '#f59e0b',
       activeTab: 'posts', // 'posts' | 'replies' | 'highlights' | 'media' | 'likes' | 'bookmarks'
       searchQuery: '',
       visitorMode: false,
@@ -766,9 +792,9 @@
     // ==================== 本機儲存讀寫 (含錯誤保護) ====================
     function loadState() {
       try {
-        const savedProfile = localStorage.getItem('mili_x_profile_v1');
-        const savedPosts = localStorage.getItem('mili_x_posts_v1');
-        const savedUi = localStorage.getItem('mili_x_ui_v1');
+        const savedProfile = localStorage.getItem('mili_x_profile_v2');
+        const savedPosts = localStorage.getItem('mili_x_posts_v2');
+        const savedUi = localStorage.getItem('mili_x_ui_v2');
         if (savedProfile) state.profile = { ...DEFAULT_PROFILE, ...JSON.parse(savedProfile) };
         if (savedPosts) {
           state.posts = JSON.parse(savedPosts);
@@ -778,7 +804,7 @@
         if (savedUi) {
           const ui = JSON.parse(savedUi);
           state.theme = ui.theme || 'lightsout';
-          state.accent = ui.accent || '#1d9bf0';
+          state.accent = ui.accent || '#f59e0b';
         }
       } catch (err) {
         console.warn('讀取本機設定失敗，使用預設資料：', err);
@@ -789,9 +815,9 @@
 
     function saveState() {
       try {
-        localStorage.setItem('mili_x_profile_v1', JSON.stringify(state.profile));
-        localStorage.setItem('mili_x_posts_v1', JSON.stringify(state.posts));
-        localStorage.setItem('mili_x_ui_v1', JSON.stringify({ theme: state.theme, accent: state.accent }));
+        localStorage.setItem('mili_x_profile_v2', JSON.stringify(state.profile));
+        localStorage.setItem('mili_x_posts_v2', JSON.stringify(state.posts));
+        localStorage.setItem('mili_x_ui_v2', JSON.stringify({ theme: state.theme, accent: state.accent }));
       } catch (err) {
         console.warn('儲存本機設定失敗：', err);
       }
@@ -803,96 +829,32 @@
     function getAvatarMarkup(sizeClass = 'w-full h-full') {
       if (state.profile.avatarUrl && state.profile.avatarUrl.trim() !== '') {
         const safeUrl = escapeHtml(state.profile.avatarUrl.trim());
-        return `<img src="${safeUrl}" alt="${escapeHtml(state.profile.name)}" onerror="this.onerror=null;this.src='https://placehold.co/200x200/1b122c/f59e0b?text=MiLi';" class="${sizeClass} object-cover" />`;
+        return `<img src="${safeUrl}" alt="${escapeHtml(state.profile.name)}" onerror="this.onerror=null;this.src='assets/mili-avatar.jpg';" class="${sizeClass} object-cover" />`;
       }
-      return `
-        <svg viewBox="0 0 200 200" class="${sizeClass} block" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="avBg" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#1a1033"/>
-              <stop offset="55%" stop-color="#2e1549"/>
-              <stop offset="100%" stop-color="#0f172a"/>
-            </linearGradient>
-            <radialGradient id="avGlow" cx="50%" cy="42%" r="50%">
-              <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.42"/>
-              <stop offset="65%" stop-color="#ec4899" stop-opacity="0.16"/>
-              <stop offset="100%" stop-color="#1a1033" stop-opacity="0"/>
-            </radialGradient>
-          </defs>
-          <rect width="200" height="200" fill="url(#avBg)"/>
-          <circle cx="100" cy="88" r="85" fill="url(#avGlow)"/>
-          <!-- 霓虹弦月與音符光環 -->
-          <circle cx="100" cy="100" r="76" fill="none" stroke="#fbbf24" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="6 6"/>
-          <path d="M132 52a36 36 0 1 1-42 54 28 28 0 1 0 42-54z" fill="#fde68a" opacity="0.9"/>
-          <!-- 復古舞台麥克風剪影 -->
-          <rect x="86" y="64" width="28" height="44" rx="14" fill="#f8fafc" stroke="#f59e0b" stroke-width="2.5"/>
-          <line x1="89" y1="78" x2="111" y2="78" stroke="#334155" stroke-width="2"/>
-          <line x1="89" y1="86" x2="111" y2="86" stroke="#334155" stroke-width="2"/>
-          <line x1="89" y1="94" x2="111" y2="94" stroke="#334155" stroke-width="2"/>
-          <path d="M76 96c0 14 10.5 25 24 25s24-11 24-25" fill="none" stroke="#f472b6" stroke-width="3.5" stroke-linecap="round"/>
-          <line x1="100" y1="121" x2="100" y2="142" stroke="#f472b6" stroke-width="3.5" stroke-linecap="round"/>
-          <line x1="84" y1="142" x2="116" y2="142" stroke="#f472b6" stroke-width="3.5" stroke-linecap="round"/>
-          <!-- MiLi 標誌字 -->
-          <text x="100" y="172" text-anchor="middle" fill="#fef3c7" font-family="Inter, sans-serif" font-weight="800" font-size="22" letter-spacing="2">MiLi</text>
-        </svg>
-      `;
+      return `<img src="assets/mili-avatar.jpg" alt="${escapeHtml(state.profile.name)}" class="${sizeClass} object-cover" />`;
     }
 
-    // 2. 專屬橫幅 Banner SVG (3:1 深夜 Live House 舞台霓虹感)
+    // 2. 專屬橫幅 Banner (3:1 甜點嶼 Live House 主視覺插畫)
     function getBannerSvg() {
       return `
-        <svg viewBox="0 0 900 300" class="w-full h-full object-cover block group-hover:scale-[1.01] transition-transform duration-500" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="bnSky" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#090714"/>
-              <stop offset="48%" stop-color="#1e1035"/>
-              <stop offset="100%" stop-color="#0f172a"/>
-            </linearGradient>
-            <linearGradient id="spotLeft" x1="0%" y1="0%" x2="60%" y2="100%">
-              <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.38"/>
-              <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
-            </linearGradient>
-            <linearGradient id="spotRight" x1="100%" y1="0%" x2="40%" y2="100%">
-              <stop offset="0%" stop-color="#ec4899" stop-opacity="0.34"/>
-              <stop offset="100%" stop-color="#ec4899" stop-opacity="0"/>
-            </linearGradient>
-            <linearGradient id="neonText" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#fde68a"/>
-              <stop offset="50%" stop-color="#f9a8d4"/>
-              <stop offset="100%" stop-color="#93c5fd"/>
-            </linearGradient>
-          </defs>
-          <rect width="900" height="300" fill="url(#bnSky)"/>
-          <!-- 舞台雙側聚光燈束 -->
-          <polygon points="140,0 320,0 520,300 40,300" fill="url(#spotLeft)"/>
-          <polygon points="580,0 760,0 860,300 380,300" fill="url(#spotRight)"/>
-          <!-- 柔和背景散景光點 -->
-          <circle cx="110" cy="85" r="24" fill="#fbbf24" opacity="0.12"/>
-          <circle cx="790" cy="70" r="32" fill="#f472b6" opacity="0.12"/>
-          <circle cx="710" cy="215" r="18" fill="#38bdf8" opacity="0.16"/>
-          <circle cx="215" cy="220" r="15" fill="#fbbf24" opacity="0.18"/>
-          <!-- 聲波線條裝飾 -->
-          <path d="M0 245 Q 112 210, 225 245 T 450 245 T 675 245 T 900 245" fill="none" stroke="#f59e0b" stroke-opacity="0.22" stroke-width="2"/>
-          <path d="M0 262 Q 112 285, 225 258 T 450 262 T 675 255 T 900 262" fill="none" stroke="#ec4899" stroke-opacity="0.22" stroke-width="1.5"/>
-          <!-- 霓虹燈框招牌 -->
-          <rect x="235" y="72" width="430" height="132" rx="22" fill="#0d081c" fill-opacity="0.62" stroke="url(#neonText)" stroke-width="2.5"/>
-          <rect x="243" y="80" width="414" height="116" rx="16" fill="none" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1"/>
-          <text x="450" y="136" text-anchor="middle" fill="url(#neonText)" font-family="Inter, Noto Sans TC, sans-serif" font-weight="800" font-size="38" letter-spacing="2">MiLiのLive House</text>
-          <text x="450" y="170" text-anchor="middle" fill="#cbd5e1" font-family="Inter, sans-serif" font-weight="500" font-size="14" letter-spacing="4">ACOUSTIC NIGHT • OPEN EVERY FRIDAY 22:00</text>
-          <!-- 右下角微小裝飾音符 -->
-          <text x="820" y="270" fill="#fde68a" opacity="0.45" font-size="22">♪</text>
-          <text x="846" y="255" fill="#f9a8d4" opacity="0.4" font-size="18">♫</text>
-        </svg>
+        <div class="relative w-full h-full overflow-hidden">
+          <img src="assets/work_live_concert.jpg" alt="MiLiのLive House 演唱會主視覺橫幅" class="w-full h-full object-cover object-center group-hover:scale-[1.03] transition-transform duration-500" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-black/25"></div>
+          <div class="absolute bottom-3 right-4 sm:bottom-4 sm:right-6 flex flex-col items-end text-right">
+            <span class="text-[11px] font-bold tracking-[0.2em] uppercase text-amber-300 drop-shadow">SWEET ISLAND VTUBER LIVE HOUSE</span>
+            <span class="text-lg sm:text-2xl font-extrabold text-white drop-shadow-md">MiLi の Live House 🍰🎤</span>
+          </div>
+        </div>
       `;
     }
 
-    // 3. 貼文附帶的高質感 Live House 視覺卡片 SVG
+    // 3. 貼文附帶的高質感 Live House 視覺卡片
     function getMediaCardMarkup(type, customUrl) {
       if (customUrl && customUrl.trim() !== '') {
         const safeUrl = escapeHtml(customUrl.trim());
         return `
           <div onclick="openLightbox('img', '${safeUrl}')" class="mt-3 rounded-2xl overflow-hidden border theme-border cursor-pointer group">
-            <img src="${safeUrl}" alt="貼文附圖" onerror="this.onerror=null;this.src='https://placehold.co/800x450/1a1033/fde68a?text=MiLi+Live+House';" class="w-full max-h-[380px] object-cover group-hover:scale-[1.01] transition-transform duration-300" />
+            <img src="${safeUrl}" alt="貼文附圖" onerror="this.onerror=null;this.src='assets/work_live_concert.jpg';" class="w-full max-h-[380px] object-cover group-hover:scale-[1.01] transition-transform duration-300" />
           </div>
         `;
       }

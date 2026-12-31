@@ -3,13 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="MiLiのLive House 官方 Twitch 實況台 — 甜點嶼音樂貓貓 VTuber 撲朔 MiLi 深夜歌回、貝斯彈唱、音遊挑戰與繪圖雜談。" />
   <title>MiLiのLive House - Twitch</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Tone.js for optional Live House ambient electric piano soundscape -->
+  <!-- Tone.js & MiLi Original Audio Engine -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+  <script src="assets/mili-audio.js"></script>
 
   <!-- Google Fonts: Inter & Noto Sans TC -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -224,8 +227,12 @@
         <!-- Responsive 16:9 Stream Container -->
         <div id="streamViewport" class="relative w-full aspect-video max-h-[74vh] mx-auto bg-black overflow-hidden">
 
-          <!-- Live Animated MiLiのLive House Stage Canvas -->
-          <canvas id="liveStageCanvas" class="block w-full h-full"></canvas>
+          <!-- MiLi Real Stage Artwork Backdrop (Switchable per Live / VOD Scene) -->
+          <img id="twitchStageArt" src="assets/work_live_concert.jpg" alt="MiLi Live House Stage" class="absolute inset-0 w-full h-full object-cover opacity-70 transition-all duration-500" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-black/35 pointer-events-none"></div>
+
+          <!-- Live Animated MiLiのLive House Stage Canvas (Soft Overlay) -->
+          <canvas id="liveStageCanvas" class="relative block w-full h-full opacity-55 mix-blend-screen pointer-events-none"></canvas>
 
           <!-- Subtle Top-Left Stream Broadcast HUD -->
           <div class="absolute top-3 left-3 sm:top-4 sm:left-4 flex items-center gap-2 pointer-events-none z-10">
@@ -233,14 +240,14 @@
               <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>
               LIVE
             </span>
-            <div class="hidden sm:flex items-center gap-2 px-2.5 py-1 rounded-md bg-black/55 backdrop-blur-md border border-white/10 text-xs text-white/95">
-              <span class="text-fuchsia-300 font-semibold">♪ NOW PLAYING</span>
-              <span id="hudCurrentSong" class="font-medium truncate max-w-[240px]">夜空中最亮的星 (Acoustic Live)</span>
+            <div class="hidden sm:flex items-center gap-2 px-2.5 py-1 rounded-md bg-black/60 backdrop-blur-md border border-white/10 text-xs text-white/95">
+              <span class="text-amber-300 font-semibold">♪ NOW PLAYING</span>
+              <span id="hudCurrentSong" class="font-medium truncate max-w-[260px]">甜點嶼的微風 (Live Acoustic Ver.)</span>
             </div>
           </div>
 
           <!-- Top-Right Mini Request Queue Counter HUD -->
-          <div class="hidden sm:flex absolute top-4 right-4 items-center gap-2 px-2.5 py-1 rounded-md bg-black/55 backdrop-blur-md border border-white/10 text-xs text-white/90 pointer-events-none z-10">
+          <div class="hidden sm:flex absolute top-4 right-4 items-center gap-2 px-2.5 py-1 rounded-md bg-black/60 backdrop-blur-md border border-white/10 text-xs text-white/90 pointer-events-none z-10">
             <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
             <span>點歌佇列：<strong id="hudQueueCount" class="text-twitch-purpleLight">3</strong> 首</span>
           </div>
@@ -262,14 +269,14 @@
             <span class="mt-3 text-xs font-semibold text-white/90 bg-black/60 px-3 py-1 rounded-full">直播已暫停・點擊繼續收看 MiLiのLive House</span>
           </div>
 
-          <!-- Sound Prompt Pill (Encourages user gesture to hear Tone.js Live House chords) -->
+          <!-- Sound Prompt Pill (Encourages user gesture to hear Live House audio) -->
           <button
             id="unmutePromptPill"
             onclick="toggleMute()"
             class="absolute bottom-14 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/75 hover:bg-twitch-purple text-white text-xs font-semibold border border-white/20 backdrop-blur-md transition-all shadow-lg"
           >
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
-            <span>點擊開啟 Live House 現場伴奏音訊</span>
+            <span>點擊開啟 MiLi Live House 現場音訊</span>
           </button>
 
           <!-- TWITCH PLAYER CONTROL BAR (Appears on Hover / Tap) -->
@@ -332,27 +339,9 @@
           <div class="flex items-start gap-3.5 min-w-0">
             <!-- Channel Avatar with Harmonious Live Ring & LIVE Pill -->
             <div class="relative shrink-0 mt-0.5">
-              <div class="w-16 h-16 sm:w-[70px] sm:h-[70px] rounded-full p-[3px] bg-gradient-to-tr from-twitch-purple via-fuchsia-500 to-rose-400 shadow-lg">
-                <div class="w-full h-full rounded-full bg-[#1a1426] flex items-center justify-center overflow-hidden border-2 border-twitch-bg">
-                  <!-- Custom Illustrated SVG Avatar for MiLi -->
-                  <svg class="w-14 h-14" viewBox="0 0 64 64" fill="none">
-                    <circle cx="32" cy="32" r="32" fill="url(#miliAvatarGrad)"/>
-                    <!-- Subtle Musical Halo -->
-                    <circle cx="32" cy="32" r="24" stroke="rgba(255,255,255,0.22)" stroke-width="1.5" stroke-dasharray="4 3"/>
-                    <!-- Stylized Headphones + Mic Silhouette -->
-                    <path d="M19 33C19 25.268 24.82 19 32 19C39.18 19 45 25.268 45 33" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
-                    <rect x="15" y="30" width="6" height="11" rx="3" fill="#F472B6"/>
-                    <rect x="43" y="30" width="6" height="11" rx="3" fill="#F472B6"/>
-                    <!-- Acoustic Note Emblem -->
-                    <path d="M34 27V39.5C34 41.433 32.209 43 30 43C27.791 43 26 41.433 26 39.5C26 37.567 27.791 36 30 36C30.73 36 31.41 36.17 32 36.47V29L39 26.5V31L34 32.8" fill="#FFFFFF"/>
-                    <defs>
-                      <linearGradient id="miliAvatarGrad" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
-                        <stop stop-color="#5B21B6"/>
-                        <stop offset="0.55" stop-color="#9147FF"/>
-                        <stop offset="1" stop-color="#EC4899"/>
-                      </linearGradient>
-                    </defs>
-                  </svg>
+              <div class="w-16 h-16 sm:w-[70px] sm:h-[70px] rounded-full p-[3px] bg-gradient-to-tr from-twitch-purple via-amber-400 to-rose-400 shadow-lg">
+                <div class="w-full h-full rounded-full bg-[#fff3d6] flex items-center justify-center overflow-hidden border-2 border-twitch-bg">
+                  <img src="assets/mili-avatar.jpg" alt="MiLi Official Avatar" class="w-full h-full object-cover" />
                 </div>
               </div>
               <span class="absolute -bottom-1.5 left-1/2 -translate-x-1/2 px-1.5 py-[1px] rounded bg-twitch-live text-[10px] font-extrabold tracking-wider text-white border-2 border-twitch-bg">
@@ -371,18 +360,18 @@
               </div>
 
               <p id="streamTitleText" class="text-sm sm:text-[15px] font-semibold text-twitch-text mt-0.5 leading-snug">
-                【深夜歌回/開放點歌】週末不打烊🎸 MiLiのLive House 不插電駐唱夜 ✨ !點歌 !歌單 !DC
+                【甜點嶼 Live House 歌回＆貝斯彈唱】週五深夜開放點歌 🎸🍰 新曲《戀愛裁判》練習回 ✨ !點歌 !歌單 !DC
               </p>
 
               <!-- Category & Tags Row -->
               <div class="flex items-center flex-wrap gap-2 mt-2">
-                <span id="streamCategoryText" class="text-xs sm:text-sm font-semibold text-twitch-purpleLight hover:underline cursor-pointer">音樂</span>
+                <span id="streamCategoryText" class="text-xs sm:text-sm font-semibold text-twitch-purpleLight hover:underline cursor-pointer">音樂 / VTuber</span>
                 <div id="streamTagsContainer" class="flex items-center flex-wrap gap-1.5">
-                  <span class="px-2.5 py-0.5 rounded-full bg-twitch-hover hover:bg-twitch-border text-[11px] font-semibold text-twitch-muted cursor-pointer transition-colors">中文</span>
-                  <span class="px-2.5 py-0.5 rounded-full bg-twitch-hover hover:bg-twitch-border text-[11px] font-semibold text-twitch-muted cursor-pointer transition-colors">LiveHouse</span>
-                  <span class="px-2.5 py-0.5 rounded-full bg-twitch-hover hover:bg-twitch-border text-[11px] font-semibold text-twitch-muted cursor-pointer transition-colors">不插電歌回</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-twitch-hover hover:bg-twitch-border text-[11px] font-semibold text-twitch-muted cursor-pointer transition-colors">台灣VTuber</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-twitch-hover hover:bg-twitch-border text-[11px] font-semibold text-twitch-muted cursor-pointer transition-colors">甜點嶼</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-twitch-hover hover:bg-twitch-border text-[11px] font-semibold text-twitch-muted cursor-pointer transition-colors">貝斯彈唱</span>
                   <span class="px-2.5 py-0.5 rounded-full bg-twitch-hover hover:bg-twitch-border text-[11px] font-semibold text-twitch-muted cursor-pointer transition-colors">開放點歌</span>
-                  <span class="px-2.5 py-0.5 rounded-full bg-twitch-hover hover:bg-twitch-border text-[11px] font-semibold text-twitch-muted cursor-pointer transition-colors">療癒系</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-twitch-hover hover:bg-twitch-border text-[11px] font-semibold text-twitch-muted cursor-pointer transition-colors">電繪雜談</span>
                 </div>
               </div>
             </div>
@@ -440,12 +429,12 @@
           實況聊天室
         </button>
         <button id="mobileTabAbout" onclick="switchMobileTab('about')" class="flex-1 py-2.5 text-sm font-semibold text-twitch-muted border-b-2 border-transparent transition-colors">
-          關於頻道與面板
+          關於頻道與作品精華
         </button>
       </div>
 
       <!-- =================================================================
-           ABOUT SECTION & CUSTOM TWITCH PANELS (Harmonious Brand Suite)
+           ABOUT SECTION, FEATURED VODS & CUSTOM TWITCH PANELS
            ================================================================= -->
       <section id="aboutAndPanelsSection" class="hidden lg:block max-w-6xl mx-auto px-4 sm:px-6 py-6 space-y-6">
 
@@ -454,20 +443,20 @@
           <div class="space-y-2.5 flex-1">
             <div class="flex items-center gap-2">
               <h2 class="text-lg font-bold text-twitch-text">關於 MiLiのLive House</h2>
-              <span class="px-2 py-0.5 rounded bg-twitch-purple/20 text-twitch-purpleLight text-[11px] font-bold">音樂駐唱空間</span>
+              <span class="px-2 py-0.5 rounded bg-twitch-purple/20 text-twitch-purpleLight text-[11px] font-bold">甜點嶼音樂 VTuber</span>
             </div>
             <p class="text-sm font-semibold text-twitch-muted">
               <span id="followerCountText" class="text-twitch-text font-bold">24.8萬</span> 位追隨者
             </p>
             <p class="text-sm text-twitch-text/90 leading-relaxed max-w-2xl">
-              歡迎推開這扇門，來到屬於我們的小型深夜 Live House 🌙 這裡沒有喧囂與壓力，只有木吉他、電鋼琴與最真誠的歌聲。無論今天過得好不好，都可以點一首歌、喝杯熱茶，讓 MiLi 陪你度過每一個溫暖的夜晚。
+              嗨嗨！歡迎光臨甜點嶼上的 MiLi の Live House 🍰🎸 我是一隻熱愛藝術與音樂的貓貓 VTuber 撲朔 MiLi！除了油畫、電繪與電貝斯翻彈，最喜歡在實況台唱歌、挑戰音遊和大家一起融化疲憊，找回生活的甜度 ✨
             </p>
 
             <!-- Monthly Goal Progress Bar (Twitch Sub Goal Widget) -->
             <div class="pt-2 max-w-md">
               <div class="flex items-center justify-between text-xs font-semibold mb-1.5">
                 <span class="text-twitch-text flex items-center gap-1.5">
-                  <span class="text-amber-400">★</span> 本月 Live House 錄音室麥克風升級目標
+                  <span class="text-amber-400">★</span> 本月 2027 甜點嶼 3D Live 演唱會籌備目標
                 </span>
                 <span class="text-twitch-purpleLight tabular-nums"><span id="subGoalCount">342</span> / 500 訂閱</span>
               </div>
@@ -510,6 +499,66 @@
           </div>
         </div>
 
+        <!-- FEATURED VODS & CLIPS SHOWCASE (Real Clickable Works) -->
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-base font-extrabold text-twitch-text flex items-center gap-2">
+              <span class="text-twitch-purpleLight">📺</span>
+              <span>精選實況存檔與剪輯精華（點擊立即切換實況畫面與試聽音軌）</span>
+            </h3>
+            <span class="text-xs text-twitch-muted">同步收錄 MiLi 代表作品</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+            <button type="button" onclick="selectTwitchWorkScene('assets/work_live_concert.jpg', '【甜點嶼初配信 Live 演唱會】全場歌回精華 🎤🍰', '甜點嶼的微風 (Live Acoustic Ver.)', 'sweet-breeze')" class="text-left group bg-twitch-surface rounded-lg overflow-hidden border border-twitch-border/60 hover:border-twitch-purple transition-all">
+              <div class="relative aspect-video overflow-hidden">
+                <img src="assets/work_live_concert.jpg" alt="甜點嶼初配信 Live" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                <span class="absolute top-2 left-2 px-1.5 py-0.5 rounded bg-twitch-live text-[10px] font-bold text-white">精選歌回</span>
+                <span class="absolute bottom-2 right-2 px-1.5 py-0.5 rounded bg-black/80 text-[10px] font-bold text-white">2:18:40</span>
+              </div>
+              <div class="p-3">
+                <div class="text-xs font-bold text-twitch-text group-hover:text-twitch-purpleLight line-clamp-2">【甜點嶼初配信 Live】原創曲與粉絲大合唱精華</div>
+                <div class="text-[11px] text-twitch-muted mt-1">4.8萬次觀看 • 音樂</div>
+              </div>
+            </button>
+
+            <button type="button" onclick="selectTwitchWorkScene('assets/work_bass_cover.jpg', '【貝斯翻彈實況】《戀愛裁判》現場 Slap Bass 演練 🎸', '戀愛裁判 (Bass Groove Cover Demo)', 'love-trial-bass')" class="text-left group bg-twitch-surface rounded-lg overflow-hidden border border-twitch-border/60 hover:border-twitch-purple transition-all">
+              <div class="relative aspect-video overflow-hidden">
+                <img src="assets/work_bass_cover.jpg" alt="戀愛裁判貝斯實況" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                <span class="absolute top-2 left-2 px-1.5 py-0.5 rounded bg-amber-500/90 text-[10px] font-bold text-black">貝斯翻彈</span>
+                <span class="absolute bottom-2 right-2 px-1.5 py-0.5 rounded bg-black/80 text-[10px] font-bold text-white">1:05:12</span>
+              </div>
+              <div class="p-3">
+                <div class="text-xs font-bold text-twitch-text group-hover:text-twitch-purpleLight line-clamp-2">【貝斯實錄】《戀愛裁判》Live 編曲＆音色調整回</div>
+                <div class="text-[11px] text-twitch-muted mt-1">3.1萬次觀看 • 音樂</div>
+              </div>
+            </button>
+
+            <button type="button" onclick="selectTwitchWorkScene('assets/work_game_rhythm.jpg', '【世界計畫 Master 挑戰】高難度新曲 FULL COMBO 實況 🎮', '柑橘汽水夜曲 (Rhythm Challenge Mix)', 'citrus-soda')" class="text-left group bg-twitch-surface rounded-lg overflow-hidden border border-twitch-border/60 hover:border-twitch-purple transition-all">
+              <div class="relative aspect-video overflow-hidden">
+                <img src="assets/work_game_rhythm.jpg" alt="世界計畫 Master 挑戰" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                <span class="absolute top-2 left-2 px-1.5 py-0.5 rounded bg-twitch-purple text-[10px] font-bold text-white">音遊挑戰</span>
+                <span class="absolute bottom-2 right-2 px-1.5 py-0.5 rounded bg-black/80 text-[10px] font-bold text-white">1:42:08</span>
+              </div>
+              <div class="p-3">
+                <div class="text-xs font-bold text-twitch-text group-hover:text-twitch-purpleLight line-clamp-2">【遊戲實況】世界計畫 Master FULL COMBO 觀眾協奏房</div>
+                <div class="text-[11px] text-twitch-muted mt-1">2.6萬次觀看 • 節奏遊戲</div>
+              </div>
+            </button>
+
+            <button type="button" onclick="selectTwitchWorkScene('assets/work_cozy_marshmallow.jpg', '【週末棉花糖雜談＆電繪台】邊畫《夏日祭典》邊聊天 🎨☕', '星光甜點歌回 (Cozy Studio BGM)', 'starlight-acoustic')" class="text-left group bg-twitch-surface rounded-lg overflow-hidden border border-twitch-border/60 hover:border-twitch-purple transition-all">
+              <div class="relative aspect-video overflow-hidden">
+                <img src="assets/work_cozy_marshmallow.jpg" alt="週末棉花糖雜談繪圖台" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                <span class="absolute top-2 left-2 px-1.5 py-0.5 rounded bg-emerald-500/90 text-[10px] font-bold text-black">繪圖雜談</span>
+                <span class="absolute bottom-2 right-2 px-1.5 py-0.5 rounded bg-black/80 text-[10px] font-bold text-white">2:34:55</span>
+              </div>
+              <div class="p-3">
+                <div class="text-xs font-bold text-twitch-text group-hover:text-twitch-purpleLight line-clamp-2">【繪圖雜談】週末棉花糖回覆＆《夏日祭典》插畫完稿</div>
+                <div class="text-[11px] text-twitch-muted mt-1">1.9萬次觀看 • 藝術創作</div>
+              </div>
+            </button>
+          </div>
+        </div>
+
         <!-- TWITCH CUSTOM PANELS GRID (3-Column Harmonious Package) -->
         <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5 pb-8">
 
@@ -517,17 +566,17 @@
           <article class="bg-twitch-surface rounded-lg overflow-hidden border border-twitch-border/50 flex flex-col">
             <div class="h-16 px-4 bg-gradient-to-r from-[#2c1654] via-[#4c1d95] to-[#701a75] flex items-center justify-between border-b border-twitch-purple/30">
               <div>
-                <div class="text-[10px] font-bold tracking-widest uppercase text-fuchsia-200/80">ABOUT SINGER</div>
-                <h3 class="text-base font-extrabold text-white tracking-wide">關於駐唱歌手 MiLi</h3>
+                <div class="text-[10px] font-bold tracking-widest uppercase text-fuchsia-200/80">ABOUT VTUBER</div>
+                <h3 class="text-base font-extrabold text-white tracking-wide">關於甜點嶼貓貓 MiLi</h3>
               </div>
-              <span class="text-2xl">🎙️</span>
+              <span class="text-2xl">🍰</span>
             </div>
             <div class="p-4 text-sm text-twitch-muted space-y-2.5 leading-relaxed">
-              <p class="text-twitch-text">嗨！我是 <strong class="text-twitch-purpleLight">MiLi（米粒）</strong>，熱愛華語抒情、日系 City Pop 與不插電木吉他改編的獨立駐唱實況主。</p>
+              <p class="text-twitch-text">嗨嗨！我是 <strong class="text-twitch-purpleLight">撲朔 MiLi</strong>，一隻來自甜點嶼、熱愛藝術與音樂的貓貓 VTuber！</p>
               <ul class="space-y-1.5 text-xs">
-                <li class="flex justify-between border-b border-twitch-border/40 pb-1"><span>擅長曲風</span><span class="text-twitch-text font-medium">抒情 / R&B / 日文動漫 / 民謠</span></li>
-                <li class="flex justify-between border-b border-twitch-border/40 pb-1"><span>粉絲稱呼</span><span class="text-twitch-text font-medium">夜光聽眾 / 小米粒</span></li>
-                <li class="flex justify-between"><span>招牌飲品</span><span class="text-twitch-text font-medium">熱蜂蜜柚子茶 🍯</span></li>
+                <li class="flex justify-between border-b border-twitch-border/40 pb-1"><span>專長技能</span><span class="text-twitch-text font-medium">油畫 / 電繪 / 電貝斯</span></li>
+                <li class="flex justify-between border-b border-twitch-border/40 pb-1"><span>粉絲稱呼</span><span class="text-twitch-text font-medium">小星星 / 麻糬小幽靈 👻</span></li>
+                <li class="flex justify-between"><span>最愛美食</span><span class="text-twitch-text font-medium">甜點・柑橘類・榛果類 🍊</span></li>
               </ul>
             </div>
           </article>
@@ -572,15 +621,15 @@
             <div class="p-4 text-xs space-y-2">
               <div class="flex items-center justify-between p-2 rounded bg-twitch-bg/70 border border-twitch-border/40">
                 <span class="font-bold text-twitch-purpleLight">週三 WED</span>
-                <span class="text-twitch-text">21:00｜療癒抒情吉他夜</span>
+                <span class="text-twitch-text">21:00｜療癒抒情吉他＆歌回夜</span>
               </div>
               <div class="flex items-center justify-between p-2 rounded bg-twitch-bg/70 border border-twitch-border/40">
                 <span class="font-bold text-fuchsia-400">週五 FRI</span>
-                <span class="text-twitch-text">21:30｜週末微醺點歌 Live</span>
+                <span class="text-twitch-text">21:30｜週末甜點歌回＆貝斯 Live</span>
               </div>
               <div class="flex items-center justify-between p-2 rounded bg-twitch-bg/70 border border-twitch-border/40">
                 <span class="font-bold text-amber-300">週日 SUN</span>
-                <span class="text-twitch-text">20:30｜電鋼琴雜談與新歌試唱</span>
+                <span class="text-twitch-text">20:30｜音遊挑戰＆電繪棉花糖雜談</span>
               </div>
               <p class="text-[11px] text-twitch-muted pt-1">* 臨時加場與突襲練唱會提前於 Discord 與 IG 限動公告！</p>
             </div>
@@ -919,7 +968,7 @@
           <label class="block text-xs font-bold text-twitch-muted mb-1.5">Live House 舞台燈光氛圍</label>
           <div class="grid grid-cols-3 gap-2">
             <button onclick="selectStageTheme('violet')" id="themeBtn-violet" class="py-2 px-2 rounded-md border text-xs font-bold bg-[#2c1654] border-twitch-purple text-white">紫羅蘭夜色</button>
-            <button onclick="selectStageTheme('amber')" id="themeBtn-amber" class="py-2 px-2 rounded-md border text-xs font-bold bg-[#3b2214] border-twitch-border text-amber-200">微醺琥珀暖光</button>
+            <button onclick="selectStageTheme('amber')" id="themeBtn-amber" class="py-2 px-2 rounded-md border text-xs font-bold bg-[#3b2214] border-twitch-border text-amber-200">柑橘琥珀暖光</button>
             <button onclick="selectStageTheme('sakura')" id="themeBtn-sakura" class="py-2 px-2 rounded-md border text-xs font-bold bg-[#3d1432] border-twitch-border text-pink-200">霓虹櫻花粉</button>
           </div>
         </div>
@@ -937,7 +986,7 @@
   <div id="toastContainer" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
   <!-- =====================================================================
-       APPLICATION JAVASCRIPT: Live Stage Canvas, Tone.js Audio & Twitch Logic
+       APPLICATION JAVASCRIPT: Live Stage Canvas, MiLiAudio & Twitch Logic
        ===================================================================== -->
   <script>
     /*************************************************************************
@@ -947,6 +996,7 @@
       isPlaying: true,
       isMuted: true,
       volume: 65,
+      activeTrackId: 'sweet-breeze',
       isFollowing: false,
       isSubscribed: false,
       followerCount: 248120,
@@ -964,11 +1014,11 @@
       qualityIndex: 0,
       stageTheme: 'violet',
       spotlightBurstTimer: 0,
-      currentSong: '夜空中最亮的星 (Acoustic Live)',
+      currentSong: '甜點嶼的微風 (Live Acoustic Ver.)',
       songQueue: [
-        { title: '擱淺 - 不插電版', requester: '微風吹過淡水' },
-        { title: 'Lemon - Acoustic Piano', requester: '夜光小貓' },
-        { title: '理想混蛋 - 不是因為天氣晴朗才愛你', requester: '熱拿鐵去冰' }
+        { title: '戀愛裁判 - Bass & Vocal Cover', requester: '微風吹過甜點嶼' },
+        { title: '柑橘汽水夜曲 - City-Pop Demo', requester: '夜光小貓' },
+        { title: '星光甜點歌回 - Acoustic Encore', requester: '麻糬小幽靈' }
       ]
     };
 
@@ -1013,8 +1063,8 @@
      * 2. MOCK DATA: Followed Channels & Realistic Chat Audience
      *************************************************************************/
     const followedChannels = [
-      { name: 'MiLiのLive House', category: '音樂', viewers: '1,284', live: true, active: true, initials: 'ML', color: 'from-twitch-purple to-pink-500' },
-      { name: 'Kaito吉他小酒館', category: '音樂', viewers: '642', live: true, active: false, initials: 'KT', color: 'from-amber-500 to-orange-600' },
+      { name: 'MiLiのLive House', category: '音樂', viewers: '1,284', live: true, active: true, initials: 'ML', avatar: 'assets/mili-avatar.jpg', color: 'from-twitch-purple to-pink-500' },
+      { name: 'Kaito原聲吉他室', category: '音樂', viewers: '642', live: true, active: false, initials: 'KT', color: 'from-amber-500 to-orange-600' },
       { name: '蘇打汽水電台', category: '聊天', viewers: '418', live: true, active: false, initials: 'SD', color: 'from-sky-500 to-indigo-500' },
       { name: 'Lofi深夜咖啡廳', category: '音樂', viewers: '2.1千', live: true, active: false, initials: 'LF', color: 'from-emerald-500 to-teal-600' },
       { name: '阿哲鍵盤手', category: '離線', viewers: '', live: false, active: false, initials: 'AZ', color: 'from-zinc-600 to-zinc-700' },
@@ -1022,27 +1072,27 @@
 
     const recommendedChannels = [
       { name: '星野琴室 Piano', category: '音樂', viewers: '954', live: true, initials: 'XY', color: 'from-fuchsia-500 to-purple-700' },
-      { name: '民謠吉他手阿翔', category: '音樂', viewers: '312', live: true, initials: 'AX', color: 'from-rose-500 to-amber-500' },
+      { name: '甜點嶼繪圖室', category: '藝術', viewers: '312', live: true, initials: 'SW', color: 'from-rose-500 to-amber-500' },
       { name: '雨夜白噪音空間', category: 'ASMR', viewers: '1.5千', live: true, initials: 'RN', color: 'from-blue-600 to-cyan-500' },
     ];
 
     const initialChatMessages = [
-      { user: 'MiLiBot', color: '#bf94ff', badges: ['mod'], text: '歡迎光臨 MiLiのLive House 🌙 今晚是週末不插電駐唱夜！輸入 !點歌 歌名 即可點歌。' },
-      { user: '夜光小貓', color: '#f472b6', badges: ['vip', 'sub'], text: '今晚的燈光跟收音都好舒服 miliHeart' },
-      { user: '微風吹過淡水', color: '#38bdf8', badges: ['sub'], text: '加班剛回到家就聽到這首，直接被治癒了 miliCry' },
-      { user: '熱拿鐵去冰', color: '#fbbf24', badges: ['sub'], text: '這段木吉他副歌起雞皮疙瘩了 888888 miliClap' },
-      { user: '星塵旅人', color: '#34d399', badges: [], text: '第一次路過這個實況台，氛圍好像真的在 Live House！先追隨了' },
-      { user: '柚子茶半糖', color: '#c084fc', badges: ['mod', 'sub'], text: '新來的朋友歡迎喔～可以點點下面的米粒幣互動！miliTea' }
+      { user: 'MiLiBot', color: '#bf94ff', badges: ['mod'], text: '歡迎來到甜點嶼 MiLiのLive House 🍰🎸 今晚有歌回、貝斯翻彈與作品試聽！輸入 !點歌 歌名 即可點歌。' },
+      { user: '夜光小貓', color: '#f472b6', badges: ['vip', 'sub'], text: 'MiLi 今天新立繪跟舞台燈光都太夢幻了 miliHeart' },
+      { user: '微風吹過甜點嶼', color: '#38bdf8', badges: ['sub'], text: '加班剛回到家就聽到《甜點嶼的微風》，直接被治癒了 miliCry' },
+      { user: '麻糬小幽靈', color: '#fbbf24', badges: ['sub'], text: '剛剛那段電貝斯 Slap 副歌起雞皮疙瘩了 888888 miliClap' },
+      { user: '星塵旅人', color: '#34d399', badges: [], text: '第一次路過 MiLi 的實況台，畫畫又好聽唱歌又強！先追隨了' },
+      { user: '柚子茶半糖', color: '#c084fc', badges: ['mod', 'sub'], text: '新來的小星星歡迎喔～下方可以切換精選實況作品直接試聽喔！miliTea' }
     ];
 
     const simulatedChatPool = [
       { user: '深夜聽歌人', color: '#60a5fa', badges: ['sub'], text: 'MiLi 的高音今天狀態超好！！miliSing' },
-      { user: '吉他弦斷了', color: '#fb923c', badges: [], text: '這和弦編排好細膩，聽起來超放鬆 miliGlow' },
-      { user: '紫羅蘭色天空', color: '#e879f9', badges: ['vip', 'sub'], text: 'miliClap miliClap miliClap 安可！！' },
-      { user: '貓咪踩鍵盤', color: '#4ade80', badges: ['sub'], text: '戴耳機聽簡直像坐第一排沙發 miliHeart' },
-      { user: '台南微糖', color: '#facc15', badges: [], text: '背景燈光好有質感，配茶剛好 miliTea' },
-      { user: '晴空萬里', color: '#f87171', badges: ['sub'], text: '好喜歡這首不插電版本 miliNote miliStar' },
-      { user: '失眠俱樂部', color: '#a78bfa', badges: [], text: '每天最期待的就是 MiLi 開門駐唱了' }
+      { user: '貝斯弦斷了', color: '#fb923c', badges: [], text: '這貝斯編排好細膩，聽起來超有律動感 miliGlow' },
+      { user: '柑橘氣泡水', color: '#e879f9', badges: ['vip', 'sub'], text: 'miliClap miliClap miliClap 安可《柑橘汽水夜曲》！！' },
+      { user: '貓咪踩鍵盤', color: '#4ade80', badges: ['sub'], text: '戴耳機聽簡直像坐甜點嶼第一排 miliHeart' },
+      { user: '甜點嶼微糖', color: '#facc15', badges: [], text: '背景燈光配 MiLi 的插畫舞台好有質感 miliTea' },
+      { user: '晴空萬里', color: '#f87171', badges: ['sub'], text: '好喜歡這首原創單曲 miliNote miliStar' },
+      { user: '失眠俱樂部', color: '#a78bfa', badges: [], text: '每週最期待的就是 MiLi 開台唱歌跟電繪雜談了' }
     ];
 
     const emoteMap = {
@@ -1068,8 +1118,8 @@
           class="w-full flex items-center gap-2.5 px-2 py-1.5 rounded-md transition-colors text-left ${ch.active ? 'bg-twitch-hover/90 ring-1 ring-twitch-purple/40' : 'hover:bg-twitch-hover'} ${!ch.live ? 'opacity-50' : ''}"
           title="${ch.name}${ch.live ? ' - ' + ch.category + ' (' + ch.viewers + ')' : ' (離線)'}"
         >
-          <div class="relative w-8 h-8 rounded-full bg-gradient-to-tr ${ch.color} flex items-center justify-center text-[11px] font-extrabold text-white shrink-0">
-            ${ch.initials}
+          <div class="relative w-8 h-8 rounded-full bg-gradient-to-tr ${ch.color} flex items-center justify-center text-[11px] font-extrabold text-white shrink-0 overflow-hidden">
+            ${ch.avatar ? `<img src="${ch.avatar}" alt="${ch.name}" class="w-full h-full object-cover" />` : ch.initials}
           </div>
           <div class="sidebar-label hidden xl:flex flex-1 items-center justify-between min-w-0">
             <div class="min-w-0 pr-2">
@@ -1304,10 +1354,11 @@
         const t = timestamp * 0.001;
         const theme = stageThemes[state.stageTheme] || stageThemes.violet;
 
-        // 1. Deep Atmospheric Live House Backdrop
+        // 1. Clear canvas so MiLi real stage artwork shines vividly beneath screen-blended stage FX
+        ctx.clearRect(0, 0, canvasW, canvasH);
         const bgGrad = ctx.createLinearGradient(0, 0, 0, canvasH);
-        bgGrad.addColorStop(0, theme.bgTop);
-        bgGrad.addColorStop(1, theme.bgBottom);
+        bgGrad.addColorStop(0, 'rgba(18, 10, 36, 0.28)');
+        bgGrad.addColorStop(1, 'rgba(9, 7, 15, 0.45)');
         ctx.fillStyle = bgGrad;
         ctx.fillRect(0, 0, canvasW, canvasH);
 
@@ -1405,7 +1456,7 @@
         ctx.shadowBlur = 10;
         ctx.font = `600 ${Math.max(10, baseFontSize * 0.28)}px "Inter", "Noto Sans TC", sans-serif`;
         ctx.fillStyle = theme.neonMain;
-        ctx.fillText('ACOUSTIC NIGHT • UNPLUGGED SESSIONS', centerX, signY + baseFontSize * 0.58);
+        ctx.fillText('SWEET ISLAND • LIVE & MUSIC SESSIONS', centerX, signY + baseFontSize * 0.58);
         ctx.restore();
 
         // 7. Animated Audio Spectrum Equalizer Bars
@@ -1481,13 +1532,39 @@
     }
 
     /*************************************************************************
-     * 6. OPTIONAL TONE.JS LIVE HOUSE ELECTRIC PIANO AMBIENCE
+     * 6. MILI LIVE HOUSE ORIGINAL TRACK & TONE.JS AUDIO ENGINE
      *************************************************************************/
     let pianoSynth = null;
     let chordLoop = null;
     let audioInitialized = false;
+    let twitchDemoAudio = null;
+
+    function syncTwitchDemoAudio(forceTrackReload = false) {
+      if (typeof window.MiLiAudio === 'undefined') return false;
+      try {
+        if (!twitchDemoAudio) {
+          twitchDemoAudio = new Audio();
+          twitchDemoAudio.loop = true;
+        }
+        const url = window.MiLiAudio.getTrackUrl(state.activeTrackId);
+        if (forceTrackReload || twitchDemoAudio.src !== url) {
+          twitchDemoAudio.src = url;
+        }
+        twitchDemoAudio.volume = Math.max(0, Math.min(1, state.volume / 100));
+        if (state.isPlaying && !state.isMuted && state.volume > 0) {
+          twitchDemoAudio.play().catch(() => {});
+        } else {
+          twitchDemoAudio.pause();
+        }
+        return true;
+      } catch (err) {
+        console.warn('MiLiAudio playback fallback:', err);
+        return false;
+      }
+    }
 
     async function initLiveHouseAudio() {
+      if (syncTwitchDemoAudio()) return;
       if (audioInitialized || typeof Tone === 'undefined') return;
       try {
         await Tone.start();
@@ -1524,6 +1601,14 @@
     }
 
     function updateAudioVolume() {
+      if (twitchDemoAudio) {
+        twitchDemoAudio.volume = state.isMuted || state.volume <= 0 ? 0 : Math.max(0, Math.min(1, state.volume / 100));
+        if (state.isPlaying && !state.isMuted && state.volume > 0) {
+          twitchDemoAudio.play().catch(() => {});
+        } else {
+          twitchDemoAudio.pause();
+        }
+      }
       if (!pianoSynth) return;
       try {
         const db = state.isMuted || state.volume <= 0 ? -Infinity : -28 + (state.volume / 100) * 20;
@@ -1534,13 +1619,52 @@
     }
 
     /*************************************************************************
-     * 7. PLAYER & UI INTERACTIVE HANDLERS
+     * 7. PLAYER, VOD SCENE SWITCHER & UI INTERACTIVE HANDLERS
      *************************************************************************/
+    function selectTwitchWorkScene(imgSrc, streamTitle, songName, trackId) {
+      const stageArt = document.getElementById('twitchStageArt');
+      if (stageArt && imgSrc) {
+        stageArt.src = imgSrc;
+        stageArt.alt = streamTitle;
+      }
+      const titleEl = document.getElementById('streamTitleText');
+      if (titleEl && streamTitle) titleEl.textContent = streamTitle;
+      if (songName) {
+        state.currentSong = songName;
+        const hudSong = document.getElementById('hudCurrentSong');
+        if (hudSong) hudSong.textContent = songName;
+      }
+      if (trackId) {
+        state.activeTrackId = trackId;
+      }
+
+      // Ensure player is unmuted & playing so visitor hears the chosen work immediately
+      state.isPlaying = true;
+      state.isMuted = false;
+      document.getElementById('pauseIcon').classList.remove('hidden');
+      document.getElementById('playIcon').classList.add('hidden');
+      document.getElementById('pausedOverlay').classList.add('hidden');
+      document.getElementById('unmutePromptPill').classList.add('hidden');
+      document.getElementById('volumeOffIcon').classList.add('hidden');
+      document.getElementById('volumeOnIcon').classList.remove('hidden');
+
+      syncTwitchDemoAudio(true);
+      triggerSpotlightBurst();
+      triggerStreamAlert('📺 切換精選實況作品', streamTitle, '♪ 正在播放：' + songName);
+      showToast('🎵 已切換實況畫面並播放《' + songName + '》');
+
+      const playerSection = document.getElementById('playerSection');
+      if (playerSection) {
+        playerSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
     function togglePlayPause() {
       state.isPlaying = !state.isPlaying;
       document.getElementById('pauseIcon').classList.toggle('hidden', !state.isPlaying);
       document.getElementById('playIcon').classList.toggle('hidden', state.isPlaying);
       document.getElementById('pausedOverlay').classList.toggle('hidden', state.isPlaying);
+      updateAudioVolume();
     }
 
     async function toggleMute() {
@@ -1548,7 +1672,7 @@
       if (!state.isMuted) {
         await initLiveHouseAudio();
         document.getElementById('unmutePromptPill').classList.add('hidden');
-        showToast('🔊 已開啟 MiLiのLive House 現場伴奏音訊');
+        showToast('🔊 已開啟 MiLiのLive House 現場音訊：《' + state.currentSong + '》');
       } else {
         showToast('🔇 已靜音');
       }

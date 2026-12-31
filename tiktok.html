@@ -3,12 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="description" content="MiLi の Live House 官方抖音個人主頁 — 甜點嶼藝術系音樂貓貓 VTuber 撲朔 MiLi 電貝斯翻彈、原創單曲試聽、插畫動畫短片與歌回精華。" />
   <title>MiLiのLive House - 抖音個人主頁</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
 
-  <!-- 載入 Tailwind CSS -->
+  <!-- 載入 Tailwind CSS 與 MiLi 原創音訊引擎 -->
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/mili-audio.js"></script>
 
-  <!-- 載入 Tone.js 用於 Live House 互動氛圍音效 (無外部音訊連結) -->
+  <!-- 載入 Tone.js 作為備援氛圍合成器 -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
 
   <!-- 載入 Inter 與 思源黑體 Noto Sans TC 確保繁體中文介面協調美觀 -->
@@ -140,7 +143,7 @@
 
           <!-- 導覽選單項目 -->
           <nav class="px-3 space-y-1 mt-1">
-            <button onclick="showToast('正在瀏覽精選音樂推薦')" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-white/65 hover:text-white hover:bg-white/5 transition">
+            <button onclick="showToast('正在瀏覽甜點嶼精選音樂推薦')" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-white/65 hover:text-white hover:bg-white/5 transition">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
               <span>精選</span>
             </button>
@@ -148,7 +151,7 @@
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
               <span>推薦</span>
             </button>
-            <button onclick="showToast('查看你關注的駐唱歌手與樂團')" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-white/65 hover:text-white hover:bg-white/5 transition">
+            <button onclick="showToast('查看你關注的音樂與插畫創作者')" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-white/65 hover:text-white hover:bg-white/5 transition">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
               <span>關注</span>
             </button>
@@ -212,7 +215,7 @@
           <div class="flex-1 max-w-xl">
             <div class="relative flex items-center bg-douyin-surface hover:bg-douyin-hover border border-white/10 focus-within:border-white/30 rounded-full px-4 h-10 transition">
               <svg class="w-4 h-4 text-white/50 shrink-0 mr-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-              <input id="desktop-search-input" type="text" oninput="handleSearch(this.value)" placeholder="搜尋 MiLiのLive House 的駐唱影片、原創歌曲或標籤..." class="w-full bg-transparent text-sm text-white placeholder-white/40 focus:outline-none" />
+              <input id="desktop-search-input" type="text" oninput="handleSearch(this.value)" placeholder="搜尋 MiLi の Live House 的貝斯翻彈、原創單曲、動畫或標籤..." class="w-full bg-transparent text-sm text-white placeholder-white/40 focus:outline-none" />
               <button onclick="clearSearch()" id="desktop-search-clear" class="hidden text-white/50 hover:text-white ml-2">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
               </button>
@@ -236,14 +239,16 @@
             </button>
 
             <!-- 通知鈴鐺 -->
-            <button onclick="showToast('你有 3 則新粉絲點歌留言與 128 個新按讚！')" class="relative p-2 rounded-full hover:bg-white/10 text-white/75 hover:text-white transition" title="通知">
+            <button onclick="showToast('你有 3 則新小星星點歌留言與 128 個新按讚！')" class="relative p-2 rounded-full hover:bg-white/10 text-white/75 hover:text-white transition" title="通知">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
               <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-douyin-pink"></span>
             </button>
 
             <!-- 創作者小頭像 -->
             <button onclick="openEditModal()" class="w-9 h-9 rounded-full overflow-hidden border-2 border-douyin-pink/80 p-0.5 hover:scale-105 transition" title="編輯 MiLi 個人資料">
-              <div id="desktop-header-avatar" class="w-full h-full rounded-full flex items-center justify-center text-sm font-bold bg-gradient-to-br from-rose-500 via-fuchsia-600 to-indigo-700">🎸</div>
+              <div id="desktop-header-avatar" class="w-full h-full rounded-full overflow-hidden bg-gradient-to-br from-rose-500 via-fuchsia-600 to-indigo-700">
+                <img src="assets/mili-avatar.jpg" alt="MiLi" class="w-full h-full object-cover" />
+              </div>
             </button>
           </div>
         </header>
@@ -251,24 +256,14 @@
         <!-- 主頁橫幅與個人資訊區塊 (Desktop Profile Hero) -->
         <main class="flex-1 w-full max-w-6xl mx-auto px-6 lg:px-10 pb-16">
 
-          <!-- 深夜 Live House 氛圍背景橫幅 -->
+          <!-- 甜點嶼 Live House 舞台視覺背景橫幅 -->
           <div class="relative mt-5 rounded-3xl overflow-hidden bg-gradient-to-r from-[#1f1333] via-[#2b1538] to-[#112438] border border-white/10 shadow-2xl">
+            <img src="assets/work_live_concert.jpg" alt="MiLi 甜點嶼舞台主視覺" class="absolute inset-0 w-full h-full object-cover opacity-30 pointer-events-none" />
+            <div class="absolute inset-0 bg-gradient-to-r from-[#140d24]/95 via-[#1f1132]/82 to-[#101c30]/75 pointer-events-none"></div>
             <!-- 霓虹舞台聚光燈裝飾 -->
             <div class="absolute inset-0 pointer-events-none overflow-hidden">
               <div class="absolute -top-24 left-1/4 w-72 h-72 bg-douyin-pink/25 rounded-full blur-3xl"></div>
               <div class="absolute -bottom-24 right-1/4 w-80 h-80 bg-douyin-cyan/20 rounded-full blur-3xl"></div>
-              <!-- 微妙舞台網格與聲波紋理 -->
-              <svg class="absolute right-6 bottom-0 h-44 opacity-20 text-white" viewBox="0 0 320 120" fill="none">
-                <path d="M0 90 Q 40 20, 80 80 T 160 65 T 240 85 T 320 40" stroke="url(#stageWave)" stroke-width="2.5" fill="none"/>
-                <path d="M0 105 Q 50 45, 100 95 T 200 75 T 320 55" stroke="url(#stageWave)" stroke-width="1.5" opacity="0.6" fill="none"/>
-                <defs>
-                  <linearGradient id="stageWave" x1="0" y1="0" x2="320" y2="0">
-                    <stop offset="0%" stop-color="#25F4EE"/>
-                    <stop offset="50%" stop-color="#FE2C55"/>
-                    <stop offset="100%" stop-color="#FACE15"/>
-                  </linearGradient>
-                </defs>
-              </svg>
             </div>
 
             <!-- 個人資訊水平排版 -->
@@ -278,9 +273,8 @@
                 <div class="relative shrink-0 cursor-pointer group" onclick="openLiveRoom()" title="點擊進入 MiLiのLive House 直播間">
                   <div class="absolute -inset-1.5 rounded-full border-2 border-douyin-pink animate-pulse-ring"></div>
                   <div class="w-28 h-28 rounded-full p-1 bg-gradient-to-tr from-douyin-pink via-fuchsia-500 to-douyin-cyan shadow-xl">
-                    <div id="desktop-profile-avatar" class="w-full h-full rounded-full bg-gradient-to-br from-[#2a1746] via-[#4a1848] to-[#162945] flex flex-col items-center justify-center relative overflow-hidden group-hover:scale-105 transition">
-                      <span class="text-4xl drop-shadow-lg">🎸</span>
-                      <span class="text-[10px] font-bold tracking-widest text-douyin-cyan mt-0.5">MiLi</span>
+                    <div id="desktop-profile-avatar" class="w-full h-full rounded-full bg-gradient-to-br from-[#2a1746] via-[#4a1848] to-[#162945] relative overflow-hidden group-hover:scale-105 transition">
+                      <img src="assets/mili-avatar.jpg" alt="撲朔 MiLi 官方頭像" class="w-full h-full object-cover" />
                     </div>
                   </div>
                   <!-- 底部 LIVE 標籤 -->
@@ -301,7 +295,7 @@
                     <!-- 抖音音樂人黃V認證 -->
                     <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-douyin-gold/15 border border-douyin-gold/40 text-douyin-gold text-xs font-semibold">
                       <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
-                      <span>抖音原創音樂人</span>
+                      <span>甜點嶼音樂 VTuber</span>
                     </span>
                   </div>
 
@@ -330,16 +324,16 @@
                       <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
                     </button>
                     <span class="text-white/20">|</span>
-                    <span id="desktop-ip">IP屬地：台灣</span>
-                    <span class="px-2 py-0.5 rounded-md bg-white/10 text-white/80">深夜駐唱</span>
-                    <span class="px-2 py-0.5 rounded-md bg-white/10 text-white/80">不插電翻唱</span>
-                    <span class="px-2 py-0.5 rounded-md bg-white/10 text-white/80">台南 Live House</span>
+                    <span id="desktop-ip">IP屬地：甜點嶼・台灣</span>
+                    <span class="px-2 py-0.5 rounded-md bg-white/10 text-white/80">電貝斯翻彈</span>
+                    <span class="px-2 py-0.5 rounded-md bg-white/10 text-white/80">原創音樂</span>
+                    <span class="px-2 py-0.5 rounded-md bg-white/10 text-white/80">插畫電繪 VTuber</span>
                   </div>
 
                   <!-- 個人簡介 -->
-                  <p id="desktop-bio" class="text-sm text-white/85 leading-relaxed max-w-2xl whitespace-pre-line pt-1">✨ 歡迎來到 MiLi の 深夜音樂小酒館，用歌聲陪你度過每個微醺夜晚
-🎤 每晚 21:30 準時開播｜不插電吉他 / 城市民謠 / 懷舊金曲
-📩 點歌請在直播間留言，演出與商演合作請私訊主頁</p>
+                  <p id="desktop-bio" class="text-sm text-white/85 leading-relaxed max-w-2xl whitespace-pre-line pt-1">🍰 嗨嗨！我是來自甜點嶼的藝術系音樂貓貓 VTuber 撲朔 MiLi ✨
+🎸 電貝斯翻彈 / 原創單曲 / 油畫電繪 / 週末歌回 Live 精華
+📩 點歌請在直播間留言，商業插畫與音樂合作歡迎前往官方主網站！</p>
                 </div>
               </div>
 
@@ -372,22 +366,22 @@
             <button onclick="switchTab('playlist')" class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-douyin-card hover:bg-douyin-surface border border-white/5 transition text-left group">
               <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-douyin-pink/25 to-purple-500/25 border border-douyin-pink/30 flex items-center justify-center text-xl group-hover:scale-105 transition">🎵</div>
               <div class="min-w-0">
-                <div class="text-sm font-bold text-white truncate">MiLi 精選駐唱歌單</div>
-                <div class="text-xs text-white/55 truncate">收錄 12 首原創與不插電翻唱</div>
+                <div class="text-sm font-bold text-white truncate">MiLi 原創與翻彈歌單</div>
+                <div class="text-xs text-white/55 truncate">收錄甜點嶼原創曲＆貝斯 Cover</div>
               </div>
             </button>
             <button onclick="openScheduleModal()" class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-douyin-card hover:bg-douyin-surface border border-white/5 transition text-left group">
               <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-douyin-cyan/25 to-blue-500/25 border border-douyin-cyan/30 flex items-center justify-center text-xl group-hover:scale-105 transition">🎫</div>
               <div class="min-w-0">
-                <div class="text-sm font-bold text-white truncate">本週 Live House 演出表</div>
-                <div class="text-xs text-white/55 truncate">週五 21:30 深夜不插電專場</div>
+                <div class="text-sm font-bold text-white truncate">本週 Live House 開台表</div>
+                <div class="text-xs text-white/55 truncate">週五 21:30 甜點歌回＆貝斯專場</div>
               </div>
             </button>
             <a href="discord.html" class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-douyin-card hover:bg-douyin-surface border border-white/5 transition text-left group">
               <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-amber-500/25 to-rose-500/25 border border-amber-400/30 flex items-center justify-center text-xl group-hover:scale-105 transition">✨</div>
               <div class="min-w-0">
-                <div class="text-sm font-bold text-white truncate">MiLi 深夜聽歌粉絲群</div>
-                <div class="text-xs text-white/55 truncate">2,840 位樂迷・前往 Discord 群組</div>
+                <div class="text-sm font-bold text-white truncate">甜點嶼小星星粉絲群</div>
+                <div class="text-xs text-white/55 truncate">2,840 位小星星・前往 Discord 群組</div>
               </div>
             </a>
           </div>
@@ -444,8 +438,8 @@
       <!-- 手機裝置容器 (在真實手機為 100% 滿版，在電腦預覽模式為 390px 精緻仿真手機框) -->
       <div id="mobile-device-frame" class="w-full min-h-screen md:min-h-0 md:w-[392px] md:h-[820px] md:max-h-[86vh] bg-douyin-bg md:rounded-[42px] md:border-[8px] md:border-[#2a2d3d] md:shadow-[0_25px_80px_rgba(0,0,0,0.75)] flex flex-col relative overflow-hidden">
 
-        <!-- 仿真頂部狀態列 (僅在電腦預覽模式顯示) -->
-        <div id="mobile-notch-bar" class="hidden md:flex items-center justify-between px-7 pt-2.5 pb-1.5 bg-transparent absolute top-0 left-0 right-0 z-30 pointer-events-none text-[11px] font-semibold text-white/95">
+        <!-- 仿真頂部狀態列 (僅在電腦預覽模式顯示，獨立頂欄避免遮擋捲動分頁列) -->
+        <div id="mobile-notch-bar" class="hidden md:flex shrink-0 items-center justify-between px-7 pt-2.5 pb-2 bg-douyin-bg border-b border-white/5 z-30 pointer-events-none text-[11px] font-semibold text-white/95">
           <span>21:30</span>
           <div class="w-24 h-5 bg-black rounded-full"></div>
           <div class="flex items-center gap-1.5">
@@ -461,19 +455,20 @@
 
           <!-- 頂部氛圍封面圖 + 懸浮功能圖示 -->
           <div class="relative h-44 w-full bg-gradient-to-br from-[#2b1047] via-[#4a1444] to-[#102944] overflow-hidden">
+            <img src="assets/work_live_concert.jpg" alt="MiLi 甜點嶼初配信主視覺" class="absolute inset-0 w-full h-full object-cover opacity-55" />
             <!-- 舞台光影裝飾 -->
             <div class="absolute -top-10 -left-10 w-44 h-44 bg-douyin-pink/35 rounded-full blur-2xl"></div>
             <div class="absolute top-4 right-0 w-44 h-44 bg-douyin-cyan/25 rounded-full blur-2xl"></div>
-            <div class="absolute inset-0 bg-gradient-to-t from-douyin-bg via-transparent to-black/35"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-douyin-bg via-black/25 to-black/45"></div>
 
             <!-- 舞台霓虹字樣點綴 -->
-            <div class="absolute right-4 bottom-8 text-right opacity-35 select-none pointer-events-none">
-              <div class="text-xs tracking-[0.3em] font-bold text-douyin-cyan">MIDNIGHT ACOUSTIC</div>
+            <div class="absolute right-4 bottom-8 text-right opacity-55 select-none pointer-events-none">
+              <div class="text-xs tracking-[0.3em] font-bold text-douyin-cyan">SWEET ISLAND</div>
               <div class="text-xl font-black tracking-wider text-white">LIVE HOUSE</div>
             </div>
 
             <!-- 頂部懸浮圓形按鈕列 -->
-            <div class="relative z-20 flex items-center justify-between px-4 pt-3 md:pt-9">
+            <div class="relative z-20 flex items-center justify-between px-4 pt-3">
               <button onclick="showToast('已返回主頁頂部')" class="w-8 h-8 rounded-full bg-black/40 backdrop-blur-md flex items-center justify-center text-white active:scale-90 transition">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
               </button>
@@ -507,9 +502,8 @@
               <div class="relative shrink-0 cursor-pointer" onclick="openLiveRoom()">
                 <div class="absolute -inset-1 rounded-full border-2 border-douyin-pink animate-pulse-ring"></div>
                 <div class="w-24 h-24 rounded-full p-[3px] bg-gradient-to-tr from-douyin-pink via-fuchsia-500 to-douyin-cyan shadow-xl">
-                  <div id="mobile-profile-avatar" class="w-full h-full rounded-full bg-gradient-to-br from-[#2a1746] via-[#4a1848] to-[#162945] border-2 border-douyin-bg flex flex-col items-center justify-center">
-                    <span class="text-3xl">🎸</span>
-                    <span class="text-[9px] font-bold text-douyin-cyan tracking-widest">MiLi</span>
+                  <div id="mobile-profile-avatar" class="w-full h-full rounded-full bg-gradient-to-br from-[#2a1746] via-[#4a1848] to-[#162945] border-2 border-douyin-bg overflow-hidden">
+                    <img src="assets/mili-avatar.jpg" alt="撲朔 MiLi 官方頭像" class="w-full h-full object-cover" />
                   </div>
                 </div>
                 <div class="absolute -bottom-1.5 left-1/2 -translate-x-1/2 px-2 py-[2px] rounded-full bg-douyin-pink text-[9px] font-bold tracking-wide text-white border border-douyin-bg flex items-center gap-1 whitespace-nowrap shadow">
@@ -548,14 +542,14 @@
             </div>
 
             <!-- 簡介與標籤 -->
-            <p id="mobile-bio" class="mt-3 text-xs text-white/85 leading-relaxed whitespace-pre-line">✨ 歡迎來到 MiLi の 深夜音樂小酒館，用歌聲陪你度過每個微醺夜晚
-🎤 每晚 21:30 準時開播｜不插電吉他 / 城市民謠 / 懷舊金曲
-📩 點歌請在直播間留言，演出與商演合作請私訊主頁</p>
+            <p id="mobile-bio" class="mt-3 text-xs text-white/85 leading-relaxed whitespace-pre-line">🍰 嗨嗨！我是來自甜點嶼的藝術系音樂貓貓 VTuber 撲朔 MiLi ✨
+🎸 電貝斯翻彈 / 原創單曲 / 油畫電繪 / 週末歌回 Live 精華
+📩 點歌請在直播間留言，商業插畫與音樂合作歡迎前往官方主網站！</p>
 
             <div class="flex flex-wrap items-center gap-1.5 mt-2.5 text-[11px]">
-              <span class="px-2 py-0.5 rounded bg-white/10 text-douyin-gold font-medium">🎵 原創音樂人</span>
-              <span id="mobile-ip" class="px-2 py-0.5 rounded bg-white/10 text-white/70">IP：台灣</span>
-              <span class="px-2 py-0.5 rounded bg-white/10 text-white/70">台南・Live House</span>
+              <span class="px-2 py-0.5 rounded bg-white/10 text-douyin-gold font-medium">🍰 甜點嶼 VTuber</span>
+              <span id="mobile-ip" class="px-2 py-0.5 rounded bg-white/10 text-white/70">IP：甜點嶼・台灣</span>
+              <span class="px-2 py-0.5 rounded bg-white/10 text-white/70">電貝斯・原創歌回</span>
             </div>
 
             <!-- 手機版橫向快捷入口 (主網站 / 歌單 / 演出 / 粉絲群 / 其他社群) -->
@@ -566,11 +560,11 @@
               </a>
               <button onclick="switchTab('playlist')" class="shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-douyin-surface border border-white/5 text-xs text-white/90">
                 <span>🎵</span>
-                <span>駐唱歌單</span>
+                <span>作品歌單</span>
               </button>
               <button onclick="openScheduleModal()" class="shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-douyin-surface border border-white/5 text-xs text-white/90">
                 <span>🎫</span>
-                <span>本週演出</span>
+                <span>本週開台</span>
               </button>
               <a href="discord.html" class="shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-douyin-surface border border-white/5 text-xs text-white/90">
                 <span>💬</span>
@@ -661,7 +655,7 @@
   </div>
 
   <!-- ======================================================================= -->
-  <!-- 彈窗 1：互動式抖音作品播放器 (支援電腦雙欄 & 手機全螢幕滑動風格 + 氛圍音效) -->
+  <!-- 彈窗 1：互動式抖音作品播放器 (支援電腦雙欄 & 手機全螢幕滑動風格 + 真實音訊試聽) -->
   <!-- ======================================================================= -->
   <div id="video-modal" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-0 md:p-6">
     <div class="relative w-full h-full md:max-w-5xl md:h-[85vh] bg-[#0F1017] md:rounded-3xl overflow-hidden border border-white/10 flex flex-col md:flex-row shadow-2xl">
@@ -673,24 +667,28 @@
 
       <!-- 左側：9:16 Live House 動態音樂舞台播放區 -->
       <div id="player-stage" class="relative flex-1 bg-black flex items-center justify-center overflow-hidden select-none">
-        <!-- 動態舞台背景層 -->
+        <!-- 動態舞台背景層 (作品原圖氛圍 + 柔焦疊加) -->
         <div id="player-bg" class="absolute inset-0 transition-all duration-700"></div>
+        <img id="player-cover-bg" src="assets/work_live_concert.jpg" alt="" class="absolute inset-0 w-full h-full object-cover opacity-50 scale-105 blur-[2px] transition-all duration-500" />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-black/50"></div>
 
         <!-- 舞台視覺與旋轉黑膠 / 音頻頻譜 -->
         <div onclick="toggleVideoPlay()" class="relative z-10 w-full h-full flex flex-col items-center justify-center px-6 cursor-pointer">
           <!-- 頂部標籤 -->
           <div class="absolute top-5 right-5 flex items-center gap-2">
-            <button onclick="event.stopPropagation(); toggleAudioMute()" id="player-sound-btn" class="px-3 py-1.5 rounded-full bg-black/50 backdrop-blur-md border border-white/15 text-xs font-medium text-white flex items-center gap-1.5 hover:bg-black/70 transition">
+            <button onclick="event.stopPropagation(); toggleAudioMute()" id="player-sound-btn" class="px-3 py-1.5 rounded-full bg-black/55 backdrop-blur-md border border-white/20 text-xs font-medium text-white flex items-center gap-1.5 hover:bg-douyin-pink/80 transition">
               <span id="player-sound-icon">🔊</span>
-              <span id="player-sound-text">開啟現場氛圍音</span>
+              <span id="player-sound-text">播放作品原創音訊</span>
             </button>
           </div>
 
-          <!-- 中央 Live House 演出黑膠視覺 -->
+          <!-- 中央 Live House 演出黑膠視覺 (內嵌真實作品封面) -->
           <div class="relative flex flex-col items-center">
-            <div id="player-vinyl" class="w-44 h-44 sm:w-52 sm:h-52 rounded-full bg-gradient-to-tr from-[#0d0e15] via-[#26283b] to-[#12131d] border-4 border-white/15 shadow-[0_0_60px_rgba(254,44,85,0.35)] flex items-center justify-center animate-spin-slow">
-              <div class="w-20 h-20 rounded-full bg-gradient-to-br from-douyin-pink via-fuchsia-600 to-douyin-cyan flex items-center justify-center shadow-inner border-4 border-black/60">
-                <span id="player-emoji" class="text-3xl">🎸</span>
+            <div id="player-vinyl" class="w-44 h-44 sm:w-52 sm:h-52 rounded-full bg-gradient-to-tr from-[#0d0e15] via-[#26283b] to-[#12131d] border-4 border-white/20 shadow-[0_0_60px_rgba(254,44,85,0.45)] flex items-center justify-center animate-spin-slow p-3">
+              <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-full overflow-hidden border-4 border-black/70 shadow-inner relative">
+                <img id="player-vinyl-img" src="assets/work_live_concert.jpg" alt="作品封面" class="w-full h-full object-cover" />
+                <span id="player-emoji" class="hidden">🎸</span>
+                <div class="absolute inset-0 m-auto w-5 h-5 rounded-full bg-[#161823] border-2 border-white/40"></div>
               </div>
             </div>
 
@@ -713,8 +711,8 @@
             </div>
 
             <!-- 動態歌詞字幕 -->
-            <div id="player-lyric" class="mt-4 px-4 py-1.5 rounded-full bg-black/45 backdrop-blur-md text-sm font-medium text-white/95 text-center max-w-xs border border-white/10">
-              「在霓虹微亮的深夜裡，這首歌送給還沒睡的你...」
+            <div id="player-lyric" class="mt-4 px-4 py-1.5 rounded-full bg-black/55 backdrop-blur-md text-sm font-medium text-white/95 text-center max-w-xs border border-white/15">
+              「在甜點嶼的星光下，這首歌送給每位小星星...」
             </div>
           </div>
 
@@ -722,11 +720,11 @@
           <div class="absolute bottom-6 left-5 right-20 z-20 text-left pointer-events-none">
             <div class="font-bold text-base text-white drop-shadow">@<span id="player-author">MiLiのLive House</span></div>
             <p id="player-title" class="text-sm text-white/90 mt-1 line-clamp-2 drop-shadow"></p>
-            <div class="flex items-center gap-2 mt-2 text-xs text-white/80 overflow-hidden max-w-[240px]">
+            <div class="flex items-center gap-2 mt-2 text-xs text-white/80 overflow-hidden max-w-[260px]">
               <span>🎵</span>
               <div class="whitespace-nowrap overflow-hidden w-full">
                 <div id="player-music-track" class="inline-block animate-marquee">
-                  MiLiのLive House 原聲現場 - 深夜不插電特輯 &nbsp;&nbsp;&nbsp;&nbsp; MiLiのLive House 原聲現場 - 深夜不插電特輯 &nbsp;&nbsp;&nbsp;&nbsp;
+                  MiLi の Live House 原創音訊 - 甜點嶼音樂特輯 &nbsp;&nbsp;&nbsp;&nbsp; MiLi の Live House 原創音訊 - 甜點嶼音樂特輯 &nbsp;&nbsp;&nbsp;&nbsp;
                 </div>
               </div>
             </div>
@@ -749,7 +747,7 @@
               <div id="player-like-icon" class="w-11 h-11 rounded-full bg-black/40 backdrop-blur-md flex items-center justify-center text-white group-active:scale-125 transition">
                 <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
               </div>
-              <span id="player-like-count" class="text-xs font-semibold drop-shadow">12.8萬</span>
+              <span id="player-like-count" class="text-xs font-semibold drop-shadow">15.8萬</span>
             </button>
 
             <!-- 收藏星星 -->
@@ -757,7 +755,7 @@
               <div id="player-save-icon" class="w-11 h-11 rounded-full bg-black/40 backdrop-blur-md flex items-center justify-center text-white group-active:scale-125 transition">
                 <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
               </div>
-              <span id="player-save-count" class="text-xs font-semibold drop-shadow">2.1萬</span>
+              <span id="player-save-count" class="text-xs font-semibold drop-shadow">2.8萬</span>
             </button>
 
             <!-- 分享 -->
@@ -791,18 +789,22 @@
   </div>
 
   <!-- ======================================================================= -->
-  <!-- 彈窗 2：MiLi の Live House 深夜互動直播間                                 -->
+  <!-- 彈窗 2：MiLi の Live House 甜點嶼互動直播間                               -->
   <!-- ======================================================================= -->
   <div id="live-modal" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-0 sm:p-5">
     <div class="relative w-full h-full sm:max-w-md sm:h-[82vh] bg-gradient-to-b from-[#1a0d2e] via-[#2b103b] to-[#0f1628] sm:rounded-3xl border border-white/15 overflow-hidden flex flex-col justify-between shadow-2xl">
+      <img src="assets/work_live_concert.jpg" alt="MiLi Live 舞台" class="absolute inset-0 w-full h-full object-cover opacity-35 pointer-events-none" />
+      <div class="absolute inset-0 bg-gradient-to-b from-black/55 via-black/35 to-black/85 pointer-events-none"></div>
 
       <!-- 飄浮愛心容器 -->
       <div id="live-hearts-container" class="absolute inset-0 pointer-events-none overflow-hidden z-20"></div>
 
       <!-- 頂部主播資訊與觀看人數 -->
       <div class="relative z-30 p-4 flex items-center justify-between">
-        <div class="flex items-center gap-2.5 bg-black/45 backdrop-blur-md rounded-full pr-3 p-1 border border-white/10">
-          <div class="w-9 h-9 rounded-full bg-gradient-to-tr from-douyin-pink to-douyin-cyan flex items-center justify-center text-base">🎸</div>
+        <div class="flex items-center gap-2.5 bg-black/50 backdrop-blur-md rounded-full pr-3 p-1 border border-white/15">
+          <div class="w-9 h-9 rounded-full overflow-hidden border border-douyin-pink/70 shrink-0">
+            <img src="assets/mili-avatar.jpg" alt="MiLi" class="w-full h-full object-cover" />
+          </div>
           <div>
             <div class="text-xs font-bold text-white leading-tight">MiLiのLive House</div>
             <div class="text-[10px] text-white/65"><span id="live-likes-num">48.2萬</span> 本場點讚</div>
@@ -822,17 +824,17 @@
 
       <!-- 中央舞台現場演出區 -->
       <div class="relative z-10 flex-1 flex flex-col items-center justify-center px-6 text-center">
-        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-douyin-pink/20 border border-douyin-pink/40 text-douyin-pink text-[11px] font-bold mb-4">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-douyin-pink/25 border border-douyin-pink/50 text-douyin-pink text-[11px] font-bold mb-4 backdrop-blur-sm">
           <span class="w-2 h-2 rounded-full bg-douyin-pink animate-ping"></span>
-          <span>ON AIR｜台南深夜不插電現場</span>
+          <span>ON AIR｜甜點嶼初配信暖身歌回</span>
         </div>
 
-        <div class="relative w-36 h-36 rounded-full bg-gradient-to-br from-douyin-pink/30 via-purple-600/30 to-douyin-cyan/30 border border-white/20 flex items-center justify-center shadow-[0_0_50px_rgba(254,44,85,0.4)]">
-          <span class="text-6xl">🎤</span>
+        <div class="relative w-36 h-36 rounded-full p-1 bg-gradient-to-br from-douyin-pink via-amber-400 to-douyin-cyan shadow-[0_0_50px_rgba(254,44,85,0.45)] overflow-hidden">
+          <img src="assets/mili-avatar.jpg" alt="撲朔 MiLi Live" class="w-full h-full rounded-full object-cover" />
         </div>
 
-        <h3 class="mt-5 text-lg font-extrabold text-white">正在演唱：《深夜霓虹與晚風》</h3>
-        <p class="text-xs text-white/65 mt-1">吉他：MiLi｜點歌請在下方留言或送出螢光棒 ✨</p>
+        <h3 class="mt-5 text-lg font-extrabold text-white drop-shadow">正在演唱：《甜點嶼的微風》</h3>
+        <p class="text-xs text-white/75 mt-1">電貝斯＆主唱：撲朔 MiLi｜點歌請留言或送出螢光棒 ✨</p>
 
         <!-- 聲波動畫 -->
         <div class="flex items-end gap-1.5 h-7 mt-5">
@@ -844,8 +846,8 @@
           <span class="w-1 h-full bg-douyin-cyan rounded-full animate-eq-2"></span>
         </div>
 
-        <button onclick="toggleAudioMute()" class="mt-5 px-4 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-xs text-white transition">
-          🎵 切換 Live House 現場背景伴奏
+        <button onclick="toggleAudioMute()" class="mt-5 px-4 py-1.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/20 text-xs text-white transition backdrop-blur-sm">
+          🎵 切換 Live House 原創現場音訊
         </button>
       </div>
 
@@ -854,13 +856,13 @@
         <!-- 滾動直播留言區 -->
         <div id="live-chat-box" class="h-32 overflow-y-auto no-scrollbar space-y-1.5 mb-3 text-xs">
           <div class="inline-block px-3 py-1 rounded-2xl bg-black/45 text-white/90">
-            <span class="text-douyin-cyan font-bold">系統通知：</span>歡迎來到 MiLiのLive House，請文明聽歌互動 🎵
+            <span class="text-douyin-cyan font-bold">系統通知：</span>歡迎來到甜點嶼 MiLi の Live House，請友善聽歌互動 🎵
           </div>
           <div class="inline-block px-3 py-1 rounded-2xl bg-black/45 text-white/90">
-            <span class="text-douyin-gold font-bold">晚風聽雨：</span>MiLi 今天的吉他音色好溫柔！想點一首《理想三旬》！
+            <span class="text-douyin-gold font-bold">麻糬小幽靈：</span>MiLi 今天的電貝斯音色超讚！想聽《戀愛裁判》安可！
           </div>
           <div class="inline-block px-3 py-1 rounded-2xl bg-black/45 text-white/90">
-            <span class="text-pink-400 font-bold">台南夜未眠：</span>每天 21:30 準時報到，聲音太治癒了 ✨
+            <span class="text-pink-400 font-bold">柑橘汽水泡：</span>每週歌回都準時報到，聲音太治癒了 ✨
           </div>
         </div>
 
@@ -895,13 +897,13 @@
             <input id="edit-id" type="text" required class="w-full bg-douyin-surface border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-douyin-pink" />
           </div>
           <div>
-            <label class="block text-xs font-medium text-white/65 mb-1.5">頭像代表圖示</label>
+            <label class="block text-xs font-medium text-white/65 mb-1.5">頭像徽章裝飾</label>
             <select id="edit-emoji" class="w-full bg-douyin-surface border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-douyin-pink">
-              <option value="🎸">🎸 電吉他舞台</option>
-              <option value="🎤">🎤 復古麥克風</option>
-              <option value="🎧">🎧 深夜耳機</option>
-              <option value="🎹">🎹 鋼琴創作</option>
-              <option value="🌙">🌙 深夜小酒館</option>
+              <option value="🎸">🎸 電貝斯舞台</option>
+              <option value="🎤">🎤 甜點嶼歌回</option>
+              <option value="🎨">🎨 油畫電繪</option>
+              <option value="🍰">🍰 甜點貓貓</option>
+              <option value="🍊">🍊 柑橘氣泡</option>
             </select>
           </div>
         </div>
@@ -935,16 +937,16 @@
       <form onsubmit="publishNewVideo(event)" class="space-y-4">
         <div>
           <label class="block text-xs font-medium text-white/65 mb-1.5">作品標題與標籤</label>
-          <input id="upload-title" type="text" required placeholder="例如：深夜不插電翻唱《晴天》#MiLiLiveHouse #吉他彈唱" class="w-full bg-douyin-surface border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-douyin-pink" />
+          <input id="upload-title" type="text" required placeholder="例如：電貝斯翻彈《戀愛裁判》高能副歌 #MiLiLiveHouse #BassCover" class="w-full bg-douyin-surface border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-douyin-pink" />
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-medium text-white/65 mb-1.5">封面舞台色調</label>
+            <label class="block text-xs font-medium text-white/65 mb-1.5">作品封面視覺</label>
             <select id="upload-theme" class="w-full bg-douyin-surface border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-douyin-pink">
-              <option value="neon-pink">霓虹玫紅舞台</option>
-              <option value="cyber-cyan">午夜藍青爵士</option>
-              <option value="amber-warm">微醺暖橘木吉他</option>
-              <option value="violet-dream">迷幻紫羅蘭夜場</option>
+              <option value="neon-pink">🎤 甜點嶼初配信舞台</option>
+              <option value="cyber-cyan">🎸 電貝斯錄音室</option>
+              <option value="amber-warm">👘 夏日祭典插畫</option>
+              <option value="violet-dream">🎬 星光序曲動畫</option>
             </select>
           </div>
           <div>
@@ -952,14 +954,14 @@
             <select id="upload-badge" class="w-full bg-douyin-surface border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-douyin-pink">
               <option value="Live現場">Live現場</option>
               <option value="原創單曲">原創單曲</option>
-              <option value="點歌翻唱">點歌翻唱</option>
+              <option value="貝斯翻彈">貝斯翻彈</option>
               <option value="置頂">置頂作品</option>
             </select>
           </div>
         </div>
         <div>
           <label class="block text-xs font-medium text-white/65 mb-1.5">精選金句 / 副歌歌詞</label>
-          <input id="upload-lyric" type="text" placeholder="「把今晚的星光，都寫進這段旋律裡...」" class="w-full bg-douyin-surface border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-douyin-pink" />
+          <input id="upload-lyric" type="text" placeholder="「把甜點嶼的星光，都寫進這段旋律裡...」" class="w-full bg-douyin-surface border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-douyin-pink" />
         </div>
 
         <div class="flex items-center justify-end gap-2.5 pt-2">
@@ -971,33 +973,33 @@
   </div>
 
   <!-- ======================================================================= -->
-  <!-- 彈窗 5：本週 Live House 演出行程表                                        -->
+  <!-- 彈窗 5：本週 Live House 開台與作品排程表                                   -->
   <!-- ======================================================================= -->
   <div id="schedule-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="w-full max-w-md bg-douyin-card border border-white/10 rounded-3xl p-6 shadow-2xl">
       <div class="flex items-center justify-between mb-4">
-        <h3 class="text-lg font-extrabold text-white flex items-center gap-2"><span>🎫</span> MiLi 本週駐唱與直播行程</h3>
+        <h3 class="text-lg font-extrabold text-white flex items-center gap-2"><span>🎫</span> MiLi 本週開台與作品排程</h3>
         <button onclick="closeScheduleModal()" class="text-white/50 hover:text-white text-lg">✕</button>
       </div>
       <div class="space-y-3 text-sm">
         <div class="p-3.5 rounded-2xl bg-douyin-surface border border-douyin-pink/30 flex items-center justify-between">
           <div>
-            <div class="font-bold text-white">週五 21:30｜深夜不插電專場</div>
-            <div class="text-xs text-white/60 mt-0.5">抖音同步直播・開放粉絲現場點歌</div>
+            <div class="font-bold text-white">週五 21:30｜甜點嶼歌回＆電貝斯 Live</div>
+            <div class="text-xs text-white/60 mt-0.5">同步開放小星星現場點歌與貝斯翻彈</div>
           </div>
           <span class="px-2.5 py-1 rounded-full bg-douyin-pink/20 text-douyin-pink text-xs font-bold">今晚</span>
         </div>
         <div class="p-3.5 rounded-2xl bg-douyin-surface border border-white/5 flex items-center justify-between">
           <div>
-            <div class="font-bold text-white">週六 22:00｜90年代懷舊金曲之夜</div>
-            <div class="text-xs text-white/60 mt-0.5">特別嘉賓合奏・微醺爵士改編版</div>
+            <div class="font-bold text-white">週六 21:00｜世界計畫 Master 協奏房</div>
+            <div class="text-xs text-white/60 mt-0.5">挑戰高難度 FULL COMBO・觀眾組隊同樂</div>
           </div>
           <button onclick="showToast('已設定週六開播提醒 🔔')" class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-xs font-medium text-white">預約</button>
         </div>
         <div class="p-3.5 rounded-2xl bg-douyin-surface border border-white/5 flex items-center justify-between">
           <div>
-            <div class="font-bold text-white">週日 21:00｜原創 Demo 搶先試聽會</div>
-            <div class="text-xs text-white/60 mt-0.5">分享新歌創作故事與吉他指彈教學</div>
+            <div class="font-bold text-white">週日 20:30｜週末棉花糖雜談＆電繪台</div>
+            <div class="text-xs text-white/60 mt-0.5">邊畫原創插畫邊分享新曲 Demo 幕後</div>
           </div>
           <button onclick="showToast('已設定週日開播提醒 🔔')" class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-xs font-medium text-white">預約</button>
         </div>
@@ -1022,8 +1024,9 @@
         name: 'MiLiのLive House',
         douyinId: 'MiLi_LiveHouse',
         emoji: '🎸',
-        ip: '台灣',
-        bio: '✨ 歡迎來到 MiLi の 深夜音樂小酒館，用歌聲陪你度過每個微醺夜晚\n🎤 每晚 21:30 準時開播｜不插電吉他 / 城市民謠 / 懷舊金曲\n📩 點歌請在直播間留言，演出與商演合作請私訊主頁',
+        avatarUrl: 'assets/mili-avatar.jpg',
+        ip: '甜點嶼・台灣',
+        bio: '🍰 嗨嗨！我是來自甜點嶼的藝術系音樂貓貓 VTuber 撲朔 MiLi ✨\n🎸 電貝斯翻彈 / 原創單曲 / 油畫電繪 / 週末歌回 Live 精華\n📩 點歌請在直播間留言，商業插畫與音樂合作歡迎前往官方主網站！',
         following: 128,
         followersNum: 342000,
         likesNum: 1864000,
@@ -1039,183 +1042,211 @@
       videos: [
         {
           id: 1,
-          title: '【置頂】深夜兩點的 Live House，為還沒睡的你彈一首《晚風告白》#MiLiLiveHouse #不插電',
+          title: '【置頂】2027 甜點嶼初配信 Live 主視覺預告！一起聽《甜點嶼的微風》🎤🍰 #MiLiLiveHouse #VTuber',
           badge: '置頂',
           badgeColor: 'bg-douyin-gold text-black',
-          emoji: '🎸',
+          emoji: '🎤',
+          cover: 'assets/work_live_concert.jpg',
+          trackId: 'sweet-breeze',
+          musicTitle: '甜點嶼的微風 (Original Live Ver.) — 撲朔 MiLi',
           gradient: 'from-[#3a1247] via-[#7c1d4c] to-[#19213c]',
           likes: 158200,
           saves: 28400,
           duration: '01:48',
-          date: '3 天前',
-          lyric: '「城市燈火漸漸暗去，唯有這把木吉他陪你到天明...」',
+          date: '2 天前',
+          lyric: '「把一整天的疲憊交給甜點嶼海風，讓旋律幫你補充一點甜度...」',
           isLiked: true,
           isSaved: true,
           comments: [
-            { user: '微醺小熊', text: '這版本的前奏一出來直接起雞皮疙瘩！太好聽了 😭', time: '2小時前', likes: 342 },
-            { user: '台南夜貓子', text: '每天加班完一定要打開 MiLi 的主頁循環播放！', time: '5小時前', likes: 128 },
-            { user: '吉他練習生', text: '請問這首是用降半音調弦嗎？音色超級溫暖！', time: '1天前', likes: 67 }
+            { user: '麻糬小幽靈', text: '這張初配信主視覺跟副歌前奏直接起雞皮疙瘩！2027 必準時報到 😭✨', time: '2小時前', likes: 342 },
+            { user: '柑橘氣泡水', text: '每天下班一定要打開 MiLi 的主頁循環聽《甜點嶼的微風》！', time: '5小時前', likes: 128 },
+            { user: '星塵旅人', text: '畫面跟歌聲都太治癒了，馬上關注起來！', time: '1天前', likes: 67 }
           ]
         },
         {
           id: 2,
-          title: '現場觀眾臨時點歌！爵士改編版《月光小夜曲》全場大合唱超感動 ✨ #駐唱現場',
+          title: '【置頂】電貝斯 Slap 翻彈《戀愛裁判》高能副歌！自己畫封面＋親自混音 🎸🔥 #BassCover #翻唱',
           badge: '置頂',
           badgeColor: 'bg-douyin-gold text-black',
-          emoji: '🎷',
+          emoji: '🎸',
+          cover: 'assets/work_bass_cover.jpg',
+          trackId: 'love-trial-bass',
+          musicTitle: '戀愛裁判 (Bass Groove Cover) — 撲朔 MiLi',
           gradient: 'from-[#0e2d4a] via-[#1c4b6e] to-[#2e153e]',
-          likes: 124600,
-          saves: 19300,
+          likes: 134600,
+          saves: 23300,
           duration: '02:15',
-          date: '5 天前',
-          lyric: '「月光灑在玻璃窗前，我們一起把煩惱交給音樂...」',
+          date: '4 天前',
+          lyric: '「Slap Bass 拍弦與清亮人聲交織，這場戀愛裁判你站哪一邊？」',
           isLiked: true,
-          isSaved: false,
+          isSaved: true,
           comments: [
-            { user: '爵士愛好者', text: '這段轉調太絲滑了，現場氛圍感拉滿！', time: '1天前', likes: 215 },
-            { user: 'Momo', text: '那天我就在台下！真的聽得捨不得回家～', time: '2天前', likes: 94 }
+            { user: '低頻狂熱者', text: '那個 Slap 顆粒感超脆！！戴耳機聽低頻太爽啦 🔥', time: '1天前', likes: 285 },
+            { user: 'Momo', text: '會唱歌又會彈貝斯還會畫封面，根本全能貓貓 VTuber～', time: '2天前', likes: 114 }
           ]
         },
         {
           id: 3,
-          title: '原創單曲 Demo 搶先聽《霓虹與微風》｜把台南夜晚的溫柔寫進歌裡 🌙 #原創音樂人',
+          title: '1st 原創單曲《甜點嶼的微風》Demo 搶先試聽 💿🍊 點擊右上角開聲即可聽！ #原創音樂 #甜點嶼',
           badge: '原創單曲',
           badgeColor: 'bg-douyin-pink text-white',
-          emoji: '🌙',
+          emoji: '💿',
+          cover: 'assets/work_sweet_breeze.jpg',
+          trackId: 'sweet-breeze',
+          musicTitle: '甜點嶼的微風 (1st Single Demo) — 撲朔 MiLi',
           gradient: 'from-[#20113d] via-[#4a1a6b] to-[#123859]',
-          likes: 98500,
+          likes: 108500,
           saves: 21500,
           duration: '01:32',
-          date: '1 週前',
-          lyric: '「穿過霓虹閃爍的街角，晚風輕輕哼著你的名字...」',
+          date: '6 天前',
+          lyric: '「微風吹過暖橘色港灣，我們在 Live House 寫下第一篇故事...」',
           isLiked: false,
           isSaved: true,
           comments: [
-            { user: '星空旅人', text: '求正式版趕快上架各大音樂平台！太抓耳了！', time: '3天前', likes: 412 }
+            { user: '星空旅人', text: '求完整版趕快上架各大音樂平台！副歌太抓耳了！', time: '3天前', likes: 412 }
           ]
         },
         {
           id: 4,
-          title: '雨天限定歌單｜一人一吉他，在窗邊唱這首治癒系民謠 🌧️ #深夜聽歌',
-          badge: 'Live現場',
-          badgeColor: 'bg-white/20 text-white backdrop-blur-md',
-          emoji: '🌧️',
+          title: '2nd 原創單曲《柑橘汽水夜曲》City-Pop 霓虹律動搶先聽 🌆🍊 #CityPop #原創單曲',
+          badge: '原創單曲',
+          badgeColor: 'bg-douyin-pink text-white',
+          emoji: '🍊',
+          cover: 'assets/work_citrus_soda.jpg',
+          trackId: 'citrus-soda',
+          musicTitle: '柑橘汽水夜曲 (City-Pop Demo) — 撲朔 MiLi',
           gradient: 'from-[#12263a] via-[#22455e] to-[#0f1826]',
-          likes: 76300,
-          saves: 14200,
+          likes: 92300,
+          saves: 17200,
           duration: '01:55',
           date: '1 週前',
-          lyric: '「窗外細雨滴答作響，室內的歌聲卻無比安穩...」',
+          lyric: '「冰涼氣泡在夜色裡升起，跟著復古合成器一起輕輕搖擺...」',
           isLiked: true,
           isSaved: false,
           comments: [
-            { user: '雨聲伴眠', text: '配著外面的雨聲聽這首，瞬間覺得世界好安靜。', time: '4天前', likes: 88 }
+            { user: '黑膠控K', text: '這首 City-Pop 的貝斯線太迷人了，封面配色直接滿分！', time: '4天前', likes: 168 }
           ]
         },
         {
           id: 5,
-          title: '後台彩排花絮！開演前 10 分鐘的 MiLi の Live House 調音日常 🎤',
-          badge: 'Vlog',
-          badgeColor: 'bg-douyin-cyan/85 text-black',
-          emoji: '🎤',
+          title: '原創電繪縮時《夏日祭典・柑橘浴衣》從草圖到厚塗完稿全紀錄 🎨🎆 #插畫過程 #厚塗',
+          badge: '插畫縮時',
+          badgeColor: 'bg-douyin-cyan/90 text-black',
+          emoji: '🎨',
+          cover: 'assets/work_summer_festival.jpg',
+          trackId: 'starlight-acoustic',
+          musicTitle: '星光甜點歌回 (Painting BGM) — 撲朔 MiLi',
           gradient: 'from-[#42142b] via-[#6e2137] to-[#1e1b33]',
-          likes: 54900,
-          saves: 6200,
+          likes: 84900,
+          saves: 15200,
           duration: '00:58',
-          date: '2 週前',
-          lyric: '「試音 Check 1, 2... 今晚的舞台已經準備好了！」',
+          date: '1 週前',
+          lyric: '「煙火點亮仲夏夜空，浴衣上的蜜柑花紋與麻糬小幽靈閃閃發光！」',
           isLiked: false,
           isSaved: false,
           comments: [
-            { user: '小麥克風', text: '連彩排都像 CD 一樣穩，太強啦！', time: '6天前', likes: 53 }
+            { user: '電繪練習生', text: '厚塗打光教學求敲碗！浴衣反光畫得太通透啦！', time: '5天前', likes: 93 }
           ]
         },
         {
           id: 6,
-          title: '雙吉他不插電對彈！超燃尾奏讓全場尖叫的瞬間 🔥 #樂團現場 #LiveHouse',
-          badge: 'Live現場',
-          badgeColor: 'bg-white/20 text-white backdrop-blur-md',
-          emoji: '🔥',
+          title: '2D 原創動畫短片《甜點嶼星光序曲》關鍵影格＆片頭配樂搶先看 🎬✨ #原創動畫 #VTuber',
+          badge: '原創動畫',
+          badgeColor: 'bg-purple-500/90 text-white',
+          emoji: '🎬',
+          cover: 'assets/work_animation_short.jpg',
+          trackId: 'starlight-acoustic',
+          musicTitle: '甜點嶼星光序曲 (Animation OST) — 撲朔 MiLi',
           gradient: 'from-[#4a1c12] via-[#803319] to-[#241326]',
-          likes: 89200,
-          saves: 11800,
-          duration: '02:04',
+          likes: 96200,
+          saves: 18800,
+          duration: '01:24',
           date: '2 週前',
-          lyric: '「節奏加速，讓全場的熱血在這一刻徹底釋放！」',
+          lyric: '「推開星光布幕，與麻糬小幽靈一同飛越蜜糖雲海！」',
           isLiked: false,
           isSaved: false,
           comments: [
-            { user: '搖滾魂', text: '最後 20 秒那個 Solo 簡直帥炸了！！', time: '1週前', likes: 176 }
+            { user: '動畫愛好者', text: '自己畫逐格動畫還自己配樂，MiLi 到底藏了多少超能力！！', time: '1週前', likes: 216 }
           ]
         },
         {
           id: 7,
-          title: '粉絲點歌 Top 1｜溫柔鋼琴伴奏版《遇見你是最好的安排》🎹',
-          badge: '點歌翻唱',
-          badgeColor: 'bg-purple-500/80 text-white',
-          emoji: '🎹',
+          title: '世界計畫 Master 31 FULL COMBO 達成瞬間！手速極限尖叫精華 🎮🔥 #音遊實況 #FullCombo',
+          badge: '遊戲精華',
+          badgeColor: 'bg-indigo-500/90 text-white',
+          emoji: '🎮',
+          cover: 'assets/work_game_rhythm.jpg',
+          trackId: 'citrus-soda',
+          musicTitle: '柑橘汽水夜曲 (Rhythm Mix) — 撲朔 MiLi',
           gradient: 'from-[#1e1b4b] via-[#3730a3] to-[#172554]',
-          likes: 63100,
-          saves: 9800,
+          likes: 73100,
+          saves: 11800,
           duration: '01:40',
-          date: '3 週前',
-          lyric: '「在億萬人海之中，感謝音樂讓我們在此刻相遇...」',
+          date: '2 週前',
+          lyric: '「最後十秒雙押連打屏住呼吸——ALL COMBO 達成啦！！」',
           isLiked: false,
           isSaved: false,
           comments: [
-            { user: '晴天娃娃', text: '這是我點的那首！沒想到真的被 MiLi 唱出來了！', time: '2週前', likes: 109 }
+            { user: '音遊玩家阿凱', text: '那晚在協奏房現場見證奇蹟，歡呼聲直接震破耳機哈哈哈', time: '1週前', likes: 139 }
           ]
         },
         {
           id: 8,
-          title: '微醺週五夜｜在 Live House 角落用卡林巴琴彈一段睡前搖籃曲 ✨',
-          badge: '深夜治癒',
-          badgeColor: 'bg-white/20 text-white backdrop-blur-md',
-          emoji: '✨',
+          title: '甜點嶼官方周邊開箱實拍！雙層壓克力立牌＆閃粉徽章＆帆布提袋 🛍️✨ #官方周邊 #文創設計',
+          badge: '周邊開箱',
+          badgeColor: 'bg-amber-400 text-black',
+          emoji: '🛍️',
+          cover: 'assets/work_merch_showcase.jpg',
+          trackId: 'sweet-breeze',
+          musicTitle: '甜點嶼的微風 (Merch Showcase BGM) — 撲朔 MiLi',
           gradient: 'from-[#1a2e2c] via-[#1f4f4b] to-[#111c2b]',
-          likes: 47800,
-          saves: 8400,
+          likes: 67800,
+          saves: 12400,
           duration: '01:12',
-          date: '1 個月前',
-          lyric: '「願這段清澈的旋律，帶給你一夜好夢...」',
+          date: '3 週前',
+          lyric: '「把甜點嶼的溫暖與可愛，化作書桌旁每天陪伴你的小確幸～」',
           isLiked: false,
           isSaved: false,
           comments: [
-            { user: '好眠日記', text: '已經設成睡前鬧鐘鈴聲了，太溫柔～', time: '3週前', likes: 64 }
+            { user: '周邊收藏家', text: '帆布袋的蜜柑印花超百搭，已經跟主網站填單預約全套了！', time: '2週前', likes: 84 }
           ]
         },
         {
           id: 9,
-          title: 'MiLi の Live House 開幕百日紀念！謝謝 34 萬位陪我一起唱歌的你們 ❤️',
-          badge: '紀念特輯',
+          title: '週末棉花糖雜談＆深夜電繪台剪輯｜謝謝 34 萬位小星星一路陪伴 ☕💛 #棉花糖雜談 #MiLi日常',
+          badge: '療癒雜談',
           badgeColor: 'bg-douyin-pink text-white',
-          emoji: '🎉',
+          emoji: '☕',
+          cover: 'assets/work_cozy_marshmallow.jpg',
+          trackId: 'starlight-acoustic',
+          musicTitle: '星光甜點歌回 (Acoustic Live Demo) — 撲朔 MiLi',
           gradient: 'from-[#4d1236] via-[#8a1d4f] to-[#2e1645]',
           likes: 112400,
           saves: 15900,
           duration: '02:30',
           date: '1 個月前',
-          lyric: '「未來的每個夜晚，MiLi の Live House 永遠為你亮燈！」',
+          lyric: '「未來的每個週末，甜點嶼 MiLi の Live House 永遠為你亮燈！」',
           isLiked: false,
           isSaved: false,
           comments: [
-            { user: '老粉報到', text: '從 500 粉絲一路陪到現在，MiLi 值得被更多人聽見！', time: '3週前', likes: 520 }
+            { user: '老粉報到', text: '從第一場歌回一路陪到現在，MiLi 值得被全世界聽見！', time: '3週前', likes: 520 }
           ]
         }
       ],
       playlists: [
-        { title: '深夜微醺・不插電木吉他特輯', count: 18, plays: '64.2萬次播放', emoji: '🎸', gradient: 'from-rose-600/80 to-purple-800/80' },
-        { title: 'MiLi 原創單曲 Demo 收藏館', count: 6, plays: '41.8萬次播放', emoji: '🌙', gradient: 'from-indigo-600/80 to-cyan-700/80' },
-        { title: '90年代華語經典 Live 現場重現', count: 24, plays: '92.5萬次播放', emoji: '🎤', gradient: 'from-amber-600/80 to-rose-700/80' },
-        { title: '雨天與失眠必聽・治癒純人聲', count: 14, plays: '38.1萬次播放', emoji: '🌧️', gradient: 'from-teal-600/80 to-slate-800/80' }
+        { title: 'MiLi 原創單曲 Demo 收藏館', count: 6, plays: '64.2萬次播放', emoji: '💿', cover: 'assets/work_sweet_breeze.jpg', videoIndex: 2, gradient: 'from-rose-600/80 to-purple-800/80' },
+        { title: '電貝斯 Slap ＆ 熱門動畫翻唱', count: 14, plays: '92.5萬次播放', emoji: '🎸', cover: 'assets/work_bass_cover.jpg', videoIndex: 1, gradient: 'from-indigo-600/80 to-cyan-700/80' },
+        { title: '油畫電繪縮時 ＆ 原創動畫特輯', count: 12, plays: '48.8萬次播放', emoji: '🎨', cover: 'assets/work_summer_festival.jpg', videoIndex: 4, gradient: 'from-amber-600/80 to-rose-700/80' },
+        { title: '甜點嶼 Live 歌回 ＆ 週末療癒雜談', count: 24, plays: '78.1萬次播放', emoji: '🎤', cover: 'assets/work_live_concert.jpg', videoIndex: 0, gradient: 'from-teal-600/80 to-slate-800/80' }
       ]
     };
 
     // -------------------------------------------------------------------------
-    // 2. Tone.js 輕柔 Live House 氛圍和弦合成器 (無外部檔案，使用者觸發才啟動)
+    // 2. MiLiAudio 原創音訊播放器 (優先播放真實合成曲目，Tone.js 作為備援)
     // -------------------------------------------------------------------------
     let synth = null;
     let chordLoop = null;
+    let douyinDemoAudio = null;
     const liveChords = [
       ['F3', 'A3', 'C4', 'E4'],
       ['E3', 'G3', 'B3', 'D4'],
@@ -1224,34 +1255,66 @@
     ];
     let chordStep = 0;
 
+    function getCurrentTrackId() {
+      const liveOpen = !document.getElementById('live-modal').classList.contains('hidden');
+      if (liveOpen) return 'sweet-breeze';
+      const v = state.videos[state.currentVideoIndex];
+      return (v && v.trackId) ? v.trackId : 'sweet-breeze';
+    }
+
+    function playCurrentMiLiTrack(forceReload = false) {
+      if (typeof window.MiLiAudio === 'undefined') return false;
+      try {
+        if (!douyinDemoAudio) {
+          douyinDemoAudio = new Audio();
+          douyinDemoAudio.loop = true;
+        }
+        const url = window.MiLiAudio.getTrackUrl(getCurrentTrackId());
+        if (forceReload || douyinDemoAudio.src !== url) {
+          douyinDemoAudio.src = url;
+        }
+        if (state.audioEnabled && state.isPlaying) {
+          douyinDemoAudio.play().catch(() => {});
+        } else {
+          douyinDemoAudio.pause();
+        }
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
     async function toggleAudioMute() {
       try {
         if (!state.audioEnabled) {
-          await Tone.start();
-          if (!synth) {
-            const reverb = new Tone.Reverb({ decay: 3.5, wet: 0.45 }).toDestination();
-            synth = new Tone.PolySynth(Tone.Synth, {
-              oscillator: { type: 'triangle' },
-              envelope: { attack: 0.4, decay: 0.8, sustain: 0.5, release: 2.2 }
-            }).connect(reverb);
-            synth.volume.value = -14;
-          }
-          if (!chordLoop) {
-            chordLoop = new Tone.Loop((time) => {
-              const chord = liveChords[chordStep % liveChords.length];
-              synth.triggerAttackRelease(chord, '2n', time);
-              chordStep++;
-            }, '2m');
-          }
-          chordLoop.start(0);
-          Tone.Transport.bpm.value = 76;
-          Tone.Transport.start();
           state.audioEnabled = true;
+          if (!playCurrentMiLiTrack(true)) {
+            await Tone.start();
+            if (!synth) {
+              const reverb = new Tone.Reverb({ decay: 3.5, wet: 0.45 }).toDestination();
+              synth = new Tone.PolySynth(Tone.Synth, {
+                oscillator: { type: 'triangle' },
+                envelope: { attack: 0.4, decay: 0.8, sustain: 0.5, release: 2.2 }
+              }).connect(reverb);
+              synth.volume.value = -14;
+            }
+            if (!chordLoop) {
+              chordLoop = new Tone.Loop((time) => {
+                const chord = liveChords[chordStep % liveChords.length];
+                synth.triggerAttackRelease(chord, '2n', time);
+                chordStep++;
+              }, '2m');
+            }
+            chordLoop.start(0);
+            Tone.Transport.bpm.value = 76;
+            Tone.Transport.start();
+          }
           updateSoundButtonUI();
-          showToast('已開啟 MiLi Live House 深夜氛圍伴奏 🎵');
+          const trackInfo = window.MiLiAudio && window.MiLiAudio.TRACKS[getCurrentTrackId()];
+          showToast('🎶 正在播放：' + (trackInfo ? trackInfo.title : 'MiLi 原創音訊 Demo'));
         } else {
           stopAmbientAudio();
-          showToast('已靜音背景伴奏');
+          showToast('🔇 已靜音音訊');
         }
       } catch (err) {
         console.error('音訊初始化失敗:', err);
@@ -1261,6 +1324,10 @@
 
     function stopAmbientAudio() {
       try {
+        if (douyinDemoAudio) {
+          douyinDemoAudio.pause();
+          douyinDemoAudio.currentTime = 0;
+        }
         if (chordLoop) chordLoop.stop();
         if (typeof Tone !== 'undefined' && Tone.Transport) {
           Tone.Transport.stop();
@@ -1278,10 +1345,10 @@
       if (!icon || !text) return;
       if (state.audioEnabled) {
         icon.textContent = '🎶';
-        text.textContent = '氛圍伴奏播放中';
+        text.textContent = '原創音訊播放中';
       } else {
-        icon.textContent = '🔇';
-        text.textContent = '開啟現場氛圍音';
+        icon.textContent = '🔊';
+        text.textContent = '播放作品原創音訊';
       }
     }
 
@@ -1324,16 +1391,15 @@
     }
 
     // -------------------------------------------------------------------------
-    // 5. 渲染個人資訊 (同步更新電腦版與手機版)
+    // 5. 渲染個人資訊 (同步更新電腦版與手機版，維持 MiLi 官方頭像)
     // -------------------------------------------------------------------------
     function renderProfile() {
       const p = state.profile;
-      const avatarHTML = `<span class="text-4xl drop-shadow-lg">${p.emoji}</span><span class="text-[10px] font-bold tracking-widest text-douyin-cyan mt-0.5">MiLi</span>`;
-      const mobileAvatarHTML = `<span class="text-3xl">${p.emoji}</span><span class="text-[9px] font-bold text-douyin-cyan tracking-widest">MiLi</span>`;
+      const avatarImg = `<img src="${p.avatarUrl || 'assets/mili-avatar.jpg'}" alt="撲朔 MiLi 官方頭像" class="w-full h-full object-cover" />`;
 
       // 電腦版欄位
-      document.getElementById('desktop-header-avatar').textContent = p.emoji;
-      document.getElementById('desktop-profile-avatar').innerHTML = avatarHTML;
+      document.getElementById('desktop-header-avatar').innerHTML = avatarImg;
+      document.getElementById('desktop-profile-avatar').innerHTML = avatarImg;
       document.getElementById('desktop-name').textContent = p.name;
       document.getElementById('desktop-id').textContent = p.douyinId;
       document.getElementById('desktop-ip').textContent = `IP屬地：${p.ip}`;
@@ -1343,7 +1409,7 @@
       document.getElementById('desktop-likes').textContent = formatCount(p.likesNum);
 
       // 手機版欄位
-      document.getElementById('mobile-profile-avatar').innerHTML = mobileAvatarHTML;
+      document.getElementById('mobile-profile-avatar').innerHTML = avatarImg;
       document.getElementById('mobile-name').textContent = p.name;
       document.getElementById('mobile-id').textContent = p.douyinId;
       document.getElementById('mobile-ip').textContent = `IP：${p.ip}`;
@@ -1379,7 +1445,7 @@
     }
 
     // -------------------------------------------------------------------------
-    // 6. 渲染作品網格與精選歌單 (電腦四欄圓角卡片 vs 手機緊密三欄)
+    // 6. 渲染作品網格與精選歌單 (真實作品封面：電腦四欄圓角卡片 vs 手機緊密三欄)
     // -------------------------------------------------------------------------
     function getFilteredVideos() {
       let list = [...state.videos];
@@ -1407,14 +1473,16 @@
         const desktopPlaylistHTML = `
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             ${state.playlists.map((pl, idx) => `
-              <div onclick="openVideoModal(${idx % state.videos.length})" class="group cursor-pointer rounded-2xl bg-douyin-card border border-white/5 overflow-hidden hover:border-white/20 transition">
-                <div class="aspect-square bg-gradient-to-br ${pl.gradient} p-5 flex flex-col justify-between relative overflow-hidden">
-                  <div class="absolute -right-6 -bottom-6 text-8xl opacity-20 group-hover:scale-110 transition duration-500">${pl.emoji}</div>
-                  <span class="self-start px-2.5 py-1 rounded-full bg-black/40 backdrop-blur-md text-[11px] font-semibold text-white">合集・${pl.count}首</span>
-                  <div class="relative z-10">
+              <div onclick="openVideoModal(${typeof pl.videoIndex === 'number' ? pl.videoIndex : idx % state.videos.length})" class="group cursor-pointer rounded-2xl bg-douyin-card border border-white/5 overflow-hidden hover:border-white/25 transition">
+                <div class="aspect-square bg-gradient-to-br ${pl.gradient} p-4 flex flex-col justify-between relative overflow-hidden">
+                  <img src="${pl.cover}" alt="${pl.title}" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy" />
+                  <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-black/35"></div>
+                  <span class="relative z-10 self-start px-2.5 py-1 rounded-full bg-black/55 backdrop-blur-md text-[11px] font-semibold text-white">合集・${pl.count}首</span>
+                  <div class="relative z-10 flex items-center justify-between">
                     <div class="w-11 h-11 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center group-hover:bg-douyin-pink transition">
                       <svg class="w-5 h-5 text-white ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
                     </div>
+                    <span class="text-xl drop-shadow">${pl.emoji}</span>
                   </div>
                 </div>
                 <div class="p-3.5">
@@ -1429,8 +1497,10 @@
         const mobilePlaylistHTML = `
           <div class="p-3 space-y-2.5">
             ${state.playlists.map((pl, idx) => `
-              <div onclick="openVideoModal(${idx % state.videos.length})" class="flex items-center gap-3 p-2.5 rounded-2xl bg-douyin-card border border-white/5 active:bg-douyin-surface transition">
-                <div class="w-16 h-16 rounded-xl bg-gradient-to-br ${pl.gradient} flex items-center justify-center text-2xl shrink-0 shadow">${pl.emoji}</div>
+              <div onclick="openVideoModal(${typeof pl.videoIndex === 'number' ? pl.videoIndex : idx % state.videos.length})" class="flex items-center gap-3 p-2.5 rounded-2xl bg-douyin-card border border-white/5 active:bg-douyin-surface transition">
+                <div class="w-16 h-16 rounded-xl overflow-hidden shrink-0 shadow relative bg-black">
+                  <img src="${pl.cover}" alt="${pl.title}" class="w-full h-full object-cover" loading="lazy" />
+                </div>
                 <div class="flex-1 min-w-0">
                   <div class="text-sm font-bold text-white truncate">${pl.title}</div>
                   <div class="text-xs text-white/50 mt-1">收錄 ${pl.count} 首作品・${pl.plays}</div>
@@ -1461,7 +1531,7 @@
         return;
       }
 
-      // 電腦版：參照抖音網頁版 4 欄帶標題卡片
+      // 電腦版：參照抖音網頁版 4 欄帶標題與真實封面作品卡片
       desktopArea.innerHTML = `
         <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
           ${list.map((v) => {
@@ -1469,29 +1539,24 @@
             return `
               <article onclick="openVideoModal(${origIdx})" class="group cursor-pointer flex flex-col">
                 <div class="relative aspect-[3/4] w-full rounded-2xl overflow-hidden bg-gradient-to-br ${v.gradient} border border-white/10 shadow-md">
-                  <!-- 模擬舞台微光與視覺中心 -->
-                  <div class="absolute inset-0 flex flex-col items-center justify-center p-4 group-hover:scale-105 transition duration-500">
-                    <div class="w-16 h-16 rounded-full bg-black/25 backdrop-blur-sm border border-white/15 flex items-center justify-center text-3xl shadow-xl">
-                      ${v.emoji}
-                    </div>
-                    <div class="mt-3 text-[11px] font-medium text-white/75 tracking-widest uppercase">MiLi Live</div>
-                  </div>
+                  <img src="${v.cover || 'assets/work_live_concert.jpg'}" alt="${v.title}" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy" />
+                  <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-black/25"></div>
 
-                  <!-- 頂部標籤 (置頂 / 原創 / Live現場) -->
+                  <!-- 頂部標籤 (置頂 / 原創 / 貝斯翻彈) -->
                   ${v.badge ? `<span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md text-[11px] font-bold ${v.badgeColor} shadow">${v.badge}</span>` : ''}
 
                   <!-- 右上角時長 -->
-                  <span class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-md bg-black/45 backdrop-blur-sm text-[10px] font-medium text-white/90">${v.duration}</span>
+                  <span class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-md bg-black/55 backdrop-blur-sm text-[10px] font-medium text-white/95">${v.duration}</span>
 
-                  <!-- 底部漸層與愛心獲讚數 -->
-                  <div class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/80 via-black/30 to-transparent flex items-end justify-between p-3">
-                    <div class="flex items-center gap-1 text-xs font-bold text-white">
+                  <!-- 底部愛心獲讚數與試聽提示 -->
+                  <div class="absolute inset-x-0 bottom-0 p-3 flex items-end justify-between">
+                    <div class="flex items-center gap-1 text-xs font-bold text-white drop-shadow">
                       <svg class="w-4 h-4 ${v.isLiked ? 'text-douyin-pink' : 'text-white'}" fill="${v.isLiked ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
                       </svg>
                       <span>${formatCount(v.likes)}</span>
                     </div>
-                    <span class="opacity-0 group-hover:opacity-100 transition text-[11px] font-semibold text-white/90 bg-douyin-pink px-2 py-0.5 rounded-full">播放 ▶</span>
+                    <span class="opacity-0 group-hover:opacity-100 transition text-[11px] font-semibold text-white bg-douyin-pink px-2.5 py-0.5 rounded-full shadow">試聽 ▶</span>
                   </div>
                 </div>
                 <!-- 卡片下方兩行作品標題 -->
@@ -1504,22 +1569,20 @@
         </div>
       `;
 
-      // 手機版：參照抖音 App 經典緊密三欄 3:4 滿版網格
+      // 手機版：參照抖音 App 經典緊密三欄 3:4 滿版真實作品封面網格
       mobileArea.innerHTML = `
         <div class="grid grid-cols-3 gap-[2px] bg-douyin-bg pt-[2px]">
           ${list.map((v) => {
             const origIdx = state.videos.findIndex(item => item.id === v.id);
             return `
               <div onclick="openVideoModal(${origIdx})" class="relative aspect-[3/4] bg-gradient-to-br ${v.gradient} overflow-hidden cursor-pointer active:opacity-85 transition">
-                <div class="absolute inset-0 flex flex-col items-center justify-center p-2">
-                  <span class="text-2xl drop-shadow">${v.emoji}</span>
-                  <p class="mt-1.5 text-[10px] text-white/80 text-center line-clamp-2 leading-tight px-1 font-medium">${v.title.replace(/【置頂】/g, '')}</p>
-                </div>
+                <img src="${v.cover || 'assets/work_live_concert.jpg'}" alt="${v.title}" class="absolute inset-0 w-full h-full object-cover" loading="lazy" />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/20"></div>
 
                 ${v.badge === '置頂' ? `<span class="absolute top-1.5 left-1.5 px-1.5 py-[1px] rounded bg-douyin-gold text-black text-[9px] font-extrabold">置頂</span>` : ''}
 
-                <div class="absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-black/75 to-transparent flex items-end px-1.5 pb-1.5">
-                  <div class="flex items-center gap-0.5 text-[11px] font-semibold text-white">
+                <div class="absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-black/80 to-transparent flex items-end px-1.5 pb-1.5">
+                  <div class="flex items-center gap-0.5 text-[11px] font-semibold text-white drop-shadow">
                     <svg class="w-3.5 h-3.5 ${v.isLiked ? 'text-douyin-pink' : 'text-white'}" fill="${v.isLiked ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
                     </svg>
@@ -1647,18 +1710,21 @@
     }
 
     function shareProfile() {
-      copyToClipboard(`快來抖音聽歌！搜尋「${state.profile.name}」(抖音號：${state.profile.douyinId})`);
+      copyToClipboard(`快來抖音看 MiLi！搜尋「${state.profile.name}」(抖音號：${state.profile.douyinId})`);
       showToast('已複製專屬抖音主頁分享口令 📋');
     }
 
     // -------------------------------------------------------------------------
-    // 9. 互動影片播放器邏輯
+    // 9. 互動影片播放器邏輯 (連動真實封面與 MiLiAudio)
     // -------------------------------------------------------------------------
     function openVideoModal(index) {
       state.currentVideoIndex = index;
       state.isPlaying = true;
       document.getElementById('video-modal').classList.remove('hidden');
       renderVideoModal();
+      if (state.audioEnabled) {
+        playCurrentMiLiTrack(true);
+      }
     }
 
     function closeVideoModal() {
@@ -1671,6 +1737,12 @@
       if (!v) return;
 
       document.getElementById('player-bg').className = `absolute inset-0 bg-gradient-to-br ${v.gradient} transition-all duration-700`;
+      const coverSrc = v.cover || 'assets/work_live_concert.jpg';
+      const coverBg = document.getElementById('player-cover-bg');
+      const vinylImg = document.getElementById('player-vinyl-img');
+      if (coverBg) coverBg.src = coverSrc;
+      if (vinylImg) vinylImg.src = coverSrc;
+
       document.getElementById('player-emoji').textContent = v.emoji;
       document.getElementById('player-lyric').textContent = v.lyric;
       document.getElementById('player-author').textContent = state.profile.name;
@@ -1679,6 +1751,12 @@
       document.getElementById('player-like-count').textContent = formatCount(v.likes);
       document.getElementById('player-save-count').textContent = formatCount(v.saves);
       document.getElementById('player-comment-count').textContent = v.comments.length;
+
+      const trackLabel = v.musicTitle || 'MiLi の Live House 原創音訊 - 甜點嶼特輯';
+      const marqueeEl = document.getElementById('player-music-track');
+      if (marqueeEl) {
+        marqueeEl.innerHTML = `${trackLabel} &nbsp;&nbsp;&nbsp;&nbsp; ${trackLabel} &nbsp;&nbsp;&nbsp;&nbsp;`;
+      }
 
       // 更新按讚與收藏顏色
       const likeIcon = document.getElementById('player-like-icon');
@@ -1724,6 +1802,13 @@
         eq.classList.add('opacity-25');
         pauseOverlay.classList.remove('hidden');
       }
+      if (douyinDemoAudio) {
+        if (state.isPlaying && state.audioEnabled) {
+          douyinDemoAudio.play().catch(() => {});
+        } else {
+          douyinDemoAudio.pause();
+        }
+      }
     }
 
     function toggleVideoPlay() {
@@ -1736,6 +1821,9 @@
       state.currentVideoIndex = (state.currentVideoIndex + delta + len) % len;
       state.isPlaying = true;
       renderVideoModal();
+      if (state.audioEnabled) {
+        playCurrentMiLiTrack(true);
+      }
     }
 
     function toggleVideoLike() {
@@ -1760,7 +1848,7 @@
 
     function shareCurrentVideo() {
       const v = state.videos[state.currentVideoIndex];
-      copyToClipboard(`正在聽 ${state.profile.name} 的現場演出：${v.title}`);
+      copyToClipboard(`正在欣賞 ${state.profile.name} 的作品：${v.title}`);
       showToast('已複製作品分享連結 🔗');
     }
 
@@ -1771,7 +1859,7 @@
       if (!text) return;
       const v = state.videos[state.currentVideoIndex];
       v.comments.unshift({
-        user: '我 (Live House 樂迷)',
+        user: '我 (甜點嶼小星星)',
         text: text,
         time: '剛剛',
         likes: 1
@@ -1823,7 +1911,7 @@
     function spawnLiveHeart() {
       const container = document.getElementById('live-hearts-container');
       const heart = document.createElement('div');
-      const icons = ['❤️', '💖', '🎵', '✨', '🎸'];
+      const icons = ['❤️', '💖', '🎵', '✨', '🎸', '🍊'];
       heart.textContent = icons[Math.floor(Math.random() * icons.length)];
       const rightOffset = 18 + Math.random() * 40;
       heart.className = 'absolute bottom-20 text-2xl animate-float-up';
@@ -1853,7 +1941,7 @@
       state.profile.name = document.getElementById('edit-name').value.trim() || state.profile.name;
       state.profile.douyinId = document.getElementById('edit-id').value.trim() || state.profile.douyinId;
       state.profile.emoji = document.getElementById('edit-emoji').value;
-      state.profile.ip = document.getElementById('edit-ip').value.trim() || '台灣';
+      state.profile.ip = document.getElementById('edit-ip').value.trim() || '甜點嶼・台灣';
       state.profile.bio = document.getElementById('edit-bio').value.trim();
       renderProfile();
       closeEditModal();
@@ -1873,13 +1961,13 @@
       const title = document.getElementById('upload-title').value.trim();
       const theme = document.getElementById('upload-theme').value;
       const badge = document.getElementById('upload-badge').value;
-      const lyric = document.getElementById('upload-lyric').value.trim() || '「歡迎來到 MiLi の Live House，今晚的歌送給你...」';
+      const lyric = document.getElementById('upload-lyric').value.trim() || '「歡迎來到甜點嶼 MiLi の Live House，這首歌送給你...」';
 
       const themeMap = {
-        'neon-pink': { gradient: 'from-[#4a1038] via-[#8f1d4e] to-[#1a1638]', emoji: '🎸' },
-        'cyber-cyan': { gradient: 'from-[#0c2b47] via-[#13547a] to-[#1b1636]', emoji: '🎧' },
-        'amber-warm': { gradient: 'from-[#4d2410] via-[#8c3d16] to-[#241624]', emoji: '🎤' },
-        'violet-dream': { gradient: 'from-[#28124f] via-[#5b21b6] to-[#13294b]', emoji: '✨' }
+        'neon-pink': { gradient: 'from-[#4a1038] via-[#8f1d4e] to-[#1a1638]', emoji: '🎤', cover: 'assets/work_live_concert.jpg', trackId: 'sweet-breeze' },
+        'cyber-cyan': { gradient: 'from-[#0c2b47] via-[#13547a] to-[#1b1636]', emoji: '🎸', cover: 'assets/work_bass_cover.jpg', trackId: 'love-trial-bass' },
+        'amber-warm': { gradient: 'from-[#4d2410] via-[#8c3d16] to-[#241624]', emoji: '🎨', cover: 'assets/work_summer_festival.jpg', trackId: 'citrus-soda' },
+        'violet-dream': { gradient: 'from-[#28124f] via-[#5b21b6] to-[#13294b]', emoji: '🎬', cover: 'assets/work_animation_short.jpg', trackId: 'starlight-acoustic' }
       };
       const picked = themeMap[theme] || themeMap['neon-pink'];
 
@@ -1889,6 +1977,9 @@
         badge,
         badgeColor: badge === '置頂' ? 'bg-douyin-gold text-black' : 'bg-douyin-pink text-white',
         emoji: picked.emoji,
+        cover: picked.cover,
+        trackId: picked.trackId,
+        musicTitle: 'MiLi の Live House 新發布作品音訊',
         gradient: picked.gradient,
         likes: 1,
         saves: 0,
@@ -1898,7 +1989,7 @@
         isLiked: true,
         isSaved: false,
         comments: [
-          { user: 'MiLi 小幫手', text: '新作品發布成功！歡迎大家在留言區點歌互動 🎵', time: '剛剛', likes: 1 }
+          { user: 'MiLi 小幫手', text: '新作品發布成功！歡迎小星星在留言區點歌互動 🎵', time: '剛剛', likes: 1 }
         ]
       };
 

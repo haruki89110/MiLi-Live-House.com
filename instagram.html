@@ -3,15 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="description" content="MiLiのLive House (@mili.livehouse) 官方 Instagram — 甜點嶼藝術系音樂貓貓 VTuber 撲朔 MiLi 原創插畫、周邊展示、演出花絮與 Reels。" />
   <title>MiLiのLive House (@mili.livehouse) • Instagram 相片與影片</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
 
   <!-- Google Fonts: Inter & Noto Sans TC for authentic IG typography in Taiwan -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,500&display=swap" rel="stylesheet" />
 
-  <!-- Tailwind CSS CDN -->
+  <!-- Tailwind CSS CDN & MiLi Original Audio Engine -->
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/mili-audio.js"></script>
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -310,22 +313,22 @@
               <button onclick="showToast('目前共有 ' + profileData.followersDisplay + ' 位樂迷追蹤 MiLiのLive House')" class="hover:opacity-75 transition-opacity">
                 <span id="desktop-stat-followers" class="font-semibold">1.2萬</span> <span class="text-neutral-700 dark:text-neutral-200">位粉絲</span>
               </button>
-              <button onclick="showToast('追蹤中：獨立樂團、調酒師與音樂創作者共 ' + profileData.following + ' 位')" class="hover:opacity-75 transition-opacity">
+              <button onclick="showToast('追蹤中：插畫師、音樂人與 VTuber 創作者共 ' + profileData.following + ' 位')" class="hover:opacity-75 transition-opacity">
                 <span id="desktop-stat-following" class="font-semibold">168</span> <span class="text-neutral-700 dark:text-neutral-200">追蹤中</span>
               </button>
             </div>
 
             <!-- Row 3: Display Name, Category, Bio, Link -->
             <div class="text-[14px] leading-[1.45] space-y-0.5">
-              <div id="desktop-display-name" class="font-semibold text-[14.5px]">MiLiのLive House 🌙🎸</div>
-              <div id="desktop-category" class="text-ig-mutedLight dark:text-ig-mutedDark text-[13.5px]">現場音樂展演空間・深夜微醺小酒館</div>
+              <div id="desktop-display-name" class="font-semibold text-[14.5px]">MiLi の Live House 🍰🎸</div>
+              <div id="desktop-category" class="text-ig-mutedLight dark:text-ig-mutedDark text-[13.5px]">VTuber 創作者・插畫・電貝斯・原創音樂</div>
               <div id="desktop-bio" class="whitespace-pre-line pt-1 text-neutral-900 dark:text-neutral-100"></div>
               <div class="pt-1 flex items-center gap-1.5">
                 <svg class="w-3.5 h-3.5 text-[#00376B] dark:text-[#E0F1FF] -rotate-45 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
                   <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
                 </svg>
-                <a id="desktop-link" href="javascript:void(0)" onclick="openBookingModal()" class="font-semibold text-[#00376B] dark:text-[#E0F1FF] hover:underline">linktr.ee/mili.livehouse</a>
+                <a id="desktop-link" href="javascript:void(0)" onclick="openBookingModal()" class="font-semibold text-[#00376B] dark:text-[#E0F1FF] hover:underline">MiLi-Live-House.com</a>
               </div>
             </div>
           </div>
@@ -342,7 +345,7 @@
                 </div>
               </div>
               <div onclick="event.stopPropagation(); openNoteModal();" class="absolute -top-2.5 left-1/2 -translate-x-1/2 bg-white dark:bg-[#262626] text-[10px] font-medium px-2 py-1 rounded-xl shadow border border-neutral-200 dark:border-neutral-700 whitespace-nowrap max-w-[100px] truncate">
-                <span id="mobile-note-text">🎵 20:00 開唱</span>
+                <span id="mobile-note-text">🎵 新曲上線！</span>
               </div>
             </button>
 
@@ -352,11 +355,11 @@
                 <div id="mobile-stat-posts" class="font-bold text-[16px] leading-tight">9</div>
                 <div class="text-[13px] text-neutral-700 dark:text-neutral-300">貼文</div>
               </div>
-              <button onclick="showToast('目前共有 ' + profileData.followersDisplay + ' 位樂迷追蹤')">
+              <button onclick="showToast('目前共有 ' + profileData.followersDisplay + ' 位小星星追蹤')">
                 <div id="mobile-stat-followers" class="font-bold text-[16px] leading-tight">1.2萬</div>
                 <div class="text-[13px] text-neutral-700 dark:text-neutral-300">粉絲</div>
               </button>
-              <button onclick="showToast('追蹤中共 ' + profileData.following + ' 位音樂夥伴')">
+              <button onclick="showToast('追蹤中共 ' + profileData.following + ' 位創作夥伴')">
                 <div id="mobile-stat-following" class="font-bold text-[16px] leading-tight">168</div>
                 <div class="text-[13px] text-neutral-700 dark:text-neutral-300">追蹤中</div>
               </button>
@@ -365,15 +368,15 @@
 
           <!-- Mobile Bio Block -->
           <div class="text-[13.5px] leading-[1.42] space-y-0.5 mb-3.5">
-            <div id="mobile-display-name" class="font-semibold">MiLiのLive House 🌙🎸</div>
-            <div id="mobile-category" class="text-ig-mutedLight dark:text-ig-mutedDark text-[12.5px]">現場音樂展演空間・深夜微醺小酒館</div>
+            <div id="mobile-display-name" class="font-semibold">MiLi の Live House 🍰🎸</div>
+            <div id="mobile-category" class="text-ig-mutedLight dark:text-ig-mutedDark text-[12.5px]">VTuber 創作者・插畫・電貝斯・原創音樂</div>
             <div id="mobile-bio" class="whitespace-pre-line pt-0.5"></div>
             <div class="pt-0.5 flex items-center gap-1">
               <svg class="w-3.5 h-3.5 text-[#00376B] dark:text-[#E0F1FF] -rotate-45 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
                 <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
                 <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
               </svg>
-              <a id="mobile-link" href="javascript:void(0)" onclick="openBookingModal()" class="font-semibold text-[#00376B] dark:text-[#E0F1FF]">linktr.ee/mili.livehouse</a>
+              <a id="mobile-link" href="javascript:void(0)" onclick="openBookingModal()" class="font-semibold text-[#00376B] dark:text-[#E0F1FF]">MiLi-Live-House.com</a>
             </div>
           </div>
 
@@ -436,7 +439,7 @@
           <a href="twitch.html" class="hover:underline">Twitch</a>
           <a href="discord.html" class="hover:underline">Discord</a>
           <a href="tiktok.html" class="hover:underline">抖音</a>
-          <span class="hover:underline cursor-pointer" onclick="openBookingModal()">演出預約</span>
+          <span class="hover:underline cursor-pointer" onclick="openBookingModal()">作品傳送門</span>
           <span class="hover:underline cursor-pointer" onclick="openEditProfileModal()">編輯檔案</span>
           <span class="hover:underline cursor-pointer" onclick="openShareCardModal()">分享名片</span>
           <span class="hover:underline cursor-pointer" onclick="toggleViewMode()">視角切換</span>
@@ -702,20 +705,20 @@
 
           <!-- Curated Poster Presets -->
           <div class="grid grid-cols-3 gap-2">
-            <button type="button" onclick="selectPresetArt('midnight')" class="py-1.5 px-2 rounded-lg text-[12px] bg-neutral-100 dark:bg-neutral-800 hover:ring-2 ring-ig-blue transition">🌙 深夜演出</button>
-            <button type="button" onclick="selectPresetArt('amber')" class="py-1.5 px-2 rounded-lg text-[12px] bg-neutral-100 dark:bg-neutral-800 hover:ring-2 ring-ig-blue transition">🥃 微醺特調</button>
-            <button type="button" onclick="selectPresetArt('neon')" class="py-1.5 px-2 rounded-lg text-[12px] bg-neutral-100 dark:bg-neutral-800 hover:ring-2 ring-ig-blue transition">🎸 霓虹舞台</button>
+            <button type="button" onclick="selectPresetArt('midnight')" class="py-1.5 px-2 rounded-lg text-[12px] bg-neutral-100 dark:bg-neutral-800 hover:ring-2 ring-ig-blue transition">🎤 演唱會舞台</button>
+            <button type="button" onclick="selectPresetArt('amber')" class="py-1.5 px-2 rounded-lg text-[12px] bg-neutral-100 dark:bg-neutral-800 hover:ring-2 ring-ig-blue transition">👘 夏日祭典</button>
+            <button type="button" onclick="selectPresetArt('neon')" class="py-1.5 px-2 rounded-lg text-[12px] bg-neutral-100 dark:bg-neutral-800 hover:ring-2 ring-ig-blue transition">🎸 貝斯錄音室</button>
           </div>
         </div>
 
         <div>
           <label class="block text-[12px] text-ig-mutedLight dark:text-ig-mutedDark mb-1">撰寫說明文字</label>
-          <textarea id="new-post-caption" rows="3" placeholder="記錄今晚 MiLiのLive House 的演出與微光⋯⋯" class="w-full px-3 py-2 rounded-lg bg-neutral-100 dark:bg-neutral-900 focus:outline-none focus:ring-1 focus:ring-ig-blue resize-none"></textarea>
+          <textarea id="new-post-caption" rows="3" placeholder="記錄今晚 MiLi の Live House 的創作與歌回日常⋯⋯" class="w-full px-3 py-2 rounded-lg bg-neutral-100 dark:bg-neutral-900 focus:outline-none focus:ring-1 focus:ring-ig-blue resize-none"></textarea>
         </div>
 
         <div>
           <label class="block text-[12px] text-ig-mutedLight dark:text-ig-mutedDark mb-1">新增地點</label>
-          <input id="new-post-location" type="text" value="MiLiのLive House" class="w-full px-3 py-2 rounded-lg bg-neutral-100 dark:bg-neutral-900 focus:outline-none focus:ring-1 focus:ring-ig-blue" />
+          <input id="new-post-location" type="text" value="甜點嶼 MiLi の Live House" class="w-full px-3 py-2 rounded-lg bg-neutral-100 dark:bg-neutral-900 focus:outline-none focus:ring-1 focus:ring-ig-blue" />
         </div>
       </div>
     </div>
@@ -768,8 +771,8 @@
         <button onclick="saveNote()" class="text-[13.5px] font-semibold text-ig-blue">分享</button>
       </div>
       <div class="p-5 flex flex-col items-center gap-3">
-        <input id="note-input" type="text" maxlength="24" placeholder="分享今晚的歌單或心情⋯⋯" class="w-full text-center px-3 py-2.5 rounded-xl bg-neutral-100 dark:bg-neutral-900 text-[14px] focus:outline-none focus:ring-1 focus:ring-ig-blue" />
-        <span class="text-[11.5px] text-ig-mutedLight dark:text-ig-mutedDark">樂迷點進你的主頁時，會在頭像上方看見這則音樂便利貼</span>
+        <input id="note-input" type="text" maxlength="24" placeholder="分享今晚的歌單或創作心情⋯⋯" class="w-full text-center px-3 py-2.5 rounded-xl bg-neutral-100 dark:bg-neutral-900 text-[14px] focus:outline-none focus:ring-1 focus:ring-ig-blue" />
+        <span class="text-[11.5px] text-ig-mutedLight dark:text-ig-mutedDark">小星星點進你的主頁時，會在頭像上方看見這則音樂便利貼</span>
       </div>
     </div>
   </div>
@@ -781,18 +784,18 @@
       <button onclick="closeModal('settings-sheet'); toggleViewMode();" id="sheet-viewmode-btn" class="w-full py-3.5 hover:bg-neutral-50 dark:hover:bg-neutral-800 font-medium">切換為訪客視角預覽</button>
       <button onclick="closeModal('settings-sheet'); toggleTheme();" id="sheet-theme-btn" class="w-full py-3.5 hover:bg-neutral-50 dark:hover:bg-neutral-800 font-medium">切換深色 / 淺色主題</button>
       <button onclick="closeModal('settings-sheet'); openShareCardModal();" class="w-full py-3.5 hover:bg-neutral-50 dark:hover:bg-neutral-800 font-medium">顯示帳號 QR 名片</button>
-      <button onclick="closeModal('settings-sheet'); openBookingModal();" class="w-full py-3.5 hover:bg-neutral-50 dark:hover:bg-neutral-800 font-medium text-ig-blue">MiLi 演出場次與預約資訊</button>
+      <button onclick="closeModal('settings-sheet'); openBookingModal();" class="w-full py-3.5 hover:bg-neutral-50 dark:hover:bg-neutral-800 font-medium text-ig-blue">MiLi 官方傳送門與作品資訊</button>
       <button onclick="closeModal('settings-sheet')" class="w-full py-3.5 hover:bg-neutral-50 dark:hover:bg-neutral-800 text-neutral-500">取消</button>
     </div>
   </div>
 
-  <!-- Live House Linktree / Booking Quick Sheet -->
+  <!-- Live House Linktree / Portal Quick Sheet -->
   <div id="booking-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4" onclick="closeModal('booking-modal')">
     <div class="animate-modal w-full max-w-[390px] bg-[#141118] text-white rounded-3xl overflow-hidden shadow-2xl border border-amber-500/25" onclick="event.stopPropagation()">
       <div class="p-6 text-center bg-gradient-to-b from-amber-500/15 via-purple-900/20 to-transparent">
         <div id="booking-avatar" class="w-16 h-16 rounded-full mx-auto overflow-hidden ring-2 ring-amber-400/70 mb-3"></div>
-        <h3 class="font-serif text-[20px] font-semibold tracking-wide">MiLiのLive House</h3>
-        <p class="text-[12.5px] text-neutral-300 mt-1">週三至週日 19:30 – 01:00｜現場演出・黑膠微醺</p>
+        <h3 class="font-serif text-[20px] font-semibold tracking-wide">MiLi の Live House</h3>
+        <p class="text-[12.5px] text-neutral-300 mt-1">甜點嶼藝術系音樂貓貓 VTuber｜插畫・貝斯・原創歌回</p>
       </div>
       <div class="px-5 pb-6 space-y-2.5 text-[13.5px]">
         <a href="index.html" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-amber-500 to-rose-500 font-semibold text-white shadow hover:opacity-95 transition flex items-center justify-between">
@@ -821,18 +824,18 @@
           <span>🎵 抖音 個人主頁</span>
           <span>→</span>
         </a>
-        <button onclick="closeModal('booking-modal'); showToast('已為你開啟 11 月演出席次預約表單 ✨')" class="w-full py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/15 transition flex items-center justify-between">
-          <span>🎫 線上預約本週 Live 席次</span>
-          <span>→</span>
-        </button>
-        <button onclick="closeModal('booking-modal'); openStoryViewer(1)" class="w-full py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/15 transition flex items-center justify-between">
-          <span>📅 查看 11 月份完整演出排程</span>
+        <button onclick="closeModal('booking-modal'); openStoryViewer(0)" class="w-full py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/15 transition flex items-center justify-between">
+          <span>🎤 2027 甜點嶼初配信 Live 預告精選</span>
           <span>→</span>
         </button>
         <button onclick="closeModal('booking-modal'); openStoryViewer(2)" class="w-full py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/15 transition flex items-center justify-between">
-          <span>🍸 深夜限定特調酒單</span>
+          <span>🛍️ 甜點嶼官方周邊開箱實拍</span>
           <span>→</span>
         </button>
+        <a href="index.html#contact" class="w-full py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/15 transition flex items-center justify-between">
+          <span>✉️ 商業委託・插畫與音樂合作聯繫</span>
+          <span>→</span>
+        </a>
         <button onclick="closeModal('booking-modal')" class="w-full pt-2 text-[12.5px] text-neutral-400 hover:text-white transition">返回 Instagram 個人檔案</button>
       </div>
     </div>
@@ -847,7 +850,7 @@
   <script>
     /**
      * MiLiのLive House Instagram Profile Application
-     * Fully self-contained state, vector Live House art generator, and interactive IG flows.
+     * Official VTuber artwork gallery, audio preview, and interactive IG flows.
      */
 
     // ------------------------------------------------------------------
@@ -855,17 +858,17 @@
     // ------------------------------------------------------------------
     const profileData = {
       username: 'mili.livehouse',
-      displayName: 'MiLiのLive House 🌙🎸',
-      category: '現場音樂展演空間・深夜微醺小酒館',
-      bio: '把城市喧囂留在門外，讓原音與微光填滿夜晚。\n🎤 每週五、六 20:30 不插電 & 獨立樂團現場\n🍸 深夜特調｜黑膠選樂｜包場合作請私訊小盒子\n📍 週三－週日 19:30–01:00（每週一、二公休）',
-      link: 'linktr.ee/mili.livehouse',
-      note: '🎵 今晚 20:00 不插電開場',
+      displayName: 'MiLi の Live House 🍰🎸',
+      category: 'VTuber 創作者・插畫・電貝斯・原創音樂',
+      bio: '來自甜點嶼的藝術系音樂貓貓 VTuber 撲朔 MiLi ✨\n🎨 油畫・電繪插畫・原創動畫短片\n🎸 電貝斯翻彈・不插電歌回・原創單曲\n🍊 最愛甜點、柑橘與麻糬小幽靈｜商案請點擊主頁連結',
+      link: 'MiLi-Live-House.com',
+      note: '🎵 新曲《戀愛裁判》貝斯翻唱上線！',
       followersCount: 12480,
       followersDisplay: '1.2萬',
       following: 168,
       isVisitorMode: false,
       isFollowing: false,
-      customAvatarUrl: null,
+      customAvatarUrl: 'assets/mili-avatar.jpg',
     };
 
     let currentTab = 'posts'; // 'posts' | 'reels' | 'tagged'
@@ -885,396 +888,143 @@
     ];
 
     // ------------------------------------------------------------------
-    // 2. CURATED VECTOR ARTWORK GENERATOR (Cohesive IG Live House Aesthetic)
+    // 2. OFFICIAL MILI ARTWORK & AVATAR RENDERER
     // ------------------------------------------------------------------
 
-    /**
-     * Generates the default MiLiのLive House circular avatar SVG.
-     */
     function getAvatarMarkup(sizeClass = 'w-full h-full') {
-      if (profileData.customAvatarUrl) {
-        return `<img src="${profileData.customAvatarUrl}" alt="MiLiのLive House" class="${sizeClass} object-cover" />`;
-      }
-      return `
-        <svg viewBox="0 0 200 200" class="${sizeClass}" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <radialGradient id="av-bg-${Math.random().toString(36).slice(2,7)}" cx="50%" cy="35%" r="70%">
-              <stop offset="0%" stop-color="#3B1D5A"/>
-              <stop offset="55%" stop-color="#170E24"/>
-              <stop offset="100%" stop-color="#09070D"/>
-            </radialGradient>
-            <linearGradient id="av-neon" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#FBBF24"/>
-              <stop offset="55%" stop-color="#F472B6"/>
-              <stop offset="100%" stop-color="#A855F7"/>
-            </linearGradient>
-          </defs>
-          <rect width="200" height="200" fill="#140D1E"/>
-          <circle cx="100" cy="85" r="78" fill="#581C87" opacity="0.32"/>
-          <circle cx="100" cy="100" r="82" fill="none" stroke="url(#av-neon)" stroke-width="2.5" opacity="0.85"/>
-          <circle cx="100" cy="100" r="74" fill="none" stroke="#FDE68A" stroke-width="0.7" stroke-dasharray="3 4" opacity="0.5"/>
-          <!-- Crescent Moon + Musical Glow -->
-          <path d="M128 45a16 16 0 1 1-19 20 12.5 12.5 0 0 0 19-20z" fill="#FDE68A" opacity="0.95"/>
-          <text x="100" y="106" text-anchor="middle" fill="#FFFFFF" font-family="Playfair Display, serif" font-style="italic" font-weight="600" font-size="40" letter-spacing="1">MiLi</text>
-          <text x="100" y="128" text-anchor="middle" fill="#FDE68A" font-family="Inter, sans-serif" font-weight="600" font-size="11.5" letter-spacing="3.5">LIVE HOUSE</text>
-          <line x1="62" y1="142" x2="138" y2="142" stroke="url(#av-neon)" stroke-width="1.5" stroke-linecap="round" opacity="0.75"/>
-          <text x="100" y="158" text-anchor="middle" fill="#E9D5FF" font-family="Inter, sans-serif" font-size="8.5" letter-spacing="2.2" opacity="0.75">EST. 2026</text>
-        </svg>
-      `;
+      const src = profileData.customAvatarUrl || 'assets/mili-avatar.jpg';
+      return `<img src="${src}" alt="撲朔 MiLi 官方頭像" class="${sizeClass} object-cover" />`;
     }
 
+    const ARTWORK_IMAGE_MAP = {
+      lineup: { src: 'assets/work_live_concert.jpg', alt: '2027 甜點嶼初配信 Live 演唱會主視覺', badge: '2027 LIVE' },
+      neonSign: { src: 'assets/work_bass_cover.jpg', alt: '《戀愛裁判》電貝斯翻彈 MV', badge: 'BASS COVER' },
+      acoustic: { src: 'assets/work_summer_festival.jpg', alt: '《夏日祭典》柑橘浴衣原創插畫', badge: 'ARTWORK' },
+      cocktail: { src: 'assets/work_sweet_breeze.jpg', alt: '《甜點嶼的微風》1st 原創單曲封面', badge: '1ST SINGLE' },
+      vinyl: { src: 'assets/work_citrus_soda.jpg', alt: '《柑橘汽水夜曲》2nd City-Pop 原創單曲封面', badge: '2ND SINGLE' },
+      lounge: { src: 'assets/work_merch_showcase.jpg', alt: '甜點嶼官方原創周邊實拍展示', badge: 'MERCH' },
+      soundcheck: { src: 'assets/work_game_rhythm.jpg', alt: '《世界計畫 Master 挑戰》節奏遊戲實況', badge: 'RHYTHM LIVE' },
+      cassette: { src: 'assets/work_animation_short.jpg', alt: '《甜點嶼星光序曲》原創動畫短片關鍵影格', badge: 'ANIMATION' },
+      crowd: { src: 'assets/work_cozy_marshmallow.jpg', alt: '《週末棉花糖雜談＆深夜電繪台》', badge: 'COZY STREAM' },
+      portrait: { src: 'assets/mili-lifestyle.jpg', alt: '撲朔 MiLi 甜點嶼日常寫真', badge: 'PORTRAIT' },
+      midnight: { src: 'assets/work_live_concert.jpg', alt: 'MiLi 演唱會舞台', badge: 'LIVE STAGE' },
+      amber: { src: 'assets/work_summer_festival.jpg', alt: 'MiLi 夏日祭典插畫', badge: 'FESTIVAL' },
+      neon: { src: 'assets/work_bass_cover.jpg', alt: 'MiLi 電貝斯錄音室', badge: 'STUDIO' },
+    };
+
     /**
-     * Curated artistic visuals for Posts, Reels, and Highlights so the entire 3x3 grid feels harmonious.
+     * Renders real MiLi artwork images for Posts, Reels, and Highlights.
      */
     function renderArtwork(artType, customImgUrl = null) {
       if (customImgUrl) {
-        return `<img src="${customImgUrl}" alt="Post image" class="w-full h-full object-cover" />`;
+        return `<img src="${customImgUrl}" alt="MiLi 貼文作品" class="w-full h-full object-cover" />`;
       }
-
-      const artworks = {
-        // 1. Pinned Monthly Lineup Editorial Poster
-        lineup: `
-          <div class="w-full h-full bg-gradient-to-br from-[#16131C] via-[#1E1726] to-[#0E0C12] art-grain relative flex flex-col justify-between p-5 sm:p-7 text-amber-50 select-none overflow-hidden">
-            <div class="absolute -top-12 -right-12 w-40 h-40 rounded-full bg-amber-500/20 blur-2xl"></div>
-            <div class="absolute -bottom-10 -left-10 w-36 h-36 rounded-full bg-rose-500/15 blur-2xl"></div>
-            <div class="flex items-center justify-between text-[10px] sm:text-[11px] tracking-[0.22em] text-amber-300/90 font-medium z-10">
-              <span>MILI LIVE HOUSE</span>
-              <span>VOL. 11</span>
-            </div>
-            <div class="my-auto z-10 space-y-2.5">
-              <div class="font-serif italic text-[24px] sm:text-[34px] leading-none text-white">November<br/><span class="text-amber-300">Sessions</span></div>
-              <div class="w-10 h-[1.5px] bg-amber-400/80"></div>
-              <div class="space-y-1 text-[10px] sm:text-[12px] text-neutral-300 font-light tracking-wide">
-                <div class="flex justify-between"><span>11.21 FRI</span><span class="text-white font-medium">晚風不插電</span></div>
-                <div class="flex justify-between"><span>11.22 SAT</span><span class="text-white font-medium">城市微光四重奏</span></div>
-                <div class="flex justify-between"><span>11.28 FRI</span><span class="text-white font-medium">黑膠微醺之夜</span></div>
-              </div>
-            </div>
-            <div class="flex items-center justify-between text-[9px] sm:text-[10px] tracking-[0.18em] text-neutral-400 z-10">
-              <span>OPEN 19:30</span>
-              <span>LINK IN BIO ↗</span>
-            </div>
-          </div>
-        `,
-
-        // 2. Pinned Neon Facade Sign
-        neonSign: `
-          <div class="w-full h-full bg-[#0C0912] relative flex items-center justify-center overflow-hidden select-none">
-            <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_48%,rgba(236,72,153,0.26),rgba(139,92,246,0.12)_45%,transparent_72%)]"></div>
-            <svg viewBox="0 0 400 400" class="w-full h-full">
-              <!-- Subtle brick lines -->
-              <g stroke="#ffffff" stroke-opacity="0.04" stroke-width="1">
-                <line x1="0" y1="60" x2="400" y2="60"/><line x1="0" y1="120" x2="400" y2="120"/>
-                <line x1="0" y1="180" x2="400" y2="180"/><line x1="0" y1="240" x2="400" y2="240"/>
-                <line x1="0" y1="300" x2="400" y2="300"/><line x1="0" y1="360" x2="400" y2="360"/>
-              </g>
-              <!-- Outer Neon Frame -->
-              <rect x="46" y="88" width="308" height="224" rx="28" fill="none" stroke="#F472B6" stroke-width="3.5" opacity="0.85"/>
-              <rect x="54" y="96" width="292" height="208" rx="22" fill="none" stroke="#FDE68A" stroke-width="1" opacity="0.5"/>
-              <!-- Neon Script -->
-              <text x="200" y="192" text-anchor="middle" fill="#FFF1F2" font-family="Playfair Display, serif" font-style="italic" font-size="60" style="filter: drop-shadow(0 0 14px rgba(244,114,182,0.9));">MiLiの</text>
-              <text x="200" y="246" text-anchor="middle" fill="#FEF3C7" font-family="Inter, sans-serif" font-weight="600" font-size="25" letter-spacing="8" style="filter: drop-shadow(0 0 12px rgba(251,191,36,0.85));">LIVE HOUSE</text>
-              <circle cx="316" cy="130" r="8" fill="#FDE68A" opacity="0.9" style="filter: drop-shadow(0 0 10px #FBBF24);"/>
-              <text x="200" y="286" text-anchor="middle" fill="#D8B4FE" font-family="Inter, sans-serif" font-size="11" letter-spacing="4" opacity="0.85">MUSIC • DRINKS • NIGHT</text>
-            </svg>
-          </div>
-        `,
-
-        // 3. Acoustic Spotlight & Vintage Mic
-        acoustic: `
-          <div class="w-full h-full bg-[#110D10] relative flex items-center justify-center overflow-hidden select-none">
-            <svg viewBox="0 0 400 400" class="w-full h-full">
-              <defs>
-                <linearGradient id="spot-beam" x1="50%" y1="0%" x2="50%" y2="100%">
-                  <stop offset="0%" stop-color="#FDE68A" stop-opacity="0.45"/>
-                  <stop offset="65%" stop-color="#F59E0B" stop-opacity="0.14"/>
-                  <stop offset="100%" stop-color="#110D10" stop-opacity="0"/>
-                </linearGradient>
-              </defs>
-              <!-- Warm Stage Spotlight Cone -->
-              <polygon points="175,0 225,0 355,400 45,400" fill="url(#spot-beam)"/>
-              <!-- Bokeh Dust Particles -->
-              <circle cx="130" cy="140" r="3" fill="#FDE68A" opacity="0.45"/>
-              <circle cx="265" cy="185" r="4" fill="#FDBA74" opacity="0.35"/>
-              <circle cx="160" cy="250" r="2.5" fill="#FEF3C7" opacity="0.5"/>
-              <circle cx="245" cy="115" r="2" fill="#FDE68A" opacity="0.6"/>
-              <!-- Vintage Microphone Silhouette -->
-              <rect x="178" y="138" width="44" height="72" rx="22" fill="#272026" stroke="#FBBF24" stroke-width="2.5"/>
-              <line x1="182" y1="156" x2="218" y2="156" stroke="#FDE68A" stroke-width="1.5" opacity="0.65"/>
-              <line x1="180" y1="170" x2="220" y2="170" stroke="#FDE68A" stroke-width="1.5" opacity="0.65"/>
-              <line x1="182" y1="184" x2="218" y2="184" stroke="#FDE68A" stroke-width="1.5" opacity="0.65"/>
-              <path d="M166 184a34 34 0 0 0 68 0" fill="none" stroke="#F59E0B" stroke-width="3" stroke-linecap="round"/>
-              <line x1="200" y1="218" x2="200" y2="390" stroke="#F59E0B" stroke-width="4"/>
-              <!-- Caption Tag -->
-              <text x="200" y="356" text-anchor="middle" fill="#FEF3C7" font-family="Inter, sans-serif" font-size="11" letter-spacing="4" opacity="0.75">UNPLUGGED FRIDAY</text>
-            </svg>
-          </div>
-        `,
-
-        // 4. Signature Cocktail
-        cocktail: `
-          <div class="w-full h-full bg-gradient-to-b from-[#1E1318] via-[#2B1517] to-[#120B0D] relative flex items-center justify-center overflow-hidden select-none">
-            <svg viewBox="0 0 400 400" class="w-full h-full">
-              <circle cx="200" cy="215" r="115" fill="#F59E0B" opacity="0.14"/>
-              <circle cx="255" cy="140" r="65" fill="#EC4899" opacity="0.12"/>
-              <!-- Rocks Glass -->
-              <path d="M132 162 L144 304 Q145 316 158 316 L242 316 Q255 316 256 304 L268 162 Z" fill="rgba(255,255,255,0.06)" stroke="#FDE68A" stroke-width="2" stroke-opacity="0.65"/>
-              <!-- Amber Whiskey / Tea Infusion Liquid -->
-              <path d="M138 206 L146 298 Q147 308 158 308 L242 308 Q253 308 254 298 L262 206 Z" fill="#D97706" opacity="0.78"/>
-              <!-- Translucent Ice Cube -->
-              <rect x="168" y="218" width="54" height="54" rx="8" transform="rotate(-11 195 245)" fill="#FEF3C7" fill-opacity="0.28" stroke="#FEF3C7" stroke-opacity="0.55" stroke-width="1.5"/>
-              <!-- Citrus Twist Garnish -->
-              <path d="M210 198 C226 168, 260 172, 248 198" fill="none" stroke="#FB923C" stroke-width="5" stroke-linecap="round"/>
-              <!-- Floating Sparkles -->
-              <circle cx="152" cy="128" r="2.5" fill="#FDE68A" opacity="0.7"/>
-              <circle cx="258" cy="118" r="2" fill="#F9A8D4" opacity="0.6"/>
-              <text x="200" y="80" text-anchor="middle" fill="#FDE68A" font-family="Playfair Display, serif" font-style="italic" font-size="22">Midnight Amber</text>
-              <text x="200" y="356" text-anchor="middle" fill="#FDBA74" font-family="Inter, sans-serif" font-size="10.5" letter-spacing="3.5" opacity="0.75">HOUSE SIGNATURE</text>
-            </svg>
-          </div>
-        `,
-
-        // 5. Spinning Vinyl Record
-        vinyl: `
-          <div class="w-full h-full bg-gradient-to-br from-[#1C1917] via-[#261E1A] to-[#0F0D0C] relative flex items-center justify-center overflow-hidden select-none">
-            <svg viewBox="0 0 400 400" class="w-full h-full">
-              <!-- Record Disc -->
-              <circle cx="188" cy="204" r="134" fill="#0B0A0A" stroke="#44403C" stroke-width="2"/>
-              <circle cx="188" cy="204" r="115" fill="none" stroke="#292524" stroke-width="1.5"/>
-              <circle cx="188" cy="204" r="98" fill="none" stroke="#292524" stroke-width="1.5"/>
-              <circle cx="188" cy="204" r="82" fill="none" stroke="#292524" stroke-width="1.5"/>
-              <!-- Subtle Light Reflection Arc -->
-              <path d="M96 135 A118 118 0 0 1 230 94" fill="none" stroke="#FDE68A" stroke-width="6" stroke-linecap="round" opacity="0.16"/>
-              <!-- Center Label -->
-              <circle cx="188" cy="204" r="46" fill="#EA580C"/>
-              <circle cx="188" cy="204" r="38" fill="none" stroke="#FEF3C7" stroke-width="1" stroke-dasharray="2 3" opacity="0.7"/>
-              <text x="188" y="196" text-anchor="middle" fill="#FFF7ED" font-family="Playfair Display, serif" font-style="italic" font-size="13">MiLi</text>
-              <text x="188" y="220" text-anchor="middle" fill="#FED7AA" font-family="Inter, sans-serif" font-size="7.5" letter-spacing="1.5">SIDE A • 33RPM</text>
-              <circle cx="188" cy="204" r="6" fill="#0B0A0A"/>
-              <!-- Tonearm -->
-              <circle cx="332" cy="108" r="20" fill="#292524" stroke="#A8A29E" stroke-width="2"/>
-              <path d="M332 108 L302 225 L268 260" fill="none" stroke="#D6D3D1" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-              <rect x="256" y="254" width="18" height="10" rx="2" transform="rotate(-42 265 259)" fill="#F59E0B"/>
-            </svg>
-          </div>
-        `,
-
-        // 6. Cozy Warm Edison Bulbs Lounge
-        lounge: `
-          <div class="w-full h-full bg-gradient-to-b from-[#17121E] via-[#231824] to-[#120E14] relative flex items-center justify-center overflow-hidden select-none">
-            <svg viewBox="0 0 400 400" class="w-full h-full">
-              <!-- Hanging Wires -->
-              <line x1="105" y1="0" x2="105" y2="145" stroke="#525252" stroke-width="2"/>
-              <line x1="200" y1="0" x2="200" y2="105" stroke="#525252" stroke-width="2"/>
-              <line x1="295" y1="0" x2="295" y2="165" stroke="#525252" stroke-width="2"/>
-              <!-- Warm Glows -->
-              <circle cx="105" cy="168" r="56" fill="#F59E0B" opacity="0.22"/>
-              <circle cx="200" cy="128" r="68" fill="#FBBF24" opacity="0.24"/>
-              <circle cx="295" cy="188" r="52" fill="#FB923C" opacity="0.2"/>
-              <!-- Bulbs -->
-              <ellipse cx="105" cy="168" rx="14" ry="20" fill="#FEF3C7" fill-opacity="0.28" stroke="#FDE68A" stroke-width="1.5"/>
-              <ellipse cx="200" cy="128" rx="16" ry="23" fill="#FEF3C7" fill-opacity="0.35" stroke="#FDE68A" stroke-width="1.8"/>
-              <ellipse cx="295" cy="188" rx="13" ry="18" fill="#FEF3C7" fill-opacity="0.26" stroke="#FDBA74" stroke-width="1.5"/>
-              <!-- Filaments -->
-              <path d="M101 162 L105 174 L109 162" fill="none" stroke="#FDE68A" stroke-width="2"/>
-              <path d="M195 121 L200 136 L205 121" fill="none" stroke="#FFFFFF" stroke-width="2"/>
-              <path d="M291 183 L295 194 L299 183" fill="none" stroke="#FDE68A" stroke-width="2"/>
-              <!-- Cozy Bar Horizon -->
-              <line x1="40" y1="312" x2="360" y2="312" stroke="#FDE68A" stroke-opacity="0.35" stroke-width="2"/>
-              <text x="200" y="348" text-anchor="middle" fill="#FDE68A" font-family="Inter, sans-serif" font-size="11" letter-spacing="4" opacity="0.8">COZY ACOUSTIC CORNER</text>
-            </svg>
-          </div>
-        `,
-
-        // 7. Soundcheck Mixing Console
-        soundcheck: `
-          <div class="w-full h-full bg-[#0E1117] relative flex items-center justify-center overflow-hidden select-none">
-            <svg viewBox="0 0 400 400" class="w-full h-full">
-              <rect x="42" y="70" width="316" height="260" rx="18" fill="#161B22" stroke="#30363D" stroke-width="2"/>
-              <!-- Channel Strips & Glowing Faders -->
-              <g>
-                <line x1="95" y1="120" x2="95" y2="285" stroke="#30363D" stroke-width="5" stroke-linecap="round"/>
-                <rect x="81" y="180" width="28" height="16" rx="4" fill="#34D399"/>
-                <circle cx="95" cy="100" r="6" fill="#34D399" opacity="0.9"/>
-
-                <line x1="165" y1="120" x2="165" y2="285" stroke="#30363D" stroke-width="5" stroke-linecap="round"/>
-                <rect x="151" y="145" width="28" height="16" rx="4" fill="#FBBF24"/>
-                <circle cx="165" cy="100" r="6" fill="#FBBF24" opacity="0.9"/>
-
-                <line x1="235" y1="120" x2="235" y2="285" stroke="#30363D" stroke-width="5" stroke-linecap="round"/>
-                <rect x="221" y="210" width="28" height="16" rx="4" fill="#F472B6"/>
-                <circle cx="235" cy="100" r="6" fill="#F472B6" opacity="0.9"/>
-
-                <line x1="305" y1="120" x2="305" y2="285" stroke="#30363D" stroke-width="5" stroke-linecap="round"/>
-                <rect x="291" y="162" width="28" height="16" rx="4" fill="#60A5FA"/>
-                <circle cx="305" cy="100" r="6" fill="#60A5FA" opacity="0.9"/>
-              </g>
-              <text x="200" y="362" text-anchor="middle" fill="#9CA3AF" font-family="Inter, sans-serif" font-size="11" letter-spacing="4">SOUNDCHECK 18:30</text>
-            </svg>
-          </div>
-        `,
-
-        // 8. Retro Cassette Mixtape
-        cassette: `
-          <div class="w-full h-full bg-gradient-to-tr from-[#1A1025] via-[#2D183D] to-[#1D2B45] relative flex items-center justify-center overflow-hidden select-none">
-            <svg viewBox="0 0 400 400" class="w-full h-full">
-              <rect x="52" y="112" width="296" height="176" rx="18" fill="#1F162B" stroke="#E879F9" stroke-width="2.5" stroke-opacity="0.7"/>
-              <rect x="74" y="132" width="252" height="92" rx="10" fill="#FDF2F8"/>
-              <rect x="74" y="132" width="252" height="24" rx="10" fill="#F472B6"/>
-              <text x="200" y="148" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="700" font-size="10.5" letter-spacing="3">MILI MIXTAPE VOL. 04</text>
-              <!-- Tape Window -->
-              <rect x="112" y="168" width="176" height="40" rx="20" fill="#1E1B2E"/>
-              <circle cx="148" cy="188" r="14" fill="none" stroke="#FDE68A" stroke-width="3" stroke-dasharray="5 3"/>
-              <circle cx="252" cy="188" r="14" fill="none" stroke="#38BDF8" stroke-width="3" stroke-dasharray="5 3"/>
-              <rect x="172" y="178" width="56" height="20" rx="4" fill="#312E48"/>
-              <!-- Bottom Trapezoid -->
-              <path d="M112 288 L128 248 L272 248 L288 288 Z" fill="#130D1B" stroke="#A855F7" stroke-opacity="0.45"/>
-              <text x="200" y="336" text-anchor="middle" fill="#E9D5FF" font-family="Inter, sans-serif" font-size="10.5" letter-spacing="3.5" opacity="0.85">CITY POP &amp; INDIE NIGHT</text>
-            </svg>
-          </div>
-        `,
-
-        // 9. Audience & Dreamy Bokeh Stage Lights
-        crowd: `
-          <div class="w-full h-full bg-gradient-to-b from-[#130C21] via-[#2A1636] to-[#0B0910] relative flex items-center justify-center overflow-hidden select-none">
-            <svg viewBox="0 0 400 400" class="w-full h-full">
-              <!-- Dreamy Bokeh Orbs -->
-              <circle cx="95" cy="105" r="44" fill="#F59E0B" opacity="0.28"/>
-              <circle cx="195" cy="85" r="56" fill="#EC4899" opacity="0.26"/>
-              <circle cx="305" cy="115" r="48" fill="#8B5CF6" opacity="0.32"/>
-              <circle cx="148" cy="165" r="24" fill="#FDE68A" opacity="0.35"/>
-              <circle cx="252" cy="158" r="30" fill="#F9A8D4" opacity="0.28"/>
-              <!-- Stage Haze -->
-              <rect x="0" y="210" width="400" height="190" fill="url(#crowd-fade)" opacity="0.9"/>
-              <defs>
-                <linearGradient id="crowd-fade" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#1E102B" stop-opacity="0"/>
-                  <stop offset="55%" stop-color="#0C0811" stop-opacity="0.88"/>
-                  <stop offset="100%" stop-color="#07050A" stop-opacity="1"/>
-                </linearGradient>
-              </defs>
-              <!-- Intimate Audience Silhouettes -->
-              <g fill="#09070D">
-                <circle cx="72" cy="318" r="24"/><ellipse cx="72" cy="382" rx="44" ry="48"/>
-                <circle cx="152" cy="306" r="26"/><ellipse cx="152" cy="378" rx="48" ry="52"/>
-                <circle cx="238" cy="312" r="25"/><ellipse cx="238" cy="382" rx="46" ry="50"/>
-                <circle cx="322" cy="322" r="23"/><ellipse cx="322" cy="384" rx="42" ry="46"/>
-              </g>
-              <text x="200" y="236" text-anchor="middle" fill="#FFFBEB" font-family="Playfair Display, serif" font-style="italic" font-size="24" opacity="0.92">Thank You For Listening</text>
-              <text x="200" y="262" text-anchor="middle" fill="#FDE68A" font-family="Inter, sans-serif" font-size="10" letter-spacing="4" opacity="0.8">MILIのLIVE HOUSE</text>
-            </svg>
-          </div>
-        `,
-
-        // Extra Presets for Create Post & Tagged & Reels
-        midnight: `
-          <div class="w-full h-full bg-gradient-to-br from-[#0F172A] via-[#311042] to-[#09090B] relative flex flex-col items-center justify-center p-6 text-center select-none">
-            <div class="w-24 h-24 rounded-full bg-amber-400/20 blur-xl absolute"></div>
-            <div class="text-[11px] tracking-[0.28em] text-amber-300/90 uppercase mb-2 z-10">Tonight At MiLi</div>
-            <div class="font-serif italic text-[32px] text-white leading-tight z-10">Live Music<br/>Under Neon</div>
-            <div class="mt-4 w-12 h-[1.5px] bg-pink-400/80 z-10"></div>
-          </div>
-        `,
-        amber: `
-          <div class="w-full h-full bg-gradient-to-br from-[#2E1508] via-[#451A03] to-[#140B07] relative flex flex-col items-center justify-center p-6 text-center select-none">
-            <div class="text-[11px] tracking-[0.26em] text-amber-300/90 uppercase mb-2">Late Night Bar</div>
-            <div class="font-serif italic text-[30px] text-amber-50 leading-tight">Warm Lights<br/>&amp; Slow Jazz</div>
-          </div>
-        `,
-        neon: `
-          <div class="w-full h-full bg-gradient-to-tr from-[#1E0B36] via-[#581C87] to-[#BE185D] relative flex flex-col items-center justify-center p-6 text-center select-none">
-            <div class="text-[11px] tracking-[0.26em] text-pink-200 uppercase mb-2">On Stage</div>
-            <div class="font-serif italic text-[32px] text-white leading-tight">MiLiの<br/>Live House</div>
-          </div>
-        `,
-      };
-
-      return artworks[artType] || artworks.midnight;
+      const art = ARTWORK_IMAGE_MAP[artType] || ARTWORK_IMAGE_MAP.lineup;
+      return `
+        <div class="w-full h-full relative bg-neutral-900 overflow-hidden select-none">
+          <img src="${art.src}" alt="${art.alt}" class="w-full h-full object-cover" loading="lazy" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent pointer-events-none"></div>
+        </div>
+      `;
     }
 
     // ------------------------------------------------------------------
-    // 3. DATA: STORY HIGHLIGHTS, POSTS, REELS, TAGGED
+    // 3. DATA: STORY HIGHLIGHTS, POSTS, REELS, TAGGED (Real MiLi Works)
     // ------------------------------------------------------------------
     const highlights = [
       {
         id: 'hl-live',
-        label: '演出現場',
-        icon: '🎸',
-        ringColor: 'from-amber-400/80 to-rose-500/80',
-        slides: [
-          {
-            art: 'acoustic',
-            time: '精選 • 3天前',
-            subtitle: '🎵 晚風樂團 - 城市微光 (Live)',
-            overlayTitle: '週五不插電之夜',
-            overlaySub: '全場安靜到只剩木吉他與呼吸聲 ✨',
-          },
-          {
-            art: 'crowd',
-            time: '精選 • 3天前',
-            subtitle: '🎵 安可曲現場大合唱',
-            overlayTitle: '謝謝昨晚的每一位',
-            overlaySub: '下週五 20:30 我們老地方見 🌙',
-          }
-        ]
-      },
-      {
-        id: 'hl-schedule',
-        label: '11月排程',
-        icon: '📅',
-        ringColor: 'from-purple-400/80 to-indigo-500/80',
+        label: '演唱會現場',
+        icon: '🎤',
+        ringColor: 'from-amber-400/85 to-rose-500/85',
         slides: [
           {
             art: 'lineup',
-            time: '精選 • 1週前',
-            subtitle: '📅 November Lineup',
-            overlayTitle: '11 月演出席次開放預約',
-            overlaySub: '點擊主頁連結即可線上保留座位',
+            time: '精選 • 2天前',
+            subtitle: '🎵 甜點嶼的微風 (Live Acoustic Ver.)',
+            overlayTitle: '2027 甜點嶼初配信 Live 主視覺',
+            overlaySub: '和所有小星星一起點亮第一場大型線上演唱會 ✨',
+          },
+          {
+            art: 'neonSign',
+            time: '精選 • 2天前',
+            subtitle: '🎸 戀愛裁判 (Bass & Vocal Cover)',
+            overlayTitle: '電貝斯 Slap 翻彈實錄',
+            overlaySub: '戴上耳機感受超紮實的低頻律動！',
           }
         ]
       },
       {
-        id: 'hl-drinks',
-        label: '微醺酒單',
-        icon: '🍸',
-        ringColor: 'from-orange-400/80 to-amber-600/80',
+        id: 'hl-art',
+        label: '夏日祭典',
+        icon: '🎨',
+        ringColor: 'from-orange-400/85 to-amber-600/85',
+        slides: [
+          {
+            art: 'acoustic',
+            time: '精選 • 5天前',
+            subtitle: '🎨 Original Illustration by MiLi',
+            overlayTitle: '《夏日祭典》柑橘浴衣完稿',
+            overlaySub: '從線稿、厚塗光影到煙火氛圍全程親手繪製 🎆',
+          },
+          {
+            art: 'portrait',
+            time: '精選 • 1週前',
+            subtitle: '🍰 甜點嶼寫真日常',
+            overlayTitle: '撲朔 MiLi 官方形象視覺',
+            overlaySub: '柑橘髮飾與麻糬小幽靈今天也在努力創作！',
+          }
+        ]
+      },
+      {
+        id: 'hl-merch',
+        label: '官方周邊',
+        icon: '🛍️',
+        ringColor: 'from-pink-400/85 to-purple-600/85',
+        slides: [
+          {
+            art: 'lounge',
+            time: '精選 • 1週前',
+            subtitle: '🛍️ MiLi Official Merch Collection',
+            overlayTitle: '甜點嶼限定周邊打樣開箱',
+            overlaySub: '壓克力立牌・閃粉徽章・柑橘帆布提袋・麻糬貼紙組',
+          }
+        ]
+      },
+      {
+        id: 'hl-music',
+        label: '原創單曲',
+        icon: '💿',
+        ringColor: 'from-purple-400/85 to-indigo-500/85',
         slides: [
           {
             art: 'cocktail',
             time: '精選 • 2週前',
-            subtitle: '🍸 House Signature Cocktail',
-            overlayTitle: '深夜特調《微光琥珀》',
-            overlaySub: '伯爵茶琴酒 × 煙燻柑橘 × 溫潤蜂蜜（可做無酒精版）',
-          }
-        ]
-      },
-      {
-        id: 'hl-vinyl',
-        label: '黑膠選樂',
-        icon: '💿',
-        ringColor: 'from-pink-400/80 to-purple-600/80',
-        slides: [
+            subtitle: '💿 1st Single《甜點嶼的微風》',
+            overlayTitle: '第一首全創作單曲正式公開',
+            overlaySub: '詞曲與主視覺皆由 MiLi 親自操刀 🍊',
+          },
           {
             art: 'vinyl',
-            time: '精選 • 3週前',
-            subtitle: '💿 MiLi Vinyl Selection',
-            overlayTitle: '開唱前的黑膠暖場時光',
-            overlaySub: '19:30–20:30 歡迎點播架上收藏唱片',
+            time: '精選 • 2週前',
+            subtitle: '💿 2nd Single《柑橘汽水夜曲》',
+            overlayTitle: 'City-Pop 霓虹微氣泡律動',
+            overlaySub: '在貼文與 Reels 中可以直接按播放試聽 Demo 喔！',
           }
         ]
       },
       {
-        id: 'hl-space',
-        label: '空間一隅',
-        icon: '🌙',
-        ringColor: 'from-teal-400/80 to-blue-500/80',
+        id: 'hl-daily',
+        label: '繪圖日常',
+        icon: '☕',
+        ringColor: 'from-teal-400/85 to-blue-500/85',
         slides: [
           {
-            art: 'lounge',
-            time: '精選 • 1個月前',
-            subtitle: '🌙 MiLiのLive House',
-            overlayTitle: '35 席剛好的近距離',
-            overlaySub: '沒有舞台高牆，只有剛剛好的微光與音場',
+            art: 'crowd',
+            time: '精選 • 3週前',
+            subtitle: '☕ 週末棉花糖雜談＆電繪台',
+            overlayTitle: '週日深夜的溫暖繪圖空間',
+            overlaySub: '帶著點心與耳機，一起畫畫聊天到忘記煩惱 💛',
           }
         ]
       }
@@ -1285,35 +1035,37 @@
         id: 'p1',
         tab: 'posts',
         art: 'lineup',
+        trackId: 'sweet-breeze',
         pinned: true,
         isCarousel: false,
         isVideo: false,
-        likes: 842,
+        likes: 1842,
         liked: false,
         saved: false,
-        location: 'MiLiのLive House',
+        location: '甜點嶼 MiLi の Live House',
         timestamp: '2 天前',
-        caption: '【11 月演出排程正式公開 🌙】\n\n秋末微涼的夜晚，最適合躲進暖黃燈光裡聽一場剛剛好的現場。\n本月份我們邀請了三組風格迥異的獨立音樂人，從不插電民謠到深夜黑膠派對，每週五、六準時開唱。\n\n🎫 座位有限（每場僅 35 席），預約請點擊主頁連結！\n#MiLiのLiveHouse #LiveHouse #獨立音樂 #台南夜生活 #不插電演出',
+        caption: '【2027 甜點嶼初配信 Live 演唱會主視覺正式解禁！🎤🍰】\n\n籌備了整整半年的大型舞台終於和大家見面了！\n這次不僅會帶來兩首全新原創單曲首唱，還有現場電貝斯自彈自唱與特別動畫演出 ✨\n\n🎵 點擊下方試聽鍵可以先聽看看主題曲《甜點嶼的微風》Demo 喔！\n#MiLiのLiveHouse #撲朔MiLi #甜點嶼 #VTuber #線上演唱會',
         comments: [
-          { user: 'yuna.music_', text: '已經搶到 11/21 的前排座位了！超期待 🎸✨', time: '1天' },
-          { user: 'kai_vinyl', text: '黑膠微醺之夜必去！！', time: '20小時' }
+          { user: 'yuna.music_', text: '這張主視覺的光影太神了吧！！2027 必準時報到 🎸✨', time: '1天' },
+          { user: 'mochi_ghost', text: '舞台下面有好多麻糬小幽靈好可愛 👻💛', time: '20小時' }
         ]
       },
       {
         id: 'p2',
         tab: 'posts',
         art: 'neonSign',
+        trackId: 'love-trial-bass',
         pinned: true,
         isCarousel: false,
         isVideo: false,
-        likes: 1294,
+        likes: 1694,
         liked: true,
         saved: true,
-        location: 'MiLiのLive House',
-        timestamp: '5 天前',
-        caption: '當巷口的霓虹招牌亮起，就是 MiLiのLive House 醒來的時刻。\n\n謝謝每一個推開門走進來的你，無論今天過得好不好，這裡永遠留著一盞燈、一杯微醺，和一首接住你的歌。✨\n\n#MiLiLiveHouse #深夜音樂空間 #微光計畫',
+        location: 'MiLi 甜點嶼錄音室',
+        timestamp: '4 天前',
+        caption: '【新歌翻彈上架 🎸】《戀愛裁判 (Bass & Vocal Cover)》\n\n為了這段間奏的 Slap Bass 練到手腕快融化，但聽到混音成品那一秒一切都值得了！\n搭配自己畫的錄音室 MV 封面，誠意滿滿獻給各位小星星 🍊\n\n🎧 完整版可至 YouTube 頻道收看，下方也可以搶先試聽貝斯編曲段落！\n#戀愛裁判 #電貝斯翻彈 #BassCover #MiLi翻唱',
         comments: [
-          { user: 'lin_acoustic', text: '這個霓虹燈現場看真的超有氛圍 🥹', time: '4天' }
+          { user: 'lin_bassist', text: '那個 Slap 的顆粒感超脆！人聲和低頻貼合得超棒 🥹', time: '3天' }
         ]
       },
       {
@@ -1323,47 +1075,51 @@
         pinned: false,
         isCarousel: true,
         isVideo: false,
-        likes: 615,
+        likes: 1415,
         liked: false,
         saved: false,
-        location: 'MiLiのLive House 舞台區',
-        timestamp: '1 週前',
-        caption: 'Unplugged Friday 🎙️\n\n拿掉厚重的編曲，只剩下木吉他弦震動與主唱的呼吸聲。\n昨晚最後一首安可曲全場一起輕聲哼唱，雞皮疙瘩掉滿地。\n\n📸 左滑看更多現場微光瞬間\n#不插電 #現場演出 #AcousticNight',
+        location: '甜點嶼・仲夏花火大會',
+        timestamp: '6 天前',
+        caption: '【原創電繪作品】《夏日祭典・柑橘浴衣》🎆🍊\n\n在週日電繪實況台和大家邊吃棉花糖邊畫完的紀念插畫！\n最喜歡浴衣上的蜜柑印花跟夜空金橙煙火的配色，麻糬小幽靈也換上小祭典頭巾囉～\n\n📸 高清桌布版已同步放上 Discord #粉絲創作 與會員專區！\n#原創插畫 #厚塗電繪 #夏日祭典 #MiLi作品集',
         comments: [
-          { user: 'momo.ch', text: '昨晚真的聽到眼眶泛淚，音響調得太舒服了', time: '6天' }
+          { user: 'momo.art', text: '光影跟浴衣皺褶畫得超細膩！馬上設成手機桌布 😍', time: '5天' }
         ]
       },
       {
         id: 'p4',
         tab: 'posts',
         art: 'cocktail',
+        trackId: 'sweet-breeze',
         pinned: false,
         isCarousel: false,
         isVideo: false,
-        likes: 538,
+        likes: 1138,
         liked: false,
         saved: false,
-        location: 'MiLi Bar 吧檯',
+        location: 'MiLi Music Studio',
         timestamp: '1 週前',
-        caption: '秋季限定特調《微光琥珀 Midnight Amber》🥃🍊\n\n以冷泡伯爵茶浸漬琴酒為基底，帶出淡淡佛手柑與炙燒橘皮香氣，尾韻溫潤柔和，非常適合配著慢板爵士慢慢啜飲。\n（同步提供無酒精 Mocktail 版本，不喝酒也能享受微醺氛圍！）\n\n#MiLi特調 #深夜酒單 #LiveHouseBar',
+        caption: '【1st Original Single】《甜點嶼的微風》封面正式公開 💿🍰\n\n「把一整天的疲憊交給暖橘色的海風，讓旋律幫你補充一點甜度。」\n這是我寫給第一位走進 Live House 聽我唱歌的小星星的歌。\n\n🎶 立即在下方播放器試聽原創旋律 Demo！\n#甜點嶼的微風 #原創單曲 #MiLi原創曲',
         comments: [
-          { user: 'sara.drinks', text: '無酒精版也超好喝！上次喝完還想續杯', time: '5天' }
+          { user: 'citrus.soda_', text: '封面跟旋律都好溫暖，每天通勤都在循環播放 🍊✨', time: '6天' }
         ]
       },
       {
         id: 'p5',
         tab: 'posts',
         art: 'vinyl',
+        trackId: 'citrus-soda',
         pinned: false,
         isCarousel: false,
         isVideo: false,
-        likes: 479,
+        likes: 979,
         liked: false,
         saved: false,
-        location: 'MiLi 黑膠試聽角',
+        location: 'MiLi City-Pop 選樂角',
         timestamp: '2 週前',
-        caption: '唱針落下那一秒的細微沙沙聲，是數位串流無法取代的浪漫。💿\n\n開唱前一小時（19:30–20:30）是我們的黑膠自由選樂時光，歡迎在唱片架挑一張你喜歡的專輯交給吧檯播放。\n\n#黑膠唱片 #VinylNight #CityPop',
-        comments: []
+        caption: '【2nd Original Single】《柑橘汽水夜曲 Citrus Soda Nocturne》🌆🍊\n\n首次挑戰 80s 霓虹 City-Pop 曲風！加入復古電鋼琴、閃亮合成器與彈跳感十足的電貝斯線。\n封面的透明氣泡與夕陽漸層調了十幾個版本，希望你們喜歡這份清爽微甜的夜晚！\n\n#柑橘汽水夜曲 #CityPop #原創音樂 #唱片封面設計',
+        comments: [
+          { user: 'kai_vinyl', text: '如果出實體彩膠我一定秒收！！封面超美 💿🔥', time: '1週' }
+        ]
       },
       {
         id: 'p6',
@@ -1372,14 +1128,14 @@
         pinned: false,
         isCarousel: true,
         isVideo: false,
-        likes: 712,
+        likes: 1212,
         liked: false,
         saved: false,
-        location: 'MiLiのLive House',
+        location: '甜點嶼周邊企劃室',
         timestamp: '2 週前',
-        caption: '我們刻意把燈光調暗了一點，把座位留得寬鬆了一點。💡\n\n希望這裡不只是聽團的地方，更是下班後可以放心獨處、或和摯友小聲聊天的秘密基地。\n\n#空間美學 #微光座席 #MiLiのLiveHouse',
+        caption: '【官方周邊實拍開箱 🛍️✨】\n\nMiLi の Live House 第一彈原創周邊樣品熱騰騰寄到了！\n包含：雙層立體壓克力立牌、柑橘系星砂徽章、日常帆布提袋與麻糬小幽靈防水貼紙組。\n\n📦 預購資訊與規格表已整理在官方主網站，歡迎點擊主頁連結逛逛！\n#MiLi周邊 #壓克力立牌 #文創設計 #甜點嶼商店',
         comments: [
-          { user: 'eric_design', text: '愛迪生燈泡配深色木質調超協調！', time: '2週' }
+          { user: 'eric_design', text: '那個帆布提袋跟立牌色差控制得超棒！全套預定 💸', time: '2週' }
         ]
       },
       {
@@ -1389,46 +1145,50 @@
         pinned: false,
         isCarousel: false,
         isVideo: false,
-        likes: 388,
+        likes: 888,
         liked: false,
         saved: false,
-        location: '控台幕後 Soundcheck',
+        location: 'Twitch 遊戲實況台',
         timestamp: '3 週前',
-        caption: '18:30 Soundcheck 🎛️\n\n每一場動人的演出背後，都是音控師與樂手反覆確認每一個頻率的專注時刻。準備好迎接今晚的樂迷了！\n\n#Soundcheck #幕後日常 #音控日常',
-        comments: []
+        caption: '【音遊實況紀錄 🎮】世界計畫 Master 31 FULL COMBO 達成！\n\n昨晚在 Twitch 和小星星們開協奏房整整拚了兩小時，最後一把終於全連成功！！\n謝謝聊天室一直刷應援跟提醒我記得呼吸 🥹\n\n#世界計畫 #音遊實況 #FullCombo #TwitchLive',
+        comments: [
+          { user: 'rhythm_cat', text: '現場看到最後 10 秒連打超緊張，恭喜 MiLi FC！！👏', time: '2週' }
+        ]
       },
       {
         id: 'p8',
         tab: 'posts',
         art: 'cassette',
+        trackId: 'starlight-acoustic',
         pinned: false,
         isCarousel: false,
         isVideo: false,
-        likes: 645,
+        likes: 1045,
         liked: false,
         saved: false,
-        location: 'MiLiのLive House',
+        location: 'MiLi 動畫工作桌',
         timestamp: '3 週前',
-        caption: '【MiLi Mixtape Vol.04 限定卡帶企劃 📼】\n\n收錄本月四組駐唱音樂人的現場原音節錄，每捲皆為手工編號限量發行。把 MiLi 的夜晚帶回家反覆倒帶聆聽。\n\n#Mixtape #卡帶 #限量周邊',
+        caption: '【原創動畫短片】《甜點嶼星光序曲》關鍵影格公開 🎬🌟\n\n為了初配信開場片頭親手繪製的 2D 逐格動畫片段！\n讓 MiLi 與麻糬小幽靈一起飛過蜜糖雲海、拉開 Live House 的星光布幕。\n\n#2D動畫 #原創短片 #動畫分鏡 #MiLi動畫',
         comments: [
-          { user: 'retro.kid', text: '這個配色太好看了吧！現場還有現貨嗎？', time: '3週' }
+          { user: 'retro.kid', text: '又會唱歌彈貝斯又會畫動畫，MiLi 到底藏了多少技能樹！', time: '3週' }
         ]
       },
       {
         id: 'p9',
         tab: 'posts',
         art: 'crowd',
+        trackId: 'starlight-acoustic',
         pinned: false,
         isCarousel: false,
         isVideo: false,
-        likes: 920,
+        likes: 1320,
         liked: false,
         saved: false,
-        location: 'MiLiのLive House',
+        location: '甜點嶼・深夜繪圖工作桌',
         timestamp: '1 個月前',
-        caption: '致每一位願意慢下來聽完一首歌的你。🌙\n\n從第一場只有 12 位觀眾，到現在每週末座無虛席，MiLiのLive House 的每個故事都是因為你們才完整。\n\n#ThankYouForListening #MiLiのLiveHouse',
+        caption: '【週末棉花糖雜談＆深夜電繪台 ☕🎨】\n\n謝謝每一個週末願意陪我畫畫、聽我練琴、寫溫暖棉花糖的你。\n不管這週過得辛不辛苦，進來 MiLi の Live House 就可以安心把煩惱放一邊喔 💛\n\n#棉花糖雜談 #電繪實況 #ThankYouForListening #MiLiのLiveHouse',
         comments: [
-          { user: 'hannah.l', text: '從開幕第一個月追到現在，永遠支持 MiLi ❤️', time: '4週' }
+          { user: 'hannah.l', text: '每週日最療癒的時光就是看 MiLi 畫圖聊天 ❤️', time: '4週' }
         ]
       }
     ];
@@ -1437,40 +1197,43 @@
       {
         id: 'r1',
         tab: 'reels',
-        art: 'acoustic',
-        views: '1.8萬',
-        likes: 1120,
+        art: 'neonSign',
+        trackId: 'love-trial-bass',
+        views: '3.8萬',
+        likes: 2120,
         liked: false,
         saved: false,
-        location: 'MiLiのLive House',
+        location: 'MiLi 錄音室',
         timestamp: '3 天前',
-        caption: '30 秒帶你感受週五不插電現場的魔力 🎸✨ 記得開聲音聽！ #Reels #LiveMusic #MiLiのLiveHouse',
-        comments: [{ user: 'kenji.gt', text: '這吉他音色太溫柔了吧！', time: '2天' }]
+        caption: '30 秒感受《戀愛裁判》電貝斯 Slap 翻彈高能段落 🎸✨ 記得開聲音試聽！ #Reels #BassCover #MiLiのLiveHouse',
+        comments: [{ user: 'kenji.gt', text: '這貝斯音色跟節奏感太上頭了吧！直接重播十次', time: '2天' }]
       },
       {
         id: 'r2',
         tab: 'reels',
-        art: 'cocktail',
-        views: '9,420',
-        likes: 684,
+        art: 'cassette',
+        trackId: 'citrus-soda',
+        views: '2.9萬',
+        likes: 1684,
         liked: false,
         saved: false,
-        location: 'MiLi Bar',
+        location: 'MiLi 動畫工作桌',
         timestamp: '1 週前',
-        caption: 'ASMR｜深夜吧檯搖製《微光琥珀》的療癒冰塊聲 🥃🧊 #調酒ASMR #深夜小酒館',
-        comments: []
+        caption: '《甜點嶼星光序曲》原創動畫分鏡 × 《柑橘汽水夜曲》BGM 搶先聽 🎬🍊 #原創動畫 #CityPop #VTuber',
+        comments: [{ user: 'starlight_tw', text: '畫面跟音樂搭起來雞皮疙瘩都起來了 ✨', time: '5天' }]
       },
       {
         id: 'r3',
         tab: 'reels',
-        art: 'neonSign',
-        views: '2.4萬',
-        likes: 1580,
+        art: 'lineup',
+        trackId: 'sweet-breeze',
+        views: '4.4萬',
+        likes: 2580,
         liked: false,
         saved: false,
-        location: 'MiLiのLive House',
+        location: '甜點嶼 Live 舞台',
         timestamp: '2 週前',
-        caption: '推開這扇門，從白天切換成音樂模式 🚪🌙 #開門瞬間 #LiveHouse日常',
+        caption: '推開甜點嶼的大門，一起進入 MiLi の Live House 歌回現場 🎤🍰 #初配信Live #原創單曲 #甜點嶼的微風',
         comments: []
       }
     ];
@@ -1479,40 +1242,40 @@
       {
         id: 't1',
         tab: 'tagged',
-        art: 'crowd',
-        authorOverride: 'yuna.music_',
-        likes: 342,
+        art: 'portrait',
+        authorOverride: 'yuna.art_',
+        likes: 542,
         liked: false,
         saved: false,
-        location: 'MiLiのLive House',
+        location: '甜點嶼粉絲應援畫廊',
         timestamp: '4 天前',
-        caption: '昨晚在 @mili.livehouse 聽完表演直接被圈粉！燈光跟調酒都滿分，下次還要帶朋友來 🌙🎸',
-        comments: [{ user: 'mili.livehouse', text: '謝謝 Yuna 來玩！期待下次再見面 ✨', time: '4天' }]
+        caption: '幫 @mili.livehouse 畫了應援二創！柑橘髮飾跟貓耳丸子頭真的越畫越喜歡 🍊🎨',
+        comments: [{ user: 'mili.livehouse', text: '天啊超級可愛！！謝謝 Yuna 把我畫得這麼閃亮 ✨💛', time: '4天' }]
       },
       {
         id: 't2',
         tab: 'tagged',
-        art: 'vinyl',
-        authorOverride: 'kai_vinyl',
-        likes: 218,
+        art: 'lounge',
+        authorOverride: 'kai_collect',
+        likes: 418,
         liked: false,
         saved: false,
-        location: 'MiLiのLive House',
+        location: '我的書桌一角',
         timestamp: '1 週前',
-        caption: '在 @mili.livehouse 挖到超愛的 City Pop 黑膠，音場真的調得很有水準 💿🔥',
+        caption: '收到 @mili.livehouse 的壓克力立牌跟徽章了！擺在電腦螢幕前面聽歌回幸福感滿分 🛍️🔥',
         comments: []
       },
       {
         id: 't3',
         tab: 'tagged',
-        art: 'amber',
-        authorOverride: 'sara.drinks',
-        likes: 295,
+        art: 'acoustic',
+        authorOverride: 'mochi_fanclub',
+        likes: 495,
         liked: false,
         saved: false,
-        location: 'MiLiのLive House',
+        location: 'MiLi の Live House',
         timestamp: '2 週前',
-        caption: '週五下班後的儀式感就是來 @mili.livehouse 點一杯特調聽現場 🥃🎶',
+        caption: '週末跟著 @mili.livehouse 的《夏日祭典》繪圖實況一起畫完練習圖，氣氛超棒 🎨🎶',
         comments: []
       }
     ];
@@ -1583,12 +1346,12 @@
         desktopBtns.innerHTML = `
           <button onclick="toggleFollow()" class="px-5 py-[7px] rounded-lg ${followBtnClass} text-[13.5px] font-semibold transition-colors">${followLabel}</button>
           <button onclick="openMessageModal()" class="px-4 py-[7px] rounded-lg bg-[#EFEFEF] hover:bg-[#DBDBDB] dark:bg-[#363636] dark:hover:bg-[#262626] text-[13.5px] font-semibold transition-colors">發送訊息</button>
-          <button onclick="openBookingModal()" class="px-4 py-[7px] rounded-lg bg-[#EFEFEF] hover:bg-[#DBDBDB] dark:bg-[#363636] dark:hover:bg-[#262626] text-[13.5px] font-semibold transition-colors">預約席次</button>
+          <button onclick="openBookingModal()" class="px-4 py-[7px] rounded-lg bg-[#EFEFEF] hover:bg-[#DBDBDB] dark:bg-[#363636] dark:hover:bg-[#262626] text-[13.5px] font-semibold transition-colors">作品傳送門</button>
         `;
         mobileBtns.innerHTML = `
           <button onclick="toggleFollow()" class="flex-1 py-[7px] rounded-lg ${followBtnClass} active:opacity-80 text-[13px] font-semibold transition">${followLabel}</button>
           <button onclick="openMessageModal()" class="flex-1 py-[7px] rounded-lg bg-[#EFEFEF] dark:bg-[#262626] active:opacity-75 text-[13px] font-semibold transition">發送訊息</button>
-          <button onclick="openBookingModal()" class="flex-1 py-[7px] rounded-lg bg-[#EFEFEF] dark:bg-[#262626] active:opacity-75 text-[13px] font-semibold transition">預約席次</button>
+          <button onclick="openBookingModal()" class="flex-1 py-[7px] rounded-lg bg-[#EFEFEF] dark:bg-[#262626] active:opacity-75 text-[13px] font-semibold transition">作品傳送門</button>
         `;
       }
 
@@ -1735,12 +1498,24 @@
       const listEl = document.getElementById('modal-comments-list');
 
       // Caption as first comment entry (Official IG style)
+      const trackInfo = post.trackId && window.MiLiAudio && window.MiLiAudio.TRACKS[post.trackId];
+      const audioPreviewHtml = post.trackId ? `
+        <div class="mt-2.5 p-2.5 rounded-xl bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800">
+          <div class="flex items-center justify-between text-[11.5px] font-semibold text-amber-600 dark:text-amber-300 mb-1.5">
+            <span>🎵 作品原創音訊試聽</span>
+            <span class="truncate max-w-[180px] opacity-80">${trackInfo ? escapeHtml(trackInfo.title) : 'MiLi Demo'}</span>
+          </div>
+          <audio id="igPostAudio" controls loop class="w-full h-8" data-mili-track="${post.trackId}"></audio>
+        </div>
+      ` : '';
+
       let html = `
         <div class="flex gap-3">
           <div class="w-8 h-8 rounded-full overflow-hidden shrink-0 bg-black">${getAvatarMarkup()}</div>
           <div class="flex-1 leading-relaxed">
             <span class="font-semibold mr-1.5">${escapeHtml(author)}</span>
             <span class="whitespace-pre-line text-neutral-800 dark:text-neutral-100">${escapeHtml(post.caption)}</span>
+            ${audioPreviewHtml}
             <div class="text-[11.5px] text-ig-mutedLight dark:text-ig-mutedDark mt-1.5">${post.timestamp}</div>
           </div>
         </div>
@@ -1766,6 +1541,9 @@
       }
 
       listEl.innerHTML = html;
+      if (window.MiLiAudio) {
+        window.MiLiAudio.attachAudioElements();
+      }
 
       // Update Likes count & icons
       document.getElementById('modal-likes-count').textContent = `${post.likes.toLocaleString()} 個讚`;
@@ -1823,7 +1601,7 @@
       if (!post) return;
 
       post.comments.push({
-        user: profileData.isVisitorMode ? 'music_lover' : profileData.username,
+        user: profileData.isVisitorMode ? 'star_fan' : profileData.username,
         text,
         time: '剛剛'
       });
@@ -1837,6 +1615,11 @@
 
     function closePostModal(e) {
       if (e && e.target !== document.getElementById('post-modal')) return;
+      const audioEl = document.getElementById('igPostAudio');
+      if (audioEl) {
+        audioEl.pause();
+        audioEl.currentTime = 0;
+      }
       const modal = document.getElementById('post-modal');
       modal.classList.add('hidden');
       modal.classList.remove('flex');
@@ -2005,7 +1788,7 @@
       newPostDraftImageUrl = null;
       newPostPresetKey = 'midnight';
       document.getElementById('new-post-caption').value = '';
-      document.getElementById('new-post-location').value = 'MiLiのLive House';
+      document.getElementById('new-post-location').value = '甜點嶼 MiLi の Live House';
       document.getElementById('new-post-file').value = '';
       document.getElementById('new-post-preview').innerHTML = renderArtwork(newPostPresetKey);
       openModal('create-post-modal');
@@ -2029,8 +1812,8 @@
     }
 
     function publishNewPost() {
-      const caption = document.getElementById('new-post-caption').value.trim() || '今晚的 MiLiのLive House，一樣有好聽的現場與微光。🌙🎸 #MiLiのLiveHouse';
-      const location = document.getElementById('new-post-location').value.trim() || 'MiLiのLive House';
+      const caption = document.getElementById('new-post-caption').value.trim() || '今晚在甜點嶼 MiLi の Live House，一樣有好聽的歌回與創作微光！🍰🎸 #MiLiのLiveHouse';
+      const location = document.getElementById('new-post-location').value.trim() || '甜點嶼 MiLi の Live House';
 
       const newPost = {
         id: 'p-' + Date.now(),
@@ -2110,11 +1893,11 @@
     }
 
     function openMessageModal() {
-      showToast('小盒子訊息：收到 2 則演出席次與包場詢問 ✉️');
+      showToast('小盒子訊息：收到 2 則插畫商案與音樂合作詢問 ✉️');
     }
 
     function openSearchToast() {
-      showToast('搜尋推薦：#MiLiのLiveHouse #獨立音樂 #不插電');
+      showToast('搜尋推薦：#MiLiのLiveHouse #撲朔MiLi #甜點嶼 #電貝斯翻彈');
     }
 
     function copyTextToClipboard(text, successMsg) {
