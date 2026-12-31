@@ -448,7 +448,7 @@
         <aside id="miliSidebar" aria-label="甜點嶼側邊導覽欄" class="fixed lg:sticky top-0 lg:top-8 left-0 z-[9500] lg:z-20 w-[286px] lg:w-[274px] shrink-0 h-full lg:h-auto lg:max-h-[calc(100vh-4rem)] overflow-y-auto sidebar-scroll bg-[#FFF9ED] lg:rounded-3xl shadow-2xl border-r-4 lg:border-4 border-white/75 p-4 flex flex-col gap-3.5 transition-transform duration-300 -translate-x-full lg:translate-x-0">
 
             <!-- 1. 品牌頭貼＆關閉鈕 -->
-            <div class="flex items-center justify-between gap-2 pb-3 border-b-2 border-[#FDB833]/30">
+            <div class="shrink-0 flex items-center justify-between gap-2 pb-3 border-b-2 border-[#FDB833]/30">
                 <a href="#home" class="flex items-center gap-2.5 group cursor-hover-target">
                     <img src="assets/mili-avatar.jpg" alt="MiLi 頭像" class="w-11 h-11 rounded-full object-cover border-2 border-[#FDB833] shadow-sm group-hover:rotate-6 transition-transform">
                     <div>
@@ -460,7 +460,7 @@
             </div>
 
             <!-- 午後甜點 ⇄ 深夜酒吧模式 切換鈕 -->
-            <button id="themeToggleBtn" type="button" onclick="window.MiLiVTuber && window.MiLiVTuber.toggleLiveHouseTheme()" class="cursor-hover-target w-full bg-white hover:bg-[#FFF0C7] border-2 border-[#FFF0C7] hover:border-[#FDB833] rounded-2xl px-3.5 py-2.5 flex items-center justify-between text-xs font-bold text-[#5D4037] shadow-sm transition-all">
+            <button id="themeToggleBtn" type="button" onclick="window.MiLiVTuber && window.MiLiVTuber.toggleLiveHouseTheme()" class="shrink-0 cursor-hover-target w-full bg-white hover:bg-[#FFF0C7] border-2 border-[#FFF0C7] hover:border-[#FDB833] rounded-2xl px-3.5 py-2.5 flex items-center justify-between text-xs font-bold text-[#5D4037] shadow-sm transition-all">
                 <span class="flex items-center gap-2">
                     <span class="theme-toggle-icon text-base">☀️</span>
                     <span class="theme-toggle-label">午後甜點模式</span>
@@ -469,7 +469,7 @@
             </button>
 
             <!-- 2. 下場直播即時倒數卡 (精簡俐落) -->
-            <div class="bg-white rounded-2xl p-3 border-2 border-[#FDB833]/50 shadow-sm">
+            <div class="shrink-0 bg-white rounded-2xl p-3 border-2 border-[#FDB833]/50 shadow-sm">
                 <div class="flex items-center justify-between mb-1">
                     <span class="inline-flex items-center gap-1.5 text-[10px] font-black text-[#D84339]">
                         <span class="w-2 h-2 rounded-full bg-[#D84339] animate-pulse"></span>
@@ -485,7 +485,7 @@
             </div>
 
             <!-- 3. 下拉選單分組 A：甜點嶼地圖 (預設展開) -->
-            <div class="border-t-2 border-[#FDB833]/20 pt-2.5">
+            <div class="shrink-0 border-t-2 border-[#FDB833]/20 pt-2.5">
                 <button type="button" onclick="window.MiLiVTuber && window.MiLiVTuber.toggleSidebarGroup('grp-map')" class="cursor-hover-target w-full flex items-center justify-between px-2 py-1.5 rounded-xl hover:bg-[#FFF0C7]/70 transition-colors">
                     <span class="text-[11px] font-black text-[#8D6E63] tracking-wider">🧭 甜點嶼導覽</span>
                     <span id="grp-map-chevron" class="text-xs text-[#8D6E63] transition-transform duration-200 rotate-180">▾</span>
@@ -521,7 +521,7 @@
             </div>
 
             <!-- 4. 下拉選單分組 B：小星星互動工具 (點擊絲滑展開) -->
-            <div class="border-t-2 border-[#FDB833]/20 pt-2.5">
+            <div class="shrink-0 border-t-2 border-[#FDB833]/20 pt-2.5">
                 <button type="button" onclick="window.MiLiVTuber && window.MiLiVTuber.toggleSidebarGroup('grp-tools')" class="cursor-hover-target w-full flex items-center justify-between px-2 py-1.5 rounded-xl hover:bg-[#FFF0C7]/70 transition-colors">
                     <span class="flex items-center gap-1.5 text-[11px] font-black text-[#8D6E63] tracking-wider">
                         <span>✨ 小星星互動工具</span>
@@ -556,7 +556,7 @@
             </div>
 
             <!-- 5. 下拉選單分組 C：社群與聯動傳送門 (點擊絲滑展開) -->
-            <div class="border-t-2 border-[#FDB833]/20 pt-2.5">
+            <div class="shrink-0 border-t-2 border-[#FDB833]/20 pt-2.5">
                 <button type="button" onclick="window.MiLiVTuber && window.MiLiVTuber.toggleSidebarGroup('grp-social')" class="cursor-hover-target w-full flex items-center justify-between px-2 py-1.5 rounded-xl hover:bg-[#FFF0C7]/70 transition-colors">
                     <span class="flex items-center gap-1.5 text-[11px] font-black text-[#8D6E63] tracking-wider">
                         <span>🌐 社群＆聯動傳送門</span>
@@ -595,7 +595,7 @@
             </div>
 
             <!-- 6. 甜點嶼迷你隨身聽 (精簡不佔高度) -->
-            <div class="bg-white rounded-2xl p-3 border-2 border-[#FFF0C7] shadow-sm mt-auto">
+            <div class="shrink-0 bg-white rounded-2xl p-3 border-2 border-[#FFF0C7] shadow-sm mt-auto">
                 <div class="flex items-center gap-2.5 mb-2">
                     <div id="sidebarVinyl" class="w-9 h-9 rounded-full overflow-hidden border-2 border-[#FDB833] shrink-0 cd-spin" style="animation-play-state: paused;">
                         <img src="assets/mili-avatar.jpg" alt="BGM 封面" class="w-full h-full object-cover">
@@ -941,9 +941,9 @@
                                     <button type="button" onclick="window.MiLiVTuber && window.MiLiVTuber.selectRadarStat(5)" class="radar-chip-btn cursor-hover-target text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#FFF9ED] text-[#5D4037] border border-[#FDB833]/50 transition-all">💨 畫錯層</button>
                                 </div>
                                 <div class="bg-[#FFF9ED] rounded-xl p-3.5 border border-[#FDB833]/50">
-                                    <div class="flex items-center justify-between mb-1">
-                                        <span id="radarStatTitle" class="text-sm font-black text-[#D84339]">🎨 油畫＆電繪</span>
-                                        <span id="radarStatScore" class="text-xs font-black bg-[#FDB833] text-[#5D4037] px-2 py-0.5 rounded-full">96 / 100</span>
+                                    <div class="flex items-center justify-between gap-2 mb-1">
+                                        <span id="radarStatTitle" class="text-sm font-black text-[#D84339] whitespace-nowrap">🎨 油畫＆電繪</span>
+                                        <span id="radarStatScore" class="text-xs font-black bg-[#FDB833] text-[#5D4037] px-2.5 py-0.5 rounded-full whitespace-nowrap shrink-0">96 / 100</span>
                                     </div>
                                     <p id="radarStatNote" class="text-xs font-bold text-[#6D4C41] leading-relaxed">「不管厚塗還是水彩都難不倒我！最喜歡用暖色光影把日常畫成甜點～」</p>
                                 </div>
@@ -1769,62 +1769,62 @@
             </div>
         </section>
 
-        <!-- 升級：MiLi 作品鑑賞 / 試聽播放器共用 Modal -->
-        <div id="videoModal" class="fixed inset-0 z-[99999] hidden bg-black/80 flex items-center justify-center p-4 md:p-8 backdrop-blur-sm opacity-0 transition-opacity duration-300">
-            <div class="bg-[#FFF9ED] p-4 md:p-6 rounded-3xl w-full max-w-3xl relative border-4 border-[#FDB833] transform scale-95 transition-transform duration-300 shadow-2xl flex flex-col gap-4" id="videoModalContent">
-                <!-- 關閉按鈕 -->
-                <button onclick="closeVideoModal()" class="absolute -top-4 -right-4 md:-top-5 md:-right-5 bg-[#D84339] text-white w-10 h-10 md:w-12 md:h-12 rounded-full font-bold text-xl flex items-center justify-center shadow-lg hover:bg-[#C0392B] hover:scale-110 transition-all cursor-hover-target z-10 border-2 border-white">
-                    ✕
-                </button>
-                <!-- 視覺預覽區 -->
-                <div class="relative w-full aspect-video rounded-2xl overflow-hidden bg-[#1D1411] shadow-inner flex items-center justify-center">
-                    <iframe id="modalIframe" class="absolute top-0 left-0 w-full h-full hidden" src="" title="Video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                    <img id="modalImg" class="w-full h-full object-contain hidden transition-transform duration-700" src="" alt="MiLi 作品鑑賞">
-                    <div id="modalStageBadge" class="hidden absolute top-3 left-3 bg-[#FDB833] text-[#5D4037] text-xs font-bold px-3 py-1 rounded-full shadow"></div>
-                    <div id="modalEqualizer" class="hidden absolute bottom-3 right-3 flex items-end gap-1 bg-black/60 backdrop-blur-sm px-3 py-2 rounded-xl border border-white/15">
-                        <span class="w-1.5 bg-[#FDB833] rounded-full animate-pulse" style="height:12px"></span>
-                        <span class="w-1.5 bg-[#FF8800] rounded-full animate-bounce" style="height:20px"></span>
-                        <span class="w-1.5 bg-[#D84339] rounded-full animate-pulse" style="height:16px"></span>
-                        <span class="w-1.5 bg-[#FDB833] rounded-full animate-bounce" style="height:22px"></span>
-                        <span class="text-[11px] font-bold text-white ml-1.5">LIVE AUDIO</span>
-                    </div>
-                </div>
-                <!-- 作品資訊與音訊控制列 -->
-                <div id="modalMetaPanel" class="hidden bg-white rounded-2xl p-4 border-2 border-[#FFF0C7] flex flex-col gap-3">
-                    <div class="flex flex-wrap items-start justify-between gap-2">
-                        <div>
-                            <h3 id="modalWorkTitle" class="text-xl font-bold text-[#D84339] title-font"></h3>
-                            <p id="modalWorkDesc" class="text-sm text-[#8D6E63] mt-1 leading-relaxed"></p>
-                        </div>
-                        <a id="modalPlatformLink" href="youtube.html" target="_blank" rel="noopener noreferrer" class="hidden shrink-0 bg-[#FDB833] hover:bg-[#FCA311] text-[#5D4037] px-4 py-2 rounded-xl text-xs font-bold shadow-sm transition-all"></a>
-                    </div>
-                    <audio id="modalAudioPlayer" controls class="hidden w-full h-10 outline-none rounded-full" controlsList="nodownload"></audio>
-                </div>
-            </div>
-        </div>
-
-        <!-- 新增：最新消息專屬 Modal (公告視窗) -->
-        <div id="newsModal" class="fixed inset-0 z-[99999] hidden bg-black/70 flex items-center justify-center p-4 md:p-12 backdrop-blur-sm opacity-0 transition-opacity duration-300">
-            <div class="bg-[#FFF9ED] p-6 md:p-10 rounded-3xl w-full max-w-2xl relative border-4 border-[#FDB833] transform scale-95 transition-transform duration-300 shadow-2xl flex flex-col" id="newsModalContent">
-                <!-- 關閉按鈕 -->
-                <button onclick="closeNewsModal()" class="absolute -top-4 -right-4 md:-top-5 md:-right-5 bg-[#D84339] text-white w-10 h-10 md:w-12 md:h-12 rounded-full font-bold text-xl flex items-center justify-center shadow-lg hover:bg-[#C0392B] hover:scale-110 transition-all cursor-hover-target z-10 border-2 border-white">
-                    ✕
-                </button>
-                <div class="flex items-center gap-3 mb-4">
-                    <div class="w-2 h-6 bg-[#FDB833] rounded-full"></div>
-                    <span id="newsModalDate" class="text-[#8D6E63] font-bold text-lg"></span>
-                </div>
-                <h3 id="newsModalTitle" class="text-2xl md:text-3xl font-bold text-[#D84339] mb-6 title-font border-b-2 border-[#FFF0C7] pb-4"></h3>
-                <div id="newsModalText" class="text-lg leading-relaxed text-[#5D4037] whitespace-pre-wrap font-medium"></div>
-            </div>
-        </div>
-
         <!-- Footer -->
         <footer class="bg-[#5D4037] text-[#FFF0C7] text-center py-6 mt-12 border-t-2 border-[#FDB833]/30">
             <p class="text-sm font-medium">© 2026 MiLi Live House. All Rights Reserved.</p>
         </footer>
 
         </main>
+    </div>
+
+    <!-- 升級：MiLi 作品鑑賞 / 試聽播放器共用 Modal (置於頂層 body，全螢幕置中不被側邊欄遮擋) -->
+    <div id="videoModal" class="fixed inset-0 z-[99999] hidden bg-black/80 flex items-center justify-center p-6 md:p-10 backdrop-blur-sm opacity-0 transition-opacity duration-300 overflow-y-auto">
+        <div class="bg-[#FFF9ED] p-4 md:p-6 rounded-3xl w-full max-w-3xl relative border-4 border-[#FDB833] transform scale-95 transition-transform duration-300 shadow-2xl flex flex-col gap-4 my-auto" id="videoModalContent">
+            <!-- 關閉按鈕 -->
+            <button onclick="closeVideoModal()" class="absolute -top-4 -right-4 md:-top-5 md:-right-5 bg-[#D84339] text-white w-10 h-10 md:w-12 md:h-12 rounded-full font-bold text-xl flex items-center justify-center shadow-lg hover:bg-[#C0392B] hover:scale-110 transition-all cursor-hover-target z-10 border-2 border-white">
+                ✕
+            </button>
+            <!-- 視覺預覽區 -->
+            <div class="relative w-full aspect-video rounded-2xl overflow-hidden bg-[#1D1411] shadow-inner flex items-center justify-center">
+                <iframe id="modalIframe" class="absolute top-0 left-0 w-full h-full hidden" src="" title="Video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                <img id="modalImg" class="w-full h-full object-contain hidden transition-transform duration-700" src="" alt="MiLi 作品鑑賞">
+                <div id="modalStageBadge" class="hidden absolute top-3 left-3 bg-[#FDB833] text-[#5D4037] text-xs font-bold px-3 py-1 rounded-full shadow"></div>
+                <div id="modalEqualizer" class="hidden absolute bottom-3 right-3 flex items-end gap-1 bg-black/60 backdrop-blur-sm px-3 py-2 rounded-xl border border-white/15">
+                    <span class="w-1.5 bg-[#FDB833] rounded-full animate-pulse" style="height:12px"></span>
+                    <span class="w-1.5 bg-[#FF8800] rounded-full animate-bounce" style="height:20px"></span>
+                    <span class="w-1.5 bg-[#D84339] rounded-full animate-pulse" style="height:16px"></span>
+                    <span class="w-1.5 bg-[#FDB833] rounded-full animate-bounce" style="height:22px"></span>
+                    <span class="text-[11px] font-bold text-white ml-1.5">LIVE AUDIO</span>
+                </div>
+            </div>
+            <!-- 作品資訊與音訊控制列 -->
+            <div id="modalMetaPanel" class="hidden bg-white rounded-2xl p-4 border-2 border-[#FFF0C7] flex flex-col gap-3">
+                <div class="flex flex-wrap items-start justify-between gap-2">
+                    <div>
+                        <h3 id="modalWorkTitle" class="text-xl font-bold text-[#D84339] title-font"></h3>
+                        <p id="modalWorkDesc" class="text-sm text-[#8D6E63] mt-1 leading-relaxed"></p>
+                    </div>
+                    <a id="modalPlatformLink" href="youtube.html" target="_blank" rel="noopener noreferrer" class="hidden shrink-0 bg-[#FDB833] hover:bg-[#FCA311] text-[#5D4037] px-4 py-2 rounded-xl text-xs font-bold shadow-sm transition-all"></a>
+                </div>
+                <audio id="modalAudioPlayer" controls class="hidden w-full h-10 outline-none rounded-full" controlsList="nodownload"></audio>
+            </div>
+        </div>
+    </div>
+
+    <!-- 新增：最新消息專屬 Modal (公告視窗，置於頂層 body，全螢幕置中不被側邊欄遮擋) -->
+    <div id="newsModal" class="fixed inset-0 z-[99999] hidden bg-black/70 flex items-center justify-center p-6 md:p-12 backdrop-blur-sm opacity-0 transition-opacity duration-300 overflow-y-auto">
+        <div class="bg-[#FFF9ED] p-6 md:p-10 rounded-3xl w-full max-w-2xl relative border-4 border-[#FDB833] transform scale-95 transition-transform duration-300 shadow-2xl flex flex-col my-auto" id="newsModalContent">
+            <!-- 關閉按鈕 -->
+            <button onclick="closeNewsModal()" class="absolute -top-4 -right-4 md:-top-5 md:-right-5 bg-[#D84339] text-white w-10 h-10 md:w-12 md:h-12 rounded-full font-bold text-xl flex items-center justify-center shadow-lg hover:bg-[#C0392B] hover:scale-110 transition-all cursor-hover-target z-10 border-2 border-white">
+                ✕
+            </button>
+            <div class="flex items-center gap-3 mb-4">
+                <div class="w-2 h-6 bg-[#FDB833] rounded-full"></div>
+                <span id="newsModalDate" class="text-[#8D6E63] font-bold text-lg"></span>
+            </div>
+            <h3 id="newsModalTitle" class="text-2xl md:text-3xl font-bold text-[#D84339] mb-6 title-font border-b-2 border-[#FFF0C7] pb-4"></h3>
+            <div id="newsModalText" class="text-lg leading-relaxed text-[#5D4037] whitespace-pre-wrap font-medium"></div>
+        </div>
     </div>
 
     <!-- 浮動 Toast 互動提示 -->
@@ -1896,8 +1896,8 @@
     </div>
 
     <!-- 新增 Modal 2：今日甜點嶼運勢抽籤 -->
-    <div id="omikujiModal" class="mili-custom-modal fixed inset-0 z-[99998] hidden bg-black/75 flex items-center justify-center p-4 backdrop-blur-sm opacity-0 transition-opacity duration-300">
-        <div class="custom-modal-panel bg-[#FFF9ED] p-6 md:p-8 rounded-3xl w-full max-w-md relative border-4 border-[#FDB833] transform scale-95 transition-transform duration-300 shadow-2xl text-center">
+    <div id="omikujiModal" class="mili-custom-modal fixed inset-0 z-[99998] hidden bg-black/75 flex items-center justify-center p-4 backdrop-blur-sm opacity-0 transition-opacity duration-300 overflow-y-auto">
+        <div class="custom-modal-panel bg-[#FFF9ED] p-6 md:p-8 rounded-3xl w-full max-w-md relative border-4 border-[#FDB833] transform scale-95 transition-transform duration-300 shadow-2xl text-center my-auto">
             <button type="button" onclick="window.MiLiVTuber && window.MiLiVTuber.closeCustomModal('omikujiModal')" class="absolute top-3.5 right-3.5 bg-[#D84339] text-white w-9 h-9 rounded-full font-bold flex items-center justify-center shadow hover:bg-[#C0392B] cursor-hover-target">✕</button>
             <h3 class="text-2xl font-black text-[#D84339] title-font mb-1">🔮 今日甜點嶼運勢抽籤</h3>
             <p class="text-xs font-bold text-[#8D6E63] mb-5">搖一搖甜點嶼籤筒，看看 MiLi 為你抽出的今日幸運甜點與主打曲！</p>
@@ -1974,8 +1974,8 @@
     </button>
 
     <!-- 斗內互動視窗 (Donate Modal) - 多步驟 -->
-    <div id="donateModal" class="fixed inset-0 z-[99999] hidden bg-black/70 flex items-center justify-center p-4 backdrop-blur-sm opacity-0 transition-opacity duration-300">
-        <div class="bg-[#FFF9ED] p-6 rounded-3xl w-full max-w-md relative border-4 border-[#FDB833] transform scale-95 transition-transform duration-300 shadow-2xl overflow-hidden" id="donateModalContent">
+    <div id="donateModal" class="fixed inset-0 z-[99999] hidden bg-black/70 flex items-center justify-center p-4 backdrop-blur-sm opacity-0 transition-opacity duration-300 overflow-y-auto">
+        <div class="bg-[#FFF9ED] p-6 rounded-3xl w-full max-w-md relative border-4 border-[#FDB833] transform scale-95 transition-transform duration-300 shadow-2xl overflow-hidden my-auto" id="donateModalContent">
             <!-- 關閉按鈕 -->
             <button onclick="closeDonateModal()" class="absolute top-3 right-3 bg-[#D84339] text-white w-8 h-8 rounded-full font-bold flex items-center justify-center shadow-sm hover:bg-[#C0392B] transition-all cursor-hover-target z-50">✕</button>
             
