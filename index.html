@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="MiLi の Live House — 新人藝術系音樂貓貓 VTuber 撲朔 MiLi 官方個人網站，收錄原創歌曲、貝斯翻唱、直播精華、插畫周邊與全平台社群連結。">
+    <meta name="description" content="MiLi の Live House — 新人藝術系音樂貓貓 VTuber MiLi 官方個人網站，收錄原創歌曲、貝斯翻唱、直播精華、插畫周邊與全平台社群連結。">
     <title>MiLi の Live House</title>
     <link rel="icon" type="image/png" href="assets/favicon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -740,7 +740,7 @@
 
                 <!-- 推し標籤一鍵複製列 -->
                 <div class="flex flex-wrap justify-center md:justify-start gap-2 mb-6">
-                    <button type="button" onclick="window.MiLiVTuber && window.MiLiVTuber.copyTag('#撲朔MiLi')" class="cursor-hover-target text-xs font-bold bg-white hover:bg-[#FFF0C7] text-[#D84339] border border-[#FDB833]/60 px-3 py-1 rounded-full transition-all">#撲朔MiLi 📋</button>
+                    <button type="button" onclick="window.MiLiVTuber && window.MiLiVTuber.copyTag('#MiLi')" class="cursor-hover-target text-xs font-bold bg-white hover:bg-[#FFF0C7] text-[#D84339] border border-[#FDB833]/60 px-3 py-1 rounded-full transition-all">#MiLi 📋</button>
                     <button type="button" onclick="window.MiLiVTuber && window.MiLiVTuber.copyTag('#MiLiLive')" class="cursor-hover-target text-xs font-bold bg-white hover:bg-[#FFF0C7] text-[#8D6E63] border border-[#FDB833]/60 px-3 py-1 rounded-full transition-all">#MiLiLive 📋</button>
                     <button type="button" onclick="window.MiLiVTuber && window.MiLiVTuber.copyTag('#MiLiArt')" class="cursor-hover-target text-xs font-bold bg-white hover:bg-[#FFF0C7] text-[#8D6E63] border border-[#FDB833]/60 px-3 py-1 rounded-full transition-all">#MiLiArt 📋</button>
                 </div>
@@ -825,7 +825,7 @@
                         </div>
                         <div class="pt-3 px-1.5 pb-1 flex items-center justify-between gap-2">
                             <div>
-                                <div class="text-sm font-black text-[#D84339] title-font">撲朔 MiLi</div>
+                                <div class="text-sm font-black text-[#D84339] title-font">MiLi</div>
                                 <div class="text-[11px] font-bold text-[#8D6E63]">甜點嶼藝術系音樂貓貓</div>
                             </div>
                             <span class="text-[10px] font-black bg-[#FFF0C7] text-[#D84339] px-2.5 py-1 rounded-full">點圖抽秘辛 ✨</span>
@@ -836,7 +836,7 @@
                 <!-- 右欄：趣味可互動自我介紹（分頁 1：下拉檔案＆冷知識 / 分頁 2：SVG 能力雷達圖） -->
                 <div class="flex-1 w-full min-w-0">
                     <p class="text-base md:text-lg leading-relaxed mb-4 font-medium">
-                        嗨嗨！我是 <span class="font-bold text-[#D84339]">撲朔 MiLi</span>，一隻熱愛藝術與音樂的甜點嶼貓貓(?)<br>
+                        嗨嗨！我是 <span class="font-bold text-[#D84339]">MiLi</span>，一隻熱愛藝術與音樂的甜點嶼貓貓(?)<br>
                         喜歡觀察生活、用油畫電繪與四弦電貝斯把溫暖的力量傳達給每一位小星星～
                     </p>
 
@@ -902,9 +902,9 @@
                     </div>
 
                     <!-- Tab Panel 2: 互動式 6 軸 SVG 能力雷達圖 -->
-                    <div id="aboutTabPanel-radar" class="hidden bg-white rounded-2xl p-4 md:p-5 border-2 border-[#FFF0C7] shadow-sm">
-                        <div class="flex flex-col sm:flex-row items-center gap-4">
-                            <svg viewBox="-24 0 308 220" class="w-60 h-48 shrink-0 overflow-visible" aria-label="MiLi 能力雷達圖">
+                    <div id="aboutTabPanel-radar" class="hidden bg-white rounded-2xl p-4 md:p-5 border-2 border-[#FFF0C7] shadow-sm overflow-hidden">
+                        <div class="flex flex-col items-center gap-3.5">
+                            <svg viewBox="-34 0 328 220" class="w-full max-w-[310px] h-auto shrink-0" aria-label="MiLi 能力雷達圖">
                                 <!-- 三層六角網格 -->
                                 <polygon points="130,34 195.8,72 195.8,148 130,186 64.2,148 64.2,72" fill="none" stroke="#FDB833" stroke-opacity="0.35" stroke-width="1.5"/>
                                 <polygon points="130,60 173.3,85 173.3,135 130,160 86.7,135 86.7,85" fill="none" stroke="#FDB833" stroke-opacity="0.28" stroke-dasharray="3 3" stroke-width="1.2"/>
@@ -931,17 +931,17 @@
                                 <text x="54" y="74" text-anchor="end" font-size="11" font-weight="800" fill="#8D6E63">💨 畫錯層 99</text>
                             </svg>
 
-                            <div class="flex-1 w-full">
-                                <div class="flex flex-wrap gap-1.5 mb-3">
-                                    <button type="button" onclick="window.MiLiVTuber && window.MiLiVTuber.selectRadarStat(0)" class="radar-chip-btn radar-chip-active cursor-hover-target text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#D84339] text-white transition-all">🎨 繪畫</button>
-                                    <button type="button" onclick="window.MiLiVTuber && window.MiLiVTuber.selectRadarStat(1)" class="radar-chip-btn cursor-hover-target text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#FFF9ED] text-[#5D4037] border border-[#FDB833]/50 transition-all">🎸 貝斯</button>
-                                    <button type="button" onclick="window.MiLiVTuber && window.MiLiVTuber.selectRadarStat(2)" class="radar-chip-btn cursor-hover-target text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#FFF9ED] text-[#5D4037] border border-[#FDB833]/50 transition-all">🎤 歌唱</button>
-                                    <button type="button" onclick="window.MiLiVTuber && window.MiLiVTuber.selectRadarStat(3)" class="radar-chip-btn cursor-hover-target text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#FFF9ED] text-[#5D4037] border border-[#FDB833]/50 transition-all">🎮 音遊</button>
-                                    <button type="button" onclick="window.MiLiVTuber && window.MiLiVTuber.selectRadarStat(4)" class="radar-chip-btn cursor-hover-target text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#FFF9ED] text-[#5D4037] border border-[#FDB833]/50 transition-all">🍰 甜點</button>
-                                    <button type="button" onclick="window.MiLiVTuber && window.MiLiVTuber.selectRadarStat(5)" class="radar-chip-btn cursor-hover-target text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#FFF9ED] text-[#5D4037] border border-[#FDB833]/50 transition-all">💨 畫錯層</button>
+                            <div class="w-full min-w-0">
+                                <div class="grid grid-cols-3 gap-2 mb-3">
+                                    <button type="button" onclick="window.MiLiVTuber && window.MiLiVTuber.selectRadarStat(0)" class="radar-chip-btn radar-chip-active cursor-hover-target text-xs font-bold px-2 py-1.5 rounded-full bg-[#D84339] text-white transition-all whitespace-nowrap text-center">🎨 繪畫</button>
+                                    <button type="button" onclick="window.MiLiVTuber && window.MiLiVTuber.selectRadarStat(1)" class="radar-chip-btn cursor-hover-target text-xs font-bold px-2 py-1.5 rounded-full bg-[#FFF9ED] text-[#5D4037] border border-[#FDB833]/50 transition-all whitespace-nowrap text-center">🎸 貝斯</button>
+                                    <button type="button" onclick="window.MiLiVTuber && window.MiLiVTuber.selectRadarStat(2)" class="radar-chip-btn cursor-hover-target text-xs font-bold px-2 py-1.5 rounded-full bg-[#FFF9ED] text-[#5D4037] border border-[#FDB833]/50 transition-all whitespace-nowrap text-center">🎤 歌唱</button>
+                                    <button type="button" onclick="window.MiLiVTuber && window.MiLiVTuber.selectRadarStat(3)" class="radar-chip-btn cursor-hover-target text-xs font-bold px-2 py-1.5 rounded-full bg-[#FFF9ED] text-[#5D4037] border border-[#FDB833]/50 transition-all whitespace-nowrap text-center">🎮 音遊</button>
+                                    <button type="button" onclick="window.MiLiVTuber && window.MiLiVTuber.selectRadarStat(4)" class="radar-chip-btn cursor-hover-target text-xs font-bold px-2 py-1.5 rounded-full bg-[#FFF9ED] text-[#5D4037] border border-[#FDB833]/50 transition-all whitespace-nowrap text-center">🍰 甜點</button>
+                                    <button type="button" onclick="window.MiLiVTuber && window.MiLiVTuber.selectRadarStat(5)" class="radar-chip-btn cursor-hover-target text-xs font-bold px-2 py-1.5 rounded-full bg-[#FFF9ED] text-[#5D4037] border border-[#FDB833]/50 transition-all whitespace-nowrap text-center">💨 畫錯層</button>
                                 </div>
                                 <div class="bg-[#FFF9ED] rounded-xl p-3.5 border border-[#FDB833]/50">
-                                    <div class="flex items-center justify-between gap-2 mb-1">
+                                    <div class="flex items-center justify-between gap-2 mb-1.5">
                                         <span id="radarStatTitle" class="text-sm font-black text-[#D84339] whitespace-nowrap">🎨 油畫＆電繪</span>
                                         <span id="radarStatScore" class="text-xs font-black bg-[#FDB833] text-[#5D4037] px-2.5 py-0.5 rounded-full whitespace-nowrap shrink-0">96 / 100</span>
                                     </div>
@@ -1941,8 +1941,8 @@
             <p class="text-xs font-bold text-[#8D6E63] mb-4">點擊下方官方標籤即可一鍵複製，期待在各個社群看到小星星們的作品！</p>
 
             <div class="grid grid-cols-2 gap-2.5 mb-5">
-                <button type="button" onclick="window.MiLiVTuber && window.MiLiVTuber.copyTag('#撲朔MiLi')" class="cursor-hover-target bg-white hover:bg-[#FFF0C7] border-2 border-[#FFF0C7] hover:border-[#FDB833] rounded-xl p-3 text-left transition-all">
-                    <div class="text-xs font-black text-[#D84339]">#撲朔MiLi</div>
+                <button type="button" onclick="window.MiLiVTuber && window.MiLiVTuber.copyTag('#MiLi')" class="cursor-hover-target bg-white hover:bg-[#FFF0C7] border-2 border-[#FFF0C7] hover:border-[#FDB833] rounded-xl p-3 text-left transition-all">
+                    <div class="text-xs font-black text-[#D84339]">#MiLi</div>
                     <div class="text-[11px] font-bold text-[#8D6E63]">綜合推活・日常分享 📋</div>
                 </button>
                 <button type="button" onclick="window.MiLiVTuber && window.MiLiVTuber.copyTag('#MiLiLive')" class="cursor-hover-target bg-white hover:bg-[#FFF0C7] border-2 border-[#FFF0C7] hover:border-[#FDB833] rounded-xl p-3 text-left transition-all">
