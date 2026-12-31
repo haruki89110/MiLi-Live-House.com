@@ -215,9 +215,140 @@
             white-space: nowrap;
             animation: scrollRightToLeft 12s linear infinite;
         }
+
+        /* --- 新增：側邊欄與 VTuber 互動介面樣式 --- */
+        .sidebar-scroll::-webkit-scrollbar { width: 6px; }
+        .sidebar-scroll::-webkit-scrollbar-track { background: transparent; border-left: none; }
+        .sidebar-scroll::-webkit-scrollbar-thumb {
+            background-color: rgba(253, 184, 51, 0.55);
+            border-radius: 999px;
+            border: none;
+        }
+        .sidebar-nav-link {
+            transition: all 0.2s ease;
+            border: 2px solid transparent;
+        }
+        .sidebar-nav-link:hover {
+            background-color: #FFF0C7;
+            color: #D84339;
+            transform: translateX(3px);
+        }
+        .sidebar-nav-link.sidebar-nav-active {
+            background-color: #FFF0C7;
+            color: #D84339;
+            border-color: #FDB833;
+            box-shadow: 0 3px 10px rgba(253, 184, 51, 0.22);
+        }
+
+        /* 四弦電貝斯按壓發光動態 */
+        .bass-pad {
+            transition: transform 0.12s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+        }
+        .bass-pad-active {
+            transform: translateY(-2px) scale(1.04);
+            box-shadow: 0 0 0 3px #FDB833, 0 0 20px rgba(253, 184, 51, 0.65);
+            background-color: #FDB833 !important;
+            color: #2B1C17 !important;
+        }
+
+        /* 深夜 Live House 暖光主題 (Warm Espresso & Honey Gold) */
+        body.night-livehouse {
+            background-image: repeating-linear-gradient(
+                -45deg,
+                #1B1310,
+                #1B1310 30px,
+                #261B17 30px,
+                #261B17 60px
+            );
+            color: #F7E8D0;
+        }
+        body.night-livehouse main,
+        body.night-livehouse #miliSidebar,
+        body.night-livehouse .custom-modal-panel,
+        body.night-livehouse #videoModalContent,
+        body.night-livehouse #newsModalContent,
+        body.night-livehouse #donateModalContent {
+            background-color: #241915 !important;
+            border-color: rgba(253, 184, 51, 0.32) !important;
+            color: #F7E8D0;
+        }
+        body.night-livehouse .bg-\[\#FFFDF8\],
+        body.night-livehouse .bg-\[\#FFF9ED\] {
+            background-color: #2C1F1A !important;
+        }
+        body.night-livehouse .bg-white {
+            background-color: #34251F !important;
+            color: #F7E8D0;
+        }
+        body.night-livehouse .bg-\[\#FFF0C7\],
+        body.night-livehouse .bg-\[\#FFF8E7\] {
+            background-color: #3F2C22 !important;
+        }
+        body.night-livehouse .border-\[\#FFF0C7\] {
+            border-color: rgba(253, 184, 51, 0.28) !important;
+        }
+        body.night-livehouse .text-\[\#5D4037\],
+        body.night-livehouse .text-\[\#6D4C41\] {
+            color: #F7E8D0 !important;
+        }
+        body.night-livehouse .text-\[\#8D6E63\],
+        body.night-livehouse .text-\[\#A1887F\] {
+            color: #D7BCA0 !important;
+        }
+        body.night-livehouse .text-\[\#D84339\] {
+            color: #FF8A65 !important;
+        }
+        body.night-livehouse input,
+        body.night-livehouse textarea,
+        body.night-livehouse select {
+            background-color: #241915 !important;
+            color: #FFF3DC !important;
+            border-color: rgba(253, 184, 51, 0.4) !important;
+        }
+        body.night-livehouse .sidebar-nav-link:hover,
+        body.night-livehouse .sidebar-nav-link.sidebar-nav-active {
+            background-color: #463125 !important;
+            color: #FFD166 !important;
+            border-color: #FDB833 !important;
+        }
+        body.night-livehouse .mood-btn {
+            background-color: #34251F !important;
+            color: #F7E8D0 !important;
+            border-color: rgba(253, 184, 51, 0.35) !important;
+        }
+        body.night-livehouse .mood-btn.mood-btn-active,
+        body.night-livehouse .mood-btn.bg-\[\#FDB833\],
+        body.night-livehouse .bg-\[\#FDB833\],
+        body.night-livehouse .bg-\[\#FDB833\] *,
+        body.night-livehouse .bg-\[\#FCA311\],
+        body.night-livehouse .bg-\[\#FCA311\] * {
+            background-color: #FDB833 !important;
+            color: #2B1C17 !important;
+        }
+        .bass-pad-active,
+        .bass-pad-active * {
+            color: #2B1C17 !important;
+        }
+        body.night-livehouse .cd-hole::after {
+            background-color: #241915;
+        }
     </style>
 </head>
-<body class="p-0 md:p-6 lg:p-12 min-h-screen flex justify-center items-start relative">
+<body class="p-0 md:p-5 lg:p-8 min-h-screen relative transition-colors duration-300">
+
+    <!-- 頂部閱讀進度條 -->
+    <div class="fixed top-0 left-0 w-full h-1.5 z-[99990] bg-black/10 pointer-events-none">
+        <div id="scrollProgressBar" class="h-full w-0 bg-gradient-to-r from-[#FDB833] via-[#FF8800] to-[#D84339] transition-[width] duration-100"></div>
+    </div>
+
+    <!-- 手機／平板浮動側邊欄開啟鈕 -->
+    <button id="mobileSidebarBtn" type="button" onclick="window.MiLiVTuber && window.MiLiVTuber.toggleSidebarDrawer()" aria-label="開啟甜點嶼側邊導覽" class="lg:hidden fixed top-4 left-4 z-[9200] bg-[#FFF9ED]/95 backdrop-blur-md text-[#5D4037] border-2 border-[#FDB833] shadow-lg px-3.5 py-2 rounded-full font-bold text-sm flex items-center gap-2 hover:bg-[#FFF0C7] active:scale-95 transition-all">
+        <span class="text-base leading-none">☰</span>
+        <span>甜點嶼選單</span>
+    </button>
+
+    <!-- 手機版側邊欄遮罩 -->
+    <div id="sidebarBackdrop" onclick="window.MiLiVTuber && window.MiLiVTuber.toggleSidebarDrawer(false)" class="lg:hidden fixed inset-0 z-[9400] bg-black/55 backdrop-blur-sm hidden opacity-0 transition-opacity duration-250"></div>
 
     <!-- 全局感謝跑馬燈 (預設隱藏在畫面上方) -->
     <div id="globalSCBanner" class="fixed top-0 left-0 w-full z-[999999] transition-transform duration-700 transform -translate-y-full bg-gradient-to-r from-[#E91E63] via-[#FDB833] to-[#E91E63] text-white py-3 md:py-4 shadow-xl flex items-center overflow-hidden border-b-4 border-white/50 pointer-events-none">
@@ -230,90 +361,525 @@
     <div class="cursor-dot hidden md:block"></div>
     <div class="cursor-ring hidden md:block"></div>
 
-    <!-- Main Container -->
-    <main class="w-full max-w-4xl bg-[#FFF9ED] shadow-2xl md:rounded-3xl overflow-hidden border-0 md:border-4 border-white/60 relative z-10">
+    <!-- 外層響應式雙欄架構：不建立 z-index 堆疊環境，確保手機抽屜高於遮罩 -->
+    <div class="w-full max-w-[1260px] mx-auto flex flex-col lg:flex-row items-start justify-center gap-6 relative">
+
+        <!-- 左側：甜點嶼專屬側邊欄 (桌面 Sticky / 手機抽屜) -->
+        <aside id="miliSidebar" aria-label="甜點嶼側邊導覽欄" class="fixed lg:sticky top-0 lg:top-8 left-0 z-[9500] lg:z-20 w-[286px] lg:w-[274px] shrink-0 h-full lg:h-auto lg:max-h-[calc(100vh-4rem)] overflow-y-auto sidebar-scroll bg-[#FFF9ED] lg:rounded-3xl shadow-2xl border-r-4 lg:border-4 border-white/75 p-4 flex flex-col gap-4 transition-transform duration-300 -translate-x-full lg:translate-x-0">
+
+            <!-- 1. 品牌頭貼＆日夜主題切換 -->
+            <div class="flex items-center justify-between gap-2 pb-3 border-b-2 border-[#FDB833]/30">
+                <a href="#home" class="flex items-center gap-2.5 group cursor-hover-target">
+                    <img src="assets/mili-avatar.jpg" alt="MiLi 頭像" class="w-11 h-11 rounded-full object-cover border-2 border-[#FDB833] shadow-sm group-hover:rotate-6 transition-transform">
+                    <div>
+                        <div class="font-black text-sm text-[#D84339] title-font leading-tight">MiLi 甜點嶼</div>
+                        <div class="text-[11px] font-bold text-[#8D6E63]">VTuber 互動傳送門</div>
+                    </div>
+                </a>
+                <button type="button" onclick="window.MiLiVTuber && window.MiLiVTuber.toggleSidebarDrawer(false)" class="lg:hidden w-8 h-8 rounded-full bg-[#FFF0C7] text-[#D84339] font-bold flex items-center justify-center">✕</button>
+            </div>
+
+            <!-- 日夜主題切換鈕 -->
+            <button id="themeToggleBtn" type="button" onclick="window.MiLiVTuber && window.MiLiVTuber.toggleLiveHouseTheme()" class="cursor-hover-target w-full bg-white hover:bg-[#FFF0C7] border-2 border-[#FFF0C7] hover:border-[#FDB833] rounded-2xl px-3.5 py-2.5 flex items-center justify-between text-xs font-bold text-[#5D4037] shadow-sm transition-all">
+                <span class="flex items-center gap-2">
+                    <span class="theme-toggle-icon text-base">☀️</span>
+                    <span class="theme-toggle-label">午後甜點模式</span>
+                </span>
+                <span class="text-[10px] px-2 py-0.5 rounded-full bg-[#FFF0C7] text-[#D84339] font-black">切換</span>
+            </button>
+
+            <!-- 2. 下場直播即時倒數卡 (LIVE Standby) -->
+            <div class="bg-white rounded-2xl p-3.5 border-2 border-[#FDB833]/50 shadow-sm">
+                <div class="flex items-center justify-between mb-1.5">
+                    <span class="inline-flex items-center gap-1.5 text-[11px] font-black text-[#D84339]">
+                        <span class="w-2 h-2 rounded-full bg-[#D84339] animate-pulse"></span>
+                        LIVE STANDBY
+                    </span>
+                    <span class="text-[10px] font-bold text-[#8D6E63] bg-[#FFF0C7] px-2 py-0.5 rounded-full">下場開台倒數</span>
+                </div>
+                <div id="sidebarCountdown" class="text-2xl font-black tracking-wider text-[#5D4037] title-font tabular-nums">00:00:00</div>
+                <p id="sidebarNextStreamTitle" class="text-xs font-bold text-[#8D6E63] mt-1 leading-snug">甜點嶼週末 Live 歌回 ✨</p>
+                <a id="sidebarWaitingRoomLink" href="youtube.html" target="_blank" rel="noopener noreferrer" class="cursor-hover-target mt-2.5 w-full inline-flex items-center justify-center bg-[#FDB833] hover:bg-[#FCA311] text-[#5D4037] text-xs font-black py-1.5 rounded-xl shadow-sm transition-all">
+                    前往 YouTube 待機室 →
+                </a>
+            </div>
+
+            <!-- 3. 站內章節快速跳轉 (ScrollSpy) -->
+            <nav aria-label="站內章節導覽" class="flex flex-col gap-1">
+                <div class="text-[11px] font-black text-[#8D6E63] tracking-wider px-2 mb-1">🧭 甜點嶼地圖</div>
+                <a href="#home" data-section="home" class="sidebar-nav-link sidebar-nav-active cursor-hover-target flex items-center justify-between px-3 py-2 rounded-xl text-xs font-bold text-[#5D4037]">
+                    <span>🏠 首頁大廳</span><span class="text-[10px] opacity-60">TOP</span>
+                </a>
+                <a href="#about" data-section="about" class="sidebar-nav-link cursor-hover-target flex items-center justify-between px-3 py-2 rounded-xl text-xs font-bold text-[#5D4037]">
+                    <span>🐱 關於 MiLi ＆ 檔案</span><span class="text-[10px] opacity-60">BIO</span>
+                </a>
+                <a href="#schedule" data-section="schedule" class="sidebar-nav-link cursor-hover-target flex items-center justify-between px-3 py-2 rounded-xl text-xs font-bold text-[#5D4037]">
+                    <span>📅 本週直播行程表</span><span class="text-[10px] px-1.5 py-0.5 rounded bg-[#D84339] text-white">NEW</span>
+                </a>
+                <a href="#vtuber-studio" data-section="vtuber-studio" class="sidebar-nav-link cursor-hover-target flex items-center justify-between px-3 py-2 rounded-xl text-xs font-bold text-[#5D4037]">
+                    <span>🎹 語音音板＆電貝斯</span><span class="text-[10px] px-1.5 py-0.5 rounded bg-[#FDB833] text-[#5D4037]">PLAY</span>
+                </a>
+                <a href="#works" data-section="works" class="sidebar-nav-link cursor-hover-target flex items-center justify-between px-3 py-2 rounded-xl text-xs font-bold text-[#5D4037]">
+                    <span>📂 精選作品庫</span><span class="text-[10px] opacity-70">13</span>
+                </a>
+                <a href="#marshmallow" data-section="marshmallow" class="sidebar-nav-link cursor-hover-target flex items-center justify-between px-3 py-2 rounded-xl text-xs font-bold text-[#5D4037]">
+                    <span>🍡 匿名棉花糖箱</span><span class="text-[10px] px-1.5 py-0.5 rounded bg-[#FF9A8B] text-white">Q&amp;A</span>
+                </a>
+                <a href="#news" data-section="news" class="sidebar-nav-link cursor-hover-target flex items-center justify-between px-3 py-2 rounded-xl text-xs font-bold text-[#5D4037]">
+                    <span>📰 最新消息公告</span><span class="text-[10px] opacity-60">NEWS</span>
+                </a>
+                <a href="#contact" data-section="contact" class="sidebar-nav-link cursor-hover-target flex items-center justify-between px-3 py-2 rounded-xl text-xs font-bold text-[#5D4037]">
+                    <span>✉️ 合作聯絡信箱</span><span class="text-[10px] opacity-60">MAIL</span>
+                </a>
+            </nav>
+
+            <!-- 4. VTuber 專屬互動功能直達 -->
+            <div class="pt-3 border-t-2 border-[#FDB833]/25 flex flex-col gap-1.5">
+                <div class="text-[11px] font-black text-[#8D6E63] tracking-wider px-2 mb-0.5">✨ 小星星互動工具</div>
+                <button type="button" onclick="window.MiLiVTuber && window.MiLiVTuber.openCustomModal('fanCardModal')" class="cursor-hover-target w-full text-left bg-white hover:bg-[#FFF0C7] border-2 border-[#FFF0C7] hover:border-[#FDB833] rounded-xl px-3 py-2 flex items-center justify-between transition-all">
+                    <span class="text-xs font-bold text-[#5D4037]">🎴 製作小星星粉絲證</span>
+                    <span class="text-[10px] font-black text-[#D84339]">PNG</span>
+                </button>
+                <button type="button" onclick="window.MiLiVTuber && window.MiLiVTuber.openCustomModal('omikujiModal')" class="cursor-hover-target w-full text-left bg-white hover:bg-[#FFF0C7] border-2 border-[#FFF0C7] hover:border-[#FDB833] rounded-xl px-3 py-2 flex items-center justify-between transition-all">
+                    <span class="text-xs font-bold text-[#5D4037]">🔮 今日甜點運勢抽籤</span>
+                    <span class="text-[10px] font-black text-[#FF8800]">抽籤</span>
+                </button>
+                <button type="button" onclick="window.MiLiVTuber && window.MiLiVTuber.openCustomModal('merchModal')" class="cursor-hover-target w-full text-left bg-white hover:bg-[#FFF0C7] border-2 border-[#FFF0C7] hover:border-[#FDB833] rounded-xl px-3 py-2 flex items-center justify-between transition-all">
+                    <span class="text-xs font-bold text-[#5D4037]">🛍️ 官方周邊心願單</span>
+                    <span class="text-[10px] font-black text-[#3DA37D]">SHOP</span>
+                </button>
+                <button type="button" onclick="window.MiLiVTuber && window.MiLiVTuber.openCustomModal('guidelinesModal')" class="cursor-hover-target w-full text-left bg-white hover:bg-[#FFF0C7] border-2 border-[#FFF0C7] hover:border-[#FDB833] rounded-xl px-3 py-2 flex items-center justify-between transition-all">
+                    <span class="text-xs font-bold text-[#5D4037]">📋 二創規範＆推活標籤</span>
+                    <span class="text-[10px] font-black text-[#8D6E63]">RULE</span>
+                </button>
+                <button type="button" onclick="openDonateModal()" class="cursor-hover-target w-full text-left bg-[#FFF0C7] hover:bg-[#FDB833] border-2 border-[#FDB833] rounded-xl px-3 py-2 flex items-center justify-between transition-all">
+                    <span class="text-xs font-black text-[#5D4037]">💰 Super Chat 贊助</span>
+                    <span class="text-[10px] font-black text-[#D84339]">SC</span>
+                </button>
+            </div>
+
+            <!-- 5. 甜點嶼迷你隨身聽 (全站持續播放 BGM) -->
+            <div class="bg-white rounded-2xl p-3 border-2 border-[#FFF0C7] shadow-sm">
+                <div class="flex items-center gap-2.5 mb-2">
+                    <div id="sidebarVinyl" class="w-10 h-10 rounded-full overflow-hidden border-2 border-[#FDB833] shrink-0 cd-spin" style="animation-play-state: paused;">
+                        <img src="assets/mili-avatar.jpg" alt="BGM 封面" class="w-full h-full object-cover">
+                    </div>
+                    <div class="min-w-0 flex-1">
+                        <div id="sidebarTrackTitle" class="text-xs font-black text-[#5D4037] truncate">甜點嶼的微風</div>
+                        <div id="sidebarTrackSub" class="text-[10px] font-bold text-[#8D6E63] truncate">108 BPM・甜點嶼電台</div>
+                    </div>
+                </div>
+                <div class="w-full h-1.5 bg-[#FFF0C7] rounded-full overflow-hidden mb-2.5">
+                    <div id="sidebarProgressFill" class="h-full w-0 bg-[#FDB833] transition-[width] duration-150"></div>
+                </div>
+                <div class="flex items-center justify-center gap-2">
+                    <button type="button" onclick="window.MiLiVTuber && window.MiLiVTuber.prevBgmTrack()" title="上一首" class="cursor-hover-target w-8 h-8 rounded-full bg-[#FFF9ED] hover:bg-[#FFF0C7] text-xs font-bold text-[#5D4037] border border-[#FFF0C7]">⏮</button>
+                    <button id="sidebarPlayBtn" type="button" onclick="window.MiLiVTuber && window.MiLiVTuber.toggleBgmPlay()" title="播放／暫停 BGM" class="cursor-hover-target w-10 h-8 rounded-full bg-[#FDB833] hover:bg-[#FCA311] text-sm font-black text-[#5D4037] shadow-sm">▶</button>
+                    <button type="button" onclick="window.MiLiVTuber && window.MiLiVTuber.nextBgmTrack()" title="下一首" class="cursor-hover-target w-8 h-8 rounded-full bg-[#FFF9ED] hover:bg-[#FFF0C7] text-xs font-bold text-[#5D4037] border border-[#FFF0C7]">⏭</button>
+                </div>
+            </div>
+
+            <!-- 6. 外部社群與聯動傳送門 -->
+            <div class="pt-3 border-t-2 border-[#FDB833]/25 flex flex-col gap-2">
+                <div class="text-[11px] font-black text-[#8D6E63] tracking-wider px-2">🌐 社群空間傳送門</div>
+                <div class="grid grid-cols-2 gap-1.5">
+                    <a href="youtube.html" target="_blank" rel="noopener noreferrer" class="cursor-hover-target bg-white hover:bg-[#FFF0C7] border border-[#FFF0C7] rounded-xl px-2.5 py-1.5 text-[11px] font-bold text-[#5D4037] flex items-center gap-1.5 transition-all">
+                        <span class="w-2 h-2 rounded-full bg-[#FF0000]"></span>YouTube
+                    </a>
+                    <a href="x.html" target="_blank" rel="noopener noreferrer" class="cursor-hover-target bg-white hover:bg-[#FFF0C7] border border-[#FFF0C7] rounded-xl px-2.5 py-1.5 text-[11px] font-bold text-[#5D4037] flex items-center gap-1.5 transition-all">
+                        <span class="w-2 h-2 rounded-full bg-[#1DA1F2]"></span>X (Twitter)
+                    </a>
+                    <a href="twitch.html" target="_blank" rel="noopener noreferrer" class="cursor-hover-target bg-white hover:bg-[#FFF0C7] border border-[#FFF0C7] rounded-xl px-2.5 py-1.5 text-[11px] font-bold text-[#5D4037] flex items-center gap-1.5 transition-all">
+                        <span class="w-2 h-2 rounded-full bg-[#9146FF]"></span>Twitch
+                    </a>
+                    <a href="instagram.html" target="_blank" rel="noopener noreferrer" class="cursor-hover-target bg-white hover:bg-[#FFF0C7] border border-[#FFF0C7] rounded-xl px-2.5 py-1.5 text-[11px] font-bold text-[#5D4037] flex items-center gap-1.5 transition-all">
+                        <span class="w-2 h-2 rounded-full bg-[#E1306C]"></span>Instagram
+                    </a>
+                    <a href="discord.html" target="_blank" rel="noopener noreferrer" class="cursor-hover-target bg-white hover:bg-[#FFF0C7] border border-[#FFF0C7] rounded-xl px-2.5 py-1.5 text-[11px] font-bold text-[#5D4037] flex items-center gap-1.5 transition-all">
+                        <span class="w-2 h-2 rounded-full bg-[#5865F2]"></span>Discord
+                    </a>
+                    <a href="tiktok.html" target="_blank" rel="noopener noreferrer" class="cursor-hover-target bg-white hover:bg-[#FFF0C7] border border-[#FFF0C7] rounded-xl px-2.5 py-1.5 text-[11px] font-bold text-[#5D4037] flex items-center gap-1.5 transition-all">
+                        <span class="w-2 h-2 rounded-full bg-[#111111]"></span>抖音
+                    </a>
+                </div>
+                <a href="https://haruki89110.github.io/Pei-Pei-Blog/" target="_blank" rel="noopener noreferrer" class="cursor-hover-target mt-1 bg-[#FFF0C7] hover:bg-[#FFE39A] border border-[#FDB833]/70 rounded-xl px-3 py-2 text-[11px] font-black text-[#D84339] flex items-center justify-between transition-all">
+                    <span>🌟 聯動夥伴：Pei Pei 官網</span>
+                    <span>↗</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Container -->
+        <main class="w-full flex-1 min-w-0 max-w-4xl bg-[#FFF9ED] shadow-2xl md:rounded-3xl overflow-hidden border-0 md:border-4 border-white/60 relative z-10">
         
         <!-- Header / Navigation -->
-        <header class="pt-10 pb-6 px-8 border-b-2 border-[#FDB833]/30 text-center">
-            <h1 class="text-4xl md:text-5xl font-bold text-[#D84339] tracking-wider mb-6 title-font drop-shadow-sm">MiLi の Live House</h1>
-            <h2 class="text-xl font-bold text-[#FF8800] mb-6">新人VTuber MiLi 參上~★</h2>
-            <nav class="flex flex-wrap justify-center gap-x-5 gap-y-2 md:gap-x-10 text-base md:text-lg font-bold text-[#8D6E63]">
+        <header class="pt-14 lg:pt-10 pb-6 px-6 md:px-8 border-b-2 border-[#FDB833]/30 text-center">
+            <h1 class="text-4xl md:text-5xl font-bold text-[#D84339] tracking-wider mb-4 title-font drop-shadow-sm">MiLi の Live House</h1>
+            <h2 class="text-lg md:text-xl font-bold text-[#FF8800] mb-5">新人藝術系音樂貓貓 VTuber MiLi 參上~★</h2>
+            <nav class="flex flex-wrap justify-center gap-x-4 gap-y-2 md:gap-x-7 text-sm md:text-base font-bold text-[#8D6E63]">
                 <a href="#home" class="hover:text-[#D84339] transition-colors pb-1 border-b-2 border-transparent hover:border-[#D84339]">首頁</a>
                 <a href="#about" class="hover:text-[#D84339] transition-colors pb-1 border-b-2 border-transparent hover:border-[#D84339]">關於MiLi</a>
+                <a href="#schedule" class="hover:text-[#D84339] transition-colors pb-1 border-b-2 border-transparent hover:border-[#D84339]">直播行程</a>
+                <a href="#vtuber-studio" class="hover:text-[#D84339] transition-colors pb-1 border-b-2 border-transparent hover:border-[#D84339]">互動音板</a>
                 <a href="#works" class="hover:text-[#D84339] transition-colors pb-1 border-b-2 border-transparent hover:border-[#D84339]">精選作品</a>
+                <a href="#marshmallow" class="hover:text-[#D84339] transition-colors pb-1 border-b-2 border-transparent hover:border-[#D84339]">棉花糖箱</a>
                 <a href="#news" class="hover:text-[#D84339] transition-colors pb-1 border-b-2 border-transparent hover:border-[#D84339]">最新消息</a>
-                <a href="#contact" class="hover:text-[#D84339] transition-colors pb-1 border-b-2 border-transparent hover:border-[#D84339]">聯絡方式</a>
                 <a href="#social" class="hover:text-[#D84339] transition-colors pb-1 border-b-2 border-transparent hover:border-[#D84339]">社群連結</a>
             </nav>
         </header>
 
         <!-- 新增：跑馬燈 (垂直往上通知區塊) -->
-        <div class="bg-[#FFF0C7] border-b-2 border-[#FDB833]/30 px-6 md:px-12 py-2 flex items-center">
-            <span class="text-[#D84339] font-bold mr-3 whitespace-nowrap">📢 甜點嶼廣播：</span>
-            <div class="h-[32px] overflow-hidden relative w-full">
+        <div class="bg-[#FFF0C7] border-b-2 border-[#FDB833]/30 px-4 md:px-12 py-2 flex items-center gap-2">
+            <span class="text-[#D84339] font-bold text-xs md:text-base whitespace-nowrap shrink-0">📢 甜點嶼廣播：</span>
+            <div class="h-[32px] overflow-hidden relative flex-1 min-w-0">
                 <!-- 游標移入時暫停動畫 (hover:[animation-play-state:paused]) -->
                 <div class="marquee-vertical flex flex-col hover:[animation-play-state:paused] cursor-default">
-                    <div class="h-[32px] flex items-center text-[#8D6E63] font-bold text-sm md:text-base"><span class="mr-2">🎉</span>【活動預告】初配信 Live 即將登場，敬請期待！</div>
-                    <div class="h-[32px] flex items-center text-[#8D6E63] font-bold text-sm md:text-base"><span class="mr-2">🛍️</span>【週邊通販】官方原創角色徽章、壓克力立牌熱賣中</div>
-                    <div class="h-[32px] flex items-center text-[#8D6E63] font-bold text-sm md:text-base"><span class="mr-2">🎵</span>【新曲推播】最新翻唱作品《戀愛裁判》已上傳 YouTube</div>
-                    <div class="h-[32px] flex items-center text-[#8D6E63] font-bold text-sm md:text-base"><span class="mr-2">🤝</span>【VT聯動】週末即將與神秘嘉賓進行遊戲直播！</div>
+                    <div class="h-[32px] leading-[32px] truncate whitespace-nowrap text-[#8D6E63] font-bold text-xs sm:text-sm md:text-base">🎉 【活動預告】初配信 Live 即將登場，敬請期待！</div>
+                    <div class="h-[32px] leading-[32px] truncate whitespace-nowrap text-[#8D6E63] font-bold text-xs sm:text-sm md:text-base">🛍️ 【週邊通販】官方原創角色徽章、壓克力立牌熱賣中</div>
+                    <div class="h-[32px] leading-[32px] truncate whitespace-nowrap text-[#8D6E63] font-bold text-xs sm:text-sm md:text-base">🎵 【新曲推播】最新翻唱作品《戀愛裁判》已上傳 YouTube</div>
+                    <div class="h-[32px] leading-[32px] truncate whitespace-nowrap text-[#8D6E63] font-bold text-xs sm:text-sm md:text-base">🤝 【VT聯動】週末即將與神秘嘉賓進行遊戲直播！</div>
                     <!-- 複製第一筆以達到無縫輪播 -->
-                    <div class="h-[32px] flex items-center text-[#8D6E63] font-bold text-sm md:text-base"><span class="mr-2">🎉</span>【活動預告】初配信 Live 即將登場，敬請期待！</div>
+                    <div class="h-[32px] leading-[32px] truncate whitespace-nowrap text-[#8D6E63] font-bold text-xs sm:text-sm md:text-base">🎉 【活動預告】初配信 Live 即將登場，敬請期待！</div>
                 </div>
             </div>
         </div>
 
-        <!-- Hero Section -->
+        <!-- Hero Section (升級：摸頭語音彩蛋 + 螢光棒應援打 Call + 推し標籤複製) -->
         <section id="home" class="flex flex-col-reverse md:flex-row items-center justify-between p-8 md:p-12 border-b-2 border-[#FDB833]/30 gap-8">
             <div class="flex-1 text-center md:text-left">
                 <h2 class="text-3xl font-bold mb-4 text-[#D84339] title-font">歡迎光臨這座甜點嶼 🍰</h2>
-                <p class="text-lg md:text-xl mb-8 leading-relaxed font-medium">
-                    <br>用心記錄生活♫ <br>
-                    <br>讓我們在這裡融化所有疲憊 <br>
-                    <br>找回生活的甜度吧~ <br>
-                    <br><br>
-                    <span class="text-sm text-[#8D6E63]">讓平凡的日常，變得不平凡！✨</span>
+                <p class="text-lg md:text-xl mb-5 leading-relaxed font-medium">
+                    用心記錄生活♫<br>
+                    讓我們在這裡融化所有疲憊，<br>
+                    找回生活的甜度吧～<br>
+                    <span class="text-sm text-[#8D6E63] block mt-2">讓平凡的日常，變得不平凡！✨</span>
                 </p>
-                <a href="#works" class="pulse-breathe cursor-hover-target inline-block bg-[#FDB833] text-[#5D4037] px-8 py-3 rounded-full font-bold text-lg hover:bg-[#FCA311]">
-                    點我查看作品 →
-                </a>
+
+                <!-- 推し標籤一鍵複製列 -->
+                <div class="flex flex-wrap justify-center md:justify-start gap-2 mb-6">
+                    <button type="button" onclick="window.MiLiVTuber && window.MiLiVTuber.copyTag('#撲朔MiLi')" class="cursor-hover-target text-xs font-bold bg-white hover:bg-[#FFF0C7] text-[#D84339] border border-[#FDB833]/60 px-3 py-1 rounded-full transition-all">#撲朔MiLi 📋</button>
+                    <button type="button" onclick="window.MiLiVTuber && window.MiLiVTuber.copyTag('#MiLiLive')" class="cursor-hover-target text-xs font-bold bg-white hover:bg-[#FFF0C7] text-[#8D6E63] border border-[#FDB833]/60 px-3 py-1 rounded-full transition-all">#MiLiLive 📋</button>
+                    <button type="button" onclick="window.MiLiVTuber && window.MiLiVTuber.copyTag('#MiLiArt')" class="cursor-hover-target text-xs font-bold bg-white hover:bg-[#FFF0C7] text-[#8D6E63] border border-[#FDB833]/60 px-3 py-1 rounded-full transition-all">#MiLiArt 📋</button>
+                </div>
+
+                <!-- 主要 CTA 按鈕組 -->
+                <div class="flex flex-wrap justify-center md:justify-start items-center gap-3 mb-6">
+                    <a href="#works" class="pulse-breathe cursor-hover-target inline-block bg-[#FDB833] text-[#5D4037] px-7 py-3 rounded-full font-bold text-base md:text-lg hover:bg-[#FCA311]">
+                        點我查看作品 →
+                    </a>
+                    <a href="#vtuber-studio" class="cursor-hover-target inline-block bg-white hover:bg-[#FFF0C7] text-[#D84339] border-2 border-[#FDB833] px-5 py-2.5 rounded-full font-bold text-sm md:text-base transition-all shadow-sm">
+                        🎹 體驗電貝斯＆音板
+                    </a>
+                </div>
+
+                <!-- VTuber 應援螢光棒打 Call 吧 (不折行兩列排版) -->
+                <div class="bg-white/95 rounded-2xl p-3.5 border-2 border-[#FFF0C7] shadow-sm flex flex-col gap-2.5 w-full max-w-md mx-auto md:mx-0">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs font-bold text-[#8D6E63] whitespace-nowrap">應援燈色：</span>
+                            <button type="button" onclick="window.MiLiVTuber && window.MiLiVTuber.setPenlightColor('#FDB833','蜂蜜金',this)" title="蜂蜜金" class="penlight-swatch cursor-hover-target w-5 h-5 rounded-full bg-[#FDB833] ring-2 ring-offset-2 ring-[#5D4037] scale-110 transition-transform"></button>
+                            <button type="button" onclick="window.MiLiVTuber && window.MiLiVTuber.setPenlightColor('#FF7043','柑橘橘',this)" title="柑橘橘" class="penlight-swatch cursor-hover-target w-5 h-5 rounded-full bg-[#FF7043] transition-transform hover:scale-110"></button>
+                            <button type="button" onclick="window.MiLiVTuber && window.MiLiVTuber.setPenlightColor('#EC4899','草莓粉',this)" title="草莓粉" class="penlight-swatch cursor-hover-target w-5 h-5 rounded-full bg-[#EC4899] transition-transform hover:scale-110"></button>
+                            <button type="button" onclick="window.MiLiVTuber && window.MiLiVTuber.setPenlightColor('#38BDF8','蘇打藍',this)" title="蘇打藍" class="penlight-swatch cursor-hover-target w-5 h-5 rounded-full bg-[#38BDF8] transition-transform hover:scale-110"></button>
+                            <button type="button" onclick="window.MiLiVTuber && window.MiLiVTuber.setPenlightColor('#4ADE80','奶油薄荷',this)" title="奶油薄荷" class="penlight-swatch cursor-hover-target w-5 h-5 rounded-full bg-[#4ADE80] transition-transform hover:scale-110"></button>
+                        </div>
+                        <span id="oshiRankBadge" class="text-[11px] font-black text-[#FF8800] bg-[#FFF0C7] px-2.5 py-1 rounded-full whitespace-nowrap">✨ 見習小星星</span>
+                    </div>
+                    <button id="oshiCheerBtn" type="button" onclick="window.MiLiVTuber && window.MiLiVTuber.sendOshiCheer(event)" class="cursor-hover-target w-full bg-[#FFF9ED] hover:bg-[#FFF0C7] border-2 border-[#FDB833] text-[#5D4037] px-4 py-2 rounded-xl font-black text-xs sm:text-sm flex items-center justify-center gap-2 whitespace-nowrap active:scale-95 transition-all">
+                        <span id="penlightActiveDot" class="w-2.5 h-2.5 rounded-full bg-[#FDB833] shrink-0" style="box-shadow:0 0 10px #FDB833;"></span>
+                        <span>應援打 Call</span>
+                        <span id="oshiCheerCount" class="text-[#D84339] tabular-nums font-black">12,840</span>
+                    </button>
+                </div>
             </div>
-            <div class="flex-1 flex justify-center md:justify-end relative">
+
+            <div class="flex-1 flex flex-col items-center md:items-end relative">
                 <!-- Decorative background blob behind image -->
                 <div class="absolute inset-0 bg-[#FFF0C7] rounded-full blur-xl scale-90 -z-10"></div>
-                <!-- 新增：CD 旋轉風格頭像 -->
-                <div class="relative w-56 h-56 md:w-72 md:h-72 rounded-full border-4 border-white shadow-xl flex-shrink-0 mx-auto md:mx-0 overflow-hidden cd-spin cd-hole cursor-hover-target">
+
+                <!-- 摸頭互動對話氣泡 -->
+                <div id="miliSpeechBubble" class="opacity-0 scale-90 pointer-events-none transition-all duration-300 mb-3 max-w-[270px] bg-white border-2 border-[#FDB833] text-[#5D4037] text-xs font-bold px-4 py-2.5 rounded-2xl shadow-lg text-center relative">
+                    歡迎來到甜點嶼！點擊頭像可以摸摸 MiLi 唷 🧡
+                </div>
+
+                <!-- 新增：可點擊摸頭互動的 CD 旋轉頭像 -->
+                <button id="heroAvatarInteractive" type="button" onclick="window.MiLiVTuber && window.MiLiVTuber.patMiLiAvatar(event)" aria-label="點擊摸摸 MiLi 頭像" class="relative w-56 h-56 md:w-72 md:h-72 rounded-full border-4 border-white shadow-xl flex-shrink-0 mx-auto md:mx-0 overflow-hidden cd-spin cd-hole cursor-hover-target focus:outline-none focus:ring-4 focus:ring-[#FDB833]/50">
                     <!-- 官方頭像 + 本機高畫質備援 -->
                     <img src="assets/mili-avatar.jpg" onerror="this.src='https://cdn.phototourl.com/member/2026-11-03-205c4145-73d9-45de-a704-c3a9bd03860c.png'" alt="MiLi Character" class="w-full h-full object-cover">
                     <!-- CD 光澤塗層 -->
                     <div class="cd-gloss"></div>
+                </button>
+                <div class="mt-3 text-xs font-bold text-[#8D6E63] bg-white/90 px-3.5 py-1 rounded-full border border-[#FDB833]/50 shadow-sm">
+                    🐾 點擊摸摸 MiLi（已摸 <span id="miliPatCount" class="text-[#D84339] font-black">0</span> 次）
                 </div>
             </div>
         </section>
 
-        <!-- About Section -->
+        <!-- About Section (升級：VTuber 角色檔案卡 + 4 種互動情境切換) -->
         <section id="about" class="reveal flex flex-col md:flex-row items-center p-8 md:p-12 border-b-2 border-[#FDB833]/30 gap-8 bg-[#FFFDF8]">
-            <div class="flex-1">
-                <div class="flex items-center gap-3 mb-6">
+            <div class="flex-1 w-full">
+                <div class="flex items-center gap-3 mb-5">
                     <div class="w-3 h-8 bg-[#FDB833] rounded-full"></div>
-                    <h2 class="text-2xl font-bold title-font">關於MiLi</h2>
+                    <h2 class="text-2xl font-bold title-font">關於 MiLi</h2>
+                    <span class="text-xs font-bold bg-[#FFF0C7] text-[#D84339] px-2.5 py-0.5 rounded-full">OFFICIAL PROFILE</span>
                 </div>
-                <p class="text-lg leading-relaxed mb-4">
-                    嗨嗨！我是 <span class="font-bold text-[#D84339]">MiLi</span>，一隻熱愛藝術的貓貓(?)<br>
-                    喜歡觀察生活、發掘靈感來傳達我的想法~
+                <p class="text-base md:text-lg leading-relaxed mb-3">
+                    嗨嗨！我是 <span class="font-bold text-[#D84339]">撲朔 MiLi</span>，一隻熱愛藝術與音樂的甜點嶼貓貓(?)<br>
+                    喜歡觀察生活、發掘靈感來傳達我的想法～
                 </p>
-                <p class="text-lg leading-relaxed">
-                    平常除了繪圖創作，也喜歡在 Live House 唱歌與大家互動，希望能把溫暖的力量帶給每一個觀眾！
+                <p class="text-base md:text-lg leading-relaxed mb-5">
+                    平常除了油畫與電繪創作，也喜歡背起電貝斯在 Live House 唱歌與大家互動，希望能把溫暖的力量帶給每一個小星星！
                 </p>
+
+                <!-- VTuber 角色官方檔案卡 -->
+                <div class="grid grid-cols-2 gap-2.5 bg-white p-4 rounded-2xl border-2 border-[#FFF0C7] shadow-sm text-xs md:text-sm">
+                    <div class="bg-[#FFF9ED] rounded-xl p-2.5">
+                        <div class="text-[11px] font-bold text-[#8D6E63]">🏝️ 誕生地</div>
+                        <div class="font-black text-[#5D4037] mt-0.5">甜點嶼 Sweet Island</div>
+                    </div>
+                    <div class="bg-[#FFF9ED] rounded-xl p-2.5">
+                        <div class="text-[11px] font-bold text-[#8D6E63]">✨ 粉絲稱呼</div>
+                        <div class="font-black text-[#D84339] mt-0.5">小星星 (Little Stars)</div>
+                    </div>
+                    <div class="bg-[#FFF9ED] rounded-xl p-2.5">
+                        <div class="text-[11px] font-bold text-[#8D6E63]">🎨 推し記號</div>
+                        <div class="font-black text-[#5D4037] mt-0.5">🍊 🐾 🎸</div>
+                    </div>
+                    <div class="bg-[#FFF9ED] rounded-xl p-2.5">
+                        <div class="text-[11px] font-bold text-[#8D6E63]">📏 身高 / 初配信</div>
+                        <div class="font-black text-[#5D4037] mt-0.5">156cm (+3cm呆毛)</div>
+                    </div>
+                </div>
             </div>
             <div class="flex-1 w-full">
-                <div class="bg-white p-5 rounded-2xl shadow-sm border-2 border-[#FFF0C7] hover:border-[#FDB833] transition-colors duration-300 cursor-hover-target">
-                    <img src="assets/mili-lifestyle.jpg" alt="MiLi 藝術生活照" onerror="this.src='https://img.remit.ee/i/1Spxg9eKGqi2'" class="rounded-xl w-full object-cover mb-4">
-                    <ul class="space-y-3 font-medium text-[#8D6E63]">
-                        <li class="flex items-center gap-2"><span>🎨</span> 專長：油畫、電繪、貝斯</li>
+                <div class="bg-white p-5 rounded-2xl shadow-sm border-2 border-[#FFF0C7] hover:border-[#FDB833] transition-colors duration-300">
+                    <div class="relative rounded-xl overflow-hidden mb-3 aspect-[4/3] bg-[#FFF0C7]">
+                        <img id="aboutMoodImg" src="assets/mili-lifestyle.jpg" alt="MiLi 藝術生活照" onerror="this.src='https://img.remit.ee/i/1Spxg9eKGqi2'" class="w-full h-full object-cover transition-all duration-300">
+                        <span id="aboutMoodBadge" class="absolute top-2.5 left-2.5 bg-[#5D4037]/85 text-[#FFF0C7] text-xs font-bold px-3 py-1 rounded-full backdrop-blur-sm">☀️ 元氣日常模式</span>
+                    </div>
+                    <p id="aboutMoodQuote" class="text-xs font-bold text-[#D84339] bg-[#FFF9ED] rounded-xl px-3 py-2 mb-3 border border-[#FDB833]/40">
+                        「今天陽光超好！剛泡好一杯榛果拿鐵，準備來畫新的甜點嶼風景～」
+                    </p>
+                    <!-- 4 種情境立繪預覽切換鈕 -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 mb-4">
+                        <button type="button" onclick="window.MiLiVTuber && window.MiLiVTuber.selectMiLiMood('happy', this)" class="mood-btn mood-btn-active cursor-hover-target text-[11px] font-bold py-1.5 px-2 rounded-xl border bg-[#FDB833] text-[#5D4037] border-[#D84339] shadow-sm transition-all">☀️ 日常</button>
+                        <button type="button" onclick="window.MiLiVTuber && window.MiLiVTuber.selectMiLiMood('bass', this)" class="mood-btn cursor-hover-target text-[11px] font-bold py-1.5 px-2 rounded-xl border bg-white text-[#8D6E63] border-[#FFF0C7] hover:border-[#FDB833] transition-all">🎸 貝斯</button>
+                        <button type="button" onclick="window.MiLiVTuber && window.MiLiVTuber.selectMiLiMood('festival', this)" class="mood-btn cursor-hover-target text-[11px] font-bold py-1.5 px-2 rounded-xl border bg-white text-[#8D6E63] border-[#FFF0C7] hover:border-[#FDB833] transition-all">🎆 祭典</button>
+                        <button type="button" onclick="window.MiLiVTuber && window.MiLiVTuber.selectMiLiMood('night', this)" class="mood-btn cursor-hover-target text-[11px] font-bold py-1.5 px-2 rounded-xl border bg-white text-[#8D6E63] border-[#FFF0C7] hover:border-[#FDB833] transition-all">🌙 深夜</button>
+                    </div>
+                    <ul class="space-y-2 text-sm font-medium text-[#8D6E63]">
+                        <li class="flex items-center gap-2"><span>🎨</span> 專長：油畫、電繪、四弦電貝斯</li>
                         <li class="flex items-center gap-2"><span>🎤</span> 興趣：駐唱、翻唱、歌曲創作</li>
-                        <li class="flex items-center gap-2"><span>☕</span> 喜歡：甜點、柑橘類、榛果類</li>
+                        <li class="flex items-center gap-2"><span>☕</span> 喜歡：甜點、柑橘類、榛果拿鐵</li>
                     </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 新增：本週直播行程表 (Weekly VTuber Schedule + 時區切換 + .ics 匯出) -->
+        <section id="schedule" class="reveal p-8 md:p-12 border-b-2 border-[#FDB833]/30">
+            <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+                <div class="flex items-center gap-3">
+                    <div class="w-3 h-8 bg-[#D84339] rounded-full"></div>
+                    <div>
+                        <h2 class="text-2xl font-bold title-font">本週直播行程表</h2>
+                        <p class="text-xs font-bold text-[#8D6E63] mt-0.5">點擊「🔔 提醒」收藏節目，或按「📅 .ics」一鍵加入手機／電腦行事曆！</p>
+                    </div>
+                </div>
+                <!-- 時區即時切換 -->
+                <div class="inline-flex items-center gap-1.5 bg-[#FFF0C7] p-1 rounded-full border border-[#FDB833]/50">
+                    <button type="button" onclick="window.MiLiVTuber && window.MiLiVTuber.setScheduleTimezone(8, this)" class="tz-btn cursor-hover-target text-xs font-bold px-3 py-1 rounded-full bg-[#D84339] text-white transition-all">🇹🇼 台北 UTC+8</button>
+                    <button type="button" onclick="window.MiLiVTuber && window.MiLiVTuber.setScheduleTimezone(9, this)" class="tz-btn cursor-hover-target text-xs font-bold px-3 py-1 rounded-full bg-white text-[#8D6E63] hover:text-[#D84339] transition-all">🇯🇵 東京 UTC+9</button>
+                    <button type="button" onclick="window.MiLiVTuber && window.MiLiVTuber.setScheduleTimezone(-8, this)" class="tz-btn cursor-hover-target text-xs font-bold px-3 py-1 rounded-full bg-white text-[#8D6E63] hover:text-[#D84339] transition-all">🇺🇸 美西 UTC-8</button>
+                </div>
+            </div>
+
+            <div id="scheduleGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+                <!-- 由 mili-vtuber-ui.js 動態渲染 7 天行程卡片 -->
+            </div>
+        </section>
+
+        <!-- 新增：VTuber 互動音樂＆語音工坊 (語音音板 + 四弦電貝斯 + 視覺化點歌機) -->
+        <section id="vtuber-studio" class="reveal p-8 md:p-12 border-b-2 border-[#FDB833]/30 bg-[#FFFDF8]">
+            <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+                <div class="flex items-center gap-3">
+                    <div class="w-3 h-8 bg-[#FDB833] rounded-full"></div>
+                    <div>
+                        <h2 class="text-2xl font-bold title-font">MiLi 互動音樂＆語音工坊</h2>
+                        <p class="text-xs font-bold text-[#8D6E63] mt-0.5">內建真實即時合成音色，點開按鈕直接玩！</p>
+                    </div>
+                </div>
+                <!-- 3 模式分頁切換 -->
+                <div class="flex flex-wrap gap-2">
+                    <button id="studioTab-soundboard" type="button" onclick="window.MiLiVTuber && window.MiLiVTuber.switchStudioTab('soundboard')" class="cursor-hover-target px-4 py-2 rounded-full text-xs md:text-sm font-black bg-[#D84339] text-white shadow-md transition-all">🔊 語音＆音效板</button>
+                    <button id="studioTab-bass" type="button" onclick="window.MiLiVTuber && window.MiLiVTuber.switchStudioTab('bass')" class="cursor-hover-target px-4 py-2 rounded-full text-xs md:text-sm font-black bg-white text-[#5D4037] border border-[#FDB833]/50 hover:bg-[#FFF0C7] transition-all">🎸 四弦電貝斯台</button>
+                    <button id="studioTab-jukebox" type="button" onclick="window.MiLiVTuber && window.MiLiVTuber.switchStudioTab('jukebox')" class="cursor-hover-target px-4 py-2 rounded-full text-xs md:text-sm font-black bg-white text-[#5D4037] border border-[#FDB833]/50 hover:bg-[#FFF0C7] transition-all">💿 視覺化點歌機</button>
+                </div>
+            </div>
+
+            <!-- Panel 1: MiLi 語音＆音效按鈕板 -->
+            <div id="studioPanel-soundboard" class="bg-white rounded-3xl p-5 md:p-6 border-2 border-[#FFF0C7] shadow-sm">
+                <div class="flex flex-wrap items-center justify-between gap-3 bg-[#FFF9ED] border-2 border-[#FDB833]/40 rounded-2xl p-3.5 mb-5">
+                    <div class="flex items-center gap-3 min-w-0 flex-1">
+                        <img src="assets/mili-avatar.jpg" alt="MiLi" class="w-10 h-10 rounded-full object-cover border-2 border-[#FDB833] shrink-0">
+                        <p id="soundboardCaption" class="text-sm font-bold text-[#5D4037] leading-snug">點按下方任一按鈕，聽聽 MiLi 的招牌音效與即時台詞反應吧！✨</p>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <span id="soundboardCombo" class="text-xs font-black bg-[#FFF0C7] text-[#D84339] px-3 py-1 rounded-full">0 HIT</span>
+                        <button type="button" onclick="window.MiLiVTuber && window.MiLiVTuber.playRandomVoicePad()" class="cursor-hover-target bg-[#FDB833] hover:bg-[#FCA311] text-[#5D4037] text-xs font-black px-3.5 py-1.5 rounded-xl shadow-sm transition-all">🎲 隨機抽一句</button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    <button type="button" data-voice-pad="meow-morning" onclick="window.MiLiVTuber && window.MiLiVTuber.playVoicePad('meow-morning', this)" class="cursor-hover-target bg-[#FFF9ED] hover:bg-[#FFF0C7] border-2 border-[#FDB833] rounded-2xl p-3.5 text-left transition-all active:scale-95">
+                        <div class="text-2xl mb-1">🐱</div>
+                        <div class="text-sm font-black text-[#5D4037]">喵嗚！早安甜點嶼</div>
+                        <div class="text-[11px] font-bold text-[#8D6E63] mt-0.5">元氣開台問候音</div>
+                    </button>
+                    <button type="button" data-voice-pad="slap-bass" onclick="window.MiLiVTuber && window.MiLiVTuber.playVoicePad('slap-bass', this)" class="cursor-hover-target bg-[#FFF9ED] hover:bg-[#FFF0C7] border-2 border-[#D84339]/60 rounded-2xl p-3.5 text-left transition-all active:scale-95">
+                        <div class="text-2xl mb-1">🎸</div>
+                        <div class="text-sm font-black text-[#5D4037]">Slap Bass 滑音</div>
+                        <div class="text-[11px] font-bold text-[#8D6E63] mt-0.5">招牌電貝斯即興段</div>
+                    </button>
+                    <button type="button" data-voice-pad="sc-fanfare" onclick="window.MiLiVTuber && window.MiLiVTuber.playVoicePad('sc-fanfare', this)" class="cursor-hover-target bg-[#FFF9ED] hover:bg-[#FFF0C7] border-2 border-[#FF9A8B] rounded-2xl p-3.5 text-left transition-all active:scale-95">
+                        <div class="text-2xl mb-1">🎉</div>
+                        <div class="text-sm font-black text-[#5D4037]">感謝 SC 應援！</div>
+                        <div class="text-[11px] font-bold text-[#8D6E63] mt-0.5">星光感謝號角音</div>
+                    </button>
+                    <button type="button" data-voice-pad="dessert-box" onclick="window.MiLiVTuber && window.MiLiVTuber.playVoicePad('dessert-box', this)" class="cursor-hover-target bg-[#FFF9ED] hover:bg-[#FFF0C7] border-2 border-[#82D0CB] rounded-2xl p-3.5 text-left transition-all active:scale-95">
+                        <div class="text-2xl mb-1">🍰</div>
+                        <div class="text-sm font-black text-[#5D4037]">甜點時間到囉～</div>
+                        <div class="text-[11px] font-bold text-[#8D6E63] mt-0.5">八音盒午茶旋律</div>
+                    </button>
+                    <button type="button" data-voice-pad="rhythm-fc" onclick="window.MiLiVTuber && window.MiLiVTuber.playVoicePad('rhythm-fc', this)" class="cursor-hover-target bg-[#FFF9ED] hover:bg-[#FFF0C7] border-2 border-[#9CB4EA] rounded-2xl p-3.5 text-left transition-all active:scale-95">
+                        <div class="text-2xl mb-1">🎮</div>
+                        <div class="text-sm font-black text-[#5D4037]">FULL COMBO！</div>
+                        <div class="text-[11px] font-bold text-[#8D6E63] mt-0.5">音遊破關慶祝音</div>
+                    </button>
+                    <button type="button" data-voice-pad="layer-oops" onclick="window.MiLiVTuber && window.MiLiVTuber.playVoicePad('layer-oops', this)" class="cursor-hover-target bg-[#FFF9ED] hover:bg-[#FFF0C7] border-2 border-[#FDB833]/70 rounded-2xl p-3.5 text-left transition-all active:scale-95">
+                        <div class="text-2xl mb-1">💨</div>
+                        <div class="text-sm font-black text-[#5D4037]">欸嘿畫錯圖層！</div>
+                        <div class="text-[11px] font-bold text-[#8D6E63] mt-0.5">繪師崩潰滑稽音</div>
+                    </button>
+                    <button type="button" data-voice-pad="goodnight-rhodes" onclick="window.MiLiVTuber && window.MiLiVTuber.playVoicePad('goodnight-rhodes', this)" class="cursor-hover-target bg-[#FFF9ED] hover:bg-[#FFF0C7] border-2 border-[#D7A9E3] rounded-2xl p-3.5 text-left transition-all active:scale-95">
+                        <div class="text-2xl mb-1">🌙</div>
+                        <div class="text-sm font-black text-[#5D4037]">晚安，夢裡見囉</div>
+                        <div class="text-[11px] font-bold text-[#8D6E63] mt-0.5">深夜電鋼琴暖和弦</div>
+                    </button>
+                    <button type="button" data-voice-pad="island-magic" onclick="window.MiLiVTuber && window.MiLiVTuber.playVoicePad('island-magic', this)" class="cursor-hover-target bg-[#FFF9ED] hover:bg-[#FFF0C7] border-2 border-[#A8E6CF] rounded-2xl p-3.5 text-left transition-all active:scale-95">
+                        <div class="text-2xl mb-1">✨</div>
+                        <div class="text-sm font-black text-[#5D4037]">甜點嶼星光魔法</div>
+                        <div class="text-[11px] font-bold text-[#8D6E63] mt-0.5">夢幻豎琴閃耀琶音</div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Panel 2: 可彈奏四弦電貝斯體驗台 -->
+            <div id="studioPanel-bass" class="hidden rounded-3xl p-5 md:p-6 bg-[#2A1C16] text-[#FFF3DC] border-4 border-[#FDB833]/70 shadow-lg">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                    <div>
+                        <div class="text-xs font-black tracking-widest text-[#FDB833] uppercase">MiLi Signature 4-String Electric Bass</div>
+                        <div class="text-sm font-bold text-[#E8CFAF] mt-0.5">點擊琴格或按下鍵盤 <kbd class="px-1.5 py-0.5 rounded bg-white/15 text-[#FDB833]">A</kbd>–<kbd class="px-1.5 py-0.5 rounded bg-white/15 text-[#FDB833]">K</kbd>（按住 Shift 觸發 Slap 重拍！）</div>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span id="bassNowNote" class="text-xs font-black px-3 py-1.5 rounded-full bg-[#3F2A20] border border-[#FDB833]/50 text-[#FFD166]">準備撥弦 🎸</span>
+                        <button type="button" onclick="window.MiLiVTuber && window.MiLiVTuber.playBassDemoRiff('love-trial')" class="cursor-hover-target text-xs font-black px-3.5 py-1.5 rounded-xl bg-[#FDB833] hover:bg-[#FCA311] text-[#2A1C16] transition-all">▶ 示範：戀愛裁判</button>
+                        <button type="button" onclick="window.MiLiVTuber && window.MiLiVTuber.playBassDemoRiff('citrus-soda')" class="cursor-hover-target text-xs font-black px-3.5 py-1.5 rounded-xl bg-[#D84339] hover:bg-[#E0544A] text-white transition-all">▶ 示範：柑橘汽水</button>
+                    </div>
+                </div>
+
+                <!-- 模擬指板與 8 個常用低音琴格 -->
+                <div class="relative rounded-2xl p-4 bg-[#1C120E] border-2 border-[#6D4C41] overflow-hidden">
+                    <!-- 裝飾琴弦線 -->
+                    <div class="pointer-events-none absolute inset-x-0 top-1/4 h-[1px] bg-gradient-to-r from-transparent via-[#FDB833]/40 to-transparent"></div>
+                    <div class="pointer-events-none absolute inset-x-0 top-2/4 h-[1.5px] bg-gradient-to-r from-transparent via-[#FDB833]/50 to-transparent"></div>
+                    <div class="pointer-events-none absolute inset-x-0 top-3/4 h-[2px] bg-gradient-to-r from-transparent via-[#FDB833]/60 to-transparent"></div>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 relative z-10">
+                        <button type="button" data-bass-note="E2" onclick="window.MiLiVTuber && window.MiLiVTuber.pluckBassNote('E2', false)" class="bass-pad cursor-hover-target bg-[#3A271E] hover:bg-[#4E3529] border border-[#FDB833]/40 rounded-xl p-3 text-left">
+                            <div class="flex justify-between items-center"><span class="text-lg font-black text-[#FFD166]">E2</span><kbd class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-black/40 text-white/80">A</kbd></div>
+                            <div class="text-[11px] text-[#D7BCA0] mt-1">E 弦空弦・82 Hz</div>
+                        </button>
+                        <button type="button" data-bass-note="G2" onclick="window.MiLiVTuber && window.MiLiVTuber.pluckBassNote('G2', false)" class="bass-pad cursor-hover-target bg-[#3A271E] hover:bg-[#4E3529] border border-[#FDB833]/40 rounded-xl p-3 text-left">
+                            <div class="flex justify-between items-center"><span class="text-lg font-black text-[#FFD166]">G2</span><kbd class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-black/40 text-white/80">S</kbd></div>
+                            <div class="text-[11px] text-[#D7BCA0] mt-1">E 弦 3 格・98 Hz</div>
+                        </button>
+                        <button type="button" data-bass-note="A2" onclick="window.MiLiVTuber && window.MiLiVTuber.pluckBassNote('A2', true)" class="bass-pad cursor-hover-target bg-[#3A271E] hover:bg-[#4E3529] border border-[#FDB833]/40 rounded-xl p-3 text-left">
+                            <div class="flex justify-between items-center"><span class="text-lg font-black text-[#FFD166]">A2 ⚡</span><kbd class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-black/40 text-white/80">D</kbd></div>
+                            <div class="text-[11px] text-[#D7BCA0] mt-1">A 弦 Slap・110 Hz</div>
+                        </button>
+                        <button type="button" data-bass-note="B2" onclick="window.MiLiVTuber && window.MiLiVTuber.pluckBassNote('B2', false)" class="bass-pad cursor-hover-target bg-[#3A271E] hover:bg-[#4E3529] border border-[#FDB833]/40 rounded-xl p-3 text-left">
+                            <div class="flex justify-between items-center"><span class="text-lg font-black text-[#FFD166]">B2</span><kbd class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-black/40 text-white/80">F</kbd></div>
+                            <div class="text-[11px] text-[#D7BCA0] mt-1">A 弦 2 格・123 Hz</div>
+                        </button>
+                        <button type="button" data-bass-note="C3" onclick="window.MiLiVTuber && window.MiLiVTuber.pluckBassNote('C3', false)" class="bass-pad cursor-hover-target bg-[#3A271E] hover:bg-[#4E3529] border border-[#FDB833]/40 rounded-xl p-3 text-left">
+                            <div class="flex justify-between items-center"><span class="text-lg font-black text-[#FFD166]">C3</span><kbd class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-black/40 text-white/80">G</kbd></div>
+                            <div class="text-[11px] text-[#D7BCA0] mt-1">A 弦 3 格・131 Hz</div>
+                        </button>
+                        <button type="button" data-bass-note="D3" onclick="window.MiLiVTuber && window.MiLiVTuber.pluckBassNote('D3', true)" class="bass-pad cursor-hover-target bg-[#3A271E] hover:bg-[#4E3529] border border-[#FDB833]/40 rounded-xl p-3 text-left">
+                            <div class="flex justify-between items-center"><span class="text-lg font-black text-[#FFD166]">D3 ⚡</span><kbd class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-black/40 text-white/80">H</kbd></div>
+                            <div class="text-[11px] text-[#D7BCA0] mt-1">D 弦 Slap・147 Hz</div>
+                        </button>
+                        <button type="button" data-bass-note="E3" onclick="window.MiLiVTuber && window.MiLiVTuber.pluckBassNote('E3', false)" class="bass-pad cursor-hover-target bg-[#3A271E] hover:bg-[#4E3529] border border-[#FDB833]/40 rounded-xl p-3 text-left">
+                            <div class="flex justify-between items-center"><span class="text-lg font-black text-[#FFD166]">E3</span><kbd class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-black/40 text-white/80">J</kbd></div>
+                            <div class="text-[11px] text-[#D7BCA0] mt-1">D 弦 2 格・165 Hz</div>
+                        </button>
+                        <button type="button" data-bass-note="G3" onclick="window.MiLiVTuber && window.MiLiVTuber.pluckBassNote('G3', true)" class="bass-pad cursor-hover-target bg-[#3A271E] hover:bg-[#4E3529] border border-[#FDB833]/40 rounded-xl p-3 text-left">
+                            <div class="flex justify-between items-center"><span class="text-lg font-black text-[#FFD166]">G3 ⚡</span><kbd class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-black/40 text-white/80">K</kbd></div>
+                            <div class="text-[11px] text-[#D7BCA0] mt-1">G 弦高音・196 Hz</div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Panel 3: 視覺化點歌機 (與左側迷你隨身聽同步) -->
+            <div id="studioPanel-jukebox" class="hidden bg-white rounded-3xl p-5 md:p-6 border-2 border-[#FFF0C7] shadow-sm">
+                <div class="flex flex-col md:flex-row gap-6 items-center">
+                    <div class="w-40 h-40 md:w-44 md:h-44 rounded-2xl overflow-hidden border-4 border-[#FDB833] shadow-md shrink-0">
+                        <img id="jukeboxCover" src="assets/work_sweet_breeze.jpg" alt="點歌機專輯封面" class="w-full h-full object-cover">
+                    </div>
+                    <div class="flex-1 w-full min-w-0">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                            <h3 id="jukeboxTrackTitle" class="text-xl font-black text-[#D84339] title-font">甜點嶼的微風 (1st Original)</h3>
+                            <span id="jukeboxTime" class="text-xs font-black text-[#8D6E63] tabular-nums">0:00 / 0:18</span>
+                        </div>
+                        <p id="jukeboxTrackSub" class="text-xs font-bold text-[#FF8800] mb-2">108 BPM・溫暖電鋼琴＆原音旋律</p>
+                        <p id="jukeboxLiner" class="text-xs text-[#8D6E63] leading-relaxed mb-3">詞曲・貝斯編曲：MiLi｜描寫午後海風吹過甜點嶼木棧道的清爽原創主打 Demo。</p>
+
+                        <!-- 動態音頻頻譜 Canvas -->
+                        <canvas id="jukeboxVisualizer" width="440" height="64" class="w-full h-16 rounded-xl bg-[#FFF9ED] border border-[#FFF0C7] mb-3"></canvas>
+
+                        <!-- 可點擊拖曳進度條 -->
+                        <div onclick="window.MiLiVTuber && window.MiLiVTuber.seekBgm(event)" class="cursor-hover-target w-full h-2.5 bg-[#FFF0C7] rounded-full overflow-hidden mb-4">
+                            <div id="jukeboxProgressFill" class="h-full w-0 bg-gradient-to-r from-[#FDB833] to-[#D84339] transition-[width] duration-150"></div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button type="button" onclick="window.MiLiVTuber && window.MiLiVTuber.prevBgmTrack(true)" class="cursor-hover-target px-3.5 py-2 rounded-xl bg-[#FFF9ED] hover:bg-[#FFF0C7] border border-[#FDB833]/50 text-xs font-bold text-[#5D4037]">⏮ 上一首</button>
+                            <button id="jukeboxPlayBtn" type="button" onclick="window.MiLiVTuber && window.MiLiVTuber.toggleBgmPlay()" class="cursor-hover-target px-5 py-2 rounded-xl bg-[#FDB833] hover:bg-[#FCA311] text-xs font-black text-[#5D4037] shadow-sm">▶ 立即播放</button>
+                            <button type="button" onclick="window.MiLiVTuber && window.MiLiVTuber.nextBgmTrack(true)" class="cursor-hover-target px-3.5 py-2 rounded-xl bg-[#FFF9ED] hover:bg-[#FFF0C7] border border-[#FDB833]/50 text-xs font-bold text-[#5D4037]">⏭ 下一首</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 歌單快速切換列 -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-5 pt-4 border-t border-[#FFF0C7]">
+                    <button type="button" data-track-id="sweet-breeze" onclick="window.MiLiVTuber && window.MiLiVTuber.selectBgmTrack('sweet-breeze', true)" class="jukebox-track-row cursor-hover-target flex items-center justify-between px-3.5 py-2.5 rounded-xl border-2 bg-[#FFF0C7] border-[#FDB833] text-left transition-all">
+                        <span class="text-xs font-black text-[#5D4037]">01. 甜點嶼的微風 (1st Original)</span>
+                        <span class="text-[11px] font-bold text-[#D84339]">108 BPM</span>
+                    </button>
+                    <button type="button" data-track-id="citrus-soda" onclick="window.MiLiVTuber && window.MiLiVTuber.selectBgmTrack('citrus-soda', true)" class="jukebox-track-row cursor-hover-target flex items-center justify-between px-3.5 py-2.5 rounded-xl border-2 bg-white border-[#FFF0C7] hover:border-[#FDB833] text-left transition-all">
+                        <span class="text-xs font-black text-[#5D4037]">02. 柑橘汽水夜曲 (City-Pop)</span>
+                        <span class="text-[11px] font-bold text-[#D84339]">114 BPM</span>
+                    </button>
+                    <button type="button" data-track-id="love-trial-bass" onclick="window.MiLiVTuber && window.MiLiVTuber.selectBgmTrack('love-trial-bass', true)" class="jukebox-track-row cursor-hover-target flex items-center justify-between px-3.5 py-2.5 rounded-xl border-2 bg-white border-[#FFF0C7] hover:border-[#FDB833] text-left transition-all">
+                        <span class="text-xs font-black text-[#5D4037]">03. 戀愛裁判 (Bass Cover)</span>
+                        <span class="text-[11px] font-bold text-[#D84339]">124 BPM</span>
+                    </button>
+                    <button type="button" data-track-id="starlight-acoustic" onclick="window.MiLiVTuber && window.MiLiVTuber.selectBgmTrack('starlight-acoustic', true)" class="jukebox-track-row cursor-hover-target flex items-center justify-between px-3.5 py-2.5 rounded-xl border-2 bg-white border-[#FFF0C7] hover:border-[#FDB833] text-left transition-all">
+                        <span class="text-xs font-black text-[#5D4037]">04. 星光甜點歌回 (Acoustic)</span>
+                        <span class="text-[11px] font-bold text-[#D84339]">94 BPM</span>
+                    </button>
                 </div>
             </div>
         </section>
@@ -643,6 +1209,61 @@
             </div>
         </section>
 
+        <!-- 新增：甜點嶼匿名棉花糖箱 (VTuber Marshmallow Q&A Wall) -->
+        <section id="marshmallow" class="reveal p-8 md:p-12 border-b-2 border-[#FDB833]/30">
+            <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+                <div class="flex items-center gap-3">
+                    <div class="w-3 h-8 bg-[#FF9A8B] rounded-full"></div>
+                    <div>
+                        <h2 class="text-2xl font-bold title-font">甜點嶼匿名棉花糖箱 🍡</h2>
+                        <p class="text-xs font-bold text-[#8D6E63] mt-0.5">想點歌、提問或對 MiLi 說悄悄話？直接丟一顆棉花糖，MiLi 會立刻回覆你！</p>
+                    </div>
+                </div>
+                <span class="text-xs font-black bg-[#FFF0C7] text-[#D84339] px-3 py-1 rounded-full border border-[#FDB833]/40">
+                    已收到 <span id="marshmallowTotalCount">4</span> 顆棉花糖
+                </span>
+            </div>
+
+            <!-- 棉花糖投稿表單 -->
+            <form id="marshmallowForm" onsubmit="window.MiLiVTuber && window.MiLiVTuber.submitMarshmallow(event)" class="bg-white rounded-3xl p-5 border-2 border-[#FDB833]/50 shadow-sm mb-6">
+                <div class="flex flex-col sm:flex-row gap-3 mb-3">
+                    <div class="sm:w-44 shrink-0">
+                        <label for="marshmallowTag" class="block text-xs font-bold text-[#8D6E63] mb-1 ml-1">棉花糖口味</label>
+                        <select id="marshmallowTag" class="w-full bg-[#FFF9ED] border-2 border-[#FFF0C7] focus:border-[#FDB833] rounded-xl px-3 py-2.5 text-sm font-bold text-[#5D4037] focus:outline-none cursor-hover-target">
+                            <option value="daily">💬 日常提問</option>
+                            <option value="music">🎵 歌回點歌</option>
+                            <option value="art">🎨 繪圖靈感</option>
+                            <option value="love">💌 暖心告白</option>
+                        </select>
+                    </div>
+                    <div class="flex-1">
+                        <label for="marshmallowInput" class="block text-xs font-bold text-[#8D6E63] mb-1 ml-1">匿名內容（免登入，送出後立即上牆！）</label>
+                        <textarea id="marshmallowInput" rows="2" required maxlength="180" placeholder="例如：MiLi 下次歌回想聽哪一首？或是想問貓貓什麼問題呢..." class="w-full bg-[#FFF9ED] border-2 border-[#FFF0C7] focus:border-[#FDB833] rounded-xl px-3.5 py-2.5 text-sm font-bold text-[#5D4037] focus:outline-none resize-none cursor-hover-target"></textarea>
+                    </div>
+                </div>
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="text-[11px] font-bold text-[#A1887F]">✨ 所有留言皆保持匿名，溫柔互動最可愛！</span>
+                    <button type="submit" class="cursor-hover-target bg-[#D84339] hover:bg-[#C0392B] text-white px-5 py-2 rounded-xl font-black text-xs md:text-sm shadow-sm active:scale-95 transition-all">
+                        🍡 投入匿名棉花糖
+                    </button>
+                </div>
+            </form>
+
+            <!-- 分類篩選按鈕 -->
+            <div class="flex flex-wrap gap-2 mb-5">
+                <button type="button" data-filter="all" onclick="window.MiLiVTuber && window.MiLiVTuber.filterMarshmallows('all', this)" class="mm-filter-btn cursor-hover-target text-xs font-bold px-3.5 py-1.5 rounded-full bg-[#D84339] text-white border border-[#FDB833]/40 transition-all">全部</button>
+                <button type="button" data-filter="music" onclick="window.MiLiVTuber && window.MiLiVTuber.filterMarshmallows('music', this)" class="mm-filter-btn cursor-hover-target text-xs font-bold px-3.5 py-1.5 rounded-full bg-white text-[#8D6E63] border border-[#FDB833]/40 hover:border-[#D84339] transition-all">🎵 歌回點歌</button>
+                <button type="button" data-filter="art" onclick="window.MiLiVTuber && window.MiLiVTuber.filterMarshmallows('art', this)" class="mm-filter-btn cursor-hover-target text-xs font-bold px-3.5 py-1.5 rounded-full bg-white text-[#8D6E63] border border-[#FDB833]/40 hover:border-[#D84339] transition-all">🎨 繪圖靈感</button>
+                <button type="button" data-filter="daily" onclick="window.MiLiVTuber && window.MiLiVTuber.filterMarshmallows('daily', this)" class="mm-filter-btn cursor-hover-target text-xs font-bold px-3.5 py-1.5 rounded-full bg-white text-[#8D6E63] border border-[#FDB833]/40 hover:border-[#D84339] transition-all">💬 日常提問</button>
+                <button type="button" data-filter="love" onclick="window.MiLiVTuber && window.MiLiVTuber.filterMarshmallows('love', this)" class="mm-filter-btn cursor-hover-target text-xs font-bold px-3.5 py-1.5 rounded-full bg-white text-[#8D6E63] border border-[#FDB833]/40 hover:border-[#D84339] transition-all">💌 暖心告白</button>
+            </div>
+
+            <!-- 棉花糖回覆牆 -->
+            <div id="marshmallowWall" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- 由 mili-vtuber-ui.js 動態渲染 -->
+            </div>
+        </section>
+
         <!-- Latest News Section -->
         <section id="news" class="reveal p-8 md:p-12 border-b-2 border-[#FDB833]/30 bg-[#FFFDF8]">
             <div class="flex items-center gap-3 mb-8">
@@ -925,12 +1546,135 @@
             <p class="text-sm font-medium">© 2026 MiLi Live House. All Rights Reserved.</p>
         </footer>
 
-    </main>
+        </main>
+    </div>
+
+    <!-- 浮動 Toast 互動提示 -->
+    <div id="miliToast" role="status" aria-live="polite" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[100000] bg-[#5D4037] text-[#FFF9ED] border-2 border-[#FDB833] px-5 py-2.5 rounded-full shadow-2xl font-bold text-xs md:text-sm flex items-center gap-2 opacity-0 translate-y-4 pointer-events-none transition-all duration-300 max-w-[90vw]">
+        <span>✨</span><span>歡迎來到甜點嶼！</span>
+    </div>
+
+    <!-- 新增 Modal 1：小星星官方粉絲證產生器 (Canvas PNG 下載) -->
+    <div id="fanCardModal" class="mili-custom-modal fixed inset-0 z-[99998] hidden bg-black/75 flex items-center justify-center p-4 backdrop-blur-sm opacity-0 transition-opacity duration-300 overflow-y-auto">
+        <div class="custom-modal-panel bg-[#FFF9ED] p-5 md:p-7 rounded-3xl w-full max-w-2xl relative border-4 border-[#FDB833] transform scale-95 transition-transform duration-300 shadow-2xl my-auto">
+            <button type="button" onclick="window.MiLiVTuber && window.MiLiVTuber.closeCustomModal('fanCardModal')" class="absolute top-3.5 right-3.5 bg-[#D84339] text-white w-9 h-9 rounded-full font-bold flex items-center justify-center shadow hover:bg-[#C0392B] cursor-hover-target">✕</button>
+            <h3 class="text-2xl font-black text-[#D84339] title-font mb-1">🎴 小星星官方粉絲證產生器</h3>
+            <p class="text-xs font-bold text-[#8D6E63] mb-4">輸入你的暱稱與甜點嶼擔當，即時生成專屬高畫質入島證並下載保存！</p>
+
+            <!-- Canvas 即時預覽 -->
+            <div class="bg-white p-2.5 rounded-2xl border-2 border-[#FFF0C7] shadow-inner mb-4">
+                <canvas id="fanCardCanvas" width="800" height="480" class="w-full h-auto rounded-xl block"></canvas>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+                <div>
+                    <label for="fanCardName" class="block text-xs font-bold text-[#8D6E63] mb-1">小星星暱稱</label>
+                    <input id="fanCardName" type="text" maxlength="14" value="甜點嶼小星星" oninput="window.MiLiVTuber && window.MiLiVTuber.renderFanCardCanvas()" class="w-full bg-white border-2 border-[#FFF0C7] focus:border-[#FDB833] rounded-xl px-3.5 py-2 text-sm font-bold text-[#5D4037] focus:outline-none cursor-hover-target">
+                </div>
+                <div>
+                    <label for="fanCardRole" class="block text-xs font-bold text-[#8D6E63] mb-1">入島擔當稱號</label>
+                    <select id="fanCardRole" onchange="window.MiLiVTuber && window.MiLiVTuber.renderFanCardCanvas()" class="w-full bg-white border-2 border-[#FFF0C7] focus:border-[#FDB833] rounded-xl px-3 py-2 text-sm font-bold text-[#5D4037] focus:outline-none cursor-hover-target">
+                        <option value="甜點品鑑師">🍰 甜點品鑑師</option>
+                        <option value="貝斯低音護衛">🎸 貝斯低音護衛</option>
+                        <option value="深夜繪圖監工">🎨 深夜繪圖監工</option>
+                        <option value="麻糬小幽靈觀察員">👻 麻糬小幽靈觀察員</option>
+                        <option value="初配信元老星">✨ 初配信元老星</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-2">
+                    <span class="text-xs font-bold text-[#8D6E63]">卡片配色：</span>
+                    <button type="button" onclick="window.MiLiVTuber && window.MiLiVTuber.setFanCardTheme('honey', this)" class="fancard-theme-btn cursor-hover-target px-2.5 py-1 rounded-full text-xs font-bold bg-[#FDB833] text-[#5D4037] ring-2 ring-[#D84339] scale-105 transition-all">蜂蜜金</button>
+                    <button type="button" onclick="window.MiLiVTuber && window.MiLiVTuber.setFanCardTheme('berry', this)" class="fancard-theme-btn cursor-hover-target px-2.5 py-1 rounded-full text-xs font-bold bg-[#FFD6DF] text-[#B91C4A] transition-all">草莓粉</button>
+                    <button type="button" onclick="window.MiLiVTuber && window.MiLiVTuber.setFanCardTheme('espresso', this)" class="fancard-theme-btn cursor-hover-target px-2.5 py-1 rounded-full text-xs font-bold bg-[#241814] text-[#FFD166] transition-all">深夜金</button>
+                    <button type="button" onclick="window.MiLiVTuber && window.MiLiVTuber.setFanCardTheme('matcha', this)" class="fancard-theme-btn cursor-hover-target px-2.5 py-1 rounded-full text-xs font-bold bg-[#D0F0DF] text-[#1F6E54] transition-all">薄荷綠</button>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="window.MiLiVTuber && window.MiLiVTuber.randomizeFanSerial()" class="cursor-hover-target bg-white hover:bg-[#FFF0C7] border-2 border-[#FDB833] text-[#5D4037] text-xs font-bold px-3.5 py-2 rounded-xl transition-all">🎲 換幸運編號</button>
+                    <button type="button" onclick="window.MiLiVTuber && window.MiLiVTuber.downloadFanCardPNG()" class="cursor-hover-target bg-[#D84339] hover:bg-[#C0392B] text-white text-xs md:text-sm font-black px-4 py-2 rounded-xl shadow-md transition-all">⬇️ 下載粉絲證 PNG</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 新增 Modal 2：今日甜點嶼運勢抽籤 -->
+    <div id="omikujiModal" class="mili-custom-modal fixed inset-0 z-[99998] hidden bg-black/75 flex items-center justify-center p-4 backdrop-blur-sm opacity-0 transition-opacity duration-300">
+        <div class="custom-modal-panel bg-[#FFF9ED] p-6 md:p-8 rounded-3xl w-full max-w-md relative border-4 border-[#FDB833] transform scale-95 transition-transform duration-300 shadow-2xl text-center">
+            <button type="button" onclick="window.MiLiVTuber && window.MiLiVTuber.closeCustomModal('omikujiModal')" class="absolute top-3.5 right-3.5 bg-[#D84339] text-white w-9 h-9 rounded-full font-bold flex items-center justify-center shadow hover:bg-[#C0392B] cursor-hover-target">✕</button>
+            <h3 class="text-2xl font-black text-[#D84339] title-font mb-1">🔮 今日甜點嶼運勢抽籤</h3>
+            <p class="text-xs font-bold text-[#8D6E63] mb-5">搖一搖甜點嶼籤筒，看看 MiLi 為你抽出的今日幸運甜點與主打曲！</p>
+
+            <div id="omikujiShaker" class="py-8 flex flex-col items-center justify-center bg-white rounded-2xl border-2 border-[#FFF0C7] mb-5">
+                <div class="text-6xl mb-2">🎋</div>
+                <p class="text-sm font-bold text-[#8D6E63]">點擊下方按鈕搖出你的今日運勢！</p>
+            </div>
+
+            <div id="omikujiResult" class="hidden bg-white rounded-2xl p-5 border-2 border-[#FDB833] mb-5 text-center shadow-sm">
+                <span id="omikujiTier" class="inline-block text-white font-black text-lg px-5 py-1 rounded-full mb-3 shadow-sm bg-[#FDB833]">超大吉 ★</span>
+                <div class="text-xs font-bold text-[#8D6E63] mb-1">今日幸運甜點</div>
+                <div id="omikujiDessert" class="text-xl font-black text-[#5D4037] mb-3">黃金蜂蜜柑橘塔 🍊🥧</div>
+                <p id="omikujiAdvice" class="text-sm text-[#6D4C41] leading-relaxed font-medium bg-[#FFF9ED] p-3 rounded-xl border border-[#FFF0C7] mb-4"></p>
+                <button id="omikujiPlayTrackBtn" type="button" class="cursor-hover-target w-full bg-[#FFF0C7] hover:bg-[#FDB833] text-[#5D4037] text-xs font-black py-2.5 rounded-xl border border-[#FDB833] transition-all">🎵 播放今日幸運曲</button>
+            </div>
+
+            <button id="omikujiDrawBtn" type="button" onclick="window.MiLiVTuber && window.MiLiVTuber.drawOmikuji()" class="cursor-hover-target w-full bg-[#D84339] hover:bg-[#C0392B] text-white font-black py-3 rounded-xl shadow-md text-base active:scale-95 transition-all">
+                🎋 搖動甜點嶼籤筒
+            </button>
+        </div>
+    </div>
+
+    <!-- 新增 Modal 3：官方周邊心願清單 -->
+    <div id="merchModal" class="mili-custom-modal fixed inset-0 z-[99998] hidden bg-black/75 flex items-center justify-center p-4 backdrop-blur-sm opacity-0 transition-opacity duration-300 overflow-y-auto">
+        <div class="custom-modal-panel bg-[#FFF9ED] p-5 md:p-7 rounded-3xl w-full max-w-2xl relative border-4 border-[#FDB833] transform scale-95 transition-transform duration-300 shadow-2xl my-auto">
+            <button type="button" onclick="window.MiLiVTuber && window.MiLiVTuber.closeCustomModal('merchModal')" class="absolute top-3.5 right-3.5 bg-[#D84339] text-white w-9 h-9 rounded-full font-bold flex items-center justify-center shadow hover:bg-[#C0392B] cursor-hover-target">✕</button>
+            <h3 class="text-2xl font-black text-[#D84339] title-font mb-1">🛍️ MiLi 官方原創周邊預覽</h3>
+            <p id="merchWishSummary" class="text-xs font-bold text-[#8D6E63] mb-4">點擊商品加入心願單，開放通販時第一時間通知你！</p>
+            <div id="merchCatalogGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <!-- 由 mili-vtuber-ui.js 動態渲染 -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 新增 Modal 4：二次創作規範＆推活標籤指南 -->
+    <div id="guidelinesModal" class="mili-custom-modal fixed inset-0 z-[99998] hidden bg-black/75 flex items-center justify-center p-4 backdrop-blur-sm opacity-0 transition-opacity duration-300 overflow-y-auto">
+        <div class="custom-modal-panel bg-[#FFF9ED] p-5 md:p-7 rounded-3xl w-full max-w-xl relative border-4 border-[#FDB833] transform scale-95 transition-transform duration-300 shadow-2xl my-auto">
+            <button type="button" onclick="window.MiLiVTuber && window.MiLiVTuber.closeCustomModal('guidelinesModal')" class="absolute top-3.5 right-3.5 bg-[#D84339] text-white w-9 h-9 rounded-full font-bold flex items-center justify-center shadow hover:bg-[#C0392B] cursor-hover-target">✕</button>
+            <h3 class="text-2xl font-black text-[#D84339] title-font mb-1">📋 二次創作規範＆推活標籤</h3>
+            <p class="text-xs font-bold text-[#8D6E63] mb-4">點擊下方官方標籤即可一鍵複製，期待在各個社群看到小星星們的作品！</p>
+
+            <div class="grid grid-cols-2 gap-2.5 mb-5">
+                <button type="button" onclick="window.MiLiVTuber && window.MiLiVTuber.copyTag('#撲朔MiLi')" class="cursor-hover-target bg-white hover:bg-[#FFF0C7] border-2 border-[#FFF0C7] hover:border-[#FDB833] rounded-xl p-3 text-left transition-all">
+                    <div class="text-xs font-black text-[#D84339]">#撲朔MiLi</div>
+                    <div class="text-[11px] font-bold text-[#8D6E63]">綜合推活・日常分享 📋</div>
+                </button>
+                <button type="button" onclick="window.MiLiVTuber && window.MiLiVTuber.copyTag('#MiLiLive')" class="cursor-hover-target bg-white hover:bg-[#FFF0C7] border-2 border-[#FFF0C7] hover:border-[#FDB833] rounded-xl p-3 text-left transition-all">
+                    <div class="text-xs font-black text-[#D84339]">#MiLiLive</div>
+                    <div class="text-[11px] font-bold text-[#8D6E63]">直播感想・歌回心得 📋</div>
+                </button>
+                <button type="button" onclick="window.MiLiVTuber && window.MiLiVTuber.copyTag('#MiLiArt')" class="cursor-hover-target bg-white hover:bg-[#FFF0C7] border-2 border-[#FFF0C7] hover:border-[#FDB833] rounded-xl p-3 text-left transition-all">
+                    <div class="text-xs font-black text-[#D84339]">#MiLiArt</div>
+                    <div class="text-[11px] font-bold text-[#8D6E63]">同人插畫・二創投稿 📋</div>
+                </button>
+                <button type="button" onclick="window.MiLiVTuber && window.MiLiVTuber.copyTag('#MiLi烤肉')" class="cursor-hover-target bg-white hover:bg-[#FFF0C7] border-2 border-[#FFF0C7] hover:border-[#FDB833] rounded-xl p-3 text-left transition-all">
+                    <div class="text-xs font-black text-[#D84339]">#MiLi烤肉</div>
+                    <div class="text-[11px] font-bold text-[#8D6E63]">精華剪輯・短片分享 📋</div>
+                </button>
+            </div>
+
+            <div class="space-y-3 text-xs md:text-sm text-[#5D4037] font-medium bg-white p-4 rounded-2xl border-2 border-[#FFF0C7]">
+                <div><span class="font-black text-[#D84339]">🎨 同人繪圖規範：</span>非常歡迎非營利性質的二創插畫、手作與 Cosplay！標註 <code class="font-bold text-[#D84339]">#MiLiArt</code> 的作品有機會在直播封面或片尾展示（若不希望用於封面請於貼文註明）。</div>
+                <div><span class="font-black text-[#D84339]">🎬 直播精華剪輯：</span>歡迎剪輯公開直播內容上傳至 YouTube Shorts、TikTok 或 X，請於說明欄附上原直播連結，並避免斷章取義或剪輯會員限定內容。</div>
+                <div><span class="font-black text-[#D84339]">💬 甜點嶼公約：</span>請保持友善尊重，勿在他人直播間主動提及 MiLi（除非對方主動聊到），也請勿過度洗版，一起守護溫暖的 Live House！</div>
+            </div>
+        </div>
+    </div>
 
     <!-- 浮動斗內按鈕 -->
-    <button onclick="openDonateModal()" class="fixed bottom-6 right-6 md:bottom-10 md:right-10 z-[9000] bg-[#FDB833] text-white w-16 h-16 md:w-20 md:h-20 rounded-full shadow-lg flex flex-col items-center justify-center border-4 border-white hover:bg-[#FCA311] hover:scale-110 active:scale-95 transition-all animate-bounce cursor-hover-target group">
-        <span class="text-2xl md:text-3xl drop-shadow-md group-hover:rotate-12 transition-transform">💰</span>
-        <span class="font-bold text-xs md:text-sm drop-shadow-md mt-1">斗內</span>
+    <button onclick="openDonateModal()" class="fixed bottom-4 right-4 md:bottom-8 md:right-8 z-[9000] bg-[#FDB833] text-white w-14 h-14 md:w-20 md:h-20 rounded-full shadow-lg flex flex-col items-center justify-center border-4 border-white hover:bg-[#FCA311] hover:scale-110 active:scale-95 transition-all animate-bounce cursor-hover-target group">
+        <span class="text-xl md:text-3xl drop-shadow-md group-hover:rotate-12 transition-transform">💰</span>
+        <span class="font-bold text-[10px] md:text-sm drop-shadow-md mt-0.5">斗內</span>
     </button>
 
     <!-- 斗內互動視窗 (Donate Modal) - 多步驟 -->
@@ -1104,7 +1848,7 @@
                     entry.target.classList.add('active');
                 }
             });
-        }, { threshold: 0.15 });
+        }, { threshold: 0.04 });
         
         revealElements.forEach(el => revealObserver.observe(el));
 
@@ -1587,5 +2331,6 @@
             }
         });
     </script>
+    <script src="assets/mili-vtuber-ui.js"></script>
 </body>
 </html>
