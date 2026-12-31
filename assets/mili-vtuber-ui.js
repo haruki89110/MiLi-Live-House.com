@@ -16,7 +16,10 @@
     reminders: 'mili_schedule_reminders_v1',
     marshmallows: 'mili_marshmallows_v1',
     marshmallowLikes: 'mili_marshmallow_likes_v1',
-    merchWish: 'mili_merch_wish_v1'
+    merchWish: 'mili_merch_wish_v1',
+    starTrail: 'mili_star_trail_v1',
+    dessertRain: 'mili_dessert_rain_v1',
+    bgmVolume: 'mili_bgm_volume_v1'
   };
 
   /* ---------- Utilities ---------- */
@@ -183,11 +186,19 @@
   function applyTheme(isNight) {
     document.body.classList.toggle('night-livehouse', isNight);
     document.querySelectorAll('.theme-toggle-label').forEach((el) => {
-      el.textContent = isNight ? '深夜 Live 模式' : '午後甜點模式';
+      el.textContent = isNight ? '深夜酒吧模式' : '午後甜點模式';
     });
     document.querySelectorAll('.theme-toggle-icon').forEach((el) => {
-      el.textContent = isNight ? '🌙' : '☀️';
+      el.textContent = isNight ? '🍸' : '☀️';
     });
+    const consoleThemeSwitch = document.getElementById('consoleThemeSwitch');
+    if (consoleThemeSwitch) {
+      consoleThemeSwitch.setAttribute('aria-checked', String(isNight));
+      consoleThemeSwitch.classList.toggle('bg-[#FDB833]', isNight);
+      consoleThemeSwitch.classList.toggle('bg-[#E7D8C9]', !isNight);
+      const knob = consoleThemeSwitch.querySelector('.toggle-knob');
+      if (knob) knob.classList.toggle('translate-x-5', isNight);
+    }
   }
 
   function toggleLiveHouseTheme() {
@@ -197,7 +208,17 @@
       localStorage.setItem(STORAGE_KEYS.theme, isNight ? 'night' : 'day');
     } catch (_) {}
     playSimpleChime(isNight ? 523.25 : 659.25, isNight ? 392 : 880, 0.22);
-    showToast(isNight ? '已切換為「深夜 Live House」暖燈模式！' : '已切換為「午後甜點嶼」陽光模式！', isNight ? '🌙' : '☀️');
+    showToast(isNight ? '已切換為「深夜酒吧模式」暖燈氛圍！' : '已切換為「午後甜點模式」陽光氛圍！', isNight ? '🍸' : '☀️');
+  }
+
+  function toggleSidebarGroup(groupId) {
+    const wrap = document.getElementById(groupId);
+    const chevron = document.getElementById(`${groupId}-chevron`);
+    if (!wrap) return;
+    const isOpen = wrap.classList.contains('accordion-open');
+    wrap.classList.toggle('accordion-open', !isOpen);
+    if (chevron) chevron.classList.toggle('rotate-180', !isOpen);
+    playSimpleChime(isOpen ? 520 : 660, isOpen ? 440 : 840, 0.08);
   }
 
   function initScrollTracking() {
@@ -417,48 +438,125 @@
     }
   }
 
-  /* ---------- About Section Mood Switcher ---------- */
-  const MILI_MOODS = {
-    happy: {
-      img: 'assets/mili-lifestyle.jpg',
-      badge: '☀️ 元氣日常模式',
-      quote: '「今天陽光超好！剛泡好一杯榛果拿鐵，準備來畫新的甜點嶼風景～」'
-    },
-    bass: {
-      img: 'assets/work_bass_cover.jpg',
-      badge: '🎸 貝斯專注模式',
-      quote: '「戴上耳機、調好低音 EQ！這段 Slap Bass 段落練了超久，快來聽聽看！」'
-    },
-    festival: {
-      img: 'assets/work_summer_festival.jpg',
-      badge: '🎆 祭典出遊模式',
-      quote: '「柑橘浴衣配上撈金魚跟煙火，小幽靈們別偷吃我的章魚燒啦！」'
-    },
-    night: {
-      img: 'assets/work_cozy_marshmallow.jpg',
-      badge: '🌙 深夜雜談模式',
-      quote: '「深夜的 Live House 最安靜溫柔，歡迎把煩惱投進棉花糖箱裡喔。」'
-    }
-  };
+  /* ---------- About Section: 3D Holo Portrait, Interactive SVG Skill Radar & Fun Trivia ---------- */
+  const RADAR_STATS = [
+    { key: 'art', label: '油畫＆電繪', score: 96, icon: '🎨', note: '「不管厚塗還是水彩都難不倒我！最喜歡用暖色光影把日常畫成甜點～」' },
+    { key: 'bass', label: '四弦電貝斯', score: 92, icon: '🎸', note: '「低音律動就是 Live House 的靈魂！Slap 拍弦一下去全場就熱起來啦！」' },
+    { key: 'sing', label: 'Live 歌唱', score: 94, icon: '🎤', note: '「從清爽午後原創曲到深夜酒吧不插電都能駕馭，快來歌回點歌！」' },
+    { key: 'rhythm', label: '音遊手速', score: 88, icon: '🎮', note: '「戴上柑橘貓耳耳機專注力 +200%，但只要聊天室突然起鬨就會掉 Combo！」' },
+    { key: 'dessert', label: '甜點鑑賞', score: 100, icon: '🍰', note: '「柑橘塔、榛果拿鐵、焦糖布丁滿分通過！深夜嘴饞指數永遠突破天際～」' },
+    { key: 'layer', label: '畫錯圖層率', score: 99, icon: '💨', note: '「欸嘿…每次畫得超順手的時候，回頭一看線稿跟草稿竟然又疊在同一層啦！」' }
+  ];
 
-  function selectMiLiMood(key, btn) {
-    const mood = MILI_MOODS[key];
-    if (!mood) return;
-    const imgEl = document.getElementById('aboutMoodImg');
-    const badgeEl = document.getElementById('aboutMoodBadge');
-    const quoteEl = document.getElementById('aboutMoodQuote');
-    if (imgEl) imgEl.src = mood.img;
-    if (badgeEl) badgeEl.textContent = mood.badge;
-    if (quoteEl) quoteEl.textContent = mood.quote;
-    document.querySelectorAll('.mood-btn').forEach((b) => {
-      b.classList.remove('mood-btn-active', 'bg-[#FDB833]', 'text-[#5D4037]', 'border-[#D84339]', 'shadow-sm');
-      b.classList.add('bg-white', 'text-[#8D6E63]', 'border-[#FFF0C7]');
+  const MILI_TRIVIA = [
+    '頭上那根愛心呆毛聽說在聞到剛出爐的柑橘塔時會偷偷擺動喔！💛',
+    '雖然自稱是熱愛藝術的貓貓，但其實非常怕苦咖啡，拿鐵一定要加榛果糖漿 ☕',
+    '旁邊漂浮的「麻糬小幽靈」會隨著歌回節奏變色，最喜歡躲在貝斯音箱後面！👻',
+    'MiLi 的身高是 156cm，但如果把愛心呆毛算進去就會瞬間長高 3 公分 ✨',
+    '深夜酒吧模式靈感來自 MiLi 最愛的爵士不插電駐唱時光，關上大燈靈感反而最旺 🍸',
+    '每次練完《戀愛裁判》的貝斯滑音，手指都要靠吃一顆柑橘軟糖來回血 🍊🎸'
+  ];
+  let triviaIdx = 0;
+
+  function initHoloPortraitCard() {
+    const card = document.getElementById('miliHoloCard');
+    const glare = document.getElementById('miliHoloGlare');
+    if (!card) return;
+    if (!window.matchMedia('(pointer: fine)').matches) return;
+
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const px = (e.clientX - rect.left) / rect.width;
+      const py = (e.clientY - rect.top) / rect.height;
+      const rotY = (px - 0.5) * 14;
+      const rotX = (0.5 - py) * 14;
+      card.style.transform = `perspective(900px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) scale3d(1.015, 1.015, 1.015)`;
+      if (glare) {
+        glare.style.opacity = '1';
+        glare.style.background = `radial-gradient(circle at ${(px * 100).toFixed(1)}% ${(py * 100).toFixed(1)}%, rgba(255, 240, 199, 0.42) 0%, rgba(253, 184, 51, 0.16) 35%, rgba(255, 255, 255, 0) 70%)`;
+      }
     });
-    if (btn) {
-      btn.classList.remove('bg-white', 'text-[#8D6E63]', 'border-[#FFF0C7]');
-      btn.classList.add('mood-btn-active', 'bg-[#FDB833]', 'text-[#5D4037]', 'border-[#D84339]', 'shadow-sm');
-    }
-    playSimpleChime(523.25, 659.25, 0.14);
+
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+      if (glare) glare.style.opacity = '0';
+    });
+  }
+
+  function sparkleHoloPortrait(event) {
+    const card = document.getElementById('miliHoloCard');
+    const rect = card ? card.getBoundingClientRect() : null;
+    const x = event && event.clientX ? event.clientX : (rect ? rect.left + rect.width / 2 : window.innerWidth / 2);
+    const y = event && event.clientY ? event.clientY : (rect ? rect.top + rect.height / 2 : 300);
+    spawnBurstParticles(x, y, ['✨', '🍊', '🧡', '🐾', '⭐'], 8, '#FDB833');
+    playSimpleChime(783.99, 1046.5, 0.16);
+    drawMiLiTrivia();
+  }
+
+  function switchAboutTab(tab) {
+    ['profile', 'radar'].forEach((name) => {
+      const panel = document.getElementById(`aboutTabPanel-${name}`);
+      const btn = document.getElementById(`aboutTabBtn-${name}`);
+      if (panel) panel.classList.toggle('hidden', name !== tab);
+      if (btn) {
+        const active = name === tab;
+        btn.classList.toggle('about-tab-active', active);
+        btn.classList.toggle('bg-[#D84339]', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('shadow-sm', active);
+        btn.classList.toggle('bg-white', !active);
+        btn.classList.toggle('text-[#8D6E63]', !active);
+      }
+    });
+    playSimpleChime(587.33, 783.99, 0.1);
+  }
+
+  function toggleAboutAccordion(id) {
+    const panel = document.getElementById(id);
+    const chev = document.getElementById(`${id}-chev`);
+    if (!panel) return;
+    const isOpen = panel.classList.contains('accordion-open');
+    panel.classList.toggle('accordion-open', !isOpen);
+    if (chev) chev.classList.toggle('rotate-180', !isOpen);
+    playSimpleChime(isOpen ? 500 : 640, isOpen ? 420 : 800, 0.08);
+  }
+
+  function drawMiLiTrivia() {
+    const el = document.getElementById('miliTriviaText');
+    const numEl = document.getElementById('miliTriviaNum');
+    if (!el) return;
+    const idx = triviaIdx % MILI_TRIVIA.length;
+    el.textContent = MILI_TRIVIA[idx];
+    if (numEl) numEl.textContent = `#0${idx + 1} / 0${MILI_TRIVIA.length}`;
+    triviaIdx += 1;
+    el.classList.remove('opacity-60');
+    el.classList.add('opacity-100');
+    playSimpleChime(659.25, 987.77, 0.14);
+  }
+
+  function selectRadarStat(index) {
+    const stat = RADAR_STATS[index];
+    if (!stat) return;
+    const titleEl = document.getElementById('radarStatTitle');
+    const scoreEl = document.getElementById('radarStatScore');
+    const noteEl = document.getElementById('radarStatNote');
+    if (titleEl) titleEl.textContent = `${stat.icon} ${stat.label}`;
+    if (scoreEl) scoreEl.textContent = `${stat.score} / 100`;
+    if (noteEl) noteEl.textContent = stat.note;
+
+    document.querySelectorAll('.radar-vertex-dot').forEach((dot, i) => {
+      dot.setAttribute('r', i === index ? '7' : '4.5');
+      dot.setAttribute('fill', i === index ? '#D84339' : '#FDB833');
+    });
+    document.querySelectorAll('.radar-chip-btn').forEach((chip, i) => {
+      const active = i === index;
+      chip.classList.toggle('radar-chip-active', active);
+      chip.classList.toggle('bg-[#D84339]', active);
+      chip.classList.toggle('text-white', active);
+      chip.classList.toggle('bg-[#FFF9ED]', !active);
+      chip.classList.toggle('text-[#5D4037]', !active);
+    });
+    playSimpleChime(523.25 + index * 45, 784 + index * 40, 0.12);
   }
 
   /* ---------- Weekly Live Schedule (#schedule) ---------- */
@@ -969,6 +1067,14 @@
     if (jbLiner) jbLiner.textContent = track.liner;
     if (jbPlay) jbPlay.textContent = isPlaying ? '⏸ 暫停播放' : '▶ 立即播放';
 
+    // Sync top dynamic console pill
+    const pillTrack = document.getElementById('consolePillTrack');
+    const pillEq = document.getElementById('consoleEqBars');
+    const consolePlay = document.getElementById('consolePlayBtn');
+    if (pillTrack) pillTrack.textContent = isPlaying ? track.title.split(' (')[0] : '甜點嶼控制台';
+    if (pillEq) pillEq.classList.toggle('eq-playing', isPlaying);
+    if (consolePlay) consolePlay.textContent = isPlaying ? '⏸ 暫停音樂' : '▶ 播放 BGM';
+
     document.querySelectorAll('.jukebox-track-row').forEach((row) => {
       const active = row.getAttribute('data-track-id') === track.id;
       row.classList.toggle('bg-[#FFF0C7]', active);
@@ -976,6 +1082,17 @@
       row.classList.toggle('bg-white', !active);
       row.classList.toggle('border-[#FFF0C7]', !active);
     });
+  }
+
+  function setBgmVolume(val) {
+    const num = Math.min(100, Math.max(0, Number(val)));
+    const audio = ensureBgmAudio();
+    if (audio) audio.volume = num / 100;
+    const label = document.getElementById('consoleVolLabel');
+    const slider = document.getElementById('consoleVolSlider');
+    if (label) label.textContent = `${Math.round(num)}%`;
+    if (slider && String(slider.value) !== String(Math.round(num))) slider.value = String(Math.round(num));
+    try { localStorage.setItem(STORAGE_KEYS.bgmVolume, String(Math.round(num))); } catch (_) {}
   }
 
   function selectBgmTrack(trackId, autoPlay) {
@@ -1574,6 +1691,276 @@
     });
   }
 
+  /* ---------- Dynamic Console Dropdown, Star Trail Canvas & Dessert Rain Toggle ---------- */
+  let starTrailEnabled = true;
+  let dessertRainEnabled = true;
+
+  function toggleControlDropdown(force) {
+    const menu = document.getElementById('controlConsoleMenu');
+    const btn = document.getElementById('controlConsoleBtn');
+    const chev = document.getElementById('controlConsoleChev');
+    if (!menu) return;
+    const isOpen = !menu.classList.contains('hidden');
+    const shouldOpen = typeof force === 'boolean' ? force : !isOpen;
+    if (shouldOpen) {
+      menu.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        menu.classList.remove('opacity-0', 'scale-95', '-translate-y-1');
+        menu.classList.add('opacity-100', 'scale-100', 'translate-y-0');
+      });
+      if (btn) btn.setAttribute('aria-expanded', 'true');
+      if (chev) chev.classList.add('rotate-180');
+    } else {
+      menu.classList.remove('opacity-100', 'scale-100', 'translate-y-0');
+      menu.classList.add('opacity-0', 'scale-95', '-translate-y-1');
+      if (btn) btn.setAttribute('aria-expanded', 'false');
+      if (chev) chev.classList.remove('rotate-180');
+      setTimeout(() => menu.classList.add('hidden'), 180);
+    }
+  }
+
+  function applyToggleVisual(id, enabled) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.setAttribute('aria-checked', String(enabled));
+    el.classList.toggle('bg-[#FDB833]', enabled);
+    el.classList.toggle('bg-[#E7D8C9]', !enabled);
+    const knob = el.querySelector('.toggle-knob');
+    if (knob) knob.classList.toggle('translate-x-5', enabled);
+  }
+
+  function toggleStarTrail() {
+    starTrailEnabled = !starTrailEnabled;
+    try { localStorage.setItem(STORAGE_KEYS.starTrail, starTrailEnabled ? '1' : '0'); } catch (_) {}
+    applyToggleVisual('consoleStarSwitch', starTrailEnabled);
+    playSimpleChime(starTrailEnabled ? 784 : 440, starTrailEnabled ? 1174.66 : 330, 0.14);
+    showToast(starTrailEnabled ? '已開啟「金色星塵軌跡」特效 ✨' : '已關閉星塵游標軌跡', '✨');
+  }
+
+  function toggleDessertRain() {
+    dessertRainEnabled = !dessertRainEnabled;
+    global.MILI_DESSERT_RAIN_ENABLED = dessertRainEnabled;
+    try { localStorage.setItem(STORAGE_KEYS.dessertRain, dessertRainEnabled ? '1' : '0'); } catch (_) {}
+    applyToggleVisual('consoleRainSwitch', dessertRainEnabled);
+    document.querySelectorAll('.floating-emoji').forEach((el) => {
+      el.style.display = dessertRainEnabled ? '' : 'none';
+    });
+    playSimpleChime(dessertRainEnabled ? 659.25 : 440, dessertRainEnabled ? 987.77 : 349.23, 0.14);
+    showToast(dessertRainEnabled ? '已開啟背景甜點雨 🍰' : '已暫停背景甜點雨（極簡模式）', '🍰');
+  }
+
+  function initStarTrailCanvas() {
+    const canvas = document.getElementById('starTrailCanvas');
+    if (!canvas || !window.matchMedia('(pointer: fine)').matches) return;
+    const ctx = canvas.getContext('2d');
+    const particles = [];
+    let rafId = null;
+    let lastSpawn = 0;
+
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    resize();
+    window.addEventListener('resize', resize, { passive: true });
+
+    function drawStar(x, y, r, alpha, color, rot) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(rot);
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      for (let i = 0; i < 4; i++) {
+        const a = (i * Math.PI) / 2;
+        ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+        ctx.lineTo(Math.cos(a + Math.PI / 4) * (r * 0.34), Math.sin(a + Math.PI / 4) * (r * 0.34));
+      }
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function loop() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.03;
+        p.rot += p.vrot;
+        p.life -= 0.032;
+        if (p.life <= 0) {
+          particles.splice(i, 1);
+        } else {
+          drawStar(p.x, p.y, p.size * p.life, p.life, p.color, p.rot);
+        }
+      }
+      if (particles.length > 0) {
+        rafId = requestAnimationFrame(loop);
+      } else {
+        rafId = null;
+      }
+    }
+
+    const paletteDay = ['#FDB833', '#FF8800', '#FFD166', '#D84339'];
+    const paletteNight = ['#FFD166', '#FDB833', '#FFE8B6', '#FF8A65'];
+
+    document.addEventListener('mousemove', (e) => {
+      if (!starTrailEnabled) return;
+      const now = performance.now();
+      if (now - lastSpawn < 24) return;
+      lastSpawn = now;
+      const colors = document.body.classList.contains('night-livehouse') ? paletteNight : paletteDay;
+      particles.push({
+        x: e.clientX + (Math.random() - 0.5) * 8,
+        y: e.clientY + (Math.random() - 0.5) * 8,
+        vx: (Math.random() - 0.5) * 0.9,
+        vy: -0.35 - Math.random() * 0.65,
+        size: 5 + Math.random() * 5,
+        rot: Math.random() * Math.PI,
+        vrot: (Math.random() - 0.5) * 0.12,
+        life: 1,
+        color: colors[Math.floor(Math.random() * colors.length)]
+      });
+      if (particles.length > 48) particles.shift();
+      if (!rafId) rafId = requestAnimationFrame(loop);
+    }, { passive: true });
+  }
+
+  /* ---------- Cmd+K / Ctrl+K Spotlight Command Palette ---------- */
+  const COMMAND_ITEMS = [
+    { group: '快速操作', icon: '🍸', title: '切換 午後甜點 ⇄ 深夜酒吧模式', kw: 'theme dark night bar 深夜 酒吧 主題 模式', run: () => toggleLiveHouseTheme() },
+    { group: '快速操作', icon: '✨', title: '開關 金色星塵游標軌跡特效', kw: 'star trail cursor 特效 星塵 游標', run: () => toggleStarTrail() },
+    { group: '快速操作', icon: '🎵', title: '播放／暫停 甜點嶼 BGM 隨身聽', kw: 'bgm music play pause 音樂 播放 暫停', run: () => toggleBgmPlay() },
+    { group: '快速操作', icon: '🎸', title: '前往並示範彈奏《戀愛裁判》電貝斯', kw: 'bass slap riff 貝斯 戀愛裁判 電貝斯', run: () => { jumpToSection('vtuber-studio'); switchStudioTab('bass'); setTimeout(() => playBassDemoRiff('love-trial'), 260); } },
+    { group: '快速操作', icon: '🎲', title: '隨機抽一句 MiLi 語音音效', kw: 'voice soundboard 語音 音效 隨機', run: () => { jumpToSection('vtuber-studio'); switchStudioTab('soundboard'); setTimeout(() => playRandomVoicePad(), 220); } },
+    { group: '快速操作', icon: '🐾', title: '摸摸 MiLi 頭像彩蛋', kw: 'pat headpat 摸頭 彩蛋', run: () => { jumpToSection('home'); setTimeout(() => patMiLiAvatar(), 220); } },
+    { group: '互動工具', icon: '🎴', title: '製作小星星官方粉絲證 (下載 PNG)', kw: 'fan card id pass png 粉絲證 入島證', run: () => openCustomModal('fanCardModal') },
+    { group: '互動工具', icon: '🔮', title: '抽今日甜點嶼運勢籤', kw: 'omikuji fortune 抽籤 運勢', run: () => openCustomModal('omikujiModal') },
+    { group: '互動工具', icon: '🛍️', title: '開啟官方周邊心願清單', kw: 'merch shop 周邊 商店 立牌', run: () => openCustomModal('merchModal') },
+    { group: '互動工具', icon: '📋', title: '查看二創規範＆複製推し標籤', kw: 'guidelines hashtag 二創 規範 標籤', run: () => openCustomModal('guidelinesModal') },
+    { group: '互動工具', icon: '💰', title: 'Super Chat 斗內應援視窗', kw: 'donate sc superchat 斗內 贊助', run: () => { if (typeof global.openDonateModal === 'function') global.openDonateModal(); } },
+    { group: '站內導覽', icon: '🏠', title: '前往：首頁大廳', kw: 'home top 首頁', run: () => jumpToSection('home') },
+    { group: '站內導覽', icon: '🐱', title: '前往：關於 MiLi（3D 卡片＆能力雷達圖）', kw: 'about bio radar 關於 自我介紹 雷達', run: () => jumpToSection('about') },
+    { group: '站內導覽', icon: '📅', title: '前往：本週直播行程表（時區／.ics）', kw: 'schedule live 行程 直播', run: () => jumpToSection('schedule') },
+    { group: '站內導覽', icon: '📂', title: '前往：精選作品庫（展開全部作品）', kw: 'works portfolio 作品 歌曲 插畫', run: () => { jumpToSection('works'); if (typeof global.openAllWorksView === 'function') global.openAllWorksView(); } },
+    { group: '站內導覽', icon: '🍡', title: '前往：甜點嶼匿名棉花糖箱', kw: 'marshmallow qa 棉花糖 提問', run: () => jumpToSection('marshmallow') },
+    { group: '站內導覽', icon: '📰', title: '前往：最新消息與聯動公告', kw: 'news peipei 最新消息 公告', run: () => jumpToSection('news') },
+    { group: '社群傳送門', icon: '▶️', title: '前往 YouTube 音樂與直播頻道', kw: 'youtube yt 影片', run: () => window.open('youtube.html', '_blank', 'noopener') },
+    { group: '社群傳送門', icon: '🐦', title: '前往 X (Twitter) 即時動態', kw: 'twitter x 推特', run: () => window.open('x.html', '_blank', 'noopener') },
+    { group: '社群傳送門', icon: '🟣', title: '前往 Twitch 實況與音遊台', kw: 'twitch 實況', run: () => window.open('twitch.html', '_blank', 'noopener') },
+    { group: '社群傳送門', icon: '📷', title: '前往 Instagram 畫作與生活精選', kw: 'instagram ig 插畫', run: () => window.open('instagram.html', '_blank', 'noopener') },
+    { group: '社群傳送門', icon: '💬', title: '前往 Discord 甜點嶼粉絲基地', kw: 'discord dc 群組', run: () => window.open('discord.html', '_blank', 'noopener') },
+    { group: '社群傳送門', icon: '🎵', title: '前往抖音短影音專頁', kw: 'tiktok douyin 抖音', run: () => window.open('tiktok.html', '_blank', 'noopener') },
+    { group: '社群傳送門', icon: '🌟', title: '造訪特別聯動夥伴：Pei Pei 官網', kw: 'peipei collab 聯動', run: () => window.open('https://haruki89110.github.io/Pei-Pei-Blog/', '_blank', 'noopener') }
+  ];
+
+  let filteredCommands = COMMAND_ITEMS.slice();
+  let cmdActiveIdx = 0;
+
+  function jumpToSection(id) {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function renderCommandList() {
+    const list = document.getElementById('commandPaletteList');
+    if (!list) return;
+    if (filteredCommands.length === 0) {
+      list.innerHTML = '<div class="py-8 text-center text-sm font-bold text-[#8D6E63]">找不到符合的指令，試試輸入「酒吧」、「貝斯」或「粉絲證」✨</div>';
+      return;
+    }
+    let lastGroup = '';
+    list.innerHTML = filteredCommands.map((cmd, idx) => {
+      let groupHtml = '';
+      if (cmd.group !== lastGroup) {
+        lastGroup = cmd.group;
+        groupHtml = `<div class="px-3 pt-2.5 pb-1 text-[10px] font-black tracking-wider text-[#A1887F] uppercase">${escapeHtml(cmd.group)}</div>`;
+      }
+      const active = idx === cmdActiveIdx;
+      return `${groupHtml}<button type="button" data-cmd-idx="${idx}" onclick="window.MiLiVTuber.runCommandByIdx(${idx})" class="cmd-item cursor-hover-target w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl text-left transition-all ${active ? 'bg-[#FFF0C7] text-[#D84339] ring-1 ring-[#FDB833]' : 'hover:bg-[#FFF9ED] text-[#5D4037]'}">
+        <span class="flex items-center gap-2.5 text-sm font-bold min-w-0">
+          <span class="text-base shrink-0">${cmd.icon}</span>
+          <span class="truncate">${escapeHtml(cmd.title)}</span>
+        </span>
+        <span class="text-[11px] font-bold opacity-55 shrink-0">↵</span>
+      </button>`;
+    }).join('');
+  }
+
+  function filterCommands(query) {
+    const q = String(query || '').trim().toLowerCase();
+    filteredCommands = !q
+      ? COMMAND_ITEMS.slice()
+      : COMMAND_ITEMS.filter((c) => (c.title + ' ' + c.kw + ' ' + c.group).toLowerCase().includes(q));
+    cmdActiveIdx = 0;
+    renderCommandList();
+  }
+
+  function runCommandByIdx(idx) {
+    const item = filteredCommands[idx];
+    if (!item) return;
+    closeCommandPalette();
+    try { item.run(); } catch (_) {}
+  }
+
+  function openCommandPalette() {
+    toggleControlDropdown(false);
+    if (window.innerWidth < 1024) toggleSidebarDrawer(false);
+    const modal = document.getElementById('commandPaletteModal');
+    const input = document.getElementById('commandPaletteInput');
+    if (!modal) return;
+    filteredCommands = COMMAND_ITEMS.slice();
+    cmdActiveIdx = 0;
+    if (input) input.value = '';
+    renderCommandList();
+    openCustomModal('commandPaletteModal');
+    setTimeout(() => { if (input) input.focus(); }, 60);
+  }
+
+  function closeCommandPalette() {
+    closeCustomModal('commandPaletteModal');
+  }
+
+  function initCommandPaletteKeys() {
+    document.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        const modal = document.getElementById('commandPaletteModal');
+        if (modal && !modal.classList.contains('hidden')) {
+          closeCommandPalette();
+        } else {
+          openCommandPalette();
+        }
+        return;
+      }
+      const modal = document.getElementById('commandPaletteModal');
+      if (!modal || modal.classList.contains('hidden')) return;
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        cmdActiveIdx = (cmdActiveIdx + 1) % Math.max(1, filteredCommands.length);
+        renderCommandList();
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        cmdActiveIdx = (cmdActiveIdx - 1 + Math.max(1, filteredCommands.length)) % Math.max(1, filteredCommands.length);
+        renderCommandList();
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        runCommandByIdx(cmdActiveIdx);
+      }
+    });
+
+    // Dismiss control dropdown on outside click
+    document.addEventListener('click', (e) => {
+      const wrap = document.getElementById('controlConsoleWrap');
+      const menu = document.getElementById('controlConsoleMenu');
+      if (wrap && menu && !menu.classList.contains('hidden') && !wrap.contains(e.target)) {
+        toggleControlDropdown(false);
+      }
+    });
+  }
+
   /* ---------- Escape Key & Modal Backdrop Dismissal ---------- */
   function initModalDismissal() {
     document.querySelectorAll('.mili-custom-modal').forEach((modal) => {
@@ -1583,6 +1970,7 @@
     });
     document.addEventListener('keydown', (e) => {
       if (e.key !== 'Escape') return;
+      toggleControlDropdown(false);
       document.querySelectorAll('.mili-custom-modal:not(.hidden)').forEach((m) => closeCustomModal(m.id));
     });
   }
@@ -1593,9 +1981,20 @@
     try {
       const savedTheme = localStorage.getItem(STORAGE_KEYS.theme);
       applyTheme(savedTheme === 'night');
+      const savedStar = localStorage.getItem(STORAGE_KEYS.starTrail);
+      starTrailEnabled = savedStar !== '0';
+      const savedRain = localStorage.getItem(STORAGE_KEYS.dessertRain);
+      dessertRainEnabled = savedRain !== '0';
+      global.MILI_DESSERT_RAIN_ENABLED = dessertRainEnabled;
+      const savedVol = localStorage.getItem(STORAGE_KEYS.bgmVolume);
+      if (savedVol !== null) setBgmVolume(savedVol);
     } catch (_) {
       applyTheme(false);
+      global.MILI_DESSERT_RAIN_ENABLED = true;
     }
+
+    applyToggleVisual('consoleStarSwitch', starTrailEnabled);
+    applyToggleVisual('consoleRainSwitch', dessertRainEnabled);
 
     // Restore penlight color & counts
     const savedColor = loadJSON(STORAGE_KEYS.cheerColor, null);
@@ -1609,6 +2008,9 @@
 
     initScrollTracking();
     initLiveCountdown();
+    initHoloPortraitCard();
+    initStarTrailCanvas();
+    initCommandPaletteKeys();
     renderSchedule();
     renderMarshmallows();
     syncBgmUI();
@@ -1627,11 +2029,16 @@
     showToast,
     copyTag,
     toggleSidebarDrawer,
+    toggleSidebarGroup,
     toggleLiveHouseTheme,
     patMiLiAvatar,
     setPenlightColor,
     sendOshiCheer,
-    selectMiLiMood,
+    sparkleHoloPortrait,
+    switchAboutTab,
+    toggleAboutAccordion,
+    drawMiLiTrivia,
+    selectRadarStat,
     setScheduleTimezone,
     toggleScheduleReminder,
     downloadScheduleICS,
@@ -1645,6 +2052,7 @@
     prevBgmTrack,
     nextBgmTrack,
     seekBgm,
+    setBgmVolume,
     filterMarshmallows,
     submitMarshmallow,
     likeMarshmallow,
@@ -1655,6 +2063,13 @@
     renderFanCardCanvas,
     downloadFanCardPNG,
     drawOmikuji,
-    toggleMerchWish
+    toggleMerchWish,
+    toggleControlDropdown,
+    toggleStarTrail,
+    toggleDessertRain,
+    openCommandPalette,
+    closeCommandPalette,
+    filterCommands,
+    runCommandByIdx
   };
 })(window);
